@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { applyPaths, decodeNetwork, type Network, type Train } from "../src/core/network";
 import { seatOf } from "../src/trains/kinds";
@@ -6,8 +7,8 @@ import { haltAt, kmAt, lateAt, lineOf, midnight, nowOn, onLine, runOf, timeAt, t
 import { alsoNo, board, CHANGE, DAY, nextDep, indexOf, plan, reach, seatIn, type Journey } from "../src/trains/plan";
 import { findStations } from "../src/trains/search";
 
-const ab = (f: string) => { const b = readFileSync(`data/${f}`); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length) as ArrayBuffer; };
-const net: Network = decodeNetwork(JSON.parse(readFileSync("data/meta.json", "utf8")), ab("timetable.bin"), JSON.parse(readFileSync("data/trains.json", "utf8")));
+const ab = (f: string) => { const b = gunzipSync(readFileSync(`public/d/rail/${f}.gz`)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length) as ArrayBuffer; };
+const net: Network = decodeNetwork(JSON.parse(gunzipSync(readFileSync("public/d/rail/meta.json.gz")).toString()), ab("timetable.bin"), JSON.parse(gunzipSync(readFileSync("public/d/rail/trains.json.gz")).toString()));
 applyPaths(net, ab("paths.bin"));
 const s = (code: string) => net.stations.find((x) => x.code === code)!.i, tr = (no: string) => net.trains.find((t) => t.no === no)!;
 const at = (day: number, h: number, m = 0) => day * DAY + h * 60 + m;
