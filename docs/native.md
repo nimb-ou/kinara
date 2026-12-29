@@ -54,7 +54,7 @@ Wakes someone asleep on a train. Runs with the screen locked. On each fix, dista
 AlarmKit alarm (sounds in silent mode) if allowed, plus a notification, plus a looping sound until the app is opened.
 Coarse accuracy while far away, best accuracy inside 8 km, so a day on the train does not drain the battery.
 If `eta` is given, a backup alarm is always scheduled with the system (so it rings even if the app dies or GPS is lost),
-and every fresh fix moves it to the new estimate (distance left at the average speed so far, minus 8 minutes).
+and every fresh fix moves it to the new estimate (distance left at the average speed so far, minus 8 minutes, or `eta` if that is earlier).
 Clearing the alarm, or firing it, cancels the backup.
 
 ## Updates over the air
@@ -62,4 +62,5 @@ Clearing the alarm, or firing it, cancels the backup.
 Check `https://nimb-ou.github.io/kinara/files.json` at launch and on `update.check` when online. Only files whose hash differs from
 the bundle and the current update are downloaded, to a new folder under Application Support, each checked against its hash; the folder becomes current only when all
 are there. It is used from the next launch or on `update.apply`. On mobile data, skip an automatic download above 15 MB.
-**Start-up watch:** if the page has not sent `ready` within 15 seconds of loading an update, or the last start with it never became ready, drop the update, go back to the bundle and reload.
+**Start-up watch:** if the page has not sent `ready` within 15 seconds of loading an update, or the last start with it never became ready, drop the update, go back to the last version that did start (or the bundle) and reload.
+The version is the one `npm run build` writes. Install only what is already published, so that the phone and the site have the same version.

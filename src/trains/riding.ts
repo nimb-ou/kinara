@@ -96,7 +96,7 @@ function ring() {
   const r = riding.peek();
   if (!r?.alarm || r.alarm.rang) return;
   riding.value = { ...r, alarm: { ...r.alarm, rang: Date.now() } };
-  if (!native) startRinging();
+  if (native) ringing.value = true; else startRinging(); // the app makes the sound; the page shows the big Stop
   go("riding"); sheet.to("half");
 }
 hear("alarm", (p) => { if (p?.id === ALARM) ring(); });
