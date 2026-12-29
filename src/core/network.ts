@@ -52,9 +52,18 @@ export interface Train {
   days: number;
   /** Where its times come from, e.g. "the 2017 timetable (data.gov.in)". */
   source: string;
-  /** Per halt: 1 where the times are estimated (a small stop kept from an older timetable). */
+  /** Per halt: 1 where the times are estimated. */
   approx: Uint8Array;
+  /** First and last day it leaves its origin to these times, counted as in days.ts. A number can be in the list twice: with the times before a change and after it. */
+  since: number;
+  until: number;
+  /** With the later times: index of the same train before the change, and per halt where the time is from (0 not changed as far as known, 1 the railway's list, 2 a newspaper, 3 an estimate). */
+  of?: number;
+  told?: Uint8Array;
 }
+
+/** public/d/rail/next.json: times from a day on (days since 1970), for the halts of the trains that change. Made by pipeline/newtimes.py. */
+export interface NextFile { day: number; trains: Record<string, [told: string, arr: number[], dep: number[]]>; /** minutes a train takes less, when only that is known */ faster: Record<string, number>; /** trains whose new times could not be read for certain */ unread: string[] }
 
 /** A train we know runs (from Wikipedia) but whose halts and times we don't have yet. */
 export interface NewerTrain {
@@ -306,6 +315,8 @@ function* timetableSteps(net: Network, meta: MetaFile, timetable: ArrayBuffer, n
       days: tDays[t],
       source: meta.sources?.[names.trains[t][2] ?? 0]?.[1] ?? meta.meta.timetable,
       approx: hFlags.subarray(a0, a1),
+      since: -Infinity,
+      until: Infinity,
     };
     layLine(stations, train);
     trains[t] = train;
@@ -316,6 +327,19 @@ function* timetableSteps(net: Network, meta: MetaFile, timetable: ArrayBuffer, n
     numbers, name, type, from, to, days, perWeek, minutes, km, stops, src,
   }));
   net.ready = true;
+}
+
+/** Put the trains that change in a second time, with their new times, and end the old ones the day before. */
+export function applyNext(net: Network, next: NextFile) {
+  const from = next.day + 3; // see days.ts
+  for (const t of net.trains.slice()) {
+    const n = next.trains[t.no];
+    if (!n || n[1].length !== t.st.length) continue;
+    const told = Uint8Array.from(n[0], Number), i = net.trains.length;
+    t.until = from - 1;
+    net.trains.push({ ...t, i, arr: Int32Array.from(n[1]), dep: Int32Array.from(n[2]), approx: Uint8Array.from(told, (x) => (x === 3 ? 1 : 0)), since: from, until: Infinity, of: t.i, told });
+    for (const s of t.st) net.trainsAt[s].push(i);
+  }
 }
 
 /** Does any train other than a hill railway's toy train stop here? (Toy-train halts aren't where people change to the road.) */
@@ -344,7 +368,8 @@ function* pathSteps(net: Network, paths: ArrayBuffer) {
   let h0 = 0;
   // lay every line first, then swap them in: the map never draws a half-detailed network
   const lines: { geom: Geom; km: Float32Array }[] = [];
-  for (const t of net.trains) {
+  const once = net.trains.filter((t) => t.of === undefined);
+  for (const t of once) {
     if (t.i && t.i % SLICE === 0) yield;
     const base = h0;
     const old = { geom: t.geom, km: Float32Array.from(t.km) };
@@ -356,9 +381,10 @@ function* pathSteps(net: Network, paths: ArrayBuffer) {
   }
   if (h0 !== nH) throw new Error("Route geometry doesn't match the timetable");
   // the swap: every line and the distances along it, at once
-  net.trains.forEach((t, k) => {
+  once.forEach((t, k) => {
     t.geom = lines[k].geom;
     t.km.set(lines[k].km);
   });
+  for (const t of net.trains) if (t.of !== undefined) t.geom = net.trains[t.of].geom; // `km` is the same array already
   net.detailed = true;
 }

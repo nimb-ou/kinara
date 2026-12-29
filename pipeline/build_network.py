@@ -244,7 +244,7 @@ SOURCES = {
     "ogd2017": "the 2017 timetable (data.gov.in)",
     "ogd2017-unlisted": "the 2017 timetable (data.gov.in). The 2026 timetable doesn't list this train number: it may have been renumbered, changed or withdrawn",
     "tag2026": "Indian Railways' 2026 timetable (Trains at a Glance)",
-    "index2026": "a December 2026 timetable index (not official)",
+    "index2026": "A copy of the railway’s enquiry data from December 2026, put right where South Western Railway’s own list differs.",
 }
 source_keys = sorted({t["src"] for t in trains})
 print(f"toy trains on the hill railways: {sum(1 for t in trains if t['type'] == 'Toy')}")
@@ -394,10 +394,10 @@ paths += array("H", pass_count).tobytes() + array("H", pass_station).tobytes()
 
 meta = {
     "meta": {
-        "timetable": ("Indian Railways, Trains at a Glance 2026; other trains: the timetable on data.gov.in (Dec 2017), GODL-India"
+        "timetable": ("Copy of the railway's enquiry data, December 2026 (RailGrid India)" if source_keys == ["index2026"] else "Indian Railways, Trains at a Glance 2026; other trains: the timetable on data.gov.in (Dec 2017), GODL-India"
                       if "tag2026" in source_keys else "Indian Railways timetable on data.gov.in (Dec 2017), GODL-India"),
         "stations": "OpenStreetMap contributors (ODbL) + datameet (CC0)",
-        "snapshot": "2026-01" if "tag2026" in source_keys else "2017-12",
+        "snapshot": "2026-12" if source_keys == ["index2026"] else "2026-01" if "tag2026" in source_keys else "2017-12",
     },
     "types": [[t, TYPE_LABELS.get(t, t)] for t in types],
     "states": states,

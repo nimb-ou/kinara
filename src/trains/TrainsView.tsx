@@ -2,16 +2,18 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { lastFix, locate, sayKm, sayMins } from "../app/location";
 import { tick } from "../app/native";
-import { nearStations, rail, second } from "../app/rail";
+import { nearStations, rail } from "../app/rail";
 import { go, here, locState, now, route, seg } from "../app/state";
+import { dayNo } from "../core/days";
 import { fmtTime } from "../core/format";
 import type { Network, Station } from "../core/network";
 import { Btn, Chips, Empty, Head, Icon } from "../ui/kit";
 import type { Dot } from "../map/map";
-import { ageOf, changeNote, seatShort } from "./kinds";
-import { clock, dayFull, dayShort, dotAt, Need, path, shortName, townOwn, townsAt, townShort, useDrawn, weekMinute } from "./parts";
+import { dayQuery, StationChange, toldWord } from "./change";
+import { seatShort } from "./kinds";
+import { clock, dateFull, dayNum, dayShort, dotAt, Need, path, shortName, townOwn, townsAt, townShort, useDrawn, weekMinute } from "./parts";
 import { PickStation, used } from "./pick";
-import { board, DAY, plan, reach, seatIn, type Journey, type Leaving, type Reached } from "./plan";
+import { board, DAY, plan, reach, seatIn, startOf, type Journey, type Leaving, type Reached } from "./plan";
 import { noAt } from "./renum";
 import { riding, ridingTrain, status } from "./riding";
 
@@ -19,10 +21,10 @@ import { riding, ridingTrain, status } from "./riding";
 function useAsk() {
   const r = route.value, q = r.q, net = rail.value;
   const from = r.parts[1] === "from" || r.parts[1] === "go" ? r.parts[2] : "-", to = r.parts[1] === "go" ? (r.parts[3] ?? "") : "";
-  const wk = weekMinute(now.value), today = Math.floor(wk / DAY), d = q.get("day"), chosen = d !== null && /^[0-6]$/.test(d) ? Number(d) : today;
+  const wk = weekMinute(now.value), today = Math.floor(wk / DAY), d = q.get("day"), chosen = d !== null && /^[0-6]$/.test(d) ? today + ((Number(d) - today % 7 + 7) % 7) : today;
   const t = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(q.get("at") ?? ""), isToday = chosen === today;
   const min = t ? Number(t[1]) * 60 + Number(t[2]) : isToday ? wk % DAY : 5 * 60;
-  const at = (today + ((chosen - today + 7) % 7)) * DAY + min;
+  const at = chosen * DAY + min;
   const f = here.value ?? recentFix(), cell = f ? `${f.lat.toFixed(3)},${f.lon.toFixed(3)}` : "";
   const near = useMemo(() => (f && from === "-" ? (nearStations(f, 1)[0] ?? null) : null), [net, from, cell]);
   const by = useMemo(() => new Map(net?.stations.map((s) => [s.code, s]) ?? []), [net?.stations]);
@@ -52,7 +54,7 @@ export function OnNow() {
   const r = riding.value, t = ridingTrain.value, s = status.value, net = rail.value;
   if (!r || !t || !s || !net) return null;
   const n = s.ahead[0];
-  return <button type="button" class="rly-onnow" onClick={() => go("riding")}><Icon n="train" fill size={22} /><span><b>On {t.no}{r.alarm && !r.alarm.rang ? `, alarm before ${shortName(r.alarm)}` : ""}</b>{n ? `Next ${shortName(net.stations[t.st[n.j]])}, about ${fmtTime(n.eta)}` : "At its last station"}</span><Icon n="caret-right" size={18} /></button>;
+  return <button type="button" class="rly-onnow" onClick={() => go("riding")}><Icon n="train" fill size={22} /><span><b>On {noAt(net, t, dayNo(r.start))}{r.alarm && !r.alarm.rang ? `, alarm before ${shortName(r.alarm)}` : ""}</b>{n ? `Next ${shortName(net.stations[t.st[n.j]])}, about ${fmtTime(n.eta)}` : "At its last station"}</span><Icon n="caret-right" size={18} /></button>;
 }
 function Ends({ a }: { a: Asked }) {
   const net = rail.value;
@@ -63,11 +65,11 @@ function Ends({ a }: { a: Asked }) {
   </div>;
 }
 function When({ a }: { a: Asked }) {
-  const days = Array.from({ length: 7 }, (_, i) => { const d = (a.today + i) % 7; return { v: d, t: i === 0 ? "Today" : i === 1 ? "Tomorrow" : dayShort(d) }; });
+  const days = Array.from({ length: 7 }, (_, i) => ({ v: a.today + i, t: i === 0 ? "Today" : i === 1 ? "Tomorrow" : dayNum(a.today + i) }));
   return <>
     <div class="rly-when"><label class="rly-time"><Icon n="clock" size={18} /><span>{a.isToday && !a.timed ? "Now" : fmtTime(a.at)}</span><input type="time" aria-label="Leaving at or after" value={fmtTime(a.at)} onClick={(e) => { try { e.currentTarget.showPicker?.(); } catch { /* opens by itself */ } }} onChange={(e) => a.open({ at: e.currentTarget.value || null })} /></label>
       {a.timed && <button type="button" class="rly-reset" aria-label={a.isToday ? "Back to now" : "Back to 05:00"} onClick={() => a.open({ at: null })}><Icon n="x" size={16} /></button>}
-      <Chips label="Day" options={days} value={a.chosen} onChange={(d) => a.open({ day: d === a.today ? null : String(d) })} /></div>
+      <Chips label="Day" options={days} value={a.chosen} onChange={(d) => a.open({ day: d === a.today ? null : String(d % 7) })} /></div>
     <button type="button" class="rly-switch" role="switch" aria-checked={!a.all} onClick={() => { tick("select"); a.open({ all: a.all ? null : "1" }); }}><span>Unreserved trains only</span><i /></button>
   </>;
 }
@@ -90,16 +92,14 @@ export function worth(net: Network, l: Leaving, most = 4) {
   return { pick, more: Math.max(0, guide.length - most), end: { st: net.stations[t.st[t.st.length - 1]], m: l.dep + t.arr[t.st.length - 1] - t.dep[l.j] } };
 }
 export function LeaveRow({ net, l, wk, short }: { net: Network; l: Leaving; wk: number; short?: boolean }) {
-  const w = worth(net, l, short ? 3 : 4), mins = l.dep - wk, t = l.train, age = ageOf(t);
-  return <button type="button" class="rly-leave" onClick={() => { tick("select"); go(`train/${t.no}?from=${net.stations[t.st[l.j]].code}`); }}>
+  const w = worth(net, l, short ? 3 : 4), mins = l.dep - wk, t = l.train, code = net.stations[t.st[l.j]].code, word = toldWord(t, l.j);
+  return <button type="button" class="rly-leave" onClick={() => { tick("select"); go(`train/${t.no}?from=${code}&on=${dayQuery(Math.floor(l.dep / DAY))}`); }}>
     <span class="rly-when1"><b class="num">{fmtTime(l.dep)}</b><small>{mins < 0 ? "left" : mins === 0 ? "now" : mins < 600 ? `in ${sayMins(mins)}` : dayShort(Math.floor(l.dep / DAY))}</small></span>
-    <span class="rly-what"><b>{shortName(w.end.st)}</b><span class="rly-k">{t.typeLabel} {noAt(net, t, now.value)}{!short && `, ${seatShort[l.seat]}`}</span>{Alt(t.no, net.stations[t.st[l.j]].code)}
+    <span class="rly-what"><b>{shortName(w.end.st)}</b><span class="rly-k">{t.typeLabel} {noAt(net, t, startOf(t, l.j, l.dep))}{!short && `, ${seatShort(t, l.seat)}`}</span>{word && <span class="rly-new">{word}</span>}
       {w.pick.length > 0 && <span class="rly-via">{w.pick.map((x, i) => <span key={x.st.code}>{i > 0 && ", "}<span class="rly-nb">{shortName(x.st)} <span class="num">{fmtTime(x.m)}</span></span></span>)}{w.more > 0 && ` and ${w.more} more`}</span>}
-      {!short && (age !== "now" || !t.days) && <span class="rly-old">{age === "gone" ? "From 2017 and not in this year's timetable. It may not run." : age === "old" ? "Times from 2017. Ask at the station." : "Running days not known. Ask at the station."}</span>}</span>
+      {!short && !t.days && <span class="rly-old">Running days not known. Ask at the station.</span>}</span>
     <Icon n="caret-right" size={16} /></button>;
 }
-/** The other source's time for leaving here, when the two do not agree. */
-const Alt = (no: string, code: string) => { const m = second.value[no]?.[1][code]; return m === undefined ? null : <span class="rly-old">Another timetable says {fmtTime(m)}. Be there for the earlier one.</span>; };
 const roundUp = (m: number) => Math.ceil(m / 60) * 60;
 
 function Anywhere({ a, src }: { a: Asked; src: Station }) {
@@ -119,11 +119,12 @@ function Next({ a, net, src }: { a: Asked; net: Network; src: Station }) {
   }, [rows, townsAt(src.code)]);
   useDrawn([], dots, `next${key}`, (c) => c !== src.code && a.open({ to: c }, false));
   return <>
+    <StationChange state={src.state} name={src.name} day={a.chosen} today={a.today} />
     {rows.length === 0 ? <Empty title={a.all ? "No train leaves here in the next 24 hours" : "No unreserved train in the next 24 hours"} text={a.all ? "Choose another day, or another station." : "Some trains here may carry reserved coaches only."} act={a.all ? undefined : "Show reserved trains too"} onTap={() => a.open({ all: "1" })} />
-      : <div class="rly-list">{rows.slice(0, n).map((l, i) => <div key={`${l.train.no}${l.dep}`}>{(i ? Math.floor(rows[i - 1].dep / DAY) : Math.floor(a.at / DAY)) !== Math.floor(l.dep / DAY) && <h3 class="rly-dayh">{dayFull(Math.floor(l.dep / DAY))}</h3>}<LeaveRow net={net} l={l} wk={a.wk} /></div>)}</div>}
+      : <div class="rly-list">{rows.slice(0, n).map((l, i) => <div key={`${l.train.no}${l.dep}`}>{(i ? Math.floor(rows[i - 1].dep / DAY) : Math.floor(a.at / DAY)) !== Math.floor(l.dep / DAY) && <h3 class="rly-dayh">{dateFull(Math.floor(l.dep / DAY))}</h3>}<LeaveRow net={net} l={l} wk={a.wk} /></div>)}</div>}
     {rows.length > n && <Btn wide onTap={() => setN(n + 15)}>Show later trains</Btn>}
     {sibs.length > 0 && <div class="rly-sibs"><p class="note">Other stations in {net.placeOf[src.i].name}</p>{sibs.map((s) => <Btn key={s.code} onTap={() => { used(s.code); a.open({ from: s.code }); }}>{s.name}</Btn>)}</div>}
-    {rows.length > 0 && <p class="note rly-foot">{changeNote(now.value, [src.state])} Printed times, in India time. Long-distance trains are often late. “Normally has general coaches” goes by the kind of train; the timetable does not list coaches.</p>}
+    {rows.length > 0 && <p class="note rly-foot">Planned times, in India time. Long-distance trains are often late. “Usually has general coaches” goes by the kind of train; “has” was read on a page about that train.</p>}
     <button type="button" class="rly-more" onClick={() => go("tickets")}>Unreserved ticket rules</button>
   </>;
 }
@@ -148,7 +149,7 @@ function Far({ a, net, src }: { a: Asked; net: Network; src: Station }) {
 function FarRow({ net, r, a }: { net: Network; r: Reached; a: Asked }) {
   const st = net.stations[r.station], t = townOwn(st.code), c = r.journey.changes.length;
   return <button type="button" class="rly-farr" onClick={() => { tick("select"); used(st.code); a.open({ to: st.code, by: null, v: null }, false); }}>
-    <span class="rly-mid"><b>{t ? townShort(t) : shortName(st)}</b>{t && <span class="rly-k">{t.tagline}</span>}<span class="rly-via">{c === 0 ? "Direct" : c === 1 ? "1 change" : `${c} changes`}, leaves {clock(r.journey.dep, a.at)}{t && !townShort(t).startsWith(shortName(st).split(" ")[0]) && `, get off at ${shortName(st)}`}{r.journey.old && ", 2017 times"}</span></span>
+    <span class="rly-mid"><b>{t ? townShort(t) : shortName(st)}</b>{t && <span class="rly-k">{t.tagline}</span>}<span class="rly-via">{c === 0 ? "Direct" : c === 1 ? "1 change" : `${c} changes`}, leaves {clock(r.journey.dep, a.at)}{t && !townShort(t).startsWith(shortName(st).split(" ")[0]) && `, get off at ${shortName(st)}`}</span></span>
     <span class="rly-arr"><b class="num">{fmtTime(r.journey.arr)}</b>{Math.floor(r.journey.arr / DAY) !== Math.floor(a.at / DAY) && <small>{dayShort(Math.floor(r.journey.arr / DAY))}</small>}</span></button>;
 }
 
@@ -168,11 +169,12 @@ function Ways({ a, src, dst }: { a: Asked; src: Station; dst: Station }) {
   }, [show && sigOf(show), towns.length, src, dst]);
   useDrawn(show ? show.rides.map((r) => ({ pts: path(net, r.train, r.from, r.to) })) : [], dots, `way${src.code}${dst.code}${show ? sigOf(show) : ""}`);
   return <>
+    <StationChange state={src.state} name={src.name} day={a.chosen} today={a.today} />
     {js.length === 0 ? <Empty title={a.all ? "No way there by train" : "No way on unreserved trains"} text={`Nothing from ${src.name} to ${dst.name} within four days, with up to five changes.`} act={a.all ? undefined : "Look at reserved trains too"} onTap={() => a.open({ all: "1" })} />
       : <ol class="rly-ways">{js.map((j) => { const k = sigOf(j), o = on === j; return <Way key={k} net={net} j={j} at={a.at} wk={a.wk} open={o} onTap={() => setSel(o ? "none" : k)} />; })}</ol>}
     {js.length > 0 && <Btn wide onTap={() => { const t = js[0].dep + 1; a.open({ day: String(Math.floor(t / DAY) % 7), at: fmtTime(t) }); }}>Look for later trains</Btn>}
     {towns.length > 0 && <div class="rly-sibs"><p class="note">From {dst.name}</p>{towns.slice(0, 4).map((t) => <Btn key={t.id} onTap={() => go(`town/${t.id}`)}>{townShort(t)}</Btn>)}</div>}
-    {js.length > 0 && <p class="note rly-foot">{changeNote(now.value, [src.state, dst.state])} Printed times, in India time. Long-distance trains are often late, so a longer wait at a change is the safer one.</p>}
+    {js.length > 0 && <p class="note rly-foot">Planned times, in India time. Long-distance trains are often late, so a longer wait at a change is the safer one.</p>}
   </>;
 }
 function Way({ net, j, at, wk, open, onTap }: { net: Network; j: Journey; at: number; wk: number; open: boolean; onTap: () => void }) {
@@ -180,16 +182,16 @@ function Way({ net, j, at, wk, open, onTap }: { net: Network; j: Journey; at: nu
   return <li class={`rly-way${open ? " open" : ""}`}>
     <button type="button" class="rly-wh" aria-expanded={open} onClick={() => { tick("select"); onTap(); }}>
       <span class="rly-tt num">{clock(j.dep, at)}<Icon n="arrow-right" size={18} />{clock(j.arr, j.dep)}</span><span class="rly-du num">{sayMins(j.arr - j.dep)}</span>
-      <span class="rly-k">{c === 0 ? "No change" : c === 1 ? "1 change" : `${c} changes`}{left >= 0 && left < 600 ? `, leaves in ${sayMins(left)}` : ""}{tight && <em>, tight change</em>}{j.old && <em>, 2017 times</em>}</span>
-      {!open && <span class="rly-via">{j.rides.map((r, i) => `${i ? ", then " : ""}${r.train.typeLabel} ${noAt(net, r.train, now.value)}`).join("")}</span>}
+      <span class="rly-k">{c === 0 ? "No change" : c === 1 ? "1 change" : `${c} changes`}{left >= 0 && left < 600 ? `, leaves in ${sayMins(left)}` : ""}{tight && <em>, tight change</em>}</span>
+      {!open && <span class="rly-via">{j.rides.map((r, i) => `${i ? ", then " : ""}${r.train.typeLabel} ${noAt(net, r.train, startOf(r.train, r.from, r.dep))}`).join("")}</span>}
     </button>
     {open && <div class="rly-legs">{j.rides.map((r, i) => {
-      const A = net.stations[r.train.st[r.from]], B = net.stations[r.train.st[r.to]], ch = j.changes[i], age = ageOf(r.train), n = r.to - r.from - 1;
+      const A = net.stations[r.train.st[r.from]], B = net.stations[r.train.st[r.to]], ch = j.changes[i], word = toldWord(r.train, r.from), n = r.to - r.from - 1;
       return <div key={i}>
-        <button type="button" class="rly-leg" onClick={() => { tick("select"); go(`train/${r.train.no}?from=${A.code}&to=${B.code}`); }}>
+        <button type="button" class="rly-leg" onClick={() => { tick("select"); go(`train/${r.train.no}?from=${A.code}&to=${B.code}&on=${dayQuery(Math.floor(r.dep / DAY))}`); }}>
           <span class="rly-a num">{fmtTime(r.dep)}</span><b class="rly-an">{A.name}</b>
           <span class="rly-bar" aria-hidden="true" />
-          <span class="rly-tn"><b>{r.train.typeLabel} {noAt(net, r.train, now.value)}</b><span>towards {shortName(net.stations[r.train.st[r.train.st.length - 1]])}, {seatShort[seatIn(net, r.train)]}</span><span>{sayMins(r.arr - r.dep)}, {n === 0 ? "no stop between" : n === 1 ? "1 stop between" : `${n} stops between`}</span>{Alt(r.train.no, A.code)}{(age !== "now" || !r.train.days) && <span class="rly-old">{age === "gone" ? "From 2017 and not in this year's timetable. It may not run." : age === "old" ? "Times from 2017. Ask at the station." : "Running days not known. Ask at the station."}</span>}</span><Icon n="caret-right" size={16} />
+          <span class="rly-tn"><b>{r.train.typeLabel} {noAt(net, r.train, startOf(r.train, r.from, r.dep))}</b><span>towards {shortName(net.stations[r.train.st[r.train.st.length - 1]])}, {seatShort(r.train, seatIn(net, r.train))}</span><span>{sayMins(r.arr - r.dep)}, {n === 0 ? "no stop between" : n === 1 ? "1 stop between" : `${n} stops between`}</span>{word && <span class="rly-new">{word}</span>}{!r.train.days && <span class="rly-old">Running days not known. Ask at the station.</span>}</span><Icon n="caret-right" size={16} />
           <span class="rly-b num">{fmtTime(r.arr)}</span><b class="rly-bn">{B.name}</b>
         </button>
         {ch && <p class={`rly-chg${ch.tight ? " tight" : ""}`}><Icon n={ch.tight ? "warning" : "clock"} size={18} /><span>{ch.at !== ch.to ? `${sayMins(ch.wait)} to get to ${net.stations[ch.to].name}, another station` : `${sayMins(ch.wait)} to change`}{ch.tight ? ". Tight: if the first train is late you miss the next." : nightWait(r.arr, ch.wait) ? ". You wait at night." : ""}</span></p>}

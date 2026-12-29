@@ -4,6 +4,7 @@ import { locate, sayKm, sayMins } from "../app/location";
 import { ask, native } from "../app/native";
 import { rail } from "../app/rail";
 import { go, here, locState, now } from "../app/state";
+import { dayNo } from "../core/days";
 import { fmtTime } from "../core/format";
 import type { Network, Train } from "../core/network";
 import type { Dot } from "../map/map";
@@ -11,6 +12,7 @@ import { Board, Btn, Chips, Empty, Fig, Head, Icon, Wait } from "../ui/kit";
 import { dayAt, dotAt, Line, Need, path, townsAt, useDrawn, townShort, weekMinute, type Stop } from "./parts";
 import type { Now } from "./onboard";
 import { alarmKm, away, clearAlarm, leave, METERS, riding, ridingTrain, ringing, setAlarm, soundReady, status, stopRinging, trySound, type Riding } from "./riding";
+import { noAt } from "./renum";
 import { openLive } from "./TrainView";
 
 export function RidingView() {
@@ -44,7 +46,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
   useDrawn([...(from > 0 ? [{ pts: path(net, t, 0, from), faint: true }] : []), { pts: path(net, t, from, last) }], dots, `on${t.no}`);
   const seg = n && n.j > 0 ? t.km[n.j] - t.km[n.j - 1] : 0, you = n && s.at < 0 && seg > 0 ? { before: n.j, f: Math.min(1, Math.max(0, (s.km - t.km[n.j - 1]) / seg)) } : null;
 
-  return <><Head title={t.name} sub={`${t.typeLabel} ${t.no}`} home="trains" />
+  return <><Head title={t.name} sub={`${t.typeLabel} ${noAt(net, t, dayNo(r.start))}`} home="trains" />
     {ringing.value && r.alarm && <div class="rly-ring" role="alert"><b>{r.alarm.name} is next</b><span>{alarmKm.value !== null ? `${sayKm(alarmKm.value)} to go.` : "By the time, it is close."} Get your things together.</span><Btn kind="rail" wide onTap={() => { stopRinging(); clearAlarm(); }}>Stop the alarm</Btn></div>}
     <section class="rly-nowon" aria-live="polite">
       {s.over ? <><p class="rly-lab">{s.from === "timetable" ? "By the timetable it has reached" : "It has reached"} its last station</p><Board name={net.stations[t.st[last]].name} local={net.stations[t.st[last]].local} code={net.stations[t.st[last]].code} /></>
@@ -60,7 +62,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
     {!past && (n?.j ?? last) > 1 && <button type="button" class="rly-earlier" onClick={() => setPast(true)}><Icon n="caret-up" size={16} />Stops already passed</button>}
     <Line label="Stops of this train" stops={rows} you={you} onTap={(j) => setOpen(open === j ? -1 : j)} />
     <div class="acts"><Btn icon="arrow-up-right" onTap={openLive}>Live running status</Btn><Btn kind="danger" onTap={() => { leave(); go("trains", true); }}>Leave this train</Btn></div>
-    <p class="note rly-foot">Expected times add today’s delay to the printed ones ({t.source}). The line follows stations, so distances are close, not exact.</p>
+    <p class="note rly-foot">Expected times add today’s delay to the planned ones. The line follows stations, so distances are close, not exact.</p>
   </>;
 }
 /** What the position rests on, said only when it is not a good GPS fix. */

@@ -1,14 +1,17 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { applyPaths, decodeNetwork, type Network, type Train } from "../src/core/network";
+import { dayMs, dayNo, minuteNo } from "../src/core/days";
+import { applyNext, applyPaths, decodeNetwork, type Network, type Train } from "../src/core/network";
 import { seatOf } from "../src/trains/kinds";
-import { haltAt, kmAt, lateAt, lineOf, midnight, nowOn, onLine, runOf, timeAt, track, weekdayOf, type Track } from "../src/trains/onboard";
-import { alsoNo, board, CHANGE, DAY, nextDep, indexOf, plan, reach, seatIn, type Journey } from "../src/trains/plan";
+import { haltAt, kmAt, lateAt, lineOf, midnight, nowOn, onLine, runOf, timeAt, track, type Track } from "../src/trains/onboard";
+import { alsoNo, board, CHANGE, DAY, nextDep, indexOf, plan, reach, runsOn, seatIn, startOf, type Journey } from "../src/trains/plan";
+import { byNo, likeNo, noAt } from "../src/trains/renum";
 import { findStations } from "../src/trains/search";
 
 const ab = (f: string) => { const b = gunzipSync(readFileSync(`public/d/rail/${f}.gz`)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length) as ArrayBuffer; };
 const net: Network = decodeNetwork(JSON.parse(gunzipSync(readFileSync("public/d/rail/meta.json.gz")).toString()), ab("timetable.bin"), JSON.parse(gunzipSync(readFileSync("public/d/rail/trains.json.gz")).toString()));
+applyNext(net, JSON.parse(gunzipSync(readFileSync("public/d/rail/next.json.gz")).toString()));
 applyPaths(net, ab("paths.bin"));
 const s = (code: string) => net.stations.find((x) => x.code === code)!.i, tr = (no: string) => net.trains.find((t) => t.no === no)!;
 const at = (day: number, h: number, m = 0) => day * DAY + h * 60 + m;
@@ -25,7 +28,7 @@ function sound(j: Journey, a: string, b: string, t: number) {
     expect(Math.abs(start % DAY)).toBe(0);
     expect(r.arr - r.dep).toBe(r.train.arr[r.to] - r.train.dep[r.from]);
     expect(r.to).toBeGreaterThan(r.from);
-    if (r.train.days) expect((r.train.days >> (((start / DAY) % 7 + 7) % 7)) & 1).toBe(1);
+    expect(runsOn(r.train, start / DAY)).toBe(true);
   }
   j.changes.forEach((c, i) => {
     expect(c.wait).toBe(j.rides[i + 1].dep - j.rides[i].arr);
@@ -103,11 +106,9 @@ describe("where you can be", () => {
 });
 
 describe("the board", () => {
-  it("shows a train printed under two numbers once", () => {
+  it("shows a train that gets a new number once", () => {
     const rows = board(net, s("ALLP"), at(0, 6), true).filter((r) => r.dep === at(0, 6, 18));
-    expect(rows.length).toBe(1);
-    expect([rows[0].train.no, ...rows[0].also].sort()).toEqual(["16238", "16606"]);
-    expect(alsoNo(net, tr("16606"))).toEqual(["16238"]);
+    expect(rows.map((r) => r.train.no)).toEqual(["16606"]); expect(net.trains.some((t) => t.no === "16238")).toBe(false); expect(alsoNo(net, tr("16606"))).toEqual([]);
   });
   it("leaves out trains that need a booking, under either number", () => {
     const nos = board(net, s("ALLP"), at(0, 0), true).flatMap((r) => [r.train.no, ...r.also]);
@@ -138,7 +139,7 @@ describe("on the train", () => {
   const mid = (a: string, b: string, f: number, east = 0) => ({ lat: st(a).lat! + f * (st(b).lat! - st(a).lat!), lon: st(a).lon! + f * (st(b).lon! - st(a).lon!) + east });
   const fix = (p: { lat: number; lon: number }, m: number, o = {}) => ({ ...p, t: ms(m), acc: 15, speed: null, ...o });
   it("counts days in India, whatever the phone's zone", () => {
-    expect(new Date(start).toISOString()).toBe("2026-12-29T18:30:00.000Z"); expect(weekdayOf(start)).toBe(2);
+    expect(new Date(start).toISOString()).toBe("2026-12-29T18:30:00.000Z"); expect(dayNo(start) % 7).toBe(2); expect(dayMs(dayNo(start))).toBe(start); expect(minuteNo(start) % (7 * DAY)).toBe(2 * DAY);
     expect(midnight(Date.parse("2026-12-29T18:29:00Z"))).toBe(start - 86_400_000);
   });
   it("timetable and line agree both ways", () => { for (let m = 795; m < 920; m += 7) expect(kmAt(t, timeAt(t, kmAt(t, m)))).toBeCloseTo(kmAt(t, m), 1); expect(haltAt(t, t.km[j("HAD")])).toBe(j("HAD")); });
@@ -174,10 +175,56 @@ describe("on the train", () => {
   it("without any fix it follows the timetable", () => { const n = nowOn(t, start, null, ms(t.arr[j("KYJ")] + 1)); expect(n.from).toBe("timetable"); expect(n.at).toBe(j("KYJ")); expect(nowOn(t, start, null, ms(1000)).over).toBe(true); });
   it("picks the run you are on, also one that left yesterday", () => {
     const n = tr("16128"), ln = lineOf(net, n), a = n.st.indexOf(s("ALLP")), now = start + (n.dep[a] % DAY) * 60_000; // 02:20 here, left the day before
-    expect(runOf(n, ln, now + 25 * 60_000, st("ALLP") as { lat: number; lon: number })).toBe(start - 86_400_000);
-    expect(runOf(n, ln, now, null, a)).toBe(start - 86_400_000);
-    expect(runOf(t, l, ms(800), null)).toBe(start);
+    expect(runOf([n], ln, now + 25 * 60_000, st("ALLP") as { lat: number; lon: number })).toBe(start - 86_400_000);
+    expect(runOf([n], ln, now, null, a)).toBe(start - 86_400_000);
+    expect(runOf([t], l, ms(800), null)).toBe(start);
     const m = tr("66314"), lm = lineOf(net, m), here = st("ALLP") as { lat: number; lon: number }; // 07:25 daily, asked at 20:00 and at 09:00
-    expect(runOf(m, lm, ms(20 * 60), here, 0)).toBe(start + 86_400_000); expect(runOf(m, lm, ms(9 * 60), here, 0)).toBe(start);
+    expect(runOf([m], lm, ms(20 * 60), here, 0)).toBe(start + 86_400_000); expect(runOf([m], lm, ms(9 * 60), here, 0)).toBe(start);
+  });
+});
+
+describe("the new timetable of 1 January 2027", () => {
+  const D = dayNo(Date.parse("2027-01-01T12:00:00+05:30")), when = (d: number, h: number, m = 0) => (D + d) * DAY + h * 60 + m, two = byNo(net, "16377"), j = (c: string) => two[0].st.indexOf(s(c));
+  it("knows its first day", () => { expect(D % 7).toBe(4); expect(two.map((t) => [t.since, t.until])).toEqual([[-Infinity, D - 1], [D, Infinity]]); });
+  it("runs 16377 to December's times until the 31st and to the railway's new ones from the 1st", () => {
+    // South Western Railway, 23 December 2026: Hosur 07.11/07.12 > 07.21/07.22, Dharmapuri 08.40/08.42 > 08.48/08.50
+    const dep = (d: number, c: string) => board(net, s(c), when(d, 5), true).find((r) => r.train.no === "16377")!.dep - when(d, 0);
+    expect([dep(-1, "HSRA"), dep(-1, "DPJ")]).toEqual([7 * 60 + 12, 8 * 60 + 42]); expect([dep(0, "HSRA"), dep(0, "DPJ")]).toEqual([7 * 60 + 22, 8 * 60 + 50]);
+    expect(dep(0, "SBC")).toBe(6 * 60 + 10); expect(two[1].told![j("HSRA")]).toBe(1); expect(two[1].told![j("ERS")]).toBe(0);
+  });
+  it("leaves a train that set out on the 31st on its old times after midnight", () => {
+    const [a, b] = byNo(net, "16526"), k = a.st.indexOf(s("CBE")); // from Kanniyakumari's side it runs through the night
+    expect(b.since).toBe(D);
+    for (const d of [-1, 0, 1]) { const r = board(net, s("CBE"), when(d, 0), true).filter((x) => x.train.no === "16526"); expect(r.length).toBe(1); const from = startOf(r[0].train, r[0].j, r[0].dep); expect(r[0].train).toBe(from >= D ? b : a); }
+    expect(k).toBeGreaterThan(0);
+  });
+  it("shows each train once on every board, with sound times", () => {
+    for (const c of ["SBC", "ERS", "ALLP", "MAQ", "TVC", "CLT", "HSRA"]) for (const d of [-2, -1, 0, 1, 5]) {
+      const rows = board(net, s(c), when(d, 0), false); expect(new Set(rows.map((r) => `${r.train.no}@${startOf(r.train, r.j, r.dep)}`)).size).toBe(rows.length);
+    }
+    for (const t of net.trains) for (let i = 1; i < t.st.length; i++) { expect(t.arr[i]).toBeGreaterThanOrEqual(t.dep[i - 1]); if (i < t.st.length - 1) expect(t.dep[i]).toBeGreaterThanOrEqual(t.arr[i]); }
+  });
+  it("plans across the night of the change", () => {
+    for (const [a, b] of [["SBC", "ALLP"], ["ALLP", "SBC"], ["MAQ", "TVC"], ["ERS", "HSRA"]] as const) for (const d of [-1, 0]) { const js = go(a, b, when(d, 18)); expect(js.length).toBeGreaterThan(0); js.forEach((x) => sound(x, a, b, when(d, 18))); }
+  });
+  it("moves the trains from Mangaluru that leave earlier", () => {
+    const dep = (no: string, d: number) => board(net, s("MAQ"), when(d, 0), false).find((r) => r.train.no === no)!.dep % DAY;
+    expect([dep("16649", -1), dep("16649", 0), dep("16605", -1), dep("16605", 0), dep("16603", -1), dep("16603", 0)]).toEqual([300, 295, 440, 435, 1060, 1055]);
+  });
+  it("finds a train by either number, and paints the right one on each day", () => {
+    expect(byNo(net, "16249")[0].no).toBe("16649"); expect(likeNo(net, "16249").map((t) => t.no)).toContain("16649"); expect(byNo(net, "99999")).toEqual([]);
+    const t = tr("16605"); expect([noAt(net, t, D - 1), noAt(net, t, D)]).toEqual(["16605", "16237"]);
+  });
+  it("boards the run of the right day", () => {
+    const l = lineOf(net, two[0]), run = (d: number) => (runOf(two, l, dayMs(D + d) + (6 * 60 + 5) * 60_000, null, 0) - dayMs(D)) / 86_400_000;
+    expect([run(-1), run(0)]).toEqual([-1, 0]);
+  });
+});
+describe("against the railway's own list", () => {
+  it("December's times are the ones it calls existing", () => {
+    const rows = JSON.parse(readFileSync("content/swr2027.json", "utf8")).rows as string[][]; let same = 0, near = 0, n = 0;
+    const m = (x: string) => Number(x.slice(0, 2)) * 60 + Number(x.slice(3));
+    for (const [no, c, , dep] of rows) { const t = net.trains.find((x) => x.no === no); if (!t || !dep) continue; const j = [...t.st].findIndex((x) => net.stations[x].code === c); if (j < 0 || t.dep[j] < 0) continue; const d = Math.abs((t.dep[j] % DAY) - m(dep)); n++; if (d === 0) same++; if (Math.min(d, DAY - d) <= 2) near++; }
+    expect(n).toBeGreaterThan(1700); expect(same / n).toBeGreaterThan(0.95); expect(near / n).toBeGreaterThan(0.96);
   });
 });

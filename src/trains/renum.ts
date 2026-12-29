@@ -1,5 +1,6 @@
-// Trains that get a new number with Southern Railway's timetable of January 2027: old, new, first day.
-// As printed in a news report of December 2026 (thedailyjagran.com); the railway's own list was not reachable.
+// Trains that get a new number: old, new, and the first day it leaves under the new one. From South Western Railway's list of
+// 23 December 2026 (52 trains), Southern Railway's notice of the 8 that become superfast, and for the rest a news report of December 2026.
+import { dayNo } from "../core/days";
 import type { Network, Train } from "../core/network";
 import { alsoNo } from "./plan";
 const LIST: [old: string, now: string, from: string][] = [
@@ -13,13 +14,17 @@ const LIST: [old: string, now: string, from: string][] = [
   ["12258", "16538", "2027-01-04"],
   ["12619", "16369", "2027-01-06"],
   ["12620", "16370", "2027-01-06"],
+  ["12779", "17379", "2027-01-01"],
+  ["12780", "17380", "2027-01-01"],
+  ["12785", "17685", "2027-01-02"],
+  ["12786", "17686", "2027-01-02"],
   ["12789", "17689", "2027-01-02"],
   ["12790", "17690", "2027-01-02"],
   ["16103", "20613", "2027-01-01"],
   ["16104", "20614", "2027-01-01"],
   ["16323", "16244", "2027-01-01"],
   ["16324", "16243", "2027-01-01"],
-  ["16351", "20615", "2027-01-04"],
+  ["16351", "20615", "2027-01-01"],
   ["16352", "20616", "2027-01-03"],
   ["16603", "16233", "2027-01-01"],
   ["16604", "16234", "2027-01-01"],
@@ -41,6 +46,10 @@ const LIST: [old: string, now: string, from: string][] = [
   ["20624", "16124", "2027-01-01"],
   ["20631", "26659", "2027-01-01"],
   ["20632", "26660", "2027-01-01"],
+  ["20645", "26658", "2027-01-01"],
+  ["20646", "26657", "2027-01-01"],
+  ["20675", "16276", "2027-01-01"],
+  ["20676", "16275", "2027-01-01"],
   ["22113", "11073", "2027-01-01"],
   ["22114", "11074", "2027-01-01"],
   ["22157", "11063", "2027-01-01"],
@@ -51,15 +60,27 @@ const LIST: [old: string, now: string, from: string][] = [
   ["22618", "16628", "2027-01-02"],
   ["22643", "16359", "2027-01-07"],
   ["22644", "16360", "2027-01-01"],
+  ["22679", "16501", "2026-11-21"],
+  ["22680", "16502", "2026-11-21"],
+  ["22883", "18429", "2027-01-08"],
+  ["22884", "18430", "2027-01-09"],
   ["56007", "66075", "2027-01-01"],
   ["56008", "66076", "2027-01-01"],
   ["56009", "66073", "2027-01-01"],
   ["56010", "66074", "2027-01-01"],
   ["56111", "66071", "2027-01-01"],
   ["56112", "66072", "2027-01-01"],
+  ["56615", "56216", "2027-01-01"],
+  ["56616", "56215", "2027-01-01"],
   ["56617", "56212", "2027-01-01"],
   ["56619", "56213", "2027-01-01"],
   ["56621", "56214", "2027-01-01"],
+  ["56625", "56225", "2027-01-01"],
+  ["56626", "56226", "2027-01-01"],
+  ["56627", "56227", "2027-01-01"],
+  ["56628", "56228", "2027-01-01"],
+  ["56629", "56233", "2027-01-01"],
+  ["56630", "56234", "2027-01-01"],
   ["56632", "56211", "2027-01-01"],
   ["66313", "56321", "2027-01-01"],
   ["76809", "56837", "2027-01-01"],
@@ -69,10 +90,17 @@ const LIST: [old: string, now: string, from: string][] = [
   ["76823", "56841", "2027-01-01"],
   ["76824", "56842", "2027-01-01"],
 ];
-export interface Renum { old: string; now: string; from: number; day: string }
+export interface Renum { old: string; now: string; /** the first day it leaves under the new number (core/days.ts) */ from: number; day: string }
 export function renumOf(net: Network, t: Train): Renum | null {
   const nos = [t.no, ...alsoNo(net, t)], r = LIST.find(([a, b]) => nos.includes(a) || nos.includes(b));
-  return r ? { old: r[0], now: r[1], from: Date.parse(`${r[2]}T00:00:00+05:30`), day: new Date(`${r[2]}T06:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) } : null;
+  return r ? { old: r[0], now: r[1], from: dayNo(Date.parse(`${r[2]}T12:00:00+05:30`)), day: new Date(`${r[2]}T06:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) } : null;
 }
-/** The number painted on it at a moment. */
-export const noAt = (net: Network, t: Train, ms: number) => { const r = renumOf(net, t); return !r ? t.no : ms >= r.from ? r.now : r.old; };
+/** The number painted on the train that leaves its first station on a day. */
+export const noAt = (net: Network, t: Train, start: number) => { const r = renumOf(net, t); return !r ? t.no : start >= r.from ? r.now : r.old; };
+/** All timetables of a number, old or new: one, or two when its times change on a day. */
+export function byNo(net: Network, no: string): Train[] {
+  const l = net.trains.filter((t) => t.no === no); if (l.length) return l;
+  const o = LIST.find(([, b]) => b === no); return o ? net.trains.filter((t) => t.no === o[0]) : [];
+}
+/** Trains whose number, old or new, begins with these digits; each once. */
+export const likeNo = (net: Network, digits: string) => net.trains.filter((t) => t.of === undefined && (t.no.startsWith(digits) || LIST.some(([a, b]) => a === t.no && b.startsWith(digits))));

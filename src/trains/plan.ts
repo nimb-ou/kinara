@@ -1,8 +1,8 @@
 // Journeys over the timetable, from a place, day and time: to one place (plan) or to everywhere (reach), and what leaves
-// a station next (board). Times are minutes since Monday 00:00 in India and may run past the end of the week.
+// a station next (board). Times are minutes since Monday 29 December 1969, 00:00 in India (core/days.ts), so they carry the date too.
 // One list of every hop between two halts, in order of departure, is walked once per question (connection scan).
 import type { Network, Train } from "../core/network";
-import { ageOf, seatOf, type Seat } from "./kinds";
+import { seatOf, type Seat } from "./kinds";
 
 export const DAY = 1440;
 export const CHANGE = 10; // least minutes to change trains at the same station
@@ -11,14 +11,14 @@ const INF = 0x3fffffff;
 
 export interface Ride { train: Train; /** halts in the train */ from: number; to: number; dep: number; arr: number }
 export interface Change { /** station got off at, and station the next train leaves from */ at: number; to: number; wait: number; tight: boolean }
-export interface Journey { rides: Ride[]; changes: Change[]; dep: number; arr: number; /** uses times from the 2017 timetable */ old: boolean }
+export interface Journey { rides: Ride[]; changes: Change[]; dep: number; arr: number }
 export interface Ask { from: number; at: number; unreserved: boolean; /** arrive no later than this */ latest?: number }
 
 interface Index {
   n: number; nS: number; nT: number;
   train: Uint16Array; hop: Uint16Array; ds: Uint16Array; as: Uint16Array; off: Uint8Array; dur: Uint16Array;
   first: Int32Array; // first hop leaving at or after each minute of the day
-  days: Uint8Array; seat: Seat[]; /** 1: this year's times; 0: only in the 2017 copy, never shown */ age: Uint8Array; open: Uint8Array;
+  days: Uint8Array; since: Int32Array; until: Int32Array; seat: Seat[]; open: Uint8Array;
   sib: [station: number, minutes: number][][]; // other stations of the same city
   twin: Int32Array; // trains printed under two numbers share the lowest index
   maxOff: number;
@@ -45,7 +45,7 @@ export function indexOf(net: Network): Index {
   const at = first.slice(0, DAY);
   const ix: Index = {
     n, nS, nT, train: new Uint16Array(n), hop: new Uint16Array(n), ds: new Uint16Array(n), as: new Uint16Array(n), off: new Uint8Array(n), dur: new Uint16Array(n), first,
-    days: Uint8Array.from(net.trains, (t) => t.days), seat: net.trains.map(seatOf), age: Uint8Array.from(net.trains, (t) => ({ now: 1, old: 0, gone: 0 })[ageOf(t)]), open: new Uint8Array(nT), sib: [], twin: new Int32Array(nT), maxOff: 0,
+    days: Uint8Array.from(net.trains, (t) => t.days), since: Int32Array.from(net.trains, (t) => Math.max(t.since, -INF)), until: Int32Array.from(net.trains, (t) => Math.min(t.until, INF)), seat: net.trains.map(seatOf), open: new Uint8Array(nT), sib: [], twin: new Int32Array(nT), maxOff: 0,
   };
   for (const t of net.trains) for (let j = 0; j < t.st.length - 1; j++) {
     if (!good(t, j)) continue;
@@ -98,14 +98,14 @@ export const seatIn = (net: Network, t: Train) => indexOf(net).seat[t.i];
 /** Other numbers the same train is printed under. */
 export function alsoNo(net: Network, t: Train) {
   const ix = indexOf(net), id = ix.twin[t.i], out: string[] = [];
-  for (const s of net.trainsAt[t.st[0]].concat(net.trainsAt[t.st[t.st.length - 1]])) if (s !== t.i && ix.twin[s] === id && !out.includes(net.trains[s].no)) out.push(net.trains[s].no);
+  for (const s of net.trainsAt[t.st[0]].concat(net.trainsAt[t.st[t.st.length - 1]])) if (net.trains[s].no !== t.no && ix.twin[s] === id && !out.includes(net.trains[s].no)) out.push(net.trains[s].no);
   return out;
 }
 
 // ---------------------------------------------------------------- forward: the earliest you can be anywhere
 interface Scan { arr: Int32Array; enter: Int32Array; exit: Int32Array; trip: Int32Array; lv: Uint8Array; ready: Int32Array; rfrom: Int32Array; base: number }
 
-function forward(ix: Index, from: number, at: number, until: number, ages: number, unreserved: boolean): Scan {
+function forward(ix: Index, from: number, at: number, until: number, unreserved: boolean): Scan {
   const { nS, nT } = ix, R = RIDES;
   const day0 = Math.floor(at / DAY), dayN = Math.floor(until / DAY), base = day0 - ix.maxOff;
   const arr = new Int32Array(R * nS).fill(INF), enter = new Int32Array(R * nS), exit = new Int32Array(R * nS), trip = new Int32Array(R * nS), lv = new Uint8Array(R * nS);
@@ -117,10 +117,9 @@ function forward(ix: Index, from: number, at: number, until: number, ages: numbe
     const lo = D === day0 ? ix.first[at - D * DAY] : 0, hi = D === dayN ? ix.first[Math.min(DAY, until - D * DAY + 1)] : ix.n;
     for (let c = lo; c < hi; c++) {
       const t = ix.train[c];
-      if (!(ix.age[t] & ages) || (unreserved && !ix.open[t])) continue;
+      if (unreserved && !ix.open[t]) continue;
       const svc = D - ix.off[c], x = ((svc - base) * nT + t) * R, s = ix.ds[c];
-      const m = ix.days[t];
-      if (m && !((m >> (((svc % 7) + 7) % 7)) & 1)) continue;
+      if (!runs(ix, t, svc)) continue;
       const dep = depOf(ix, c, D);
       if (on[x + R - 1] < 0 && ready[last + s] > dep) continue;
       const a = dep + ix.dur[c], to = ix.as[c];
@@ -142,6 +141,11 @@ function forward(ix: Index, from: number, at: number, until: number, ages: numbe
   }
   return { arr, enter, exit, trip, lv, ready, rfrom, base };
 }
+const runs = (ix: Index, t: number, d: number) => d >= ix.since[t] && d <= ix.until[t] && (!ix.days[t] || ((ix.days[t] >> (((d % 7) + 7) % 7)) & 1) === 1);
+/** Does it leave its first station on this day, to these times? When its days are not known: yes. */
+export const runsOn = (t: Train, d: number) => d >= t.since && d <= t.until && (!t.days || ((t.days >> (((d % 7) + 7) % 7)) & 1) === 1);
+/** The day it left its first station, when it leaves halt `j` at `dep`. */
+export const startOf = (t: Train, j: number, dep: number) => Math.floor((dep - t.dep[j]) / DAY);
 // minute of the day a hop leaves at is found from its place in the list
 let minuteOf: Uint16Array | null = null, minuteFor: Index | null = null;
 function depOf(ix: Index, c: number, D: number) {
@@ -167,26 +171,19 @@ const PER_CHANGE = 20;
 export interface Reached { station: number; journey: Journey }
 /** Everywhere you can be by `latest` (a day ahead if not given), each with the best way there. `want` says which stations matter. */
 export function reach(net: Network, q: Ask, want: (station: number) => boolean): Reached[] {
-  const ix = indexOf(net), until = q.latest ?? q.at + DAY, f = forward(ix, q.from, q.at, until, 1, q.unreserved);
-  // where this year's timetable has no local trains, the 2017 ones are all there is
-  const g = forward(ix, q.from, q.at, until, 3, q.unreserved);
+  const ix = indexOf(net), until = q.latest ?? q.at + DAY, f = forward(ix, q.from, q.at, until, q.unreserved);
   const out: Reached[] = [];
   for (let s = 0; s < ix.nS; s++) {
     if (s === q.from || !want(s)) continue;
-    let best = -1, cost = INF, src = f;
-    for (const sc of [f, g]) for (let r = 0; r < RIDES; r++) {
-      const a = sc.arr[r * ix.nS + s];
-      if (a < INF && a + r * PER_CHANGE + (sc === g ? OLD : 0) < cost) { cost = a + r * PER_CHANGE + (sc === g ? OLD : 0); best = r; src = sc; }
-    }
-    if (best >= 0) out.push({ station: s, journey: finish(net, walkBack(net, ix, src, best, s)) });
+    let best = -1, cost = INF;
+    for (let r = 0; r < RIDES; r++) { const a = f.arr[r * ix.nS + s]; if (a < INF && a + r * PER_CHANGE < cost) { cost = a + r * PER_CHANGE; best = r; } }
+    if (best >= 0) out.push({ station: s, journey: finish(net, walkBack(net, ix, f, best, s)) });
   }
   return out.sort((a, b) => a.journey.arr - b.journey.arr);
 }
 
 // ---------------------------------------------------------------- backward: every good way to one place
-const OLD = 45; // minutes a journey on 2017 times must save to be offered beside one on this year's
-
-function profile(net: Network, ix: Index, q: Ask, target: Uint8Array, f: Scan, until: number, ages: number): Ride[][] {
+function profile(net: Network, ix: Index, q: Ask, target: Uint8Array, f: Scan, until: number): Ride[][] {
   const { nS, nT } = ix, R = RIDES, day0 = Math.floor(q.at / DAY), dayN = Math.floor(until / DAY), base = f.base;
   const T = new Int32Array((dayN - base + 1) * nT * R).fill(INF), X = new Int32Array(T.length);
   // per station a chain of departures, the earliest first; each with its arrival for up to 0..5 more changes
@@ -198,9 +195,9 @@ function profile(net: Network, ix: Index, q: Ask, target: Uint8Array, f: Scan, u
     const lo = D === day0 ? ix.first[q.at - D * DAY] : 0, hi = D === dayN ? ix.first[Math.min(DAY, until - D * DAY + 1)] : ix.n;
     for (let c = hi - 1; c >= lo; c--) {
       const t = ix.train[c];
-      if (!(ix.age[t] & ages) || (q.unreserved && !ix.open[t])) continue;
-      const svc = D - ix.off[c], m = ix.days[t];
-      if (m && !((m >> (((svc % 7) + 7) % 7)) & 1)) continue;
+      if (q.unreserved && !ix.open[t]) continue;
+      const svc = D - ix.off[c];
+      if (!runs(ix, t, svc)) continue;
       const dep = depOf(ix, c, D), a = dep + ix.dur[c], s = ix.ds[c], to = ix.as[c];
       if (a > until || a < f.arr[last + to]) continue; // you cannot be on it
       const x = ((svc - base) * nT + t) * R;
@@ -279,7 +276,7 @@ export function finish(net: Network, rides: Ride[]): Journey {
     const need = at === to ? (ix.seat[a.train.i] === "open" && a.arr - a.dep < 180 ? 15 : 25) : (ix.sib[at].find(([s]) => s === to)?.[1] ?? 45) + 20;
     return { at, to, wait, tight: wait < need };
   });
-  return { rides: rs, changes, dep: rs[0].dep, arr: rs[rs.length - 1].arr, old: rs.some((r) => ageOf(r.train) !== "now") };
+  return { rides: rs, changes, dep: rs[0].dep, arr: rs[rs.length - 1].arr };
 }
 
 /** In a city with several stations, get on and off at the one that was asked for when the same trains stop there. */
@@ -290,9 +287,9 @@ function atChosen(rides: Ride[], from: number, at: number, to: number): Ride[] {
   return rides;
 }
 
-/** `a` makes `b` pointless: no later, leaves no earlier, and no more trouble. A change and old times count as minutes. */
+/** `a` makes `b` pointless: no later, leaves no earlier, and no more trouble. A change counts as minutes. */
 function beats(a: Journey, b: Journey) {
-  const m = PER_CHANGE * (b.changes.length - a.changes.length) + OLD * (Number(b.old) - Number(a.old));
+  const m = PER_CHANGE * (b.changes.length - a.changes.length);
   return a.arr <= b.arr + m && a.dep >= b.dep - Math.max(0, m);
 }
 
@@ -300,28 +297,25 @@ function beats(a: Journey, b: Journey) {
 export function plan(net: Network, q: Ask, to: number, most = 6): Journey[] {
   const ix = indexOf(net), target = new Uint8Array(ix.nS), goals = net.placeOf[to].stations.includes(q.from) ? [to] : net.placeOf[to].stations;
   for (const s of goals) target[s] = 1;
-  const found: Journey[] = [];
-  for (const ages of [1, 3]) {
-    let end = q.latest ?? 0, first = INF, f: Scan | null = null;
-    // how soon you can be there at all decides how far ahead to look
-    for (const span of [DAY, 4 * DAY]) {
-      const stop = q.latest ? Math.min(q.latest, q.at + 4 * DAY) : q.at + span;
-      f = forward(ix, q.from, q.at, stop, ages, q.unreserved);
-      for (const s of goals) first = Math.min(first, f.arr[(RIDES - 1) * ix.nS + s]);
-      end = stop;
-      if (first < INF || q.latest) break;
-    }
-    if (first === INF || !f) continue;
-    if (!q.latest) {
-      const want = first + Math.min(DAY, Math.max(8 * 60, Math.round((first - q.at) * 0.75)));
-      if (want > end) f = forward(ix, q.from, q.at, want, ages, q.unreserved);
-      end = want;
-    }
-    for (const rides of profile(net, ix, q, target, f, end, ages)) found.push(finish(net, atChosen(rides, q.from, q.at, to)));
+  let end = q.latest ?? 0, first = INF, f: Scan | null = null;
+  // how soon you can be there at all decides how far ahead to look
+  for (const span of [DAY, 4 * DAY]) {
+    const stop = q.latest ? Math.min(q.latest, q.at + 4 * DAY) : q.at + span;
+    f = forward(ix, q.from, q.at, stop, q.unreserved);
+    for (const s of goals) first = Math.min(first, f.arr[(RIDES - 1) * ix.nS + s]);
+    end = stop;
+    if (first < INF || q.latest) break;
   }
+  if (first === INF || !f) return [];
+  if (!q.latest) {
+    const want = first + Math.min(DAY, Math.max(8 * 60, Math.round((first - q.at) * 0.75)));
+    if (want > end) f = forward(ix, q.from, q.at, want, q.unreserved);
+    end = want;
+  }
+  const found = profile(net, ix, q, target, f, end).map((rides) => finish(net, atChosen(rides, q.from, q.at, to)));
   // the same trains twice (or under two numbers) is one journey
   const seen = new Set<string>(), all = found.filter((j) => { const k = j.rides.map((r) => `${ix.twin[r.train.i]}:${r.dep}:${r.arr}`).join("|"); return !seen.has(k) && !!seen.add(k); });
-  const cost = (j: Journey) => j.arr - q.at + PER_CHANGE * j.changes.length + (j.old ? OLD : 0) - (j.dep - q.at) * 0.25 + j.changes.filter((c) => c.tight).length * 15;
+  const cost = (j: Journey) => j.arr - q.at + PER_CHANGE * j.changes.length - (j.dep - q.at) * 0.25 + j.changes.filter((c) => c.tight).length * 15;
   all.sort((a, b) => cost(a) - cost(b));
   const good = all.filter((j) => !all.some((o) => o !== j && beats(o, j) && !(beats(j, o) && all.indexOf(j) < all.indexOf(o))));
   const pick: Journey[] = [], add = (j?: Journey) => { if (j && pick.length < most && !pick.includes(j)) pick.push(j); };
@@ -340,16 +334,14 @@ export function board(net: Network, station: number, at: number, unreserved: boo
   for (const ti of net.trainsAt[station]) {
     if (seen.has(ti)) continue; seen.add(ti);
     const t = net.trains[ti];
-    if (!ix.age[ti] || (unreserved && !ix.open[ti])) continue; // nothing with times from 2017
+    if (unreserved && !ix.open[ti]) continue;
     for (let j = 0; j < t.st.length - 1; j++) {
       if (t.st[j] !== station || t.dep[j] < 0) continue;
       const dep = nextDep(t, j, at);
       if (dep !== null && dep < at + span) rows.push({ train: t, j, dep, also: [], seat: ix.seat[ti] });
     }
   }
-  // this year's official timetable first, then a 2017 number
-  const rank = (t: Train) => (t.source.startsWith("Indian Railways") ? 0 : ageOf(t) === "now" ? 1 : ageOf(t) === "old" ? 2 : 3);
-  rows.sort((a, b) => a.dep - b.dep || rank(a.train) - rank(b.train));
+  rows.sort((a, b) => a.dep - b.dep);
   const out: Leaving[] = [];
   for (const r of rows) {
     const same = out.find((o) => o.dep === r.dep && ix.twin[o.train.i] === ix.twin[r.train.i]);
@@ -357,12 +349,11 @@ export function board(net: Network, station: number, at: number, unreserved: boo
   }
   return out;
 }
-/** The next time a train leaves its halt `j`, at or after `at`; null when its days are known and never fit. */
+/** The next time a train leaves its halt `j`, at or after `at`; null when it does not within nine days. */
 export function nextDep(t: Train, j: number, at: number): number | null {
   const m = t.dep[j] % DAY, off = Math.floor(t.dep[j] / DAY), day = Math.floor(at / DAY);
   for (let D = day; D < day + 9; D++) {
-    if (D * DAY + m < at) continue;
-    if (!t.days || (t.days >> ((((D - off) % 7) + 7) % 7)) & 1) return D * DAY + m;
+    if (D * DAY + m >= at && runsOn(t, D - off)) return D * DAY + m;
   }
   return null;
 }

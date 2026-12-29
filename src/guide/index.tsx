@@ -161,7 +161,7 @@ function TownPage({ t }: { t: Town }) {
 }
 const calm = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
 const Lines = ({ list }: { list: string[] }) => <ul class="g-lines">{list.map((x) => <li key={x}>{said(x)}</li>)}</ul>;
-const Number_ = ({ i }: { i: Item }) => (i.phone ? <span class="num">{showPhone(i.phone)}{i.appr ? ", on Kerala Tourism’s approved list" : i.ok ? ", from open map listings" : ""}</span> : null);
+const Number_ = ({ i }: { i: Item }) => (i.phone ? <span class="num">{showPhone(i.phone)}{i.appr ? ", on Kerala Tourism’s approved list" : i.own ? ", also on its own website" : i.two ? ", the same on two separate pages" : i.ok ? ", from open map listings and not confirmed elsewhere" : ""}{i.alt && `. Another page gives ${showPhone(i.alt)}`}</span> : null);
 
 function Stays({ t }: { t: Town }) {
   const all = t.stay, bands = (Object.keys(BANDS) as Band[]).filter((b) => all.some((s) => bandOf(s) === b)), pick = bandPick.value[t.id] ?? "all";

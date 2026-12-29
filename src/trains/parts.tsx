@@ -6,6 +6,7 @@ import { failed } from "../app/data";
 import { km } from "../app/location";
 import { tick } from "../app/native";
 import { loadRail, rail } from "../app/rail";
+import { dayMs, minuteNo } from "../core/days";
 import { fmtTime } from "../core/format";
 import type { Network, Station, Train } from "../core/network";
 import { towns, type Town } from "../guide/data";
@@ -13,15 +14,18 @@ import { map, type Dot, type LatLon } from "../map/map";
 import { Board, Empty, Icon, Wait } from "../ui/kit";
 import { DAY } from "./plan";
 
-/** Minutes since Monday 00:00 in India, whatever the phone's own zone. */
-export const weekMinute = (ms: number) => (Math.floor((ms + 19_800_000) / 60_000) + 3 * DAY) % (7 * DAY);
+/** Now, in the planner's minutes (core/days.ts). */
+export const weekMinute = minuteNo;
 const NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 export const dayShort = (d: number) => NAMES[((d % 7) + 7) % 7];
 export const dayFull = (d: number) => FULL[((d % 7) + 7) % 7];
+/** "Fri 1" and "Friday 1 January" */
+export const dayNum = (d: number) => `${dayShort(d)} ${new Date(dayMs(d) + 43_200_000).getUTCDate()}`;
+export const dateFull = (d: number) => `${dayFull(d)} ${new Date(dayMs(d) + 43_200_000).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}`;
 /** "09:25", with the day when it is not the day of `ref`. */
 export const clock = (m: number, ref: number) => fmtTime(m) + (Math.floor(m / DAY) === Math.floor(ref / DAY) ? "" : ` ${dayShort(Math.floor(m / DAY))}`);
 /** "today at 07:25", "tomorrow at 07:25", "on Friday at 07:25" */
-export const dayAt = (m: number, today: number) => { let d = Math.floor(m / DAY) - Math.floor(today / DAY); if (d > 6) d -= 7; if (d < -1) d += 7; return `${d === 0 ? "today" : d === 1 ? "tomorrow" : d === -1 ? "yesterday" : `on ${dayFull(Math.floor(m / DAY))}`} at ${fmtTime(m)}`; };
+export const dayAt = (m: number, today: number) => { const at = Math.floor(m / DAY), d = at - Math.floor(today / DAY); return `${d === 0 ? "today" : d === 1 ? "tomorrow" : d === -1 ? "yesterday" : `on ${d > 0 && d < 7 ? dayFull(at) : dateFull(at)}`} at ${fmtTime(m)}`; };
 
 export const shortName = (s: { name: string }) => s.name.replace(/^KSR /, "").replace(/ (Junction|Jn\.?|Central|Terminus|Sivagiri)$/i, "");
 const townMap = computed(() => {

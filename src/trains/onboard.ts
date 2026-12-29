@@ -1,6 +1,8 @@
 // Where along its line a train is, from GPS fixes that may be rare, rough or missing, and what that means for the
 // stops ahead. Plain functions: minutes are counted from 00:00 of the day the train left its first station.
+import { dayNo } from "../core/days";
 import type { Network, Train } from "../core/network";
+import { runsOn } from "./plan";
 
 export interface Pos { lat: number; lon: number }
 /** Drawn line of a train with the distance along it at each point. It follows stations, so the real track may be kilometres away. */
@@ -120,19 +122,18 @@ export function nowOn(t: Train, start: number, k: Track | null, ms: number, boar
 
 /** India is always +05:30. Midnight in India, in ms, of the day `days` after the one holding `ms`. */
 export const midnight = (ms: number, days = 0) => (Math.floor((ms + 19_800_000) / 86_400_000) + days) * 86_400_000 - 19_800_000;
-/** 0 = Monday, for a midnight in India. */
-export const weekdayOf = (start: number) => ((Math.floor((start + 19_800_000) / 86_400_000) + 3) % 7 + 7) % 7;
 
 /**
  * Which run of a train you are on: the 00:00 (ms) of the day it left its first station. With a position, the run whose timetable
  * is closest to it; without, the run that leaves halt `from` closest to now. Only days it runs, when those are known.
+ * `all`: the train's timetables, two when its times change on a day; they share their stops and their line.
  */
-export function runOf(t: Train, l: Line, ms: number, p: Pos | null, from = 0): number {
+export function runOf(all: Train[], l: Line, ms: number, p: Pos | null, from = 0): number {
   const on = p ? onLine(l, p, null) : null, sure = on && on.off <= FAR;
   let best = midnight(ms), cost = Infinity;
-  for (let d = -Math.floor(t.arr[t.st.length - 1] / 1440) - 1; d <= 1; d++) {
+  for (const t of all) for (let d = -Math.floor(t.arr[t.st.length - 1] / 1440) - 1; d <= 1; d++) {
     const start = midnight(ms, d), m = (ms - start) / 60_000;
-    if (t.days && !((t.days >> weekdayOf(start)) & 1)) continue;
+    if (!runsOn(t, dayNo(start))) continue;
     // hours late is possible but rare: beyond four, the next run is the likelier one (an alarm set the evening before)
     const cost1 = (due: number) => (m - due > 240 ? 240 + (m - due - 240) * 3 : Math.abs(m - due));
     let c = cost1(sure ? timeAt(t, on.km) : t.dep[Math.min(from, t.st.length - 2)]);

@@ -1,0 +1,3061 @@
+{
+"checked": "2026-12-30",
+"items": {
+"gokarna|do|Paddle Tribe surf club": {
+"web": "own",
+"numbers": [
+"6361819093"
+],
+"phone": "own",
+"final": "https://paddletribesurfclub.com/",
+"cite": "named"
+},
+"gokarna|stay|The Hosteller Gokarna": {
+"web": "own",
+"numbers": [],
+"phone": "own",
+"final": "https://www.thehosteller.com/hostels/the-hosteller-gokarna/",
+"cite": "named"
+},
+"gokarna|stay|Namaste Cafe (Om Beach)": {
+"web": "own",
+"numbers": [
+"9483122233",
+"9481252255",
+"7996466565",
+"8722244668",
+"8088777444",
+"9148783093",
+"6364474123",
+"6364498123"
+],
+"phone": "own",
+"final": "https://namastegokarna.com/",
+"cite": "named"
+},
+"gokarna|stay|Namaste Sanjeevini": {
+"web": "own",
+"numbers": [
+"9483122233",
+"9481252255",
+"7996466565",
+"8722244668",
+"8088777444",
+"9148783093",
+"6364474123",
+"6364498123"
+],
+"phone": "own",
+"final": "https://namastegokarna.com/",
+"cite": "named"
+},
+"gokarna|stay|Kudle Ocean Front Resort": {
+"web": "own",
+"numbers": [
+"9448153614",
+"9901616169",
+"9632126968",
+"8079999599"
+],
+"phone": "own",
+"final": "http://kudleoceanfront.com",
+"cite": "named"
+},
+"gokarna|stay|Gokarna International Beach Resort": {
+"web": "dead",
+"cite": "closed"
+},
+"murudeshwar|stay|Kamath Yatri Nivas": {
+"web": "other",
+"final": "https://booking.kamathhomestay.com/",
+"cite": "named"
+},
+"murudeshwar|stay|Kamath Homestay": {
+"web": "other",
+"final": "https://booking.kamathhomestay.com/Home-Stay/",
+"cite": "named"
+},
+"murudeshwar|stay|Dhenu Atithya": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://dhenuatithya.com",
+"cite": "named"
+},
+"murudeshwar|stay|Naveen Beach Resort": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://naveenhotels.com",
+"cite": "named"
+},
+"murudeshwar|stay|Mavalli Beach Heritage Home": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://mavallibeachheritage.com",
+"cite": "closed"
+},
+"udupi|do|The Shaka Surf Club": {
+"web": "own",
+"numbers": [
+"9731755501"
+],
+"phone": "own",
+"final": "https://www.theshakasurfclub.com/",
+"cite": "named"
+},
+"udupi|stay|Kediyoor Hotels": {
+"web": "own",
+"numbers": [
+"8202508222",
+"7259030315",
+"7259030305",
+"8202508137",
+"9480934711",
+"7259030322",
+"8202508150",
+"9141849101"
+],
+"phone": "own",
+"final": "https://kediyoorhotels.com/",
+"cite": "closed"
+},
+"udupi|stay|Hotel Sriram Residency": {
+"web": "own",
+"numbers": [
+"8202530761",
+"9035446019"
+],
+"phone": "own",
+"final": "https://www.hotelsriramresidency.in/",
+"cite": "closed"
+},
+"udupi|stay|HIS GRACE Homestay": {
+"web": "dead",
+"cite": "not named"
+},
+"udupi|stay|Paradise Isle Beach Resort": {
+"web": "own",
+"numbers": [
+"7847800800",
+"9008444891"
+],
+"phone": "own",
+"final": "https://www.theparadiseisle.com/",
+"cite": "named"
+},
+"mangaluru|eat|Gajalee": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://gajalee.com/",
+"cite": "named"
+},
+"mangaluru|eat|Pallkhi Restaurant": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://pallkhi.com",
+"cite": "closed"
+},
+"mangaluru|stay|Bedspace": {
+"web": "closed",
+"cite": "closed"
+},
+"mangaluru|stay|Hotel Mangalore International": {
+"web": "own",
+"numbers": [
+"8242444860"
+],
+"phone": "own",
+"final": "https://mangaloreinternational.com/",
+"cite": "named"
+},
+"mangaluru|stay|Hotel Poonja International": {
+"web": "own",
+"numbers": [
+"8242440171",
+"9980000796"
+],
+"phone": "own",
+"final": "https://hotelpoonjainternational.com/",
+"cite": "named"
+},
+"mangaluru|stay|Hotel Srinivas": {
+"web": "own",
+"numbers": [
+"8497899762",
+"8242440061"
+],
+"phone": "own",
+"final": "http://srinivashotel.com",
+"cite": "not named"
+},
+"mangaluru|stay|Roopa Hotel": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://roopahotel.com",
+"cite": "not named"
+},
+"mangaluru|stay|Vasanth Mahal": {
+"web": "dead",
+"cite": "not named"
+},
+"mangaluru|stay|The Prestige": {
+"web": "own",
+"numbers": [
+"7813910605",
+"8242410601",
+"8244285573"
+],
+"phone": "own",
+"final": "http://hotelprestige.in",
+"cite": "closed"
+},
+"bekal|stay|Oaks Residency": {
+"web": "closed",
+"cite": "closed"
+},
+"bekal|stay|Bekal Beach Residency": {
+"web": "dead",
+"cite": "closed"
+},
+"bekal|stay|KTDC Bekal Beach Camp": {
+"web": "own",
+"numbers": [
+"9400008585",
+"9400008558",
+"9400008550",
+"9188127729",
+"9400008552",
+"4712721243",
+"4712721245",
+"4712316736"
+],
+"phone": "not there",
+"final": "https://www.ktdc.com/",
+"cite": "named"
+},
+"bekal|stay|Bekal Fort Homestay": {
+"web": "dead",
+"cite": "closed"
+},
+"bekal|stay|Chandralayam Heritage Homestay": {
+"web": "dead",
+"cite": "named"
+},
+"bekal|stay|ShriGo Bekal Fort Resort & Spa": {
+"web": "own",
+"numbers": [
+"9891044345",
+"8375012271"
+],
+"phone": "not there",
+"final": "https://www.shrigohotels.com/",
+"cite": "closed"
+},
+"nileshwar|stay|Poothali Homestay": {
+"web": "own",
+"numbers": [
+"9449663870"
+],
+"phone": "own",
+"final": "https://poothali.com",
+"cite": "closed"
+},
+"nileshwar|stay|Kanan Beach Resort": {
+"web": "other",
+"final": "https://canaanbeachresort.com/",
+"cite": "named"
+},
+"nileshwar|stay|Happy Home Stay": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://happyhomestay.in",
+"cite": "named"
+},
+"nileshwar|stay|Hotel Bekal International": {
+"web": "own",
+"numbers": [
+"9895342017",
+"4672202017"
+],
+"phone": "own",
+"final": "https://bekalinternational.com",
+"cite": "named"
+},
+"nileshwar|stay|Balaji Regency": {
+"web": "own",
+"numbers": [
+"7902444111",
+"7902333222"
+],
+"phone": "own",
+"final": "https://balajiregency.com",
+"cite": "not named"
+},
+"payyanur|stay|KK Residency": {
+"web": "own",
+"numbers": [
+"4985201111",
+"4985201005",
+"7510201111"
+],
+"phone": "own",
+"final": "https://kkresidencypnr.com",
+"cite": "closed"
+},
+"payyanur|stay|Vyshak International": {
+"web": "own",
+"numbers": [
+"4902491403",
+"4985229668"
+],
+"phone": "not there",
+"final": "https://payyannurvyshakhotel.com",
+"cite": "named"
+},
+"payyanur|stay|Hotel Juju International": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://www.jujuinternational.com/",
+"cite": "named"
+},
+"payyanur|stay|KBC Green Park Hotel": {
+"web": "dead",
+"cite": "closed"
+},
+"payyanur|stay|Kavvayi Beach House": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://kavvayibeachhouse.com",
+"cite": "closed"
+},
+"payyanur|stay|Avisa Beach House": {
+"web": "own",
+"numbers": [
+"9037188376"
+],
+"phone": "not there",
+"final": "https://www.avisabeachhouse.com/",
+"cite": "named"
+},
+"payyanur|stay|Candlehut Homestay": {
+"web": "dead",
+"cite": "closed"
+},
+"kannur|stay|Hotel Rainbow Suites": {
+"web": "own",
+"numbers": [
+"9678500585"
+],
+"phone": "not there",
+"final": "https://rainbowhotels.in",
+"cite": "not named"
+},
+"kannur|stay|Malabar Residency": {
+"web": "own",
+"numbers": [
+"4972765456",
+"8714227099"
+],
+"phone": "own",
+"final": "https://malabarresidency.in",
+"cite": "named"
+},
+"kannur|stay|Hotel Blue Nile": {
+"web": "own",
+"numbers": [
+"9061544440",
+"4972760077"
+],
+"phone": "own",
+"final": "https://hotelbluenile.com",
+"cite": "named"
+},
+"kannur|stay|Mascot Beach Resort": {
+"web": "closed",
+"cite": "named"
+},
+"kannur|stay|Kanaka Beach House": {
+"web": "own",
+"numbers": [
+"9633283214",
+"9895565958"
+],
+"phone": "own",
+"final": "https://kanakabeachhouse.com",
+"cite": "named"
+},
+"kannur|stay|KK Heritage Homestay": {
+"web": "own",
+"numbers": [
+"9447486020"
+],
+"phone": "own",
+"final": "https://kkheritage.com/contact-us",
+"cite": "named"
+},
+"thalassery|stay|Hotel BKM International": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://bkminternational.com/;jsessionid=32BE9BE18D0D55D18B0C94968D7FDB19.v5-web018",
+"cite": "closed"
+},
+"thalassery|stay|Paris Presidency": {
+"web": "own",
+"numbers": [
+"4902342666"
+],
+"phone": "own",
+"final": "https://www.parispresidency.com/",
+"cite": "named"
+},
+"thalassery|stay|Pearlview Regency": {
+"web": "dead",
+"cite": "named"
+},
+"thalassery|stay|Sangamam Residency": {
+"web": "dead",
+"cite": "closed"
+},
+"thalassery|stay|Park Lynne Beach Homestay": {
+"web": "dead",
+"cite": "closed"
+},
+"thalassery|stay|Seaesta Beach House": {
+"web": "dead",
+"cite": "closed"
+},
+"thalassery|stay|Villa De 1945": {
+"web": "own",
+"numbers": [
+"8921870974",
+"8138033833",
+"4902332833"
+],
+"phone": "own",
+"final": "https://villade1945.com",
+"cite": "named"
+},
+"vadakara|stay|Hotel Crystal Suites": {
+"web": "own",
+"numbers": [
+"9778467401",
+"4962085401",
+"9778467407"
+],
+"phone": "own",
+"final": "https://hotelcrystalsuites.com",
+"cite": "named"
+},
+"vadakara|stay|The North Park": {
+"web": "dead",
+"cite": "closed"
+},
+"vadakara|stay|Hotel Sree Krishna International": {
+"web": "dead",
+"cite": "closed"
+},
+"vadakara|stay|Dam Square Holiday Home": {
+"web": "dead",
+"cite": "closed"
+},
+"vadakara|stay|Theeram Residency": {
+"web": "other",
+"final": "https://www.makemytrip.com:443/hotels/hotel-details",
+"cite": "closed"
+},
+"kozhikode|stay|SAAS Residency": {
+"web": "own",
+"numbers": [
+"4952705900",
+"4954851777",
+"9645904904"
+],
+"phone": "own",
+"final": "https://saasresidency.com/",
+"cite": "named"
+},
+"kozhikode|stay|Hotel Sasthapuri": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://sasthapuri.com",
+"cite": "named"
+},
+"kozhikode|stay|Hotel Alakapuri": {
+"web": "own",
+"numbers": [
+"4952720219",
+"8281502505",
+"4952723451"
+],
+"phone": "own",
+"final": "https://www.hotelalakapuri.com/",
+"cite": "named"
+},
+"kozhikode|stay|Manuelsons Malabar Palace": {
+"web": "own",
+"numbers": [
+"4952721511",
+"9745601974",
+"8593884499"
+],
+"phone": "own",
+"final": "https://manuelsonsmalabarpalace.com/",
+"cite": "named"
+},
+"kozhikode|stay|Hotel Maharani": {
+"web": "own",
+"numbers": [
+"4952723101",
+"4952723108",
+"9745499396",
+"8330843519"
+],
+"phone": "own",
+"final": "https://hotelmaharani.com/",
+"cite": "not named"
+},
+"kozhikode|stay|Sea Queen Hotel": {
+"web": "other",
+"final": "https://linktr.ee/Seaqueenhotel",
+"cite": "named"
+},
+"kozhikode|stay|Beach Heritage (Beach Hotel)": {
+"web": "own",
+"numbers": [
+"9745062055",
+"4952762055"
+],
+"phone": "own",
+"final": "http://beachheritage.com",
+"cite": "named"
+},
+"kozhikode|stay|The Gateway Hotel Calicut": {
+"web": "own",
+"numbers": [
+"8002101825"
+],
+"phone": "not there",
+"final": "https://www.tajhotels.com/en-in/hotels",
+"cite": "named"
+},
+"palakkad|stay|Fort Palace Hotel": {
+"web": "own",
+"numbers": [
+"9388671003",
+"4912534621"
+],
+"phone": "own",
+"final": "https://fortpalace.com/",
+"cite": "named"
+},
+"palakkad|stay|Hotel Indraprastha": {
+"web": "own",
+"numbers": [
+"9496628339",
+"9447116004",
+"4912534641"
+],
+"phone": "own",
+"final": "http://hotelindraprastha.com/Reservations/add",
+"cite": "named"
+},
+"palakkad|stay|Hotel Deepakam Inn": {
+"web": "own",
+"numbers": [
+"4912511111",
+"8547961111"
+],
+"phone": "own",
+"final": "https://hoteldeepakam.in/",
+"cite": "named"
+},
+"palakkad|stay|KPM Regency": {
+"web": "own",
+"numbers": [
+"7736541473"
+],
+"phone": "not there",
+"final": "http://kpmregency.com",
+"cite": "named"
+},
+"palakkad|stay|KTDC Garden House": {
+"web": "dead",
+"cite": "named"
+},
+"ponnani|stay|Rouba Residency": {
+"web": "own",
+"numbers": [
+"7736713255",
+"4942665554"
+],
+"phone": "own",
+"final": "https://roubaresidency.com/",
+"cite": "named"
+},
+"ponnani|stay|AKBAR Holidays": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://www.akbartravels.com/holidays/",
+"cite": "closed"
+},
+"ponnani|stay|Benzy Tourist Home": {
+"web": "closed",
+"cite": "closed"
+},
+"ponnani|stay|Tirur Tourist Home": {
+"web": "closed",
+"cite": "closed"
+},
+"chavakkad|stay|Samudra restaurant rooms": {
+"web": "own",
+"numbers": [
+"4872501617",
+"9846567618"
+],
+"phone": "not there",
+"final": "https://samudrarestaurant.in/",
+"cite": "named"
+},
+"chavakkad|stay|Hotel Devaragam": {
+"web": "other",
+"final": "https://www.youtube.com/@Hoteldevaragamgvr",
+"cite": "not named"
+},
+"chavakkad|stay|Krishna Inn": {
+"web": "own",
+"numbers": [
+"9497333777",
+"4872550777"
+],
+"phone": "own",
+"final": "https://www.krishnainn.in/",
+"cite": "named"
+},
+"chavakkad|stay|Sree Gokulam Sabari": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://gokulamhotels.com/",
+"cite": "named"
+},
+"chavakkad|stay|Sreeja Lodge": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://sreejagroup.com",
+"cite": "closed"
+},
+"chavakkad|stay|Mayura Residency": {
+"web": "own",
+"numbers": [
+"4872553608",
+"9656784999"
+],
+"phone": "own",
+"final": "https://hotelmayuraguruvayur.com/",
+"cite": "named"
+},
+"thrissur|stay|Hotel Pooram International": {
+"web": "dead",
+"cite": "named"
+},
+"thrissur|stay|Hotel Elite International": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://hoteleliteinternational.com",
+"cite": "closed"
+},
+"thrissur|stay|Hotel National Tourist Home": {
+"web": "own",
+"numbers": [
+"4872424543",
+"8281684797"
+],
+"phone": "own",
+"final": "https://nationaltouristhome.com/",
+"cite": "named"
+},
+"thrissur|stay|Bharath Hotel": {
+"web": "own",
+"numbers": [
+"4872421720"
+],
+"phone": "own",
+"final": "https://www.hotelbharathtcr.com/",
+"cite": "named"
+},
+"thrissur|stay|White Palace Hotel": {
+"web": "own",
+"numbers": [
+"8590200859",
+"4872224444",
+"8590200849"
+],
+"phone": "own",
+"final": "https://whitepalace.in/",
+"cite": "named"
+},
+"thrissur|stay|Hotel Merlin International": {
+"web": "closed",
+"cite": "closed"
+},
+"thrissur|stay|Hotel Mangala Towers": {
+"web": "own",
+"numbers": [
+"9778948387",
+"4872327463",
+"6282100265"
+],
+"phone": "not there",
+"final": "http://mangalatowers.com",
+"cite": "named"
+},
+"kodungallur|stay|Seashore Residency": {
+"web": "own",
+"numbers": [
+"8111990896",
+"8111990891"
+],
+"phone": "own",
+"final": "https://seashoreresidency.com/",
+"cite": "named"
+},
+"kodungallur|stay|JJ Castle": {
+"web": "dead",
+"cite": "closed"
+},
+"kodungallur|stay|Olive Homes Residency": {
+"web": "dead",
+"cite": "closed"
+},
+"kodungallur|stay|Queens Residency": {
+"web": "dead",
+"cite": "closed"
+},
+"kodungallur|stay|Hotel Kairali": {
+"web": "own",
+"numbers": [
+"6238550977"
+],
+"phone": "own",
+"final": "https://hotelkairali.com/",
+"cite": "named"
+},
+"kodungallur|stay|Vedic Village Retreat": {
+"web": "own",
+"numbers": [
+"4842705200",
+"9633668001",
+"9188938580",
+"9037958983",
+"8012530045"
+],
+"phone": "not there",
+"final": "https://vedicvillagehotels.com/",
+"cite": "named"
+},
+"cherai|stay|Cherai Beach Resorts": {
+"web": "own",
+"numbers": [
+"9847231400",
+"9562606949",
+"4842481818",
+"4842416949"
+],
+"phone": "own",
+"final": "http://cheraibeachresorts.com",
+"cite": "named"
+},
+"cherai|stay|Blue Waters Cherai": {
+"web": "own",
+"numbers": [
+"9388356879",
+"4842922800",
+"4842418000"
+],
+"phone": "not there",
+"final": "https://bluewaterscherai.in/",
+"cite": "closed"
+},
+"cherai|stay|Sealine Beach Resort": {
+"web": "own",
+"numbers": [
+"9847468068"
+],
+"phone": "not there",
+"final": "https://sealinebeachresort.com/",
+"cite": "named"
+},
+"cherai|stay|Cherai Beach Residency": {
+"web": "own",
+"numbers": [
+"9895117337",
+"9744267337",
+"9895953457",
+"4842488260"
+],
+"phone": "own",
+"final": "https://cheraibeachresidency.com/",
+"cite": "named"
+},
+"cherai|stay|Bachan's Casa Cherai Beach": {
+"web": "own",
+"numbers": [
+"8139879077"
+],
+"phone": "own",
+"final": "http://bachans.in",
+"cite": "not named"
+},
+"ernakulam|stay|Yuvarani Residency": {
+"web": "own",
+"numbers": [
+"4842377040",
+"9745055733",
+"4842378030"
+],
+"phone": "own",
+"final": "https://www.yuvaraniresidency.com/",
+"cite": "closed"
+},
+"ernakulam|stay|Karthika Residency": {
+"web": "dead",
+"cite": "closed"
+},
+"ernakulam|stay|Hotel Aiswarya": {
+"web": "own",
+"numbers": [
+"4842364454",
+"4842364452",
+"9995621122"
+],
+"phone": "not there",
+"final": "http://aiswaryahotels.com",
+"cite": "closed"
+},
+"ernakulam|stay|Paulson Park Hotel": {
+"web": "own",
+"numbers": [
+"4842378240",
+"8075338391",
+"4842943620"
+],
+"phone": "own",
+"final": "http://paulsonparkhotel.com",
+"cite": "named"
+},
+"ernakulam|stay|Hotel SAAS Tower": {
+"web": "other",
+"final": "https://seojogja.id/",
+"cite": "closed"
+},
+"ernakulam|stay|North Centre Hotel": {
+"web": "dead",
+"cite": "closed"
+},
+"ernakulam|stay|Zostel Kochi (Ernakulam)": {
+"web": "own",
+"numbers": [],
+"final": "https://www.zostel.com:443/",
+"cite": "named"
+},
+"fort-kochi|stay|Walton's Home Stay": {
+"web": "own",
+"numbers": [
+"4842215309"
+],
+"phone": "own",
+"final": "https://waltonshomestay.com/",
+"cite": "named"
+},
+"fort-kochi|stay|Bastian Homestay": {
+"web": "own",
+"numbers": [
+"9496362151"
+],
+"phone": "own",
+"final": "http://bastianhomestay.com",
+"cite": "closed"
+},
+"fort-kochi|stay|Zostel Fort Kochi": {
+"web": "own",
+"numbers": [],
+"phone": "own",
+"final": "https://www.zostel.com:443/destination/kochi/stay/zostel-kochi-fort-kochi-kchh080",
+"cite": "named"
+},
+"fort-kochi|stay|Santa Maria Hostel": {
+"web": "dead",
+"cite": "named"
+},
+"fort-kochi|stay|Raintree Lodge": {
+"web": "other",
+"final": "http://fortcochin.com",
+"cite": "named"
+},
+"fort-kochi|stay|Sonnetta Residency": {
+"web": "own",
+"numbers": [
+"4842215744",
+"9895543555"
+],
+"phone": "own",
+"final": "https://sonnettaresidency.com/",
+"cite": "named"
+},
+"fort-kochi|stay|Hotel Arches": {
+"web": "own",
+"numbers": [
+"8551004444",
+"9072815050",
+"4842215050"
+],
+"phone": "own",
+"final": "http://hotelarches.com",
+"cite": "closed"
+},
+"fort-kochi|stay|No 18 Hotel": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://www.no18.co.in/",
+"cite": "named"
+},
+"kumbalangi|stay|Gramam Homestay": {
+"web": "closed",
+"cite": "named"
+},
+"kumbalangi|stay|Thanal Homestay": {
+"web": "own",
+"numbers": [
+"7356325801",
+"9947028045"
+],
+"phone": "own",
+"final": "http://thanalhomestay.com",
+"cite": "not named"
+},
+"kumbalangi|stay|Kallanchery Retreat": {
+"web": "dead",
+"cite": "closed"
+},
+"kumbalangi|stay|Michaels Land Resort": {
+"web": "own",
+"numbers": [
+"9847397745",
+"9349247899",
+"8714443456",
+"9349247361",
+"9387170518"
+],
+"phone": "not there",
+"final": "http://michaelslandresort.com",
+"cite": "named"
+},
+"kumbalangi|stay|The Cheenavala Homestays": {
+"web": "own",
+"numbers": [
+"9846512654"
+],
+"phone": "own",
+"final": "http://cheenavala.in",
+"cite": "named"
+},
+"kumbalangi|stay|Ente Kumbalanghi": {
+"web": "dead",
+"cite": "named"
+},
+"cherthala|stay|Ameya": {
+"web": "own",
+"numbers": [],
+"phone": "own",
+"final": "https://ameyakerala.com/",
+"cite": "named"
+},
+"cherthala|stay|Treebo Travancore Palace": {
+"web": "own",
+"numbers": [
+"9495011112",
+"9947167000"
+],
+"phone": "own",
+"final": "http://vghotels.in",
+"cite": "closed"
+},
+"cherthala|stay|Sailor Homes": {
+"web": "own",
+"numbers": [
+"8547869181",
+"9745800606"
+],
+"phone": "not there",
+"final": "http://www.sailorhomes.com/",
+"cite": "named"
+},
+"cherthala|stay|Anthraper Gardens": {
+"web": "dead",
+"cite": "closed"
+},
+"kumarakom|stay|Illikkalam Lakeside Cottages": {
+"web": "other",
+"final": "https://www.klcottages.com/",
+"cite": "closed"
+},
+"kumarakom|stay|Aqualillies Water Front Heritage Homestay": {
+"web": "other",
+"final": "https://homestaykerala.org/",
+"cite": "not named"
+},
+"kumarakom|stay|Babira Brookside Heritage Resort": {
+"web": "own",
+"numbers": [
+"9446434432",
+"4812524432"
+],
+"phone": "own",
+"final": "http://babirahotels.com",
+"cite": "not named"
+},
+"kumarakom|stay|Cocobay Resort": {
+"web": "own",
+"numbers": [
+"7306099395"
+],
+"phone": "own",
+"final": "https://cocobayresort.net/",
+"cite": "named"
+},
+"kumarakom|stay|Lake Residency": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://lakeresidency.in",
+"cite": "closed"
+},
+"marari|stay|Marari Dreamz": {
+"web": "own",
+"numbers": [
+"8714414309",
+"8111963309",
+"7796122483"
+],
+"phone": "own",
+"final": "https://www.mararidreamz.com/",
+"cite": "named"
+},
+"marari|stay|Marari Beach Villas": {
+"web": "own",
+"numbers": [
+"9447484883",
+"7559035448",
+"4782864883",
+"7012379338",
+"7356470883"
+],
+"phone": "own",
+"final": "https://www.mararibeachvillas.in/",
+"cite": "named"
+},
+"marari|stay|Marari Nest Beach Homestay": {
+"web": "dead",
+"cite": "named"
+},
+"marari|stay|Marari Beach Harmony": {
+"web": "own",
+"numbers": [
+"9446750579"
+],
+"phone": "not there",
+"final": "https://www.mararibeachharmony.com/",
+"cite": "named"
+},
+"marari|stay|Achayans Homestay": {
+"web": "own",
+"numbers": [
+"4782864234",
+"9495354234"
+],
+"phone": "not there",
+"final": "https://achayanshomestay.com/",
+"cite": "named"
+},
+"marari|stay|Villa Mia Marari": {
+"web": "own",
+"numbers": [
+"7012582858",
+"9526688266"
+],
+"phone": "own",
+"final": "http://villamiamarari.com",
+"cite": "closed"
+},
+"marari|stay|Marari Villas": {
+"web": "own",
+"numbers": [
+"9947948707",
+"8606110070"
+],
+"phone": "own",
+"final": "https://www.mararivillas.com/",
+"cite": "named"
+},
+"alappuzha|stay|Zostel Alleppey": {
+"web": "own",
+"numbers": [],
+"final": "https://www.zostel.com/destination/kochi",
+"cite": "named"
+},
+"alappuzha|stay|Funky Art Beach House": {
+"web": "own",
+"numbers": [
+"7403572116",
+"9895564899"
+],
+"phone": "own",
+"final": "http://funkyartbeachhouse.blogspot.com/",
+"cite": "named"
+},
+"alappuzha|stay|Pine Beach House": {
+"web": "own",
+"numbers": [
+"9847037675",
+"9061120240",
+"6235253218"
+],
+"phone": "own",
+"final": "https://www.pinebeachalleppey.com/",
+"cite": "named"
+},
+"alappuzha|stay|Mom and Pop Thyparambil Heritage": {
+"web": "own",
+"numbers": [
+"9846601445",
+"7510837680",
+"9497214954",
+"4772244555"
+],
+"phone": "not there",
+"final": "https://thyparambilheritage.com/",
+"cite": "named"
+},
+"alappuzha|stay|Mandala Beach House and Cottages": {
+"web": "own",
+"numbers": [
+"9995662678",
+"8589868589"
+],
+"phone": "own",
+"final": "http://mandalabeachhouse.com",
+"cite": "closed"
+},
+"alappuzha|stay|Hotel Royale Park": {
+"web": "own",
+"numbers": [
+"4772237828",
+"7034666300",
+"4772238728"
+],
+"phone": "not there",
+"final": "https://hotelroyalepark.com/",
+"cite": "named"
+},
+"kuttanad|stay|Green Palm Homes": {
+"web": "own",
+"numbers": [
+"9496956665",
+"4772725865",
+"8281449772",
+"9495557675"
+],
+"phone": "not there",
+"final": "https://greenpalmhomes.com/",
+"cite": "named"
+},
+"kuttanad|stay|The Pamba Heritage Villa": {
+"web": "own",
+"numbers": [
+"9847411483",
+"9400272109"
+],
+"phone": "own",
+"final": "http://pambaheritage.com",
+"cite": "named"
+},
+"kuttanad|stay|Aqua Palace": {
+"web": "dead",
+"cite": "closed"
+},
+"kuttanad|stay|Gokulam Heritage Homestay": {
+"web": "dead",
+"cite": "closed"
+},
+"kuttanad|stay|Palmdale Heritage": {
+"web": "own",
+"numbers": [
+"9946009882",
+"8078535523",
+"9562762059"
+],
+"phone": "own",
+"final": "http://palmdaleheritage.com",
+"cite": "not named"
+},
+"ambalappuzha|stay|Ramanilayam Tourist Home": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://ramanilayamambalapuzha.com/",
+"cite": "named"
+},
+"ambalappuzha|stay|JJ Homestay": {
+"web": "own",
+"numbers": [
+"9447463489"
+],
+"phone": "own",
+"final": "http://jjhomestay.in",
+"cite": "named"
+},
+"ambalappuzha|stay|Hotel Coral Heights": {
+"web": "own",
+"numbers": [
+"9496200777",
+"4772278554"
+],
+"phone": "own",
+"final": "http://hotelcoralheights.com",
+"cite": "named"
+},
+"ambalappuzha|stay|Gabi's": {
+"web": "dead",
+"cite": "closed"
+},
+"ambalappuzha|stay|Aagaman Inn": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://aagamaninn.com",
+"cite": "closed"
+},
+"kayamkulam|stay|Motel Aaram": {
+"web": "own",
+"numbers": [
+"9400008585",
+"9400008558",
+"9400008550",
+"9188127729",
+"9400008552",
+"4712721243",
+"4712721245",
+"4712316736"
+],
+"phone": "not there",
+"final": "https://www.ktdc.com/",
+"cite": "not named"
+},
+"kayamkulam|stay|Royal Regency Hotel&Convention Centre Oachira": {
+"web": "own",
+"numbers": [
+"8891623688",
+"4762623888",
+"4762624088"
+],
+"phone": "not there",
+"final": "https://royaleregency.com/",
+"cite": "closed"
+},
+"kayamkulam|stay|Mayfair Luxury Hotel": {
+"web": "own",
+"numbers": [
+"4792478800"
+],
+"phone": "not there",
+"final": "https://hotelmayfair.in/",
+"cite": "named"
+},
+"kayamkulam|stay|Sreelakshmi Residency": {
+"web": "own",
+"numbers": [
+"4792337300",
+"9207327400"
+],
+"phone": "own",
+"final": "https://sreelakshmiresidency.com/",
+"cite": "named"
+},
+"kayamkulam|stay|Amarnath Tourist Home": {
+"web": "dead",
+"cite": "closed"
+},
+"kayamkulam|stay|Elan Plaza": {
+"web": "own",
+"numbers": [
+"8886946735"
+],
+"phone": "not there",
+"final": "https://highwayplaza.com/",
+"cite": "not named"
+},
+"munroe|stay|Munroe Island Backwaters Homestay": {
+"web": "other",
+"final": "https://accounts.google.com/v3/signin/identifier?continue=https://sites.google.com/site/munroeislandbackwaters&followup=",
+"cite": "closed"
+},
+"munroe|stay|Prakruthi Residency Munroe Island": {
+"web": "own",
+"numbers": [
+"9895119312"
+],
+"phone": "own",
+"final": "https://prakruthiresidency.com/",
+"cite": "named"
+},
+"munroe|stay|Green Chromide Homestays": {
+"web": "own",
+"numbers": [
+"9986169845",
+"8884400566"
+],
+"phone": "own",
+"final": "https://greenchromide.com/",
+"cite": "named"
+},
+"munroe|stay|Lake and River Resort": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://lakenriver.com",
+"cite": "closed"
+},
+"kollam|stay|Nani Hotels and Resorts": {
+"web": "own",
+"numbers": [
+"9207736707"
+],
+"phone": "own",
+"final": "https://hotelnani.com/",
+"cite": "closed"
+},
+"kollam|stay|Chandra INN": {
+"web": "own",
+"numbers": [
+"7034033399"
+],
+"phone": "own",
+"final": "https://www.chandrainn.in/",
+"cite": "closed"
+},
+"kollam|stay|Hotel Sea Pearl": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://hotelseapearl.info/",
+"cite": "closed"
+},
+"kollam|stay|Hotel Sea Bee": {
+"web": "own",
+"numbers": [
+"9650185287"
+],
+"phone": "not there",
+"final": "http://hotelseabee.com",
+"cite": "closed"
+},
+"kollam|stay|The Quilon Beach Hotel & Convention Centre": {
+"web": "own",
+"numbers": [
+"4742769999",
+"9446004251",
+"9446004252",
+"9447783783"
+],
+"phone": "own",
+"final": "https://qresorts.in/",
+"cite": "not named"
+},
+"kollam|stay|KTDC Aqua Land": {
+"web": "other",
+"final": "https://www.ktdc.com/tamarind-kollam.php",
+"cite": "not named"
+},
+"kollam|stay|Hotel Railview": {
+"web": "own",
+"numbers": [
+"4742749003",
+"7356499003"
+],
+"phone": "own",
+"final": "https://hotelrailview.com/",
+"cite": "named"
+},
+"paravur|stay|Kappil Paradise (M R Beach and Cottages)": {
+"web": "own",
+"numbers": [
+"9995398787",
+"9446518360"
+],
+"phone": "own",
+"final": "http://kappilparadise.com",
+"cite": "closed"
+},
+"paravur|stay|Majestic Retreat Resort": {
+"web": "own",
+"numbers": [
+"9539690660",
+"9633123888",
+"9605714953"
+],
+"phone": "not there",
+"final": "https://voyehomes.com/Home/Error",
+"cite": "not named"
+},
+"paravur|stay|Maadathil Cottages": {
+"web": "own",
+"numbers": [
+"8606113495",
+"9061113495"
+],
+"phone": "own",
+"final": "https://maadathilcottages.com/",
+"cite": "named"
+},
+"paravur|stay|Hotel Padippurayil": {
+"web": "dead",
+"cite": "closed"
+},
+"paravur|stay|Vishram Village": {
+"web": "own",
+"numbers": [],
+"phone": "own",
+"final": "https://vishramvillage.com/",
+"cite": "named"
+},
+"varkala|stay|Zebra Hostels": {
+"web": "dead",
+"cite": "named"
+},
+"varkala|stay|Mad About Coco": {
+"web": "other",
+"final": "https://linktr.ee/madaboutcocovarkala",
+"cite": "closed"
+},
+"varkala|stay|Lilypad Resort": {
+"web": "dead",
+"cite": "closed"
+},
+"varkala|stay|InDa Hotel": {
+"web": "own",
+"numbers": [
+"7025029861",
+"7025029862",
+"8089969388",
+"7025211983",
+"8891995609"
+],
+"phone": "own",
+"final": "https://indafamily.in/",
+"cite": "closed"
+},
+"varkala|stay|Sunview Beach Resort": {
+"web": "closed",
+"cite": "closed"
+},
+"varkala|stay|Palm Tree Heritage": {
+"web": "other",
+"final": "https://lylesshoes.ie/",
+"cite": "closed"
+},
+"varkala|stay|Skylar Seaview": {
+"web": "own",
+"numbers": [
+"8714019666",
+"8714019555"
+],
+"phone": "own",
+"final": "https://skylarseaview.com/",
+"cite": "closed"
+},
+"anchuthengu|stay|Vakkom Palazzo": {
+"web": "own",
+"numbers": [
+"9037516003",
+"8075015514",
+"9047376666",
+"9037211111"
+],
+"phone": "not there",
+"final": "https://vakkompalazzo.com/",
+"cite": "closed"
+},
+"anchuthengu|stay|Nadhiyoram Riverine Stay": {
+"web": "own",
+"numbers": [
+"7306834884",
+"9447158295"
+],
+"phone": "own",
+"final": "https://nadhiyoram.com/",
+"cite": "named"
+},
+"trivandrum|stay|KTDC Chaithram Trivandrum": {
+"web": "other",
+"final": "https://www.ktdc.com/",
+"cite": "closed"
+},
+"trivandrum|stay|Goodland Residency": {
+"web": "own",
+"numbers": [
+"4712330005",
+"9747300005"
+],
+"phone": "not there",
+"final": "http://goodlandresidency.com",
+"cite": "named"
+},
+"trivandrum|stay|Hotel Apollo Dimora": {
+"web": "own",
+"numbers": [
+"4717111333",
+"7592880077",
+"4956665333",
+"8848559910",
+"4936237373",
+"8714287333",
+"7594962281"
+],
+"phone": "not there",
+"final": "https://www.thedimorahotels.com/",
+"cite": "named"
+},
+"trivandrum|stay|Hotel Galaxy Inn": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://hotelgalaxytvm.com/",
+"cite": "named"
+},
+"trivandrum|stay|Hotel Regency Grande": {
+"web": "own",
+"numbers": [
+"4712330377",
+"9037915350"
+],
+"phone": "own",
+"final": "http://regencygrande.com",
+"cite": "named"
+},
+"trivandrum|stay|Safire Residency": {
+"web": "own",
+"numbers": [
+"4712325686",
+"8606560333"
+],
+"phone": "own",
+"final": "https://safireresidency.com/",
+"cite": "named"
+},
+"trivandrum|stay|Hotel Pankaj": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://pankajhotel.com",
+"cite": "not named"
+},
+"kovalam|stay|Maharaju Palace": {
+"web": "own",
+"numbers": [
+"9946854270"
+],
+"phone": "own",
+"final": "https://maharajupalace.com/",
+"cite": "named"
+},
+"kovalam|stay|Pappukutty Beach Resort": {
+"web": "own",
+"numbers": [
+"9446581237",
+"9061791237",
+"9946680235",
+"4712480235",
+"4712484237",
+"4712480234",
+"4712316189"
+],
+"phone": "own",
+"final": "https://pappukuttybeachresort.com/",
+"cite": "not named"
+},
+"kovalam|stay|Hotel Sea View Palace": {
+"web": "dead",
+"cite": "not named"
+},
+"kovalam|stay|Hotel Peacock": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://hotelpeacock.com",
+"cite": "not named"
+},
+"kovalam|stay|Sagara Beach Resort": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "https://www.sagarakovalam.com/",
+"cite": "not named"
+},
+"kovalam|stay|Hotel Searock Beach Resort": {
+"web": "own",
+"numbers": [
+"9539393656",
+"7994888535",
+"9778013656"
+],
+"phone": "own",
+"final": "https://hotelsearock.com/",
+"cite": "named"
+},
+"poovar|do|Poovar Boating Club": {
+"web": "own",
+"numbers": [
+"9778500322"
+],
+"phone": "own",
+"final": "https://poovarboatingclub.com/",
+"cite": "named"
+},
+"poovar|stay|Whispering Kera": {
+"web": "own",
+"numbers": [
+"7034010345",
+"4712210446"
+],
+"phone": "own",
+"final": "https://whisperingkera.com/",
+"cite": "named"
+},
+"poovar|stay|Hotel Geethu International": {
+"web": "own",
+"numbers": [
+"4712213000",
+"4712213333",
+"8943716659",
+"9995505822"
+],
+"phone": "own",
+"final": "https://geethuresortpoovar.com/",
+"cite": "named"
+},
+"poovar|stay|Leela Backwaters Inn": {
+"web": "dead",
+"cite": "closed"
+},
+"poovar|stay|Kayaloram Resort": {
+"web": "own",
+"numbers": [
+"8139031924"
+],
+"phone": "own",
+"final": "https://www.poovarkayaloram.com/",
+"cite": "named"
+},
+"poovar|stay|Ocean Queen Palace": {
+"web": "own",
+"numbers": [
+"8000094959",
+"8000010977",
+"9847271023"
+],
+"phone": "own",
+"final": "https://oceanqueenpalace.com/",
+"cite": "named"
+},
+"poovar|stay|Poovar Island Resort": {
+"web": "own",
+"numbers": [
+"8086861111",
+"4712212068",
+"8086677082",
+"8943338905"
+],
+"phone": "own",
+"final": "https://www.poovarislandresorts.com/",
+"cite": "named"
+},
+"kanyakumari|stay|Hotel Bharani": {
+"web": "dead",
+"cite": "named"
+},
+"kanyakumari|stay|Hotel Temple Citi": {
+"web": "own",
+"numbers": [
+"8220181796"
+],
+"phone": "own",
+"final": "http://hoteltempleciti.com",
+"cite": "named"
+},
+"kanyakumari|stay|Hotel Samudra": {
+"web": "dead",
+"cite": "closed"
+},
+"kanyakumari|stay|Hotel Sea View": {
+"web": "own",
+"numbers": [
+"9489474968",
+"7695959109"
+],
+"phone": "own",
+"final": "https://hotelseaview.in/",
+"cite": "named"
+},
+"kanyakumari|stay|The Seashore Hotel": {
+"web": "own",
+"numbers": [],
+"phone": "none shown",
+"final": "http://theseashorehotel.com",
+"cite": "not named"
+},
+"kanyakumari|stay|Hotel Maadhini": {
+"web": "own",
+"numbers": [
+"9442857787",
+"4652246787"
+],
+"phone": "own",
+"final": "https://www.hotelmaadhini.in/",
+"cite": "not named"
+},
+"gokarna|do|Om Beach": {
+"cite": "closed"
+},
+"gokarna|do|Half Moon Beach": {
+"cite": "closed"
+},
+"gokarna|do|Paradise Beach": {
+"cite": "closed"
+},
+"gokarna|do|Cocopelli Surf School": {
+"cite": "named"
+},
+"gokarna|eat|Chez Christophe": {
+"cite": "named"
+},
+"gokarna|eat|Namaste Cafe": {
+"cite": "named"
+},
+"gokarna|eat|Mantra Cafe": {
+"cite": "named"
+},
+"gokarna|drink|Green Bar and Restaurant": {
+"cite": "closed"
+},
+"gokarna|drink|Tribe Village": {
+"cite": "not named"
+},
+"gokarna|stay|Zostel Gokarna": {
+"cite": "named"
+},
+"gokarna|stay|Kudle Beach View Resort and Spa": {
+"cite": "named"
+},
+"gokarna|stay|Green Land Guest House": {
+"cite": "not named"
+},
+"murudeshwar|do|Netrani Scuba": {
+"cite": "named"
+},
+"murudeshwar|do|Netrani Island diving": {
+"cite": "named"
+},
+"murudeshwar|do|Murudeshwara Beach": {
+"cite": "closed"
+},
+"murudeshwar|do|Murudeshwar Temple and Shiva statue": {
+"cite": "named"
+},
+"murudeshwar|do|Apsarakonda Falls": {
+"cite": "not named"
+},
+"murudeshwar|eat|Naveen Beach Restaurant": {
+"cite": "named"
+},
+"murudeshwar|eat|Nayak Fishland": {
+"cite": "named"
+},
+"murudeshwar|eat|Hotel Indraprastha": {
+"cite": "not named"
+},
+"murudeshwar|eat|Royal Plate Restaurant": {
+"cite": "not named"
+},
+"murudeshwar|stay|Shiva Krupa Lodge": {
+"cite": "not named"
+},
+"murudeshwar|stay|Aryana Guest House": {
+"cite": "named"
+},
+"murudeshwar|stay|RNS Residency": {
+"cite": "named"
+},
+"udupi|do|St Mary's Island boat from Malpe": {
+"cite": "closed"
+},
+"udupi|do|Mangrove Kayaking and Adventure": {
+"cite": "not named"
+},
+"udupi|do|Saligrama Kayaking, Sails and More": {
+"cite": "not named"
+},
+"udupi|do|Sri Krishna Temple": {
+"cite": "closed"
+},
+"udupi|eat|Mitra Samaj": {
+"cite": "named"
+},
+"udupi|eat|Woodlands Restaurant": {
+"cite": "named"
+},
+"udupi|eat|Diana Restaurant": {
+"cite": "closed"
+},
+"udupi|eat|New Fish Factory": {
+"cite": "named"
+},
+"udupi|drink|Kaliyuga Toddy Cafe": {
+"cite": "named"
+},
+"udupi|drink|Bubbles Beach Bar": {
+"cite": "not named"
+},
+"udupi|drink|Pisces Lounge Bar": {
+"cite": "not named"
+},
+"udupi|stay|Vyavahar Lodge": {
+"cite": "closed"
+},
+"udupi|stay|Hotel Udupi Residency": {
+"cite": "closed"
+},
+"mangaluru|do|Mantra Surf Club, Mulki": {
+"cite": "closed"
+},
+"mangaluru|do|Panambur Beach": {
+"cite": "closed"
+},
+"mangaluru|do|Mangalore Surf Club": {
+"cite": "named"
+},
+"mangaluru|do|Someshwar rocks at Ullal": {
+"cite": "closed"
+},
+"mangaluru|eat|Shetty Lunch Home": {
+"cite": "named"
+},
+"mangaluru|eat|Ideal Cafe": {
+"cite": "not named"
+},
+"mangaluru|drink|Froth On Top": {
+"cite": "closed"
+},
+"mangaluru|drink|Tandoor Bar and Restaurant": {
+"cite": "named"
+},
+"mangaluru|drink|High Palace Bar": {
+"cite": "not named"
+},
+"bekal|do|Bekal Fort": {
+"cite": "named"
+},
+"bekal|do|Kayaking on the Kappil backwaters at Taj Bekal Resort": {
+"cite": "named"
+},
+"bekal|eat|Apple Restaurant": {
+"cite": "named"
+},
+"bekal|eat|Kudumbasree Restaurant": {
+"cite": "not named"
+},
+"bekal|eat|Beach Cafe": {
+"cite": "not named"
+},
+"bekal|eat|Kanjikudukka": {
+"cite": "not named"
+},
+"bekal|drink|Ivory Bar, Taj Bekal Resort": {
+"cite": "not named"
+},
+"bekal|drink|Toddy shop (kallu shap)": {
+"cite": "not named"
+},
+"bekal|stay|Hotel Bekal Palace": {
+"cite": "not named"
+},
+"bekal|stay|Redmoon Bekal Beach Villa": {
+"cite": "not named"
+},
+"nileshwar|do|Kottappuram backwater boat cruise": {
+"cite": "named"
+},
+"nileshwar|do|Happy Houseboat": {
+"cite": "named"
+},
+"nileshwar|do|Kerala Bekal Houseboat": {
+"cite": "named"
+},
+"nileshwar|eat|Parippuvada Vibhava Shala": {
+"cite": "named"
+},
+"nileshwar|eat|Pacha Mulaku Restaurant": {
+"cite": "closed"
+},
+"nileshwar|eat|Taste Buds Restaurant": {
+"cite": "not named"
+},
+"nileshwar|eat|Koodaram": {
+"cite": "not named"
+},
+"nileshwar|drink|KTDC Beer and Wine Parlour": {
+"cite": "not named"
+},
+"nileshwar|drink|Toddy Shop": {
+"cite": "not named"
+},
+"nileshwar|stay|Kailani Beach Resort Villa": {
+"cite": "not named"
+},
+"nileshwar|stay|Grand View Residency": {
+"cite": "not named"
+},
+"payyanur|do|Mangrove Vibes Kayaking": {
+"cite": "not named"
+},
+"payyanur|do|Al-Ameen Kayaks": {
+"cite": "not named"
+},
+"payyanur|do|Kavvayi country boat cruise": {
+"cite": "named"
+},
+"payyanur|eat|Hotel Topform Payyanur": {
+"cite": "named"
+},
+"payyanur|eat|Indian Coffee House": {
+"cite": "named"
+},
+"payyanur|eat|Bombay Vegetarian Hotel": {
+"cite": "not named"
+},
+"payyanur|eat|The Bamboo Restaurant": {
+"cite": "closed"
+},
+"payyanur|drink|KTDC Beer Parlour": {
+"cite": "not named"
+},
+"payyanur|drink|Vyshak": {
+"cite": "not named"
+},
+"payyanur|drink|Archana Bar": {
+"cite": "not named"
+},
+"payyanur|stay|The Camp Club Beach Villa": {
+"cite": "not named"
+},
+"kannur|do|Parassinikadavu Sri Muthappan Temple": {
+"cite": "named"
+},
+"kannur|do|Payyambalam Beach Park": {
+"cite": "named"
+},
+"kannur|do|Ocean kayaking, Universal Adventures": {
+"cite": "named"
+},
+"kannur|do|St Angelo Fort": {
+"cite": "named"
+},
+"kannur|do|Kitesurfing at Payyambalam": {
+"cite": "named"
+},
+"kannur|eat|Hotel Odhens": {
+"cite": "not named"
+},
+"kannur|eat|Indian Coffee House": {
+"cite": "named"
+},
+"kannur|eat|MVK Restaurant": {
+"cite": "named"
+},
+"kannur|eat|Raandhal Restaurant": {
+"cite": "named"
+},
+"kannur|drink|Savoy Bar": {
+"cite": "not named"
+},
+"kannur|drink|Sky Palace Bar": {
+"cite": "not named"
+},
+"kannur|drink|Beer and Wine": {
+"cite": "not named"
+},
+"kannur|stay|KTDC Loom Land Kannur": {
+"cite": "named"
+},
+"thalassery|do|Muzhappilangad Drive-in Beach": {
+"cite": "closed"
+},
+"thalassery|do|Thiruvangad Sree Rama Swami Temple": {
+"cite": "no page"
+},
+"thalassery|do|Dharmadam island": {
+"cite": "named"
+},
+"thalassery|do|Dharmadam kayaking and camping": {
+"cite": "named"
+},
+"thalassery|eat|Paris Restaurant": {
+"cite": "named"
+},
+"thalassery|eat|Rara Avis Restaurant": {
+"cite": "named"
+},
+"thalassery|eat|Indian Coffee House": {
+"cite": "not named"
+},
+"thalassery|eat|Sree Ramachandra Vilas Brahmanal Hotel": {
+"cite": "not named"
+},
+"thalassery|drink|Light House Restobar": {
+"cite": "not named"
+},
+"thalassery|drink|Victoria Bar": {
+"cite": "not named"
+},
+"thalassery|drink|Pearl View": {
+"cite": "not named"
+},
+"thalassery|stay|Sithara Tourist Home": {
+"cite": "not named"
+},
+"vadakara|do|Sargaalaya Kerala Arts and Crafts Village": {
+"cite": "named"
+},
+"vadakara|do|Kolavipalam turtle beach": {
+"cite": "not named"
+},
+"vadakara|do|Vadakara sandbanks": {
+"cite": "named"
+},
+"vadakara|do|Lokanarkavu temple": {
+"cite": "named"
+},
+"vadakara|eat|MRA Bakery and Restaurant": {
+"cite": "closed"
+},
+"vadakara|eat|Indian Coffee House": {
+"cite": "not named"
+},
+"vadakara|eat|Platform Cafe": {
+"cite": "not named"
+},
+"vadakara|eat|Kitchen 47": {
+"cite": "closed"
+},
+"vadakara|stay|City Lodge Vadakara": {
+"cite": "not named"
+},
+"vadakara|stay|Motel Araam": {
+"cite": "not named"
+},
+"kozhikode|do|Surfing at Gotheeswaram, Beypore": {
+"cite": "not named"
+},
+"kozhikode|do|Beypore boat yard": {
+"cite": "named"
+},
+"kozhikode|do|Regional Science Centre and Planetarium": {
+"cite": "named"
+},
+"kozhikode|do|Jellyfish Watersports": {
+"cite": "named"
+},
+"kozhikode|do|Kozhikode beach at sunset": {
+"cite": "closed"
+},
+"kozhikode|eat|Paragon Restaurant": {
+"cite": "named"
+},
+"kozhikode|eat|Rahmath Hotel": {
+"cite": "not named"
+},
+"kozhikode|eat|Zains Restaurant": {
+"cite": "named"
+},
+"kozhikode|eat|Bombay Restaurant": {
+"cite": "named"
+},
+"kozhikode|eat|SM Street (Mittai Theruvu)": {
+"cite": "named"
+},
+"kozhikode|drink|Beach Hotel bar": {
+"cite": "named"
+},
+"kozhikode|drink|Zirkon Bar at The Raviz": {
+"cite": "named"
+},
+"kozhikode|drink|Queens Hotel": {
+"cite": "named"
+},
+"palakkad|do|Palakkad Fort": {
+"cite": "named"
+},
+"palakkad|do|Malampuzha dam and ropeway": {
+"cite": "named"
+},
+"palakkad|do|Malampuzha boating": {
+"cite": "named"
+},
+"palakkad|do|Kalpathy village walk": {
+"cite": "closed"
+},
+"palakkad|eat|NMR Biriyani House": {
+"cite": "named"
+},
+"palakkad|eat|Kapilavasthu Restaurant": {
+"cite": "named"
+},
+"palakkad|eat|Hotel Noorjahan": {
+"cite": "closed"
+},
+"palakkad|eat|Ashok Bhavan": {
+"cite": "not named"
+},
+"palakkad|drink|Bar at Hotel Indraprastha": {
+"cite": "named"
+},
+"palakkad|drink|KTDC Garden House bar": {
+"cite": "named"
+},
+"palakkad|drink|Quarter Restobar": {
+"cite": "not named"
+},
+"palakkad|stay|ITL Residency": {
+"cite": "not named"
+},
+"palakkad|stay|Sreevalsam Residency Palakkad": {
+"cite": "not named"
+},
+"palakkad|stay|Hasco Tower Business Hotel": {
+"cite": "named"
+},
+"ponnani|do|Biyyam Kayal kayaking": {
+"cite": "named"
+},
+"ponnani|do|Padinjarekkara bird watching": {
+"cite": "named"
+},
+"ponnani|do|Ponnani Lighthouse": {
+"cite": "closed"
+},
+"ponnani|eat|The Yemeni Kitchen": {
+"cite": "not named"
+},
+"ponnani|eat|Creek restocafe": {
+"cite": "not named"
+},
+"ponnani|eat|Banavil Avil Milks": {
+"cite": "not named"
+},
+"ponnani|eat|Gracio Cafe": {
+"cite": "not named"
+},
+"ponnani|drink|Malabar White House": {
+"cite": "closed"
+},
+"ponnani|stay|Kaavilakam": {
+"cite": "closed"
+},
+"ponnani|stay|Grovien Island": {
+"cite": "not named"
+},
+"ponnani|stay|Jinnens Tourist Home": {
+"cite": "closed"
+},
+"chavakkad|do|Punnathur Kotta elephant camp": {
+"cite": "named"
+},
+"chavakkad|do|Nalumanikattu kayaking": {
+"cite": "named"
+},
+"chavakkad|do|Chetwai Lighthouse": {
+"cite": "closed"
+},
+"chavakkad|do|Guruvayur Sri Krishna Temple": {
+"cite": "not named"
+},
+"chavakkad|eat|Samudra restaurant": {
+"cite": "named"
+},
+"chavakkad|eat|Indian Coffee House": {
+"cite": "named"
+},
+"chavakkad|eat|Saravana Bhavan": {
+"cite": "not named"
+},
+"chavakkad|eat|Pazhayidom Ruchi, Mukundam Restaurant": {
+"cite": "not named"
+},
+"chavakkad|drink|Amaravathi Bar": {
+"cite": "not named"
+},
+"chavakkad|drink|Solar Beer and Wine": {
+"cite": "not named"
+},
+"chavakkad|stay|Sreevalsam Guest House": {
+"cite": "not named"
+},
+"thrissur|do|Paramekkavu Bagavathi Temple": {
+"cite": "closed"
+},
+"thrissur|do|Thiruvambadi Sri Krishna Temple": {
+"cite": "closed"
+},
+"thrissur|do|The State Museum": {
+"cite": "closed"
+},
+"thrissur|do|Vadakkunnathan Temple and Thekkinkadu ground": {
+"cite": "not named"
+},
+"thrissur|do|Our Lady of Lourdes Cathedral": {
+"cite": "named"
+},
+"thrissur|eat|Bharath Hotel": {
+"cite": "closed"
+},
+"thrissur|eat|Indian Coffee House": {
+"cite": "closed"
+},
+"thrissur|eat|Alankar Restaurant": {
+"cite": "named"
+},
+"thrissur|eat|Pathans": {
+"cite": "closed"
+},
+"thrissur|drink|KTDC Beer Parlour": {
+"cite": "named"
+},
+"thrissur|drink|Ashoka Inn": {
+"cite": "closed"
+},
+"thrissur|drink|Sharabi": {
+"cite": "closed"
+},
+"thrissur|stay|YMCA International Guest House": {
+"cite": "closed"
+},
+"kodungallur|do|Kodungallur Bhagavathy Temple": {
+"cite": "closed"
+},
+"kodungallur|do|Muziris heritage boat trip": {
+"cite": "closed"
+},
+"kodungallur|do|Munakkal Beach, Azhikode": {
+"cite": "named"
+},
+"kodungallur|do|Azhikode Marthoma Shrine": {
+"cite": "not named"
+},
+"kodungallur|eat|Saffron Restaurant": {
+"cite": "named"
+},
+"kodungallur|eat|Cochin Majlis Restaurant": {
+"cite": "closed"
+},
+"kodungallur|eat|Kottappuram waterfront restaurant": {
+"cite": "named"
+},
+"kodungallur|eat|Portuguese Cafetria": {
+"cite": "closed"
+},
+"kodungallur|drink|Kairali Bar": {
+"cite": "closed"
+},
+"kodungallur|drink|Toddy shop, Kodungallur": {
+"cite": "closed"
+},
+"kodungallur|stay|Hotel Aswathy": {
+"cite": "named"
+},
+"kodungallur|stay|Kailasam Hotel": {
+"cite": "closed"
+},
+"cherai|do|Club Mahindra Cherai Beach Resort": {
+"cite": "named"
+},
+"cherai|do|Cherai Beach": {
+"cite": "named"
+},
+"cherai|do|Pallipuram Fort": {
+"cite": "closed"
+},
+"cherai|do|Azhikode Marthoma Shrine": {
+"cite": "closed"
+},
+"cherai|eat|Shivettende Kada": {
+"cite": "not named"
+},
+"cherai|eat|Lilliput Multi Cuisine Restaurant": {
+"cite": "closed"
+},
+"cherai|eat|Chilliout Cafe": {
+"cite": "named"
+},
+"cherai|eat|AD 52 Global Cafe": {
+"cite": "closed"
+},
+"cherai|drink|Beer and Wine Parlour, Club Mahindra Cherai": {
+"cite": "not named"
+},
+"cherai|drink|Baywatch Toddy Shop": {
+"cite": "closed"
+},
+"cherai|drink|Cee Cee Tower": {
+"cite": "closed"
+},
+"cherai|stay|Sea Pearl Guest house Cherai Beach": {
+"cite": "closed"
+},
+"cherai|stay|Baywatch Beach Homes": {
+"cite": "closed"
+},
+"cherai|stay|Melanna Cherai Beach": {
+"cite": "not named"
+},
+"ernakulam|do|Scuba Cochin": {
+"cite": "closed"
+},
+"ernakulam|do|Kerala Folklore Museum": {
+"cite": "closed"
+},
+"ernakulam|do|Ferry ride from the Boat Jetty": {
+"cite": "closed"
+},
+"ernakulam|do|Kerala Museum": {
+"cite": "named"
+},
+"ernakulam|do|St Mary's Cathedral Basilica": {
+"cite": "closed"
+},
+"ernakulam|eat|Gokul Oottupura": {
+"cite": "named"
+},
+"ernakulam|eat|Sardarji Ka Dhaba": {
+"cite": "not named"
+},
+"ernakulam|eat|Green Spoon Pure Veg Haven": {
+"cite": "not named"
+},
+"ernakulam|eat|East India Street Cafe": {
+"cite": "named"
+},
+"ernakulam|eat|Cocoa Tree": {
+"cite": "not named"
+},
+"ernakulam|drink|Mezzo": {
+"cite": "not named"
+},
+"ernakulam|drink|Couchyn at The Grand": {
+"cite": "named"
+},
+"ernakulam|drink|Shappu Curry": {
+"cite": "closed"
+},
+"fort-kochi|do|Forte Kochi kayak and heritage cycle": {
+"cite": "named"
+},
+"fort-kochi|do|Tropic Trails Cycling India": {
+"cite": "named"
+},
+"fort-kochi|do|St. Francis Church": {
+"cite": "closed"
+},
+"fort-kochi|do|Mattancherry Palace": {
+"cite": "closed"
+},
+"fort-kochi|eat|Kashi Art Cafe": {
+"cite": "named"
+},
+"fort-kochi|eat|Fusion Bay": {
+"cite": "closed"
+},
+"fort-kochi|eat|Kerala Cafe Fort Kochi": {
+"cite": "closed"
+},
+"fort-kochi|eat|Upstairs Italian Restaurant": {
+"cite": "closed"
+},
+"fort-kochi|drink|Clubb 18": {
+"cite": "named"
+},
+"fort-kochi|drink|Seagull": {
+"cite": "named"
+},
+"kumbalangi|do|Forte Kochi kayak trip": {
+"cite": "named"
+},
+"kumbalangi|do|Country boat ride": {
+"cite": "named"
+},
+"kumbalangi|do|Village walk": {
+"cite": "named"
+},
+"kumbalangi|eat|Kayaloram Restaurant": {
+"cite": "closed"
+},
+"kumbalangi|eat|Vallam Restaurant": {
+"cite": "named"
+},
+"kumbalangi|eat|Cafe Rouge": {
+"cite": "closed"
+},
+"kumbalangi|eat|Kumbalam Puttu Kada": {
+"cite": "closed"
+},
+"kumbalangi|drink|Nettoor Toddy Shop": {
+"cite": "closed"
+},
+"kumbalangi|drink|Kumbalam Toddy Shop": {
+"cite": "closed"
+},
+"kumbalangi|stay|Lal's Backwater Homestay": {
+"cite": "closed"
+},
+"cherthala|do|St. Andrew's Basilica, Arthunkal": {
+"cite": "named"
+},
+"cherthala|do|Kalavamkodam bird-watching by kayak": {
+"cite": "closed"
+},
+"cherthala|do|Velorvattom Sri Mahadeva Temple": {
+"cite": "closed"
+},
+"cherthala|do|Thanki Palli": {
+"cite": "named"
+},
+"cherthala|eat|Indian Coffee House": {
+"cite": "named"
+},
+"cherthala|eat|Huts Restaurant": {
+"cite": "closed"
+},
+"cherthala|eat|Bikash Babu Sweets and Chats": {
+"cite": "not named"
+},
+"cherthala|eat|Onion Food Mall": {
+"cite": "no page"
+},
+"cherthala|eat|Open Restaurant": {
+"cite": "named"
+},
+"cherthala|drink|Tuskers Rest O Bar": {
+"cite": "no page"
+},
+"cherthala|drink|Kottaram Toddy Shop and Family Restaurant": {
+"cite": "no page"
+},
+"cherthala|drink|Toddy shop, Cherthala town": {
+"cite": "no page"
+},
+"cherthala|stay|Aswini Residency": {
+"cite": "named"
+},
+"cherthala|stay|Keerthi Regency": {
+"cite": "closed"
+},
+"kumarakom|do|Kumarakom Bird Sanctuary": {
+"cite": "named"
+},
+"kumarakom|do|Babilu Tourist Boat Service": {
+"cite": "closed"
+},
+"kumarakom|do|Lily Paddles": {
+"cite": "no page"
+},
+"kumarakom|do|Ferry to Muhamma": {
+"cite": "closed"
+},
+"kumarakom|eat|Kilikkoodu Shaap": {
+"cite": "named"
+},
+"kumarakom|eat|Tharavadu Family Restaurant": {
+"cite": "no page"
+},
+"kumarakom|eat|Menani Seafood and Grill": {
+"cite": "closed"
+},
+"kumarakom|eat|Dubai Hotel and Restaurant": {
+"cite": "named"
+},
+"kumarakom|eat|Ettukettu": {
+"cite": "closed"
+},
+"kumarakom|drink|Kumarakom Toddy Parlour and Family Restaurant": {
+"cite": "closed"
+},
+"kumarakom|drink|Thollayiram Chira Toddy Parlour": {
+"cite": "no page"
+},
+"kumarakom|drink|Baker's Bar": {
+"cite": "no page"
+},
+"kumarakom|stay|Lakshmi Hotel and Resorts": {
+"cite": "not named"
+},
+"marari|do|Walk or cycle the fishing villages": {
+"cite": "not named"
+},
+"marari|do|Canoe Ville": {
+"cite": "named"
+},
+"marari|do|Alleppey Bike Rentals": {
+"cite": "named"
+},
+"marari|do|Marari Yoga Shala and Kalarippayattu Centre": {
+"cite": "closed"
+},
+"marari|do|Mararikulam Sree Mahadeva Temple": {
+"cite": "closed"
+},
+"marari|eat|Marari Beach Hut Resto Cafe": {
+"cite": "named"
+},
+"marari|eat|Palmheaven Homely Sea Food": {
+"cite": "no page"
+},
+"marari|eat|Aryaas": {
+"cite": "no page"
+},
+"marari|eat|Himalaya Bake and More": {
+"cite": "not named"
+},
+"marari|eat|Cafe Cloud 9": {
+"cite": "no page"
+},
+"marari|drink|ATS Marari Beach Palace": {
+"cite": "no page"
+},
+"marari|drink|Silver Sands": {
+"cite": "no page"
+},
+"marari|drink|Toddy shop, north of Marari": {
+"cite": "no page"
+},
+"alappuzha|do|Canoe Ville": {
+"cite": "named"
+},
+"alappuzha|do|Kerala boating": {
+"cite": "not named"
+},
+"alappuzha|do|Bamboostix Island Resort": {
+"cite": "closed"
+},
+"alappuzha|do|Revi Karuna Karan Memorial Museum": {
+"cite": "not named"
+},
+"alappuzha|do|Alappuzha Lighthouse": {
+"cite": "closed"
+},
+"alappuzha|eat|Halais Restaurant": {
+"cite": "closed"
+},
+"alappuzha|eat|Harbour Restaurant": {
+"cite": "not named"
+},
+"alappuzha|eat|Thaff Restaurant": {
+"cite": "named"
+},
+"alappuzha|eat|Hotel Brothers": {
+"cite": "closed"
+},
+"alappuzha|eat|Kream Korner": {
+"cite": "closed"
+},
+"alappuzha|drink|Harbour Bar and Beer Parlour": {
+"cite": "not named"
+},
+"alappuzha|drink|Hotel Arcadia bar": {
+"cite": "no page"
+},
+"alappuzha|drink|Panachuvadu Toddy Shop": {
+"cite": "no page"
+},
+"alappuzha|stay|Johnson's The Nest Homestay": {
+"cite": "named"
+},
+"alappuzha|stay|Thoms Beach Homestay": {
+"cite": "named"
+},
+"kuttanad|do|Kuttanad Kayak Club": {
+"cite": "named"
+},
+"kuttanad|do|Amphibianz Kayaking Club, Alleppey": {
+"cite": "no page"
+},
+"kuttanad|do|Edathuappalli church": {
+"cite": "closed"
+},
+"kuttanad|do|Public boat through Kuttanad": {
+"cite": "closed"
+},
+"kuttanad|eat|Avees Mutto Restaurant": {
+"cite": "closed"
+},
+"kuttanad|eat|River Grill Restaurant": {
+"cite": "no page"
+},
+"kuttanad|eat|Memories Multi Cuisine Restaurant": {
+"cite": "no page"
+},
+"kuttanad|eat|Aatumukham Toddy Shop, Kainakary": {
+"cite": "named"
+},
+"kuttanad|drink|Aatumukham Family Restaurant and Toddy Shop": {
+"cite": "no page"
+},
+"kuttanad|drink|Rajapuram Kayal Shaap": {
+"cite": "closed"
+},
+"kuttanad|drink|A/C Canal Toddy Shop and Restaurant": {
+"cite": "no page"
+},
+"kuttanad|stay|Nelpura Heritage Homestay": {
+"cite": "not named"
+},
+"kuttanad|stay|Ayana's Homestay": {
+"cite": "not named"
+},
+"ambalappuzha|do|Ambalappuzha Sree Krishna Swamy Temple": {
+"cite": "closed"
+},
+"ambalappuzha|do|Kuttanad Kayak Club": {
+"cite": "named"
+},
+"ambalappuzha|do|Thottappally spillway and beach": {
+"cite": "named"
+},
+"ambalappuzha|eat|Temple palpayasam": {
+"cite": "no page"
+},
+"ambalappuzha|eat|Krishnasree Vegetarian Hotel": {
+"cite": "no page"
+},
+"ambalappuzha|eat|Cake Hut": {
+"cite": "no page"
+},
+"ambalappuzha|eat|Lavanya Bakery": {
+"cite": "no page"
+},
+"ambalappuzha|eat|Accadio Bake Cafe": {
+"cite": "no page"
+},
+"ambalappuzha|drink|New York City Toddy Shop": {
+"cite": "no page"
+},
+"ambalappuzha|drink|Capshurry Restaurant and Toddy Parlour": {
+"cite": "no page"
+},
+"ambalappuzha|stay|Hotel Jeelani": {
+"cite": "closed"
+},
+"kayamkulam|do|Krishnapuram Palace Museum": {
+"cite": "named"
+},
+"kayamkulam|do|Oachira Parabrahma Temple": {
+"cite": "closed"
+},
+"kayamkulam|do|Dhathri Ayurveda Hospital": {
+"cite": "named"
+},
+"kayamkulam|do|Azheekal beach and bridge": {
+"cite": "closed"
+},
+"kayamkulam|eat|KTDC Aahaar Restaurant": {
+"cite": "not named"
+},
+"kayamkulam|eat|King Food Corner": {
+"cite": "not named"
+},
+"kayamkulam|eat|Thaza Family Food Park, Kayamkulam": {
+"cite": "not named"
+},
+"kayamkulam|eat|Nizamiaz Cafe": {
+"cite": "closed"
+},
+"kayamkulam|drink|KTDC Beer Parlour": {
+"cite": "not named"
+},
+"kayamkulam|drink|Sreelekshmi Beer Parlour": {
+"cite": "not named"
+},
+"kayamkulam|drink|Kalai Bar": {
+"cite": "not named"
+},
+"kayamkulam|stay|Royale Plaza Hotel": {
+"cite": "closed"
+},
+"kayamkulam|stay|Hotel Kalai": {
+"cite": "closed"
+},
+"munroe|do|Munroe Island Backwaters Canoe and Kayak Tours": {
+"cite": "named"
+},
+"munroe|do|Heaven of Munroe": {
+"cite": "closed"
+},
+"munroe|do|Scenic Mundro": {
+"cite": "named"
+},
+"munroe|do|Munroe Coconut canoe trips": {
+"cite": "not named"
+},
+"munroe|do|Boating with Count of Mundro": {
+"cite": "not named"
+},
+"munroe|do|DTPC Kollam tourism office": {
+"cite": "not named"
+},
+"munroe|eat|Indian Cafe Restaurant": {
+"cite": "named"
+},
+"munroe|eat|S Valavu Restaurant and Toddy Shop": {
+"cite": "named"
+},
+"munroe|eat|Jai Jawan Restaurant": {
+"cite": "named"
+},
+"munroe|eat|Munroe Green Land Restaurant": {
+"cite": "named"
+},
+"munroe|eat|Thuruthu Restaurant": {
+"cite": "named"
+},
+"munroe|drink|S Valavu Restaurant and Toddy Shop": {
+"cite": "named"
+},
+"munroe|drink|Munroe Shapp": {
+"cite": "not named"
+},
+"munroe|stay|Munroe Coconut Home Stay": {
+"cite": "not named"
+},
+"munroe|stay|The Munroe Heritage Inn": {
+"cite": "closed"
+},
+"munroe|stay|Kalloos Island Backwater Resort": {
+"cite": "named"
+},
+"kollam|do|DTPC Ashtamudi Water Sports Centre": {
+"cite": "not named"
+},
+"kollam|do|SahaYathri Houseboat Tours": {
+"cite": "named"
+},
+"kollam|do|Southern Backwaters Houseboats Tours": {
+"cite": "named"
+},
+"kollam|do|Thangassery Lighthouse": {
+"cite": "named"
+},
+"kollam|eat|Fayalwan Hotel": {
+"cite": "named"
+},
+"kollam|eat|Salim Hotel": {
+"cite": "closed"
+},
+"kollam|eat|8 Point Art Cafe": {
+"cite": "named"
+},
+"kollam|eat|Sree Anandha Bhavans Pure Veg": {
+"cite": "closed"
+},
+"kollam|eat|Indian Coffee House": {
+"cite": "named"
+},
+"kollam|drink|RICE & Co": {
+"cite": "not named"
+},
+"kollam|drink|Aswahy Beer and Wine": {
+"cite": "not named"
+},
+"kollam|drink|Mariyalayam Bar": {
+"cite": "closed"
+},
+"kollam|stay|Sreenivas Tourist Home": {
+"cite": "not named"
+},
+"paravur|do|Mangrove Aquaventures": {
+"cite": "named"
+},
+"paravur|do|Kalari Rasayana": {
+"cite": "named"
+},
+"paravur|do|Paravur backwaters and lake": {
+"cite": "named"
+},
+"paravur|eat|Kutty's Kitchen": {
+"cite": "not named"
+},
+"paravur|eat|Thachus Nadan Thattukada": {
+"cite": "not named"
+},
+"paravur|eat|New Seetha Bakery": {
+"cite": "named"
+},
+"paravur|eat|Sree Aryas Vegeterian": {
+"cite": "not named"
+},
+"paravur|drink|Mangrove Aquaventures and Kariyilakallu Toddy Restaurant": {
+"cite": "not named"
+},
+"paravur|drink|Haritha toddy parlour": {
+"cite": "not named"
+},
+"paravur|stay|Serene Lake Resort": {
+"cite": "closed"
+},
+"paravur|stay|Kappil Meadows": {
+"cite": "not named"
+},
+"varkala|do|Soul and Surf": {
+"cite": "not named"
+},
+"varkala|do|Sharanagati Yogahaus": {
+"cite": "named"
+},
+"varkala|do|Sanjeevani Ayurveda Hospital": {
+"cite": "not named"
+},
+"varkala|do|North Cliff": {
+"cite": "closed"
+},
+"varkala|do|Papanasam Beach": {
+"cite": "not named"
+},
+"varkala|eat|God's Own Country Kitchen": {
+"cite": "closed"
+},
+"varkala|eat|Darjeeling Cafe Varkala": {
+"cite": "named"
+},
+"varkala|eat|Cafe del Mar": {
+"cite": "named"
+},
+"varkala|eat|Abba Restaurant and German Bakery": {
+"cite": "named"
+},
+"varkala|drink|Beer & Wine Parlour": {
+"cite": "not named"
+},
+"varkala|drink|KTDC Beer Parlour": {
+"cite": "closed"
+},
+"varkala|drink|Velliyazhchakavu Toddy Shop": {
+"cite": "not named"
+},
+"anchuthengu|do|Anchuthengu Fort and Lighthouse": {
+"cite": "named"
+},
+"anchuthengu|do|Ponnumthuruthu island": {
+"cite": "named"
+},
+"anchuthengu|do|Kayaloram Restaurant and Boating": {
+"cite": "not named"
+},
+"anchuthengu|do|Nova Sikkara boating": {
+"cite": "not named"
+},
+"anchuthengu|do|Kayak Adventure": {
+"cite": "named"
+},
+"anchuthengu|eat|Kayaloram Restaurant and Boating": {
+"cite": "not named"
+},
+"anchuthengu|eat|Kudumbasree Janakeeya Hotel": {
+"cite": "not named"
+},
+"anchuthengu|eat|The Big Bite": {
+"cite": "closed"
+},
+"anchuthengu|eat|Kusini Restaurant": {
+"cite": "not named"
+},
+"anchuthengu|drink|KTDC Beer Parlour": {
+"cite": "not named"
+},
+"anchuthengu|stay|Kayalkara Resort": {
+"cite": "not named"
+},
+"anchuthengu|stay|Royal Castle Resort": {
+"cite": "named"
+},
+"anchuthengu|stay|Hotel Padmasree": {
+"cite": "not named"
+},
+"anchuthengu|stay|Asha Lodge": {
+"cite": "closed"
+},
+"anchuthengu|stay|Royal View Residency Attingal": {
+"cite": "closed"
+},
+"trivandrum|do|Sree Padmanabhaswamy Temple": {
+"cite": "not named"
+},
+"trivandrum|do|Napier Museum and zoo": {
+"cite": "not named"
+},
+"trivandrum|do|Shanghumugham beach": {
+"cite": "named"
+},
+"trivandrum|do|Veli lake boating": {
+"cite": "not named"
+},
+"trivandrum|eat|Mothers Veg Plaza": {
+"cite": "named"
+},
+"trivandrum|eat|Indian Coffee House, Thampanoor": {
+"cite": "not named"
+},
+"trivandrum|eat|Azad Restaurant": {
+"cite": "named"
+},
+"trivandrum|eat|Villa Maya": {
+"cite": "named"
+},
+"trivandrum|drink|KTDC Beer Parlour": {
+"cite": "named"
+},
+"trivandrum|drink|V Bar": {
+"cite": "named"
+},
+"trivandrum|drink|Indraneel Restaurant": {
+"cite": "closed"
+},
+"kovalam|do|Kovalam Surf Club": {
+"cite": "named"
+},
+"kovalam|do|Kovalam Lighthouse": {
+"cite": "named"
+},
+"kovalam|do|Surfing at Kovalam": {
+"cite": "named"
+},
+"kovalam|do|Bond Safari Kovalam": {
+"cite": "named"
+},
+"kovalam|do|Atreya Ayurveda and Yoga Beach Retreat": {
+"cite": "named"
+},
+"kovalam|do|Walk to Vizhinjam harbour": {
+"cite": "named"
+},
+"kovalam|eat|Lobster Pot": {
+"cite": "named"
+},
+"kovalam|eat|Swiss Cafe": {
+"cite": "not named"
+},
+"kovalam|eat|German Bakery": {
+"cite": "not named"
+},
+"kovalam|eat|Malabar Cafe": {
+"cite": "not named"
+},
+"kovalam|eat|Usthad Hotel": {
+"cite": "not named"
+},
+"kovalam|drink|Beatles Inn": {
+"cite": "closed"
+},
+"kovalam|drink|Sky Bar, Kovalam Resort": {
+"cite": "not named"
+},
+"kovalam|drink|Neera Bar": {
+"cite": "named"
+},
+"kovalam|stay|Marina Guest House": {
+"cite": "not named"
+},
+"kovalam|stay|Wilson Beach resort": {
+"cite": "not named"
+},
+"poovar|do|Poovar Backwater Cruise": {
+"cite": "closed"
+},
+"poovar|do|King Fisher Boat Club": {
+"cite": "not named"
+},
+"poovar|do|Poovar Azhimala Siva Temple": {
+"cite": "named"
+},
+"poovar|do|Adimalathura Beach": {
+"cite": "named"
+},
+"poovar|eat|Floating Restaurant": {
+"cite": "closed"
+},
+"poovar|eat|Chilli's Floating Restaurant": {
+"cite": "named"
+},
+"poovar|eat|Samudra Floating Restaurant": {
+"cite": "closed"
+},
+"poovar|eat|Saravana Bhavan": {
+"cite": "closed"
+},
+"poovar|drink|Poovar Island Resort lounge": {
+"cite": "named"
+},
+"poovar|stay|Joys Resort Poovar": {
+"cite": "not named"
+},
+"kanyakumari|do|Vivekananda Rock Memorial": {
+"cite": "closed"
+},
+"kanyakumari|do|Vattakottai Fort": {
+"cite": "closed"
+},
+"kanyakumari|do|Kumari Amman Temple and sunrise point": {
+"cite": "closed"
+},
+"kanyakumari|eat|Hotel Saravana": {
+"cite": "named"
+},
+"kanyakumari|eat|Sangam Restaurant": {
+"cite": "named"
+},
+"kanyakumari|eat|The Curry": {
+"cite": "named"
+},
+"kanyakumari|eat|Zam Zam Restaurant": {
+"cite": "closed"
+},
+"kanyakumari|drink|Hotel Melody Park bar": {
+"cite": "not named"
+},
+"kanyakumari|stay|Hotel Raja Palace": {
+"cite": "named"
+},
+"kanyakumari|stay|Hotel Tamil Nadu (TTDC)": {
+"cite": "named"
+}
+}
+}

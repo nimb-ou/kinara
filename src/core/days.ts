@@ -25,5 +25,13 @@ export function dayLabel(iso: string) {
 /** 0 = Monday, as the timetable counts. */
 export const weekday = (iso: string) => (at(iso).getUTCDay() + 6) % 7;
 
+// Days are also counted from Monday 29 December 1969, in India: a day's number modulo 7 is then its weekday, 0 = Monday.
+const IST = 19_800_000, D = 86_400_000;
+export const dayNo = (ms: number) => Math.floor((ms + IST) / D) + 3;
+/** Midnight in India at the start of that day, in ms. */
+export const dayMs = (d: number) => (d - 3) * D - IST;
+/** Minutes since that Monday 00:00. */
+export const minuteNo = (ms: number) => Math.floor((ms + IST) / 60_000) + 3 * 1440;
+
 /** Whole days from `a` to `b`. */
 export const daysBetween = (a: string, b: string) => Math.round((at(b).getTime() - at(a).getTime()) / 86400_000);

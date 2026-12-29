@@ -1,0 +1,356 @@
+# Names that trains carry, as people know them. After "=" other spellings in the timetable book. A name stands alone; without one a train is called after its two ends.
+Venad
+Ernad
+Parasuram
+Malabar
+Maveli
+Vanchinad
+Netravati = Netravathi
+Ananthapuri = Anantapuri
+Mangala Lakshadweep
+Matsyagandha
+Sabari
+Amritha = Amrita
+Palaruvi
+Himsagar
+Raptisagar
+Aronai
+Ahilyanagari
+Millennium
+Marusagar
+Dharti Aaba
+Navyug = Navyugma, Navyuga
+Kerala Sampark Kranti
+Karnataka Sampark Kranti
+Rajasthan Sampark Kranti
+Andhra Pradesh Sampark Kranti
+Madhya Pradesh Sampark Kranti
+Chhattisgarh Sampark Kranti = Chattisgarh Sampark Kranti
+Odisha Sampark Kranti = Orissa Sampark Kranti
+Bihar Sampark Kranti
+Uttar Pradesh Sampark Kranti = UP Sampark Kranti
+Uttarakhand Sampark Kranti
+Uttaranchal Sampark Kranti
+Jharkhand Sampark Kranti
+Gujarat Sampark Kranti
+Maharashtra Sampark Kranti
+Goa Sampark Kranti
+Tamil Nadu Sampark Kranti
+Marathwada Sampark Kranti = Marathwada S. Kranti
+Poorvottar Sampark Kranti = Poorvartar Sampark Kranti, Purvottar Sampark Kranti
+Paschim Banga Sampark Kranti
+Bangal Sampark Kranti
+Sampoorna Kranti
+Sapt Kranti
+West Coast
+East Coast
+Cholan
+Cheran
+Nilagiri = Neelagiri, Nilgiri
+Nellai
+Pothigai = Podhigai
+Pandian = Pandiyan
+Vaigai
+Pallavan
+Rockfort = Rock Fort
+Kovai
+Lalbagh
+Brindavan
+Cauvery = Kaveri
+Mannai
+Uzhavan
+Boat Mail
+Shraddha Sethu
+Sethu
+Silambu
+Pearl City
+Yercaud
+Yelagiri
+Kongu
+Thirukkural = Thirukkral
+Island
+Chamundi
+Malgudi
+Tippu
+Hampi
+Rani Chennamma = Rani Channamma
+Basava
+Golgumbaz = Gol Gumbaz
+Panchaganga
+Vishwamanava
+Udyan
+Navjivan
+Sapthagiri = Saptagiri
+Circar
+Garudadri
+Wodeyar
+Sharavathi
+Prasanthi = Prasanti
+Kondaveedu
+Siddhaganga = Siddha Ganga
+Sangamitra = Sanghamitra
+Bagmati
+Anga
+Ganga Kaveri
+Ganga Sutlej
+Shiv Ganga
+Gyan Ganga
+Tapti Ganga
+Kamla Ganga
+Ganga Gomti
+Gomti
+Kerala
+Karnataka
+Tamil Nadu
+Telangana
+Gujarat Mail
+Punjab Mail
+Marudhar
+Udyog Nagari
+Kavi Guru = Kaviguru
+Chambal
+Poorva
+Ispat
+Sadbhavana = Sadhbhavana, Sadbhavna
+Ekatmata
+Garib Nawaz = Gharib Nawaz
+Maharashtra
+Lohit
+Amarnath
+Simhapuri
+Vikrama Simhapuri = Vikrama Shimhapuri
+Goa Express
+Champaran Satyagrah
+Satyagrah = Satyagraha
+Triveni
+Saurashtra Mail
+Saurashtra Janata
+Saurashtra
+Mandovi
+Tutari
+Sinhagad
+Konark
+Koyna
+Godaan = Godan
+Kamayani
+Jhelum
+Bundelkhand
+Vindhyachal = Vindyachal
+Jnaneswari
+Vidarbha
+Panchavati
+Siddheshwar
+Deccan Queen
+Deccan Express
+Azad Hind
+Sewagram
+Samarsata
+Hutatma
+Lashkar
+Dayodaya
+Rewanchal
+Mahakoshal
+Kaifiyat = Kaifiyaat
+Yuva
+Wainganga
+Ananya
+Akal Takht
+Coalfield = Coal Field
+Saraighat
+Durgiana
+Padatik
+Shramjeevi
+Nanda Devi
+Pooja
+Leelan
+Suryanagari = Suryanagri
+Seemanchal
+Shan-e-Punjab = Shane Punjab, Shan e Punjab
+Pushpak
+Karmabhoomi
+Gurudev
+Hussainsagar
+Pinakini
+Satavahana
+Ratnachal
+Narayanadri
+Gautami
+Palnadu = Palnad
+Padmavati = Padmavathi
+Cocanada
+Rayalaseema
+Venkatadri
+Purushottam
+Samata = Samta
+Nandan Kanan
+Dhauli
+Amarkantak
+Tamralipta
+Gitanjali
+Neelachal = Neelanchal
+Rupashi Bangla
+Aranyak
+Flying Ranee
+Paschim
+Karnavati
+Udyogkarmi = Udyog Karmi
+Azimabad
+August Kranti
+Avantika
+Doon
+Ganadevta
+Mayurakshi
+Kulik
+Teesta Torsa = Teesta Torsha
+Kanchan Kanya
+Kanchanjungha = Kanchenjunga, Kanchanjunga
+Mithilanchal
+Mithila
+Tirhut
+Tebhaga
+Hatey Bazare
+Kaziranga = Kajiranga
+Janhit
+Subarnarekha = Suvarnarekha
+Palamau
+Vananchal
+Dhauladhar
+Kalindi
+Padmavat
+Manwar Sangam
+Nauchandi
+Mour Dhwaj
+Ranakpur
+Kisan = Kissan
+Krishak
+Maurya
+Purvanchal
+Utsarg
+Jan Nayak
+Vaishali
+Lachit
+Barak Brahmaputra = Barak Brahmputra
+Brahmaputra Mail
+Nagaland
+Paharia
+Sifung = Shifung
+Donyi Polo
+Kamrup
+Andaman
+Tungabhadra = Thungabhadra
+Hundry
+Devagiri = Devgiri
+Ajanta
+Seshadri
+Bhagyanagar
+Simhadri
+Haripriya
+Tapovan
+Visakha
+Samaleswari = Sambaleswari
+Simlipal
+Jallianwala Bagh
+Narmada
+Hasdeo
+Tapaswini
+Kalinga Utkal
+Utkal
+Kriya Yoga
+Khandesh
+Yoga
+Shramik
+Penchvalley = Pench Valley
+Palace Queen
+Konkan Kanya
+Patalkot
+Chetak
+Magadh
+Mahima Gosain
+Sayaji Nagari
+Prerana = Prerna
+Urjadhani
+Mahanagari
+Ahimsa
+Sushasan
+Hool
+Salasar
+Kushinagar = Kushi Nagar
+Anuvrat
+Deekshabhoomi
+Poorna
+Shaktipunj
+Siddhabali
+Naini Doon
+Shantiniketan = Shantiiketan
+Agniveena
+Vikramshila = Vikram Shila
+Mahabodhi
+Gondwana
+Shram Shakti = Shram Shakthi
+Ranthambore
+Swaraj
+North East Express
+Gorakhdham
+Swatantrata Senani = Swatantrata Sainani
+Swatantrata Sangram
+Grand Trunk
+Sachkhand
+Charminar = Charminnar
+Amaravathi = Amravathi, Amaravati
+Seven Hills
+Janmabhoomi
+Malwa
+Bhagirathi = Bagirathi
+Hazarduari
+Uttar Banga = Uttarbanga
+Lichchavi
+Runicha
+Ala Hazrat = Ala Hazarat
+Hemkunt
+Saryu Yamuna = Sarayu Yamuna
+Malani
+Lok Nayak
+Kashi Vishwanath
+Poorabiya
+Janaki = Janki
+Sikkim Mahananda
+Mahananda
+Golconda
+Mahalaxmi = Mahalami
+Hirakhand
+Tirumala
+Veer Bhumi Chittaurgarh = Veer Bhumi Chittaugarh
+Varuna
+Saket
+Black Diamond
+Suhaildev = Suhail Dev
+Baba Baidyanath Dham = Baba Baydyanath Dham, Baba Vaidyanath Dham
+Shipra
+Kutch
+Falaknuma
+Coromandel
+Godavari
+Ashram
+Somnath
+Girnar
+Mandore
+Upasana
+Vibhuti
+Himgiri
+Begampura = Begumpura
+Archana
+Sarvodaya
+Ekta Express
+Pragati
+Indrayani
+Kumbha
+Lal Quila = Lal Qila
+Unchahar
+Neel Kanth
+Taj Express
+Lucknow Mail
+Golden Temple Mail
+Kalka Mail
+Netaji
+Darjeeling Mail
+Amrapur Aravali

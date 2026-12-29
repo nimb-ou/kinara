@@ -10,9 +10,11 @@ import { go, here, locState, now, online, route, toast } from "../app/state";
 import { clock, sun } from "../app/sun";
 import { spotPath, toPath, type Spot } from "../app/types";
 import { getWeather, SKY, weather } from "../app/weather";
+import { dayNo } from "../core/days";
 import { towns, townsNear } from "../guide/data";
 import { map, moved } from "../map/map";
 import { NextTrains } from "../trains";
+import { likeNo, noAt } from "../trains/renum";
 import { isSaved, toggleSaved } from "../trip/saved";
 import { Btn, Chips, Empty, Field, Head, Icon, Row, Sect, Wait } from "../ui/kit";
 import { catOf, GROUPS } from "./cats";
@@ -34,10 +36,10 @@ const query = signal("");
 function Results({ q }: { q: string }) {
   const [r, set] = useState<Found[] | null>(null);
   useEffect(() => { let on = true; const t = setTimeout(() => void find(q, origin()).then((x) => on && set(x)), 90); return () => { on = false; clearTimeout(t); }; }, [q, rail.value?.stations.length, towns.value.length]);
-  const k = plain(q), trains = /^\d{3,5}$/.test(k) ? (rail.value?.trains ?? []).filter((t) => !t.source.includes("2017") && t.no.startsWith(k)).slice(0, 5) : k.length > 3 ? (rail.value?.trains ?? []).filter((t) => !t.source.includes("2017") && plain(t.name).includes(k)).slice(0, 3) : [];
+  const k = plain(q), net = rail.value, trains = !net?.ready ? [] : /^\d{3,5}$/.test(k) ? likeNo(net, k).slice(0, 5) : k.length > 3 ? net.trains.filter((t) => t.of === undefined && plain(t.name).includes(k)).slice(0, 3) : [];
   if (!r) return <Wait text="Looking" />;
   if (!r.length && !trains.length) return <Empty title={`Nothing called "${q}"`} text="Try part of the name, a town, a station code or a train number. You can also paste a position such as 9.6012, 76.2990." />;
-  return <div>{trains.map((t) => <Row key={t.no} lead={<span class="dotc" style={{ background: "var(--rail)", color: "var(--railink)" }}><Icon n="train" fill size={18} /></span>} title={t.name} sub={`Train ${t.no}`} onTap={() => go(`train/${t.no}`)} />)}{r.map((f) => <SpotRow key={spotPath(f.spot) + f.spot.cat} f={f} />)}</div>;
+  return <div>{trains.map((t) => <Row key={t.no} lead={<span class="dotc" style={{ background: "var(--rail)", color: "var(--railink)" }}><Icon n="train" fill size={18} /></span>} title={t.name} sub={`Train ${noAt(net!, t, dayNo(now.value))}`} onTap={() => go(`train/${t.no}`)} />)}{r.map((f) => <SpotRow key={spotPath(f.spot) + f.spot.cat} f={f} />)}</div>;
 }
 export function HomeView() {
   const q = query.value, at = origin(), known = !!here.value, t = at ? townsNear(at, 45) : [], st = at ? nearStations(at, 1)[0] : undefined, [good, setGood] = useState<Found[]>([]), cell = at ? `${at.lat.toFixed(2)},${at.lon.toFixed(2)}` : "";

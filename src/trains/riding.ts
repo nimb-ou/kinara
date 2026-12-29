@@ -1,6 +1,7 @@
 // The train you are on: kept through a restart, followed by GPS on any page, with an alarm before a chosen stop.
 // The numbers come from onboard.ts; the iPhone app rings by itself (docs/native.md), a web page can only ring while it is open.
 import { computed, effect, signal } from "@preact/signals";
+import { dayNo } from "../core/days";
 import type { Train } from "../core/network";
 import { km, locate } from "../app/location";
 import { ask, hear, native } from "../app/native";
@@ -23,7 +24,9 @@ export const METERS = [3000, 6000, 10000, 15000];
 
 const lines = new WeakMap<Train["geom"], Line>();
 const lineFor = (t: Train) => { const net = rail.value!; let l = lines.get(t.geom); if (!l) lines.set(t.geom, (l = lineOf(net, t))); return l; };
-export const ridingTrain = computed<Train | null>(() => { const r = riding.value, net = rail.value; return r && net?.ready ? (net.trains.find((t) => t.no === r.no) ?? null) : null; });
+export const ridingTrain = computed<Train | null>(() => { const r = riding.value, net = rail.value; return r && net?.ready ? trainThen(net.trains.filter((t) => t.no === r.no), r.start) : null; });
+/** The timetable of the day it left its first station. */
+const trainThen = (all: Train[], start: number) => all.find((t) => dayNo(start) >= t.since && dayNo(start) <= t.until) ?? all[0] ?? null;
 /** What to show now; null when you are on no train or the timetable is still loading. */
 export const status = computed<Now | null>(() => {
   const r = riding.value, t = ridingTrain.value;
@@ -31,8 +34,8 @@ export const status = computed<Now | null>(() => {
 });
 
 /** "I'm on this train." The halt you are standing at is where you got on, when none was chosen. */
-export function ride(t: Train, from = -1, to = -1) {
-  const f = fresh(here.peek()), l = lineFor(t), start = runOf(t, l, Date.now(), f, Math.max(0, from));
+export function ride(all: Train[], from = -1, to = -1) {
+  const t = all[0], f = fresh(here.peek()), start = runOf(all, lineFor(t), Date.now(), f, Math.max(0, from));
   if (from < 0 && f) { let d = 2; t.st.forEach((s, j) => { const x = rail.value!.stations[s]; if (x.lat === null) return; const k = km(f, x as { lat: number; lon: number }); if (k < d) { d = k; from = j; } }); }
   clearAlarm();
   live.value = null; away.value = null;

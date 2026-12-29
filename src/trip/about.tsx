@@ -1,6 +1,6 @@
 // Where each kind of information comes from, how old it is, and what is not known.
 import { openUrl } from "../app/native";
-import { rail } from "../app/rail";
+import { change, rail } from "../app/rail";
 import { towns } from "../guide/data";
 import { Head, Icon, Sect } from "../ui/kit";
 const Src = ({ t, url }: { t: string; url: string }) => <button type="button" class="tp-src" onClick={() => openUrl(url)}>{t}<Icon n="arrow-up-right" size={16} /></button>;
@@ -9,11 +9,13 @@ export function AboutView() {
   return <div class="tp-about">
     <Head title="About the information" home="trip" />
     <Sect title="Trains">
-      <p>{net ? `${net.stations.length.toLocaleString("en-IN")} stations. ` : ""}Times come from Trains at a Glance 2026, the timetable book of Indian Railways. Local and passenger trains in the south come from an index collected in November 2026, which is not official.</p>
-      <p>Where both have a train, the app compares them. Each train page says whether they agree, and shows both times where they are more than 5 minutes apart. Trains known only from older timetables are left out, so in the north many local trains are missing.</p>
-      <p>New train numbers from January 2027 are from a news report of the railway's announcement.</p>
-      <p><b>Southern Railway starts a new timetable on 1 January 2027, so times may change.</b> Before you rely on a train, check it on NTES, call 139 or ask at the station.</p>
-      <Src t="NTES, live running" url="https://enquiry.indianrail.gov.in/mntes/" /><Src t="Indian Railways" url="https://indianrailways.gov.in" />
+      <p>{net?.ready ? `${net.stations.length.toLocaleString("en-IN")} stations and ${net.trains.filter((t) => t.of === undefined).length.toLocaleString("en-IN")} trains. ` : ""}Times are from a copy of the railway’s enquiry data made in December 2026 by RailGrid India, which is not official. Mail and express trains are there for all of India, local trains only where they stop in Kerala, Tamil Nadu, Karnataka, Goa or Puducherry. Specials that run for one season are left out.</p>
+      <p>How good is it? South Western Railway printed 1,918 of the same times on 23 December. 1,804 are equal to the minute, 54 are within 2 minutes and 60 are further apart. There the app uses the railway’s time, unless it is more than an hour off.</p>
+      <p><b>From 1 January 2027 there is a new timetable.</b> The app has the new times that South Western Railway has published, for {change.value ? Object.keys(change.value.trains).length : "about 390"} trains, and changes to them by itself on that day. Southern Railway, which runs the trains in Kerala and Tamil Nadu, has not published its new times station by station. Until it does, the app shows December’s times there and says so.</p>
+      <p>New numbers from January are from the lists of both railways and from news reports about them.</p>
+      <p>“Has general coaches” means that a page about that very train says so, most often Wikipedia. The train’s page gives the month, where it is known. “Usually has” only goes by the kind of train, so ask at the counter.</p>
+      <p><b>Before a train you must not miss, check it</b> on NTES, call 139 or ask at the station.</p>
+      <Src t="NTES, live running" url="https://enquiry.indianrail.gov.in/mntes/" /><Src t="South Western Railway" url="https://swr.indianrailways.gov.in/" /><Src t="Southern Railway" url="https://sr.indianrailways.gov.in/" /><Src t="RailGrid India" url="https://github.com/134shubhamyadav/railgrid-india" />
       <p class="note">Kinara does not know if a train is late, cancelled or full, or its platform.</p>
     </Sect>
     <Sect title="Map and directions">
