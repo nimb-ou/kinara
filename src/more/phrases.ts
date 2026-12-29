@@ -24,7 +24,7 @@ export const PHRASES: { t: string; list: Phrase[] }[] = [
     p("Rice meal", ["ഊണ്", "oonu"], ["ಊಟ", "oota"], ["சாப்பாடு", "saappaadu"]),
     p("What is special today?", ["ഇന്ന് എന്താണ് സ്പെഷ്യൽ?", "innu enthaanu special?"], ["ಇವತ್ತು ಏನು ಸ್ಪೆಷಲ್?", "ivattu enu special?"], ["இன்று என்ன ஸ்பெஷல்?", "indru enna special?"]),
     p("Is this vegetarian?", ["ഇത് വെജിറ്റേറിയൻ ആണോ?", "ithu vegetarian aano?"], ["ಇದು ವೆಜಿಟೇರಿಯನ್ನಾ?", "idu vegetarian-naa?"], ["இது சைவமா?", "idhu saivamaa?"]),
-    p("Less spicy", ["എരിവ് കുറച്ച് മതി", "erivu kurachu mathi"], ["ಖಾರ ಕಡಿಮೆ", "khaara kadime"], ["காரம் கம்மி", "kaaram kammi"]),
+    p("Less spicy", ["എരിവ് കുറച്ച് മതി", "erivu kurachu mathi"], ["ಖಾರ ಕಡಿಮೆ ಮಾಡಿ", "khaara kadime maadi"], ["காரம் குறைவாக", "kaaram kuraivaaga"]),
     p("The bill, please", ["ബിൽ തരൂ", "bill tharoo"], ["ಬಿಲ್ ಕೊಡಿ", "bill kodi"], ["பில் கொடுங்க", "bill kodunga"]) ] },
   { t: "Talking", list: [
     p("Hello", ["നമസ്കാരം", "namaskaram"], ["ನಮಸ್ಕಾರ", "namaskara"], ["வணக்கம்", "vanakkam"]),

@@ -1,0 +1,17 @@
+// Proves that the published site works with no network at all: downloads it once, then starts the browser again with every address blocked.
+// node scripts/offline.mjs [https://nimb-ou.github.io/kinara/] [folder for pictures]
+import { mkdtempSync, rmSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path"; import puppeteer from "puppeteer-core";
+const base = process.argv[2] ?? "https://nimb-ou.github.io/kinara/", pics = process.argv[3] ?? "", dir = mkdtempSync(join(tmpdir(), "kinara-off-")), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const open = async (...more) => { const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, userDataDir: dir, args: ["--use-angle=metal", "--enable-webgl", "--ignore-gpu-blocklist", ...more] }), p = await b.newPage(); await p.setViewport({ width: 393, height: 852, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await b.defaultBrowserContext().overridePermissions(new URL(base).origin, ["geolocation"]); await p.setGeolocation({ latitude: 9.601, longitude: 76.299, accuracy: 12 }); return { b, p }; };
+let bad = 0;
+try {
+  const t0 = Date.now(), { b, p } = await open(); await p.goto(`${base}#/offline`, { waitUntil: "load", timeout: 40000 }); await wait(2500);
+  const said = await p.evaluate(() => { const x = [...document.querySelectorAll("button")].find((e) => /download/i.test(e.textContent)); x?.click(); return x?.textContent ?? document.querySelector(".scroller")?.innerText.slice(0, 300); }); console.log("pressed:", said);
+  let s = ""; for (let i = 0; i < 100; i++) { await wait(2000); s = await p.evaluate(() => document.querySelector(".scroller")?.innerText.replace(/\s+/g, " ").slice(0, 260) ?? ""); if (/works without|ready|everything is on/i.test(s)) break; } console.log(`after ${Math.round((Date.now() - t0) / 1000)} s:`, s);
+  if (pics) await p.screenshot({ path: join(pics, "off0.png") }); await b.close();
+  const o = await open("--host-resolver-rules=MAP * ~NOTFOUND"), errs = []; o.p.on("pageerror", (e) => errs.push(e.message)); o.p.on("requestfailed", (r) => { if (r.url().startsWith(base)) errs.push(`missing ${r.url().slice(base.length)}`); });
+  const see = async (n, path, want, ms = 4500) => { await o.p.goto("about:blank"); await o.p.goto(`${base}#/${path}`, { waitUntil: "load", timeout: 20000 }).catch((e) => errs.push(`${path}: ${e.message}`)); await wait(ms); const t = await o.p.evaluate(() => document.body.innerText.replace(/\s+/g, " ")); const here = await o.p.evaluate(() => location.hash), home = path !== "" && /Near .*Sunset/.test(t) && !/Homestay/.test(t); const ok = want.test(t) && !home; if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", path, home ? `showed the home page (${here})` : ok ? "" : t.slice(0, 200)); if (pics) await o.p.screenshot({ path: join(pics, `off${n}.png`) }); };
+  await see(1, "", /Trains/); await see(2, "trains/from/ALLP", /Leaving next/); await see(3, "find/stay", /Homestay/); await see(4, "town/marari", /Mararikulam|Marari/); await see(5, "train/16377", /Runs/); await see(6, "to/9.4847,76.3222/Alappuzha?by=drive", /Alappuzha.*\d+ min.*(Go |Turn )/, 9000); await see(8, "find/stay?q=1", /Homestay/); await see(9, "record", /Start/); await see(10, "help", /112/); await see(7, "words", /Malayalam/);
+  await o.b.close(); console.log("problems:", errs.length ? [...new Set(errs)].slice(0, 12) : "none"); bad += errs.length;
+} finally { rmSync(dir, { recursive: true, force: true }); }
+process.exit(bad ? 1 : 0);

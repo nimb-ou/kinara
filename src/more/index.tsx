@@ -19,7 +19,7 @@ export function WordsView() {
     <Head title="Useful words" sub="Tap one to show it in large letters" home="trip" />
     <Chips label="Language" value={lang} options={LANGS} onChange={(v) => (chosen.value = v)} />
     {PHRASES.map((g) => <Sect key={g.t} title={g.t}>{g.list.map((p) => <button type="button" class="ph" key={p.en} onClick={() => setShow(p)}><span class="say" lang={`${lang}-Latn`}>{p[lang][1]}</span><span class="en">{p.en}</span></button>)}</Sect>)}
-    <p class="note" style="margin-top:18px">{L.t} is spoken in {L.where}. Written for this app and not yet checked by a native speaker. Hindi and English work in most hotels and stations.</p>
+    <p class="note" style="margin-top:18px">{L.t} is spoken in {L.where}. Written for this app. A translation program reads almost every line back as meant, but no native speaker has checked them. Hindi and English work in most hotels and stations.</p>
     {show && <dialog class="show" ref={dlg} aria-label={show.en} onClose={() => setShow(null)} onClick={() => dlg.current?.close()}><b lang={lang}>{show[lang][0]}</b><span>{show[lang][1]}</span><i>{show.en}</i><i>Tap to close</i></dialog>}
   </>;
 }
