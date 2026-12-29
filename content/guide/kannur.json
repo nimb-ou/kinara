@@ -1,0 +1,271 @@
+{
+ "id": "kannur",
+ "tagline": "Beach city with a fort, temples and theyyam",
+ "about": "Kannur is a coastal city in north Kerala with St Angelo Fort, the Arakkal Museum and a city beach at Payyambalam. Visitors come for the fort and the temples nearby, and for theyyam ritual performances in the north of the district. The beach is not a safe swimming place, and most of the city is a base for trips to the coast and the temples.",
+ "known_for": [
+  "St Angelo Fort",
+  "Payyambalam beach",
+  "Theyyam at Parassinikadavu"
+ ],
+ "arrive": [
+  {
+   "station": "CAN",
+   "km": 2,
+   "text": "Payyambalam beach is about 2 km from Kannur station. Autos and cabs from the station take 5 to 10 minutes. Buses leave from the Thavakkara bus terminal near the station.",
+   "src": "https://www.keralatourism.org/mobile/special/beach/get_Payyambalam.htm"
+  }
+ ],
+ "around": [
+  "Autos from the station are the easiest way to Payyambalam; agree the fare.",
+  "Buses leave from the Thavakkara terminal near the station."
+ ],
+ "do": [
+  {
+   "name": "Parassinikadavu Sri Muthappan Temple",
+   "kind": "see",
+   "text": "Temple with daily theyyam-related rituals, about 20 km from Kannur town and 10 km from Taliparamba. Men go in a dhoti or mundu without a shirt; women wear a saree or pavada. Photography is not allowed. Sources disagree on the times, so confirm with the temple.",
+   "phone": "4972780722",
+   "hours": "Darshan about 5:30 to 8:30 AM and 6:30 to 8:30 PM, per one listing; confirm with the temple",
+   "src": "https://templesofkerala.org/kannur/parassinikadavutemple.html"
+  },
+  {
+   "name": "Payyambalam Beach Park",
+   "kind": "see",
+   "text": "Beach park on the city shore, with a short walk along the sand. Check the sea warnings before going in.",
+   "lat": 11.86945,
+   "lon": 75.35265,
+   "src": "https://www.keralatourism.org/destination/payyambalam-beach-kannur/82/"
+  },
+  {
+   "name": "Ocean kayaking, Universal Adventures",
+   "kind": "kayak",
+   "text": "Operator that sells ocean kayaking in Kannur, listed on its own product page. No phone number was found on the page.",
+   "src": "https://www.universaladventures.in/products/ocean-kayaking-in-kannur"
+  },
+  {
+   "name": "St Angelo Fort",
+   "kind": "see",
+   "text": "Coastal fort in Kannur. Entry hours were not confirmed.",
+   "phone": "8893333332",
+   "lat": 11.85492,
+   "lon": 75.3718,
+   "src": "https://www.keralatourism.org/destination/payyambalam-beach-kannur/82/"
+  },
+  {
+   "name": "Kitesurfing at Payyambalam",
+   "text": "Listed kitesurfing school contact for Payyambalam. Phone to ask whether lessons run now; it depends on the wind and season.",
+   "phone": "9895789098",
+   "lat": 11.86885,
+   "lon": 75.35553,
+   "src": "https://kitesurfindia.in",
+   "kind": "surf"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Hotel Odhens",
+   "text": "Long-known town eating place for Malabar fish meals; go early for lunch.",
+   "veg": "nonveg",
+   "phone": "9895188722",
+   "lat": 11.87037,
+   "lon": 75.36255,
+   "src": "https://www.openstreetmap.org/?mlat=11.87037&mlon=75.36255"
+  },
+  {
+   "name": "Indian Coffee House",
+   "text": "Cheap, dependable South Indian food and coffee near the station.",
+   "veg": "both",
+   "phone": "4972711626",
+   "lat": 11.86955,
+   "lon": 75.3671,
+   "src": "https://indiancoffeehousekannur.com"
+  },
+  {
+   "name": "MVK Restaurant",
+   "text": "Casual place liked for Kerala food and breakfast; heavily reviewed.",
+   "veg": "both",
+   "phone": "9207788996",
+   "lat": 11.87407,
+   "lon": 75.38896,
+   "src": "https://wanderlog.com/list/geoCategory/183786/best-cheap-eats-in-kannur"
+  },
+  {
+   "name": "Raandhal Restaurant",
+   "text": "Seafood from a live counter; ask the price of the fish before ordering.",
+   "veg": "nonveg",
+   "phone": "8891191919",
+   "lat": 11.88367,
+   "lon": 75.37246,
+   "src": "https://wanderlog.com/list/geoCategory/183786/best-cheap-eats-in-kannur"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Savoy Bar",
+   "text": "Bar near the Payyambalam side of town, by Hotel Savoy.",
+   "kind": "bar",
+   "lat": 11.86852,
+   "lon": 75.35916,
+   "src": "https://www.openstreetmap.org/?mlat=11.86852&mlon=75.35916"
+  },
+  {
+   "name": "Sky Palace Bar",
+   "text": "Hotel bar near the station area.",
+   "kind": "bar",
+   "lat": 11.86724,
+   "lon": 75.37118,
+   "src": "https://www.openstreetmap.org/?mlat=11.86724&mlon=75.37118"
+  },
+  {
+   "name": "Beer and Wine",
+   "text": "Beer and wine parlour near the station; listed only.",
+   "kind": "beer",
+   "lat": 11.87187,
+   "lon": 75.37189,
+   "src": "https://www.openstreetmap.org/?mlat=11.87187&mlon=75.37189"
+  }
+ ],
+ "stay": [
+  {
+   "name": "KTDC Loom Land Kannur",
+   "kind": "hotel",
+   "phone": "4972700717",
+   "web": "",
+   "text": "Kerala Tourism's budget hotel very close to Kannur station and the private bus stand. Reviewers find it quiet for its position. Good for a solo late arrival.",
+   "good": [
+    "Very near the station",
+    "Quiet spot",
+    "Good parking"
+   ],
+   "watch": [
+    "No lift"
+   ],
+   "lat": 11.8724,
+   "lon": 75.37016,
+   "src": "https://wanderlog.com/place/details/5555306/ktdc-loom-land-kannur"
+  },
+  {
+   "name": "Hotel Rainbow Suites",
+   "kind": "hotel",
+   "phone": "7034444255",
+   "web": "https://rainbowhotels.in",
+   "text": "On Ballard Road opposite the railway station. Guests mention good service.",
+   "good": [
+    "Opposite the station",
+    "Helpful service"
+   ],
+   "watch": [
+    "Busy area; ask for a quiet room"
+   ],
+   "lat": 11.86932,
+   "lon": 75.36506,
+   "src": "https://www.booking.com/landmark/in/kannur-railway-station.html"
+  },
+  {
+   "name": "Malabar Residency",
+   "kind": "hotel",
+   "phone": "8714227099",
+   "web": "https://malabarresidency.in",
+   "text": "City hotel in the station area, a few minutes away by foot or auto.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.86919,
+   "lon": 75.36926,
+   "src": "https://malabarresidency.in"
+  },
+  {
+   "name": "Hotel Blue Nile",
+   "kind": "hotel",
+   "phone": "9061544440",
+   "web": "https://hotelbluenile.com",
+   "text": "On SN Park Road between the station and Payyambalam beach. Guests like the location and the breakfast buffet.",
+   "good": [
+    "Near the beach, easy from the station",
+    "Breakfast liked"
+   ],
+   "watch": [
+    "Complaints about bathrooms and air conditioning"
+   ],
+   "lat": 11.87,
+   "lon": 75.35995,
+   "src": "https://www.trip.com/hotels/kannur-hotel-detail-9290392/hotel-blue-nile/"
+  },
+  {
+   "name": "Mascot Beach Resort",
+   "kind": "resort",
+   "phone": "4972708445",
+   "web": "https://mascotbeachresort.com",
+   "text": "Sea-side resort near Baby Beach, south of Payyambalam. Guests praise the view, the upkeep and the staff. A good beach stay close to town.",
+   "good": [
+    "Sea view",
+    "Well-kept rooms",
+    "Friendly staff"
+   ],
+   "watch": [
+    "An auto ride from the station"
+   ],
+   "lat": 11.85819,
+   "lon": 75.36083,
+   "src": "https://us.trip.com/hotels/kannur-hotels-list-74883/"
+  },
+  {
+   "name": "Kanaka Beach House",
+   "kind": "resort",
+   "phone": "9633283214",
+   "web": "https://kanakabeachhouse.com",
+   "text": "Beach house north of Payyambalam, away from the city. Suits someone who wants the shore and quiet.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.88368,
+   "lon": 75.34243,
+   "src": "https://kanakabeachhouse.com"
+  },
+  {
+   "name": "KK Heritage Homestay",
+   "kind": "homestay",
+   "phone": "9447486020",
+   "web": "https://kkheritage.com/contact-us",
+   "text": "Homestay in the beach belt south of Kannur near Thottada, the area known for family homestays. Suits a slow day or two.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "About 7 km from Kannur station"
+   ],
+   "lat": 11.83855,
+   "lon": 75.40636,
+   "src": "https://kkheritage.com/contact-us"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Payyambalam beach",
+   "text": "City beach where entering the sea is banned in places. Swimmers have been swept away, so obey the signs and the coastal police.",
+   "swim": "care",
+   "lat": 11.86945,
+   "lon": 75.35265
+  }
+ ],
+ "tips": [
+  "Check the sea warnings and police notices before going into the water at Payyambalam.",
+  "Swim only in marked areas and watch the tide.",
+  "Theyyam performances at village shrines mostly run from about November to May; ask locally where one is on. Parassinikadavu has Muthappan theyyam through the year.",
+  "Carry cash for autos and small eating places."
+ ],
+ "src": [
+  "https://www.keralatourism.org/mobile/special/beach/get_Payyambalam.htm",
+  "https://www.keralatourism.org/destination/payyambalam-beach-kannur/82/",
+  "https://templesofkerala.org/kannur/parassinikadavutemple.html",
+  "https://www.universaladventures.in/products/ocean-kayaking-in-kannur",
+  "https://wanderlog.com/place/details/5555306/ktdc-loom-land-kannur",
+  "https://www.booking.com/landmark/in/kannur-railway-station.html",
+  "https://malabarresidency.in",
+  "https://www.trip.com/hotels/kannur-hotel-detail-9290392/hotel-blue-nile/",
+  "https://us.trip.com/hotels/kannur-hotels-list-74883/",
+  "https://kanakabeachhouse.com",
+  "https://kkheritage.com/contact-us",
+  "https://indiancoffeehousekannur.com",
+  "https://wanderlog.com/list/geoCategory/183786/best-cheap-eats-in-kannur",
+  "https://kitesurfindia.in"
+ ]
+}

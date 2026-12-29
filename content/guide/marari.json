@@ -1,0 +1,282 @@
+{
+ "id": "marari",
+ "tagline": "Quiet fishing beach with palms",
+ "about": "Mararikulam has a long beach on the Arabian Sea, about 12 km north of Alappuzha, with fishing villages and palms behind the sand. The Alappuzha district tourism site describes the sand as clean and says swimming is allowed. It suits people who want quiet days and village walks more than nightlife.",
+ "known_for": [
+  "Long clean beach",
+  "Fishing village life",
+  "Ayurveda and yoga centres"
+ ],
+ "arrive": [
+  {
+   "station": "MAKM",
+   "km": 3,
+   "text": "Mararikulam railway station is about 3 km from the beach. An auto or taxi takes about 10 minutes.",
+   "src": "https://www.traveltriangle.com/kerala-tourism/alleppey/places-to-visit/marari-beach/how-to-reach"
+  }
+ ],
+ "around": [
+  "Autos are the usual way between Mararikulam station, the beach and the villages.",
+  "The nearest big bus stand is Cherthala, about 10 km away.",
+  "Cochin International Airport is about 90 km away."
+ ],
+ "do": [
+  {
+   "name": "Walk or cycle the fishing villages",
+   "kind": "cycle",
+   "text": "Lanes behind the beach run past coir makers and fishing families. Marari Beach Villas offers bicycles; ask your host about hire.",
+   "lat": 9.6,
+   "lon": 76.3,
+   "src": "https://mararibeachvillas.in"
+  },
+  {
+   "name": "Canoe Ville",
+   "kind": "kayak",
+   "text": "Canoe and kayak trips on the backwaters towards Alappuzha. Phone to ask about timing and pickup.",
+   "phone": "9895213162",
+   "lat": 9.52919,
+   "lon": 76.35439,
+   "src": "https://canoeville.com"
+  },
+  {
+   "name": "Alleppey Bike Rentals",
+   "kind": "cycle",
+   "text": "Scooter and bike hire in Alappuzha town. Phone first; a licence is needed.",
+   "phone": "9895039767",
+   "lat": 9.50019,
+   "lon": 76.32324,
+   "src": "https://nannibikerentals.com"
+  },
+  {
+   "name": "Marari Yoga Shala and Kalarippayattu Centre",
+   "kind": "yoga",
+   "text": "Yoga and kalarippayattu martial-arts classes.",
+   "phone": "9447786931",
+   "lat": 9.56834,
+   "lon": 76.31757,
+   "src": "https://secretbeach.in"
+  },
+  {
+   "name": "Mararikulam Sree Mahadeva Temple",
+   "kind": "see",
+   "text": "Old Shiva temple in the village.",
+   "phone": "4782862634",
+   "lat": 9.60168,
+   "lon": 76.31649,
+   "src": "https://mararikulammahadeva.com"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Marari Beach Hut Resto Cafe",
+   "text": "Beach cafe. Order the prawn curry or the day's fish, and a pineapple juice. Reviews mention slow service.",
+   "lat": 9.6005,
+   "lon": 76.29872,
+   "src": "https://wanderlog.com/place/details/5734036/marari-beach-hut-resto-cafe"
+  },
+  {
+   "name": "Palmheaven Homely Sea Food",
+   "text": "Home-style seafood near the beach; diners also praise the pancakes.",
+   "phone": "9544297108",
+   "lat": 9.60165,
+   "lon": 76.29887
+  },
+  {
+   "name": "Aryaas",
+   "text": "Restaurant inland towards the main road, for an ordinary meal away from beach prices. No reviews found.",
+   "phone": "4782865858",
+   "lat": 9.58907,
+   "lon": 76.32767
+  },
+  {
+   "name": "Himalaya Bake and More",
+   "text": "Bakery and restaurant on the main road; good for snacks before a train.",
+   "phone": "4782864300",
+   "lat": 9.58028,
+   "lon": 76.32793,
+   "src": "https://himalayabakery.in"
+  },
+  {
+   "name": "Cafe Cloud 9",
+   "text": "Cafe by the beach road. No reviews found.",
+   "phone": "9567761312",
+   "lat": 9.60048,
+   "lon": 76.2987
+  }
+ ],
+ "drink": [
+  {
+   "name": "ATS Marari Beach Palace",
+   "kind": "bar",
+   "text": "Listed as a bar near the beach. No phone or reviews; ask locally that it is open.",
+   "lat": 9.5952,
+   "lon": 76.3045
+  },
+  {
+   "name": "Silver Sands",
+   "kind": "bar",
+   "text": "Listed as a bar inland towards the main road.",
+   "lat": 9.60941,
+   "lon": 76.33011
+  },
+  {
+   "name": "Toddy shop, north of Marari",
+   "kind": "toddy",
+   "text": "Toddy shop listed up the coast towards Arthunkal. Ask an auto driver for a licensed one.",
+   "lat": 9.64555,
+   "lon": 76.29863
+  }
+ ],
+ "stay": [
+  {
+   "name": "Marari Dreamz",
+   "kind": "homestay",
+   "phone": "8714414309",
+   "web": "mararidreamz.com",
+   "text": "Six garden cottages about 500 m from the beach, run by a local family who live on the property. Breakfast is included and dinner is cooked at home. Suits someone who wants a quiet, looked-after stay.",
+   "good": [
+    "Very high guest ratings",
+    "Family hosts and home cooking"
+   ],
+   "watch": [
+    "Cottages with pools, so likely not the cheapest"
+   ],
+   "lat": 9.59713,
+   "lon": 76.30347,
+   "src": "https://mararidreamz.com"
+  },
+  {
+   "name": "Marari Beach Villas",
+   "kind": "hotel",
+   "phone": "9447484883",
+   "web": "mararibeachvillas.in",
+   "text": "A family-owned place about a minute from the beach, with single, double and triple rooms, which is handy for one person. It offers Kerala food and bicycle hire.",
+   "good": [
+    "Almost on the beach",
+    "Has a single room",
+    "Good guest ratings"
+   ],
+   "watch": [
+    "Price not published; ask before you go"
+   ],
+   "lat": 9.59756,
+   "lon": 76.29979,
+   "src": "https://mararibeachvillas.in"
+  },
+  {
+   "name": "Marari Nest Beach Homestay",
+   "kind": "homestay",
+   "phone": "9142106400",
+   "web": "mararinestbeachhomestay.sitew.in",
+   "text": "A homestay near the beach with air-conditioned rooms and private bathrooms, some looking towards the sea. Good for a couple or family who want a simple base.",
+   "good": [
+    "Near the beach",
+    "High ratings"
+   ],
+   "watch": [
+    "No breakfast",
+    "Ratings come from few reviews"
+   ],
+   "lat": 9.59805,
+   "lon": 76.30175,
+   "src": "https://www.trip.com/hotels/mararikulam-hotel-detail-9471016/marari-nest-beach-homestay/"
+  },
+  {
+   "name": "Marari Beach Harmony",
+   "kind": "homestay",
+   "phone": "9747750579",
+   "web": "mararibeachharmony.com",
+   "text": "Soni and family run this homestay in the fishing village, about three minutes' walk from the beach. It has single, double and family rooms, all with air conditioning and a balcony. The owner's site also lists 9446750579.",
+   "good": [
+    "Short walk to the beach",
+    "Has a single room"
+   ],
+   "watch": [
+    "No independent reviews found"
+   ],
+   "lat": 9.59801,
+   "lon": 76.30219,
+   "src": "https://mararibeachharmony.com"
+  },
+  {
+   "name": "Achayans Homestay",
+   "kind": "homestay",
+   "phone": "9746180638",
+   "web": "achayanshomestay.com",
+   "text": "A homestay at Thayil Junction, about 250 m from the beach. The owner's site also gives 9495354234. No reviews found, so ask to see the room first.",
+   "good": [
+    "About 250 m from the beach"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.59172,
+   "lon": 76.30329,
+   "src": "https://achayanshomestay.com"
+  },
+  {
+   "name": "Villa Mia Marari",
+   "kind": "homestay",
+   "phone": "7012582858",
+   "web": "villamiamarari.com",
+   "text": "Listed close to the main Marari beach. No reviews found; phone and ask about the room and price before going.",
+   "good": [
+    "Close to the beach"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.60108,
+   "lon": 76.29952,
+   "src": "https://villamiamarari.com"
+  },
+  {
+   "name": "Marari Villas",
+   "kind": "hotel",
+   "phone": "9947948707",
+   "web": "mararivillas.com",
+   "text": "Listed a short way south of the main beach access, near the shore. No reviews found; ask to see the room first.",
+   "good": [
+    "Quieter end of the beach"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.58273,
+   "lon": 76.30501,
+   "src": "https://mararivillas.com"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Marari Beach",
+   "text": "Long sandy beach with fishing boats. The district tourism site says swimming is allowed; go in only when the sea is calm.",
+   "swim": "care",
+   "lat": 9.6015,
+   "lon": 76.2975
+  },
+  {
+   "name": "Chethy Beach",
+   "text": "Stretch north of Marari by the fishing harbour.",
+   "lat": 9.62321,
+   "lon": 76.30074
+  }
+ ],
+ "tips": [
+  "Check locally: rough-sea warnings sometimes close the beach.",
+  "The sea is strongest in the monsoon, June to September.",
+  "Carry cash for autos and small cafes.",
+  "Phone your stay before the evening train arrives; many are small family houses."
+ ],
+ "src": [
+  "https://www.traveltriangle.com/kerala-tourism/alleppey/places-to-visit/marari-beach/how-to-reach",
+  "https://www.dtpcalappuzha.com/destination/mararikulam-beach",
+  "https://wanderlog.com/place/details/5734036/marari-beach-hut-resto-cafe",
+  "https://himalayabakery.in",
+  "https://mararibeachvillas.in",
+  "https://canoeville.com",
+  "https://nannibikerentals.com",
+  "https://secretbeach.in",
+  "https://mararikulammahadeva.com"
+ ]
+}

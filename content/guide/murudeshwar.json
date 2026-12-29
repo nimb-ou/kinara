@@ -1,0 +1,246 @@
+{
+ "id": "murudeshwar",
+ "tagline": "Temple town, wide beach, Netrani dive trips",
+ "about": "Murudeshwar is a temple town on the Karnataka coast, known for a large Shiva statue above the beach and the temple below it. The beach is wide and busy on weekends. The main draw for outsiders is diving at Netrani Island, reached by boat from the beach. It suits people who want a few days of beach, seafood and diving, with little to do after dark.",
+ "known_for": [
+  "Temple on a wide beach",
+  "Netrani Island diving",
+  "Seafood on the beach road"
+ ],
+ "arrive": [
+  {
+   "station": "MRDW",
+   "text": "Murudeshwar station is on the Konkan Railway. Take a rickshaw to the temple and beach; ask the fare first.",
+   "src": "https://en.wikivoyage.org/wiki/Murudeshwar"
+  }
+ ],
+ "around": [
+  "Buses link Murudeshwar with Bhatkal, Honnavar, Gokarna and Karwar. Ask at the bus stand for times.",
+  "Boats to Netrani Island leave from the beach. The trip takes about 1 to 1.5 hours each way, depending on the weather.",
+  "Netrani is about 10 nautical miles offshore and is reached only by organised dive or boat trips."
+ ],
+ "do": [
+  {
+   "name": "Netrani Scuba",
+   "kind": "dive",
+   "text": "Dive operator for trips to Netrani Island. Trips leave from the beach. The sources give a general price of about ₹3,500 to ₹4,500 a person for diving, depending on the package.",
+   "phone": "9900431111",
+   "price": "about ₹3,500 to ₹4,500 a person (Karnataka Tourism, general)",
+   "lat": 14.09508,
+   "lon": 74.49252,
+   "src": "https://karnatakatourism.org/en/experiences/scuba-diving-at-netrani-island/"
+  },
+  {
+   "name": "Netrani Island diving",
+   "kind": "dive",
+   "text": "Diving is best from October to May. The monsoon months are closed. Operators brief you before the boat leaves, and you should follow the captain and instructor on the way out.",
+   "src": "https://karnatakatourism.org/en/experiences/murudeshwar-scuba-snorkeling"
+  },
+  {
+   "name": "Murudeshwara Beach",
+   "kind": "swim",
+   "text": "Wide beach with water sports and boats. Swimming safety is disputed in the sources: one calls the water calm and shallow, while a traveller review reports no lifeguards and drownings in the sea. Ask locally before going in.",
+   "lat": 14.09693,
+   "lon": 74.48648,
+   "src": "https://en.wikivoyage.org/wiki/Murudeshwar"
+  },
+  {
+   "name": "Murudeshwar Temple and Shiva statue",
+   "text": "The seaside temple and the very tall Shiva statue on Kanduka Hill. Dress modestly.",
+   "src": "https://karnatakatourism.org/tour-item/murudeshwara/",
+   "kind": "see"
+  },
+  {
+   "name": "Apsarakonda Falls",
+   "text": "Small falls and pool near Honnavar, about half an hour away. Best after the rains.",
+   "src": "https://trawell.in/karnataka/murudeshwar/apsara-konda-falls",
+   "kind": "see"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Naveen Beach Restaurant",
+   "text": "Restaurant by the beach with sea views. Mangalorean fish curry, prawn sukka and pomfret fry are the usual orders. Reviews are mixed on the food.",
+   "phone": "8385268901",
+   "veg": "nonveg",
+   "lat": 14.09486,
+   "lon": 74.48462,
+   "src": "https://wanderlog.com/place/details/491711/naveen-beach-restaurant"
+  },
+  {
+   "name": "Nayak Fishland",
+   "text": "Small seafood place. Reviewers praise the crab and fresh fish. Space is tight.",
+   "phone": "9845690271",
+   "veg": "nonveg",
+   "lat": 14.09462,
+   "lon": 74.48854,
+   "src": "https://wanderlog.com/place/details/2135769/nayak-fishland"
+  },
+  {
+   "name": "Hotel Indraprastha",
+   "text": "Listed near the temple and beach road for a plain meal. No reviews found.",
+   "src": "https://in.via.com/hotels/india/hotels-in-murudeshwar",
+   "phone": "7760926294",
+   "lat": 14.09461,
+   "lon": 74.4875
+  },
+  {
+   "name": "Royal Plate Restaurant",
+   "text": "Listed in town for a sit-down meal. No reviews found.",
+   "src": "https://in.via.com/hotels/india/hotels-in-murudeshwar",
+   "phone": "9309886781",
+   "lat": 14.09491,
+   "lon": 74.4902
+  }
+ ],
+ "drink": [],
+ "stay": [
+  {
+   "name": "Shiva Krupa Lodge",
+   "text": "Listed as a lodge on the beach side; no reviews found. Ask to see the room first.",
+   "src": "https://in.via.com/hotels/india/hotels-in-murudeshwar",
+   "kind": "hotel",
+   "good": [
+    "Beach side",
+    "Likely cheap"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "9448245359",
+   "lat": 14.09431,
+   "lon": 74.48502
+  },
+  {
+   "name": "Kamath Yatri Nivas",
+   "text": "On Temple Road, about 350 m from the bus stand, with AC and non-AC doubles and four-bed rooms. A practical first call for one night.",
+   "src": "https://yatradham.org/hotel-kamat-yatri-niwas-murudeshwar.html",
+   "kind": "hotel",
+   "good": [
+    "Near temple and bus stand",
+    "Non-AC rooms available"
+   ],
+   "watch": [
+    "Check-in is at noon",
+    "Pilgrim crowds on holidays"
+   ],
+   "phone": "9538737778",
+   "web": "booking.kamathhomestay.com",
+   "lat": 14.09478,
+   "lon": 74.48659
+  },
+  {
+   "name": "Kamath Homestay",
+   "text": "Homestay-style rooms near Post Office Road in town. Suits someone who wants something quieter than a temple-road lodge.",
+   "src": "https://in.via.com/hotels/india/hotels-in-murudeshwar",
+   "kind": "homestay",
+   "good": [
+    "In town",
+    "Many stays recorded on booking sites"
+   ],
+   "watch": [
+    "No review text read"
+   ],
+   "phone": "9739934770",
+   "web": "booking.kamathhomestay.com/Home-Stay",
+   "lat": 14.09538,
+   "lon": 74.4893
+  },
+  {
+   "name": "Aryana Guest House",
+   "text": "Guest house listed with sea views, south of the temple area. No reviews read; ask for a room facing the water.",
+   "src": "https://traveltriangle.com/blog/places-to-visit-in-murudeshwar/",
+   "kind": "homestay",
+   "good": [
+    "Sea view listed",
+    "Near the beach"
+   ],
+   "watch": [
+    "No reviews read"
+   ],
+   "phone": "8988338383",
+   "lat": 14.09219,
+   "lon": 74.48836
+  },
+  {
+   "name": "Dhenu Atithya",
+   "kind": "hotel",
+   "band": "mid",
+   "phone": "9620625718",
+   "web": "dhenuatithya.com",
+   "text": "Hotel in the town, a short walk from the temple and beach. A middle choice with a website and phone.",
+   "good": [
+    "Mid-range price",
+    "Near the temple"
+   ],
+   "watch": [
+    "No recent reviews read"
+   ],
+   "lat": 14.09431,
+   "lon": 74.48908,
+   "src": "https://www.ixigo.com/hotels/dhenu-atithya-in-murdeshwar-1103821-d"
+  },
+  {
+   "name": "Naveen Beach Resort",
+   "text": "Rooms right by the beach, run by the same group as the beach restaurant. For waking up facing the sea.",
+   "src": "https://in.via.com/hotels/india/hotels-in-murudeshwar",
+   "kind": "resort",
+   "good": [
+    "On the beach",
+    "Restaurant next door"
+   ],
+   "watch": [
+    "No recent reviews read; ask the rate"
+   ],
+   "phone": "8762471917",
+   "web": "naveenhotels.com",
+   "lat": 14.0964,
+   "lon": 74.48723
+  },
+  {
+   "name": "RNS Residency",
+   "kind": "hotel",
+   "band": "high",
+   "phone": "8762471752",
+   "text": "Air-conditioned hotel by the sea near the temple, with deluxe rooms and suites and breakfast included. The comfortable choice.",
+   "good": [
+    "Breakfast included",
+    "By the temple and beach"
+   ],
+   "watch": [
+    "One of the dearest here"
+   ],
+   "lat": 14.09504,
+   "lon": 74.48318,
+   "src": "https://traveltriangle.com/blog/murudeshwar-hotels"
+  },
+  {
+   "name": "Mavalli Beach Heritage Home",
+   "text": "Homestay at Mavalli, about 1 km north of the temple near the shore. For a quieter stay away from the crowds.",
+   "src": "https://mavallibeachheritage.com",
+   "kind": "homestay",
+   "good": [
+    "Away from the crowds",
+    "Near the sea"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "9901767993",
+   "web": "mavallibeachheritage.com",
+   "lat": 14.10368,
+   "lon": 74.48797
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Swimming safety is disputed: there may be no lifeguards, and people have drowned. Ask locally before going in.",
+  "Diving at Netrani stops in the monsoon. Book for October to May.",
+  "Carry some cash for autos, lodges and small eating places.",
+  "Maha Shivaratri, in February or March, is the busiest night at the temple."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Murudeshwar",
+  "https://traveltriangle.com/blog/murudeshwar-hotels"
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "id": "mangaluru",
+ "tagline": "Port city with Mangalorean seafood and nearby beaches",
+ "about": "Mangaluru is a busy port city on the Karnataka coast, with a central market area and a good food scene. Its beaches are reached by bus or auto. Panambur is the calmest for swimming, while Ullal's rocks are better for sunsets. It suits people who want good food and a base for day trips, rather than a beach resort.",
+ "known_for": [
+  "Mangalorean seafood and ghee roast",
+  "Panambur beach",
+  "Ice cream at Hampankatta"
+ ],
+ "arrive": [
+  {
+   "station": "MAQ",
+   "text": "Mangalore Central is in the city centre at Hampankatta. Autos start at ₹36, then ₹18 a kilometre beyond 2 km.",
+   "src": "https://en.wikivoyage.org/wiki/Mangalore"
+  },
+  {
+   "station": "MAJN",
+   "km": 5,
+   "text": "Mangalore Junction is at Kankanady, about 5 km from the centre. Prepaid autos from the station no longer run, so agree the fare first.",
+   "src": "https://en.wikivoyage.org/wiki/Mangalore"
+  }
+ ],
+ "around": [
+  "City buses are run by many private operators. The minimum fare is ₹5, half for students. Ask about the last bus back.",
+  "Ferries to Tannirbhavi leave from Sultan Battery. Ask the time of the last one back.",
+  "Express buses toward Udupi stop at Mulki, for the surf school there."
+ ],
+ "do": [
+  {
+   "name": "Mantra Surf Club, Mulki",
+   "kind": "surf",
+   "text": "Surf and kayak school at Mulki beach. Take an express bus toward Udupi and get off at Mulki. Life jackets are provided for non-swimmers. A one-day introduction was listed at about ₹2,500; confirm before going.",
+   "src": "https://en.wikivoyage.org/wiki/Mangalore"
+  },
+  {
+   "name": "Panambur Beach",
+   "kind": "swim",
+   "text": "Quieter beach 10 km north of the city. Lifeguards patrol it. Swim only where they are on duty.",
+   "src": "https://en.wikivoyage.org/wiki/Mangalore"
+  },
+  {
+   "name": "Mangalore Surf Club",
+   "text": "Surf lessons north of the city, by the sea beyond Panambur. Phone before going to fix a time and ask the price.",
+   "src": "https://surfmangalore.com",
+   "kind": "surf",
+   "phone": "9845085180",
+   "lat": 12.88666,
+   "lon": 74.81507
+  },
+  {
+   "name": "Someshwar rocks at Ullal",
+   "text": "Rocky headland for the sunset. Do not swim off the rocks.",
+   "src": "https://en.wikivoyage.org/wiki/Mangalore",
+   "kind": "see"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Shetty Lunch Home",
+   "text": "Non-veg Mangalorean food. The dish to order is chicken ghee roast. Also try the prawn ghee roast or rava fried seer fish. Reviews are mostly positive but mixed.",
+   "price": "about ₹800 for two (one listing)",
+   "phone": "8244254647",
+   "veg": "nonveg",
+   "lat": 12.87014,
+   "lon": 74.84715,
+   "src": "https://wanderlog.com/place/details/2171592/shetty-lunch-home"
+  },
+  {
+   "name": "Ideal Cafe",
+   "text": "Casual multicuisine vegetarian place at Hampankatta, with limited seating. Known for dosas and ice cream. Expect waits at busy times.",
+   "phone": "8242447896",
+   "veg": "veg",
+   "lat": 12.86999,
+   "lon": 74.84077,
+   "src": "https://wanderlog.com/place/details/2171592/shetty-lunch-home"
+  },
+  {
+   "name": "Gajalee",
+   "text": "Seafood restaurant north of the centre. Order the day's fish as a rava fry, or a prawn dish.",
+   "src": "https://gajalee.com",
+   "veg": "nonveg",
+   "phone": "8242221900",
+   "web": "gajalee.com",
+   "lat": 12.88841,
+   "lon": 74.85221
+  },
+  {
+   "name": "Pallkhi Restaurant",
+   "text": "Listed near the centre for a sit-down meal. No reviews read; phone to check it is open.",
+   "src": "https://pallkhi.com",
+   "phone": "7795071553",
+   "web": "pallkhi.com",
+   "lat": 12.87224,
+   "lon": 74.8484
+  }
+ ],
+ "drink": [
+  {
+   "name": "Froth On Top",
+   "kind": "beer",
+   "text": "Bar in Balmatta that serves beer and wine only.",
+   "phone": "9972506855",
+   "lat": 12.87357,
+   "lon": 74.85159,
+   "src": "https://en.wikivoyage.org/wiki/Mangalore"
+  },
+  {
+   "name": "Tandoor Bar and Restaurant",
+   "text": "Bar with a full restaurant in the city, for a drink with a meal.",
+   "src": "http://tandoormlr.com",
+   "kind": "bar",
+   "phone": "8242492277",
+   "lat": 12.87827,
+   "lon": 74.84659
+  },
+  {
+   "name": "High Palace Bar",
+   "text": "Hotel bar close to Central station, at the Poonja hotel number.",
+   "src": "https://hotelpoonjainternational.com",
+   "kind": "bar",
+   "phone": "8242440171",
+   "lat": 12.86905,
+   "lon": 74.84174
+  }
+ ],
+ "stay": [
+  {
+   "name": "Bedspace",
+   "text": "Small capsule-style B&B at Hampankatta, about eight minutes on foot from Mangaluru Central. The obvious first try for a solo traveller off a late train.",
+   "src": "https://www.expedia.co.uk/Mangaluru-Hotels-Bedspace.h36236505.Hotel-Reviews",
+   "kind": "hostel",
+   "good": [
+    "Walk from Central station",
+    "Built for single travellers"
+   ],
+   "watch": [
+    "No guest reviews yet",
+    "No breakfast"
+   ],
+   "phone": "9482224365",
+   "web": "bedspace.in",
+   "lat": 12.86577,
+   "lon": 74.83965
+  },
+  {
+   "name": "Hotel Mangalore International",
+   "text": "Straightforward hotel about 1 km from both Central station and the bus stand. Good for one night between trains.",
+   "src": "https://www.ixigo.com/hotels/hotel-mangalore-international-in-mangalore-1103269-d",
+   "kind": "hotel",
+   "good": [
+    "Near station and bus stand",
+    "Moderate price"
+   ],
+   "watch": [
+    "Listing says unmarried couples are not admitted"
+   ],
+   "band": "mid",
+   "phone": "8242444860",
+   "web": "mangaloreinternational.com",
+   "lat": 12.87059,
+   "lon": 74.84174
+  },
+  {
+   "name": "Hotel Poonja International",
+   "text": "Established city hotel close to Central station, with a bar on the premises. A dependable middle choice.",
+   "src": "https://www.cleartrip.com/hotels/india/mangalore/budget-hotels",
+   "kind": "hotel",
+   "good": [
+    "Near the station",
+    "Many reviews",
+    "Free cancellation on booking sites"
+   ],
+   "watch": [
+    "Reviews only average"
+   ],
+   "phone": "8242440171",
+   "web": "hotelpoonjainternational.com",
+   "lat": 12.86907,
+   "lon": 74.84179
+  },
+  {
+   "name": "Hotel Srinivas",
+   "text": "City hotel on GHS Road, about 1 km from Central station, in the thick of the market area. Suits those who want to walk to food.",
+   "src": "https://www.booking.com/city/in/mangalore.html",
+   "kind": "hotel",
+   "good": [
+    "Near the station and markets"
+   ],
+   "watch": [
+    "Busy street; ask for a quiet room"
+   ],
+   "phone": "8242440061",
+   "web": "srinivashotel.com",
+   "lat": 12.86896,
+   "lon": 74.84039
+  },
+  {
+   "name": "Roopa Hotel",
+   "text": "Listed at Hampankatta, a short auto ride or walk from Central station. No reviews found, so see the room first.",
+   "src": "https://www.booking.com/city/in/mangalore.html",
+   "kind": "hotel",
+   "good": [
+    "Central"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "8242421273",
+   "web": "roopahotel.com",
+   "lat": 12.8699,
+   "lon": 74.8456
+  },
+  {
+   "name": "Vasanth Mahal",
+   "text": "Listed in the market area near Central station. No reviews found; ask to see the room first.",
+   "src": "https://www.booking.com/city/in/mangalore.html",
+   "kind": "hotel",
+   "good": [
+    "Near the station"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "8242441310",
+   "web": "hotelvasanthmahal.com",
+   "lat": 12.87108,
+   "lon": 74.84182
+  },
+  {
+   "name": "The Prestige",
+   "kind": "hotel",
+   "price": "about ₹1,500 a night (Wikivoyage)",
+   "band": "mid",
+   "phone": "8242410601",
+   "text": "Mid-range hotel in the Balmatta side of the city, about 2 km from Central station, with a bar and cafe in the building. Suits someone who wants to eat and drink without going out again.",
+   "good": [
+    "Central",
+    "Bar and cafe on site"
+   ],
+   "watch": [
+    "No recent reviews found; confirm the rate"
+   ],
+   "lat": 12.87392,
+   "lon": 74.85274,
+   "src": "https://en.wikivoyage.org/wiki/Mangalore",
+   "web": "hotelprestige.in"
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Agree the auto fare before getting in, especially for the outer beaches.",
+  "Monsoon brings rough seas and beach restrictions from June to September.",
+  "Ullal's rocks at Someshwar are dangerous for swimming. Go there for the sunset only.",
+  "Beach homestays near Tannirbhavi and Surathkal can be found on booking sites; book before going out there.",
+  "The kite festival at Panambur is in January.",
+  "Check locally: whether the Sultan Battery ferry to Tannirbhavi is running."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Mangalore",
+  "https://wanderlog.com/place/details/2171592/shetty-lunch-home"
+ ]
+}

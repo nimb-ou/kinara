@@ -1,0 +1,255 @@
+{
+ "id": "udupi",
+ "tagline": "Temple town with veg meals and Malpe's island boats",
+ "about": "Udupi is a temple town inland from the coast, known for its vegetarian restaurants and the Krishna temple. Malpe, a few kilometres west, has the fishing harbour and the boats to St Mary's Island. It suits people who like simple food, temples and a day on the water. It is quiet after dark, with few night options outside Manipal.",
+ "known_for": [
+  "Udupi vegetarian meals",
+  "Krishna temple complex",
+  "Boats to St Mary's Island from Malpe",
+  "Paryaya festival in January"
+ ],
+ "arrive": [
+  {
+   "station": "UD",
+   "text": "Udupi station is the stop for the town. Regular buses run from Mangaluru in about an hour, about 60 km.",
+   "src": "https://en.wikivoyage.org/wiki/Udupi"
+  }
+ ],
+ "around": [
+  "City buses start at ₹5 for the first 2 km.",
+  "Boats to St Mary's Island leave from Malpe Beach. The island is open 8:30 am to 4:30 pm, and the boat leaves only with about 30 visitors.",
+  "The last boat to the island is about 4:30 pm, and the last boat back is about 6 pm.",
+  "Tickets are sold at the counter at Malpe Beach. Arrive early on weekends to avoid queues."
+ ],
+ "do": [
+  {
+   "name": "St Mary's Island boat from Malpe",
+   "kind": "boat",
+   "text": "Boat from Malpe Beach to St Mary's Island, a ride of 25 to 30 minutes. Phone to ask whether boats are going that day.",
+   "phone": "8762593079",
+   "price": "return about ₹300",
+   "hours": "island 8:30 am to 4:30 pm",
+   "lat": 13.3486,
+   "lon": 74.70792,
+   "src": "https://en.wikivoyage.org/wiki/Udupi"
+  },
+  {
+   "name": "Mangrove Kayaking and Adventure",
+   "text": "Kayaking through mangroves north of Udupi. Phone to book a tide-suited slot.",
+   "src": "https://wanderlog.com/explore/1000/udupi",
+   "kind": "kayak",
+   "phone": "7022399945",
+   "lat": 13.37181,
+   "lon": 74.77316
+  },
+  {
+   "name": "Saligrama Kayaking, Sails and More",
+   "text": "Backwater kayaking at Saligrama, further up the coast. Phone ahead for timing and price.",
+   "src": "https://wanderlog.com/explore/1000/udupi",
+   "kind": "kayak",
+   "phone": "7259277799",
+   "lat": 13.38534,
+   "lon": 74.82156
+  },
+  {
+   "name": "The Shaka Surf Club",
+   "text": "Surf school and stay up the coast from Malpe. Phone first; lessons stop in the monsoon.",
+   "src": "https://theshakasurfclub.com",
+   "kind": "surf",
+   "phone": "9731755501",
+   "web": "theshakasurfclub.com",
+   "lat": 13.43524,
+   "lon": 74.69478
+  },
+  {
+   "name": "Sri Krishna Temple",
+   "text": "The temple complex the town is built around. Dress modestly and expect queues at meal times.",
+   "src": "https://en.wikivoyage.org/wiki/Udupi",
+   "kind": "see"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Mitra Samaj",
+   "text": "Old pure-vegetarian eating house by the Krishna temple. Order goli baje, masala dosa and filter coffee; it opens very early.",
+   "src": "https://wanderlog.com/de/place/details/531817/mitra-samaj",
+   "veg": "veg",
+   "phone": "9880199678",
+   "lat": 13.34068,
+   "lon": 74.75223
+  },
+  {
+   "name": "Woodlands Restaurant",
+   "text": "Vegetarian restaurant in town. Reviewers praise the thalis and South Indian meals; busy at dinner.",
+   "src": "https://wanderlog.com/list/geoCategory/206766",
+   "veg": "veg",
+   "price": "about ₹200 to ₹300 a person",
+   "phone": "9590176333",
+   "lat": 13.33927,
+   "lon": 74.75111
+  },
+  {
+   "name": "Diana Restaurant",
+   "text": "Well-known restaurant of Hotel Diana in town, a place for a plate of something and an ice cream.",
+   "src": "https://hoteldianaudupi.com",
+   "phone": "8202521505",
+   "lat": 13.33212,
+   "lon": 74.74612
+  },
+  {
+   "name": "New Fish Factory",
+   "text": "Listed in town for a fish meal, a change from the temple-town vegetarian food. No reviews found.",
+   "src": "https://wanderlog.com/list/geoCategory/206766",
+   "veg": "nonveg",
+   "phone": "7090793927",
+   "lat": 13.33936,
+   "lon": 74.74779
+  }
+ ],
+ "drink": [
+  {
+   "name": "Kaliyuga Toddy Cafe",
+   "text": "Toddy place at Malpe with a beach view. Reviewers suggest tawa-fried fish or squid ghee roast with the toddy; service gets mixed reports.",
+   "src": "https://wanderlog.com/place/details/2686535",
+   "kind": "toddy",
+   "phone": "9886379610",
+   "lat": 13.35943,
+   "lon": 74.69869
+  },
+  {
+   "name": "Bubbles Beach Bar",
+   "text": "Bar near Malpe beach for a drink after the boats. No reviews read.",
+   "src": "https://wanderlog.com/explore/1000/udupi",
+   "kind": "bar",
+   "phone": "9686695987",
+   "lat": 13.36098,
+   "lon": 74.69869
+  },
+  {
+   "name": "Pisces Lounge Bar",
+   "text": "Hotel lounge bar in Udupi town.",
+   "src": "https://hotelsriramresidency.in",
+   "kind": "bar",
+   "phone": "8202530761",
+   "lat": 13.34019,
+   "lon": 74.74899
+  }
+ ],
+ "stay": [
+  {
+   "name": "Vyavahar Lodge",
+   "text": "Listed as a simple lodge in the town centre near the temple; no reviews found. Ask to see the room first.",
+   "src": "https://en.wikivoyage.org/wiki/Udupi",
+   "kind": "hotel",
+   "good": [
+    "In town near the temple",
+    "Likely cheap"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "8884963168",
+   "lat": 13.34109,
+   "lon": 74.7507
+  },
+  {
+   "name": "Kediyoor Hotels",
+   "kind": "hotel",
+   "price": "about ₹850 a night plus tax (Wikivoyage)",
+   "band": "low",
+   "phone": "8202508145",
+   "text": "Long-standing budget hotel in Udupi town, near the Krishna temple side and about 3 km from the station. Has restaurants in the building.",
+   "good": [
+    "Low price",
+    "Food on site"
+   ],
+   "watch": [
+    "Busy central road"
+   ],
+   "lat": 13.34311,
+   "lon": 74.7466,
+   "src": "https://en.wikivoyage.org/wiki/Udupi",
+   "web": "kediyoorhotels.com"
+  },
+  {
+   "name": "Hotel Udupi Residency",
+   "kind": "hotel",
+   "price": "about ₹1,400 a night plus tax (Wikivoyage)",
+   "band": "mid",
+   "phone": "8202530005",
+   "text": "Mid-range hotel in the town centre, handy for the temple and the buses to Malpe.",
+   "good": [
+    "Central"
+   ],
+   "watch": [
+    "Price from a guide listing, confirm by phone"
+   ],
+   "lat": 13.3419,
+   "lon": 74.74847,
+   "src": "https://en.wikivoyage.org/wiki/Udupi"
+  },
+  {
+   "name": "Hotel Sriram Residency",
+   "text": "Town-centre hotel with a lounge bar, convenient for the temple and buses. No reviews read.",
+   "src": "https://en.wikivoyage.org/wiki/Udupi",
+   "kind": "hotel",
+   "good": [
+    "Central",
+    "Bar on site"
+   ],
+   "watch": [
+    "No reviews read; see the room"
+   ],
+   "phone": "8202530761",
+   "web": "hotelsriramresidency.in",
+   "lat": 13.34024,
+   "lon": 74.74916
+  },
+  {
+   "name": "HIS GRACE Homestay",
+   "text": "Beach cottages and a homestay on the Malpe side, a few kilometres north of the harbour beach. For someone who wants to wake by the sea rather than in town.",
+   "src": "https://www.booking.com/homestay/city/in/malpe.html",
+   "kind": "homestay",
+   "good": [
+    "Private beach area and garden",
+    "Rated good by guests"
+   ],
+   "watch": [
+    "Few reviews",
+    "Need an auto to get around"
+   ],
+   "phone": "8310510761",
+   "web": "hisgracehomestay.com",
+   "lat": 13.36747,
+   "lon": 74.71355
+  },
+  {
+   "name": "Paradise Isle Beach Resort",
+   "text": "Resort right by Malpe beach, near the boats to St Mary's Island. The comfortable beach choice.",
+   "src": "https://theparadiseisle.com",
+   "kind": "resort",
+   "good": [
+    "On Malpe beach",
+    "Near the island boats"
+   ],
+   "watch": [
+    "No reviews read; ask the rate, weekends cost more"
+   ],
+   "phone": "7847800800",
+   "web": "theparadiseisle.com",
+   "lat": 13.36032,
+   "lon": 74.69914
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Ask at the ferry counter whether the water at Malpe is safe before going in.",
+  "Paryaya, the handover of the Krishna temple duties, is held in January in alternate years.",
+  "Bars are mostly in Manipal and at Malpe.",
+  "Check locally: St Mary's Island boats stop in the monsoon and in rough weather."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Udupi",
+  "https://wanderlog.com/list/geoCategory/206766"
+ ]
+}

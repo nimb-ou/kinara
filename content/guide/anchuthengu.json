@@ -1,0 +1,247 @@
+{
+ "id": "anchuthengu",
+ "tagline": "Old fort, lighthouse and backwater island",
+ "about": "Anchuthengu is a quiet coastal village south of Varkala, built around an old fort and a lighthouse, with a lake and backwaters behind it. The Kerala Tourism trail for the village includes the fort, the lighthouse, the Asan Memorial and Ponnumthuruthu, a small island with an old temple that you reach by country boat. It suits people who want a slow village day. It is not a resort area, so swim only where locals say it is safe.",
+ "known_for": [
+  "Anchuthengu fort and lighthouse",
+  "Ponnumthuruthu island temple by country boat",
+  "Muthalapozhi backwater cruises",
+  "Quiet coastal village"
+ ],
+ "arrive": [
+  {
+   "station": "KVU",
+   "km": 2,
+   "text": "Kadakkavur is the nearest station, about 2 km away. Take an auto and agree the fare.",
+   "src": "https://en.wikipedia.org/wiki/Anchuthengu"
+  }
+ ],
+ "around": [
+  "Lake crossing: the Panayilkadavu bridge links Vakkom across the lake.",
+  "Boats: country boats take visitors to Ponnumthuruthu; agree the fare before boarding.",
+  "Buses: check locally for times.",
+  "Autos are the easiest way between the fort, the lake and the station."
+ ],
+ "do": [
+  {
+   "name": "Anchuthengu Fort and Lighthouse",
+   "kind": "see",
+   "text": "Fort and lighthouse on the Kerala Tourism Anchuthengu trail. The trail gives no opening times or fees.",
+   "src": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/anchuthengu"
+  },
+  {
+   "name": "Ponnumthuruthu island",
+   "kind": "boat",
+   "text": "Quiet island with an old Shiva-Parvathi temple, reached by country boat across the backwaters. The trail names no boat operator and gives no fare.",
+   "src": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/anchuthengu"
+  },
+  {
+   "name": "Kayaloram Restaurant and Boating",
+   "kind": "boat",
+   "text": "Boating and restaurant near the Anchuthengu lake. Confirm the service and price.",
+   "phone": "9447860306",
+   "lat": 8.69985,
+   "lon": 76.75214,
+   "src": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/anchuthengu"
+  },
+  {
+   "name": "Nova Sikkara boating",
+   "kind": "boat",
+   "text": "Boating near the Anchuthengu lake. Confirm the service and price.",
+   "phone": "9744505862",
+   "lat": 8.70027,
+   "lon": 76.75216,
+   "src": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/anchuthengu"
+  },
+  {
+   "name": "Kayak Adventure",
+   "kind": "kayak",
+   "text": "Kayak operator further south. Phone to ask about trips and prices.",
+   "phone": "9497052221",
+   "lat": 8.60221,
+   "lon": 76.82865,
+   "src": "https://kayakadventure.in"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Kayaloram Restaurant and Boating",
+   "text": "Lakeside restaurant with boating. Ask for the fish of the day.",
+   "phone": "9447860306",
+   "lat": 8.69985,
+   "lon": 76.75214,
+   "src": "https://www.openstreetmap.org/?mlat=8.69985&mlon=76.75214"
+  },
+  {
+   "name": "Kudumbasree Janakeeya Hotel",
+   "text": "Women's collective eatery for a simple, cheap meal. Go at lunch time.",
+   "lat": 8.67352,
+   "lon": 76.75807,
+   "src": "https://www.openstreetmap.org/?mlat=8.67352&mlon=76.75807"
+  },
+  {
+   "name": "The Big Bite",
+   "text": "Restaurant towards Chirayinkeezhu. Phone for the menu.",
+   "phone": "7594000032",
+   "lat": 8.66325,
+   "lon": 76.79425,
+   "src": "https://thebigbite.co.in"
+  },
+  {
+   "name": "Kusini Restaurant",
+   "text": "Restaurant towards Chirayinkeezhu. Phone to check it is open.",
+   "phone": "8606998448",
+   "lat": 8.66096,
+   "lon": 76.78535,
+   "src": "https://www.openstreetmap.org/?mlat=8.66096&mlon=76.78535"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Vakkom Palazzo",
+   "kind": "hotel",
+   "text": "Lake-view hotel at Vakkom, a few kilometres north of Anchuthengu. The most reviewed choice nearby.",
+   "good": [
+    "Peaceful lake setting",
+    "Boating",
+    "Helpful staff"
+   ],
+   "watch": [
+    "Slow restaurant service at busy times",
+    "Some complaints about room cleaning"
+   ],
+   "src": "https://www.tripadvisor.com/Hotel_Review-g297637-d5230904-Reviews-or20-Treebo_Tryst_Vakkom_Palazzo-Thiruvananthapuram_Trivandrum_Thiruvananthapuram_Dist.html",
+   "phone": "4702650033",
+   "web": "vakkompalazzo.com",
+   "lat": 8.69899,
+   "lon": 76.753
+  },
+  {
+   "name": "Kayalkara Resort",
+   "kind": "resort",
+   "text": "Lakeside resort near Vakkom, north of Anchuthengu. No reviews found; ask to see the room first.",
+   "good": [
+    "By the lake"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "9645359045",
+   "lat": 8.70341,
+   "lon": 76.75635,
+   "src": "https://www.openstreetmap.org/?mlat=8.70341&mlon=76.75635"
+  },
+  {
+   "name": "Royal Castle Resort",
+   "kind": "resort",
+   "text": "Lakeside property at Mananakku, inland towards Attingal. Suits someone who wants quiet and has an auto to get there.",
+   "good": [
+    "Natural, calm setting"
+   ],
+   "watch": [
+    "Service and room upkeep are reported as uneven"
+   ],
+   "price": "about ₹2,000",
+   "band": "mid",
+   "src": "https://royal-castle-resort.wheree.com/",
+   "phone": "8714586600",
+   "lat": 8.68646,
+   "lon": 76.78111
+  },
+  {
+   "name": "Nadhiyoram Riverine Stay",
+   "kind": "homestay",
+   "text": "Riverside stay inland near Attingal. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found",
+    "Far from the coast"
+   ],
+   "phone": "9447158295",
+   "web": "nadhiyoram.com",
+   "lat": 8.703,
+   "lon": 76.81399,
+   "src": "https://nadhiyoram.com"
+  },
+  {
+   "name": "Hotel Padmasree",
+   "kind": "hotel",
+   "text": "Listed towards Chirayinkeezhu, a short auto ride from Kadakkavur side. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "4702641245",
+   "lat": 8.66117,
+   "lon": 76.78712,
+   "src": "https://www.openstreetmap.org/?mlat=8.66117&mlon=76.78712"
+  },
+  {
+   "name": "Asha Lodge",
+   "kind": "hotel",
+   "text": "Basic lodge in Attingal near the KSRTC bus stand. For a late arrival by bus, not a holiday stay.",
+   "good": [
+    "Near the bus stand",
+    "Phone listed"
+   ],
+   "watch": [
+    "Middling ratings",
+    "About 7 km from Anchuthengu"
+   ],
+   "src": "https://www.justdial.com/Thiruvananthapuram/Asha-Lodge-Near-Ksrtc-Bus-Stand-Attingal/0471P471STD4100013_BZDET/bookings",
+   "phone": "4702622770",
+   "lat": 8.69351,
+   "lon": 76.81958
+  },
+  {
+   "name": "Royal View Residency Attingal",
+   "kind": "hotel",
+   "text": "Hotel in Attingal, inland. A fallback when nothing near the lake has a room.",
+   "good": [
+    "Many reviews to check"
+   ],
+   "watch": [
+    "Average rating",
+    "Far from the coast"
+   ],
+   "src": "https://www.tripadvisor.com/Hotel_Review-g15353666-d33332814-Reviews-Royal_View_Residency-Attingal_Thiruvananthapuram_District_Kerala.html",
+   "phone": "9656659785",
+   "lat": 8.72052,
+   "lon": 76.7587
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Stays are around Vakkom, Chirayinkeezhu and Attingal, not on the village beach; phone before you go.",
+  "Ask locals about currents before entering the sea or the river mouth.",
+  "Varkala, to the north, has many more rooms if nothing is free here.",
+  "Carry cash."
+ ],
+ "src": [
+  "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/anchuthengu",
+  "https://onmanorama.com/travel/kerala/2018/12/11/the-little-explored-haven-at-anchathengu.html",
+  "https://www.keralatourism.org/adventure-tourism/watersports/chirayinkeezhu",
+  "https://en.wikipedia.org/wiki/Anchuthengu",
+  "https://www.tripadvisor.com/Hotel_Review-g297637-d5230904-Reviews-or20-Treebo_Tryst_Vakkom_Palazzo-Thiruvananthapuram_Trivandrum_Thiruvananthapuram_Dist.html",
+  "https://royal-castle-resort.wheree.com/",
+  "https://nadhiyoram.com",
+  "https://www.justdial.com/Thiruvananthapuram/Asha-Lodge-Near-Ksrtc-Bus-Stand-Attingal/0471P471STD4100013_BZDET/bookings",
+  "https://www.tripadvisor.com/Hotel_Review-g15353666-d33332814-Reviews-Royal_View_Residency-Attingal_Thiruvananthapuram_District_Kerala.html",
+  "https://thebigbite.co.in",
+  "https://kayakadventure.in"
+ ],
+ "drink": [
+  {
+   "name": "KTDC Beer Parlour",
+   "kind": "beer",
+   "text": "Government beer parlour with food, the nearest listed. No phone.",
+   "lat": 8.68806,
+   "lon": 76.76376,
+   "src": "https://www.openstreetmap.org/?mlat=8.68806&mlon=76.76376"
+  }
+ ]
+}

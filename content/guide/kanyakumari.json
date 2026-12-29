@@ -1,0 +1,258 @@
+{
+ "id": "kanyakumari",
+ "tagline": "Southern tip where three seas meet",
+ "about": "Kanyakumari is the southern tip of India, where the Arabian Sea, Bay of Bengal and Indian Ocean meet. Most visitors come for the sunrise and the boat to the Vivekananda Rock memorial. It is busy with pilgrims and day trippers and has few quiet beaches. It is a short stop for people who like temples, seafood and sea views.",
+ "known_for": [
+  "Vivekananda Rock memorial by boat",
+  "Sunrise and sunset over three seas",
+  "Vattakottai fort",
+  "Seafood and South Indian meals"
+ ],
+ "arrive": [
+  {
+   "station": "CAPE",
+   "km": 1.3,
+   "text": "Kanniyakumari station is the town terminus. The walk to the ferry jetty is about 17 minutes. Autos wait outside for people with bags.",
+   "src": "https://www.hexahome.in/blog/guides/kanyakumari-nearest-railway-station/"
+  },
+  {
+   "station": "NCJ",
+   "text": "Nagercoil junction is the bigger station nearby. Buses run from there to Kanyakumari about every half hour from about 5:20 in the morning. The bus costs about ₹7.50.",
+   "src": "https://en.wikivoyage.org/wiki/Kanyakumari"
+  }
+ ],
+ "around": [
+  "A local bus from the station to the point costs about ₹15. Autos also run.",
+  "The Vivekananda Rock memorial is open from 7:30 to 16:00. Enter the jetty before 4 pm.",
+  "The ferry costs ₹75, the memorial ₹30, and children under 5 go free. One ferry covers both rocks now that a bridge links them.",
+  "Last ferry is around sunset. A life jacket is required on the boat."
+ ],
+ "do": [
+  {
+   "name": "Vivekananda Rock Memorial",
+   "kind": "boat",
+   "text": "Ferry from the jetty to the rock with the memorial. Thiruvalluvar statue is on the other rock.",
+   "price": "Ferry ₹75, memorial ₹30",
+   "hours": "7:30 to 16:00, jetty entry before 4 pm",
+   "src": "https://en.wikivoyage.org/wiki/Kanyakumari",
+   "lat": 8.08076,
+   "lon": 77.55201
+  },
+  {
+   "name": "Vattakottai Fort",
+   "kind": "see",
+   "text": "Old sea fort about 6 km north-east of town, with a beach beside it. Check the sea before going in.",
+   "phone": "8220221324",
+   "lat": 8.12578,
+   "lon": 77.56489,
+   "src": "https://en.wikivoyage.org/wiki/Kanyakumari"
+  },
+  {
+   "name": "Kumari Amman Temple and sunrise point",
+   "text": "Temple at the very tip, with the shore beside it for sunrise. Dress modestly.",
+   "src": "https://en.wikivoyage.org/wiki/Kanyakumari",
+   "kind": "see"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Hotel Saravana",
+   "text": "Well-known all-vegetarian South Indian restaurant near Sannathy Street.",
+   "price": "",
+   "phone": "7402166124",
+   "veg": "veg",
+   "lat": 8.08036,
+   "lon": 77.55078,
+   "src": "https://traveltriangle.com/blog/restaurants-in-kanyakumari"
+  },
+  {
+   "name": "Sangam Restaurant",
+   "text": "Vegetarian menu with South Indian and Gujarati dishes.",
+   "price": "",
+   "phone": "4652246161",
+   "veg": "veg",
+   "lat": 8.08337,
+   "lon": 77.54963,
+   "src": "https://traveltriangle.com/blog/restaurants-in-kanyakumari"
+  },
+  {
+   "name": "The Curry",
+   "text": "Seafood restaurant praised for prawn pepper fry. Reviews are split on portion size and value, so check recent reviews.",
+   "price": "",
+   "veg": "nonveg",
+   "lat": 8.0827,
+   "lon": 77.55107,
+   "src": "https://wanderlog.com/list/geoCategory/206748"
+  },
+  {
+   "name": "Zam Zam Restaurant",
+   "text": "Restaurant in town between the station and the sea, for a non-vegetarian meal. No reviews found; look at the day's dishes first.",
+   "src": "https://zamzamrestaurantkk.com",
+   "phone": "7598665585",
+   "lat": 8.08567,
+   "lon": 77.54942
+  }
+ ],
+ "drink": [
+  {
+   "name": "Hotel Melody Park bar",
+   "text": "Bar and restaurant in a hotel on East Car Street, in the centre near the beach. Serves beer; reviews of the hotel are mixed.",
+   "src": "https://www.booking.com/hotel/in/melody-park.html",
+   "kind": "bar",
+   "phone": "4652246667",
+   "lat": 8.08346,
+   "lon": 77.55102
+  }
+ ],
+ "stay": [
+  {
+   "name": "Hotel Raja Palace",
+   "text": "Basic budget hotel in town, a short walk from the station and about ten minutes from the sea front. For someone who only needs a bed before the sunrise.",
+   "src": "https://www.kayak.co.in/Kanyakumari-Hotels-Hotel-Raja-Palace.722204.ksp",
+   "kind": "hotel",
+   "good": [
+    "Among the cheapest listed",
+    "Near the station"
+   ],
+   "watch": [
+    "Basic; no recent reviews found"
+   ],
+   "band": "low",
+   "phone": "7598856574",
+   "lat": 8.08436,
+   "lon": 77.54845
+  },
+  {
+   "name": "Hotel Bharani",
+   "text": "Simple two-star hotel between the station and the beach, about eight minutes on foot from the sea. A sensible budget pick for one.",
+   "src": "https://ph.trip.com/hotels/kanyakumari-hotel-detail-6085640/hotel-bharani",
+   "kind": "hotel",
+   "good": [
+    "Budget rates",
+    "Walkable to station and beach"
+   ],
+   "watch": [
+    "Plain rooms"
+   ],
+   "phone": "9488051260",
+   "web": "hotelbharani.com",
+   "lat": 8.08493,
+   "lon": 77.5495
+  },
+  {
+   "name": "Hotel Tamil Nadu (TTDC)",
+   "text": "The state tourism corporation hotel, on the sea side west of the temple streets. Good for travellers who want space and a government-run desk.",
+   "src": "https://wanderlog.com/place/details/7707892/ttdc-hotel-tamil-nadu-kanyakumari",
+   "kind": "hotel",
+   "good": [
+    "Beach-side location",
+    "Helpful staff",
+    "Food well spoken of"
+   ],
+   "watch": [
+    "Reviews are not all good"
+   ],
+   "phone": "4652347151",
+   "lat": 8.0806,
+   "lon": 77.54675
+  },
+  {
+   "name": "Hotel Temple Citi",
+   "text": "Three-star hotel in the centre, close to the temple, the ferry and the station. The safest choice here for a tidy room at short notice.",
+   "src": "https://www.kayak.co.in/Kanyakumari-Hotels-Hotel-Temple-Citi.2659735.ksp",
+   "kind": "hotel",
+   "good": [
+    "Strong, consistent reviews",
+    "Staff praised"
+   ],
+   "watch": [
+    "Rooms and fittings score lower than the service"
+   ],
+   "phone": "8220181796",
+   "web": "hoteltempleciti.com",
+   "lat": 8.0834,
+   "lon": 77.54989
+  },
+  {
+   "name": "Hotel Samudra",
+   "text": "Near the sea front, within about five minutes of the Kumari Amman temple and the tsunami memorial. Suits those who want to walk to the sunrise.",
+   "src": "https://expedia.com/Nagercoil-hotels-HOTEL-SAMUDRA.h103483886.Hotel-information",
+   "kind": "hotel",
+   "good": [
+    "Very close to temple and shore",
+    "Generally rated good"
+   ],
+   "watch": [
+    "Busy pilgrim area"
+   ],
+   "phone": "9384938446",
+   "web": "hotelsamudrakanyakumari.com/contact-us",
+   "lat": 8.0807,
+   "lon": 77.5509
+  },
+  {
+   "name": "Hotel Sea View",
+   "text": "By the beach near the ferry side of town. Convenient for watching sunrise and sunset.",
+   "src": "https://www.booking.com/city/in/kanniyakumari.html",
+   "kind": "hotel",
+   "good": [
+    "Clean",
+    "Good staff",
+    "Close to the beach"
+   ],
+   "watch": [
+    "Ask the rate; sea-view rooms likely cost more"
+   ],
+   "phone": "9489474968",
+   "web": "hotelseaview.in",
+   "lat": 8.08241,
+   "lon": 77.55119
+  },
+  {
+   "name": "The Seashore Hotel",
+   "text": "Smarter hotel about six minutes on foot from the beach, with a restaurant and terrace. For a more comfortable night near the sea.",
+   "src": "https://www.booking.com/city/in/kanniyakumari.html",
+   "kind": "hotel",
+   "good": [
+    "Restaurant and terrace",
+    "Near the beach"
+   ],
+   "watch": [
+    "Likely one of the dearer places; ask the rate"
+   ],
+   "phone": "9994121088",
+   "web": "theseashorehotel.com",
+   "lat": 8.08289,
+   "lon": 77.55133
+  },
+  {
+   "name": "Hotel Maadhini",
+   "text": "Listed close to the sea front and jetty; no reviews found. Ask to see the room first.",
+   "src": "https://www.booking.com/city/in/kanniyakumari.html",
+   "kind": "hotel",
+   "good": [
+    "Near the shore",
+    "Can be phoned"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "4652246787",
+   "web": "hotelmaadhini.in",
+   "lat": 8.08316,
+   "lon": 77.55148
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Many parts of the beach ban swimming because strong waves have killed tourists. Do not swim near the town beach.",
+  "Ferries stop around sunset and in bad weather. Plan the return boat early.",
+  "Our Lady of Ransom church holds a 10-day carnival in the second week of December.",
+  "Do not drink on the beach.",
+  "Check locally: ferry to the rocks can be stopped by tides, wind or repair work."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Kanyakumari",
+  "https://www.hexahome.in/blog/guides/kanyakumari-nearest-railway-station/"
+ ]
+}

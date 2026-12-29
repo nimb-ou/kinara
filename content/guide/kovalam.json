@@ -1,0 +1,311 @@
+{
+ "id": "kovalam",
+ "tagline": "Beach resort town with a lighthouse and surf",
+ "about": "Kovalam is a beach town south of Thiruvananthapuram with several crescent beaches. Lighthouse Beach is the busiest, with swimming in marked areas and surf lessons from October to March. There are many places to stay, from small guest houses to large resorts, and prices rise a lot in winter.",
+ "known_for": [
+  "Lighthouse Beach and its lighthouse",
+  "Surf lessons from October to March",
+  "Ayurveda and yoga centres"
+ ],
+ "arrive": [
+  {
+   "station": "TVC",
+   "text": "Buses to Kovalam leave from Thampanoor bus stand, about 0.4 km from Central railway station. KSRTC routes to Vizhinjam pass Kovalam Junction. Ask at the stand for the last bus back. It is about 14 km by road to Lighthouse Beach.",
+   "src": "https://12go.com/en/station/108262-thiruvananthapuram-central",
+   "km": 14
+  }
+ ],
+ "around": [
+  "Buses run between Thampanoor in the city and Kovalam Junction; autos cover the last stretch down to the beach.",
+  "Lighthouse Beach is best covered on foot.",
+  "Agree auto fares before getting in."
+ ],
+ "do": [
+  {
+   "name": "Kovalam Surf Club",
+   "kind": "surf",
+   "text": "Lessons last 1.5 hours. Individual lessons cost ₹2,500 and groups of 2 to 5 pay ₹1,500 each. Packages of 3 to 10 lessons are offered. The club says it has taught children from age five; Kerala Tourism gives a usual minimum age of 10.",
+   "price": "₹1,500 to ₹2,500 a lesson",
+   "phone": "9526032402",
+   "src": "https://www.kovalamsurfclub.com/surfschool"
+  },
+  {
+   "name": "Kovalam Lighthouse",
+   "kind": "see",
+   "text": "A lighthouse on Lighthouse Beach, listed by Kerala Tourism. Check access before you go.",
+   "phone": "4712480337",
+   "lat": 8.38289,
+   "lon": 76.97965,
+   "src": "https://www.keralatourism.org/destination/lighthouse-beach-kovalam/432"
+  },
+  {
+   "name": "Surfing at Kovalam",
+   "kind": "surf",
+   "text": "Kerala Tourism lists surfing at about ₹1,800 to ₹4,000 a session, best from October to March. Lessons are guided. Advance booking is advised in peak season. The page names no operator.",
+   "src": "https://www.keralatourism.org/adventure-tourism/surfing/kovalam"
+  },
+  {
+   "name": "Bond Safari Kovalam",
+   "kind": "dive",
+   "text": "Underwater scooter and scuba-style dives. Depends on the sea; call for price and season.",
+   "phone": "8448448846",
+   "lat": 8.39347,
+   "lon": 76.97844,
+   "src": "https://bondsafarikovalam.com"
+  },
+  {
+   "name": "Atreya Ayurveda and Yoga Beach Retreat",
+   "kind": "yoga",
+   "text": "Yoga and Ayurveda close to Lighthouse Beach. Phone to ask about single classes.",
+   "phone": "9847993466",
+   "lat": 8.38909,
+   "lon": 76.98033,
+   "src": "https://atreyaayurvedaresort.com"
+  },
+  {
+   "name": "Walk to Vizhinjam harbour",
+   "kind": "walk",
+   "text": "Walk south from the lighthouse side to the fishing harbour in the morning to see the boats come in.",
+   "src": "https://www.keralatourism.org/destination/lighthouse-beach-kovalam/432"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Lobster Pot",
+   "text": "A seafood restaurant reached by a small hill from the beach road, with sea views. Reviewers on Wanderlog praise the lobster, prawns, squid and fish. Menu prices were not found.",
+   "veg": "nonveg",
+   "phone": "9847062477",
+   "lat": 8.39823,
+   "lon": 76.97368,
+   "src": "https://wanderlog.com/place/details/1465108"
+  },
+  {
+   "name": "Swiss Cafe",
+   "text": "Listed cafe near Lighthouse Beach. No reviews found.",
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "9847593239",
+   "lat": 8.38708,
+   "lon": 76.97692
+  },
+  {
+   "name": "German Bakery",
+   "text": "Listed near Lighthouse Beach. No reviews found.",
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "4712480179",
+   "lat": 8.38961,
+   "lon": 76.97729
+  },
+  {
+   "name": "Malabar Cafe",
+   "text": "Listed near Lighthouse Beach. No reviews found; ask the price of seafood before it is cooked.",
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "9895207917",
+   "lat": 8.38631,
+   "lon": 76.97825
+  },
+  {
+   "name": "Usthad Hotel",
+   "text": "Listed eating house a little inland from the beach. No reviews found.",
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "9995853502",
+   "lat": 8.38692,
+   "lon": 76.98411
+  }
+ ],
+ "stay": [
+  {
+   "name": "Maharaju Palace",
+   "kind": "hotel",
+   "price": "₹2,900 to ₹4,500 a day by season, per the hotel's site",
+   "band": "mid",
+   "phone": "9946854270",
+   "web": "maharajupalace.com",
+   "text": "A hotel on Lighthouse Beach with rooms and cottages. The site lists Room 1, Cottage 1 and Cottage, with separate rates for April to October and November to March. It suits people who want to stay on the beach.",
+   "good": [
+    "On Lighthouse Beach",
+    "Rates posted on its site",
+    "Phone listed"
+   ],
+   "watch": [
+    "Cottage rates reach the high band in the winter season"
+   ],
+   "lat": 8.38459,
+   "lon": 76.98067,
+   "src": "https://www.maharajupalace.com/"
+  },
+  {
+   "name": "Marina Guest House",
+   "kind": "homestay",
+   "text": "A small guest house a few steps behind Lighthouse Beach with a garden. Guests like the position and say the owner is helpful. Good for a solo traveller on a budget.",
+   "good": [
+    "Steps from the beach",
+    "Helpful owner"
+   ],
+   "watch": [
+    "Small, so phone before you walk over"
+   ],
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "8848243391",
+   "lat": 8.38532,
+   "lon": 76.97955
+  },
+  {
+   "name": "Pappukutty Beach Resort",
+   "kind": "hotel",
+   "text": "A small beach hotel in the lanes off Lighthouse Beach. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Short walk to the beach",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "4712480235",
+   "web": "pappukuttybeachresort.com",
+   "lat": 8.38667,
+   "lon": 76.97797
+  },
+  {
+   "name": "Hotel Sea View Palace",
+   "kind": "hotel",
+   "text": "A hotel on the Lighthouse Beach front strip. Ask for a room that actually faces the sea. No recent reviews found; ask to see the room first.",
+   "good": [
+    "On the beach strip",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "8111963233",
+   "web": "hotelseaviewpalace.com",
+   "lat": 8.38524,
+   "lon": 76.97955
+  },
+  {
+   "name": "Hotel Peacock",
+   "kind": "hotel",
+   "text": "A hotel just back from Lighthouse Beach. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Close to the beach and cafes"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "4712481395",
+   "web": "hotelpeacock.com",
+   "lat": 8.38488,
+   "lon": 76.97958
+  },
+  {
+   "name": "Sagara Beach Resort",
+   "kind": "hotel",
+   "text": "At the lighthouse end of the beach, which is a little away from the busiest stretch. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Lighthouse end of the beach",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "Steps and narrow lanes to reach it"
+   ],
+   "src": "https://www.booking.com/city/in/kovalam.html",
+   "phone": "4712481995",
+   "web": "sagarakovalam.com",
+   "lat": 8.38329,
+   "lon": 76.9814
+  },
+  {
+   "name": "Wilson Beach resort",
+   "kind": "resort",
+   "text": "An Ayurvedic resort with a pool, a few minutes inland from Lighthouse Beach. It has many reviews, mostly fair to good. It suits someone who wants a pool and treatments.",
+   "good": [
+    "Pool",
+    "Many guest reviews"
+   ],
+   "watch": [
+    "Not on the sea front"
+   ],
+   "src": "https://booking.com/hotel/in/wilson-ayurvedic-beach-resorts.en-gb.html",
+   "phone": "9746320630",
+   "lat": 8.38708,
+   "lon": 76.97768
+  },
+  {
+   "name": "Hotel Searock Beach Resort",
+   "kind": "resort",
+   "text": "A hotel a minute or so from the beach, useful if the front places are full.",
+   "good": [
+    "Very close to the beach"
+   ],
+   "watch": [
+    "Guest scores are weak on some sites"
+   ],
+   "src": "https://www.momondo.com/hotels/kovalam-thiruvananthapuram/Searock-Beach-Resort.mhd622630.ksp",
+   "phone": "9539393656",
+   "web": "hotelsearock.com",
+   "lat": 8.38813,
+   "lon": 76.97654
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Lighthouse Beach",
+   "text": "The busiest beach, with cafes along the front. Swim only in the flagged area and watch the tides; lifeguard cover is uneven, so ask locally.",
+   "swim": "care",
+   "lat": 8.38289,
+   "lon": 76.97965
+  }
+ ],
+ "tips": [
+  "Surfing is best from October to March; monsoon waves can stop swimming and water sports.",
+  "Swim only inside the flagged area, because rip currents run outside it.",
+  "December and January are peak weeks; phone ahead and ask the price."
+ ],
+ "src": [
+  "https://12go.com/en/station/108262-thiruvananthapuram-central",
+  "https://www.kovalamsurfclub.com/surfschool",
+  "https://www.keralatourism.org/destination/lighthouse-beach-kovalam/432",
+  "https://www.keralatourism.org/adventure-tourism/surfing/kovalam",
+  "https://wanderlog.com/place/details/1465108",
+  "https://www.maharajupalace.com/",
+  "https://www.booking.com/city/in/kovalam.html",
+  "https://booking.com/hotel/in/wilson-ayurvedic-beach-resorts.en-gb.html",
+  "https://www.momondo.com/hotels/kovalam-thiruvananthapuram/Searock-Beach-Resort.mhd622630.ksp",
+  "https://beatleskovalam.com/room.php",
+  "https://www.booking.com/resorts/city/in/kovalam.html",
+  "https://www.tajhotels.com/en-in/hotels/taj-green-cove/restaurants/neera-bar",
+  "https://bondsafarikovalam.com",
+  "https://atreyaayurvedaresort.com"
+ ],
+ "drink": [
+  {
+   "name": "Beatles Inn",
+   "kind": "bar",
+   "text": "Listed as a bar near the beach. No reviews found; phone to check.",
+   "phone": "9387801942",
+   "lat": 8.38276,
+   "lon": 76.98097,
+   "src": "https://beatleskovalam.com/room.php"
+  },
+  {
+   "name": "Sky Bar, Kovalam Resort",
+   "text": "A rooftop bar a little inland. No reviews found; phone to check hours.",
+   "src": "https://www.booking.com/resorts/city/in/kovalam.html",
+   "phone": "9061177900",
+   "lat": 8.38395,
+   "lon": 76.98708,
+   "kind": "bar"
+  },
+  {
+   "name": "Neera Bar",
+   "text": "The bar at the Taj resort on the north side; expensive, for a sunset drink.",
+   "src": "https://www.tajhotels.com/en-in/hotels/taj-green-cove/restaurants/neera-bar",
+   "phone": "4716613000",
+   "lat": 8.40392,
+   "lon": 76.97392,
+   "kind": "bar"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "vadakara",
+ "tagline": "Craft village, turtle coast and sandbank beaches",
+ "about": "Vadakara is a town in Kozhikode district on the Kozhikode to Kannur highway. Visitors come for the Sargaalaya crafts village at Iringal, for Kolavipalam, where villagers guard olive ridley turtle nests, and for the sandbanks and Payyoli beach. Most rooms are in town business hotels near the station, not on the beach.",
+ "known_for": [
+  "Sargaalaya crafts village",
+  "Kolavipalam turtle nests",
+  "Sandbank beaches"
+ ],
+ "arrive": [
+  {
+   "station": "BDJ",
+   "text": "Sources name Vadakara as the nearest station to Sargaalaya, at about 5 to 7 km. Kerala Tourism gives Iringal station as about 1.5 km away. Take a rickshaw or auto from the station.",
+   "src": "https://www.keralatourism.org/kerala-article/sargaalaya-arts-craft-village/171"
+  }
+ ],
+ "around": [
+  "Autos from Vadakara reach the sandbanks, Sargaalaya and Payyoli; agree the fare.",
+  "Sargaalaya is about 200 m from the Kozhikode to Kannur national highway, so buses on that road pass close by."
+ ],
+ "do": [
+  {
+   "name": "Sargaalaya Kerala Arts and Crafts Village",
+   "kind": "craft",
+   "text": "Crafts village at Iringal with workshops and craft displays. Kerala Tourism lists the address as Iringal P.O., Kozhikode. Phone ahead to check whether the workshops are open.",
+   "phone": "4962606015",
+   "src": "https://www.keralatourism.org/kerala-article/sargaalaya-arts-craft-village/171"
+  },
+  {
+   "name": "Kolavipalam turtle beach",
+   "kind": "see",
+   "text": "Beach where a village group has guarded olive ridley turtle nests since 1992. Kerala Tourism places it between Vadakara and Payyoli, about 4 km long. A listing mentions a turtle interpretation centre, but its hours were not confirmed.",
+   "lat": 11.54584,
+   "lon": 75.5973,
+   "src": "https://www.keralatourism.org/destination/kolavi-beach-payyoli/401/"
+  },
+  {
+   "name": "Vadakara sandbanks",
+   "kind": "see",
+   "text": "Sandbanks where the Kottakkal river meets the Arabian Sea. Locals and tourists come to watch the meeting of river and sea.",
+   "lat": 11.64178,
+   "lon": 75.5877,
+   "src": "https://www.keralatourism.org/destination/vadakara-beach-kozhikode/141"
+  },
+  {
+   "name": "Lokanarkavu temple",
+   "kind": "see",
+   "text": "Old temple near Vadakara, often visited together with Sargaalaya and Payyoli. Ask about dress rules and opening times.",
+   "src": "https://traveltriangle.com/blog/payyoli-beach"
+  }
+ ],
+ "eat": [
+  {
+   "name": "MRA Bakery and Restaurant",
+   "text": "Malabar biryani and Arabian dishes, a popular highway stop. Expect waits when busy.",
+   "veg": "nonveg",
+   "phone": "7444024666",
+   "lat": 11.59402,
+   "lon": 75.59447,
+   "src": "https://www.tripadvisor.com/Restaurant_Review-g8405333-d7242361-Reviews-MRA_Bakery_Restaurant-Vadakara_Kozhikode_District_Kerala.html"
+  },
+  {
+   "name": "Indian Coffee House",
+   "text": "Cheap, plain South Indian food and coffee.",
+   "veg": "both",
+   "phone": "4872335275",
+   "lat": 11.60208,
+   "lon": 75.59135,
+   "src": "https://www.openstreetmap.org/?mlat=11.60208&mlon=75.59135"
+  },
+  {
+   "name": "Platform Cafe",
+   "text": "Cafe by the station area, handy while waiting for a train.",
+   "phone": "9539438498",
+   "lat": 11.59567,
+   "lon": 75.59207,
+   "src": "https://www.openstreetmap.org/?mlat=11.59567&mlon=75.59207"
+  },
+  {
+   "name": "Kitchen 47",
+   "text": "Restaurant north of town on the coast side; phone before going.",
+   "phone": "9605244022",
+   "lat": 11.64698,
+   "lon": 75.56979,
+   "src": "https://kitchen47.in"
+  }
+ ],
+ "drink": [],
+ "stay": [
+  {
+   "name": "Hotel Crystal Suites",
+   "kind": "hotel",
+   "phone": "9778467401",
+   "web": "https://hotelcrystalsuites.com",
+   "text": "Town hotel near the station with air-conditioned rooms, an indoor pool and a gym. One booking site scores it well.",
+   "good": [
+    "Well equipped",
+    "Near the station"
+   ],
+   "watch": [
+    "Ratings differ between sites"
+   ],
+   "lat": 11.59026,
+   "lon": 75.59257,
+   "src": "https://se.trip.com/hotels/vadakara-hotel-detail-104591262/crystal-suites"
+  },
+  {
+   "name": "The North Park",
+   "kind": "hotel",
+   "phone": "4962526944",
+   "web": "https://thenorthpark.com",
+   "text": "Business hotel in Vadakara town, close to the station area.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.59948,
+   "lon": 75.59298,
+   "src": "https://thenorthpark.com"
+  },
+  {
+   "name": "Hotel Sree Krishna International",
+   "kind": "hotel",
+   "phone": "4962536088",
+   "web": "https://hotelsreekrishnainternational.com",
+   "text": "Town-centre hotel near the bus stand and station.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.59294,
+   "lon": 75.59422,
+   "src": "https://hotelsreekrishnainternational.com"
+  },
+  {
+   "name": "City Lodge Vadakara",
+   "kind": "hotel",
+   "phone": "4962524577",
+   "web": "",
+   "text": "Simple lodge in the town centre near the station, for a cheap night.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.5972,
+   "lon": 75.58881,
+   "src": "https://www.openstreetmap.org/?mlat=11.5972&mlon=75.58881"
+  },
+  {
+   "name": "Motel Araam",
+   "kind": "hotel",
+   "phone": "4962523391",
+   "web": "",
+   "text": "Road-side motel on the south side of town.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.58631,
+   "lon": 75.59288,
+   "src": "https://www.openstreetmap.org/?mlat=11.58631&mlon=75.59288"
+  },
+  {
+   "name": "Dam Square Holiday Home",
+   "kind": "homestay",
+   "phone": "7559020202",
+   "web": "https://damsquareholidayhomes.com",
+   "text": "Holiday home a little north-east of the town centre, for someone who prefers a house.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "Ask whether a single traveller can book"
+   ],
+   "lat": 11.61175,
+   "lon": 75.59753,
+   "src": "https://damsquareholidayhomes.com"
+  },
+  {
+   "name": "Theeram Residency",
+   "kind": "hotel",
+   "phone": "8078768888",
+   "web": "https://makemytrip.com/hotels/hotel-details",
+   "text": "Apartment-style stay with kitchens and a pool towards Koyilandy, about 15 minutes' drive from Vadakara and handier for Payyoli.",
+   "good": [
+    "Kitchen in the room",
+    "Pool"
+   ],
+   "watch": [
+    "Few reviews",
+    "Far from Vadakara station"
+   ],
+   "lat": 11.5595,
+   "lon": 75.60475,
+   "src": "https://uk.hotels.com/ho3662226432/theeram-residency/"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Payyoli beach",
+   "text": "Beach near Payyoli. A tourism site calls it good for swimming. One travel listing says no lifeguards are on duty, so watch the tides and currents.",
+   "swim": "care",
+   "lat": 11.51434,
+   "lon": 75.62058
+  }
+ ],
+ "tips": [
+  "Olive ridley turtle nests are guarded by villagers at Kolavipalam. Keep off marked nest areas.",
+  "Payyoli beach may have no lifeguards. Swim in daylight and watch the tides.",
+  "Phone Sargaalaya before going to ask about hours and workshops.",
+  "Check locally: the turtle centre hours and any boating on the Kottakkal river."
+ ],
+ "src": [
+  "https://www.keralatourism.org/kerala-article/sargaalaya-arts-craft-village/171",
+  "https://www.keralatourism.org/destination/kolavi-beach-payyoli/401/",
+  "https://www.keralatourism.org/destination/vadakara-beach-kozhikode/141",
+  "https://se.trip.com/hotels/vadakara-hotel-detail-104591262/crystal-suites",
+  "https://thenorthpark.com",
+  "https://hotelsreekrishnainternational.com",
+  "https://damsquareholidayhomes.com",
+  "https://uk.hotels.com/ho3662226432/theeram-residency/",
+  "https://www.tripadvisor.com/Restaurant_Review-g8405333-d7242361-Reviews-MRA_Bakery_Restaurant-Vadakara_Kozhikode_District_Kerala.html",
+  "https://kitchen47.in",
+  "https://traveltriangle.com/blog/payyoli-beach"
+ ]
+}

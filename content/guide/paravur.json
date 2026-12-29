@@ -1,0 +1,250 @@
+{
+ "id": "paravur",
+ "tagline": "Estuary beach and backwater lake",
+ "about": "Paravur and Kappil lie on the Kollam coast, where a river estuary, a lake and the Arabian Sea meet. Kappil is the beach part of the area, and it is quiet compared with Varkala. It suits people who want a few beach and backwater days within a short train ride of Varkala. The estuary is not safe for swimming, and lifeguard cover is thin.",
+ "known_for": [
+  "Kappil estuary and beach",
+  "Paravur backwaters and lake",
+  "A short train hop to Kappil",
+  "Roadside food stalls"
+ ],
+ "arrive": [
+  {
+   "station": "PVU",
+   "text": "Paravur station is in the town; Kappil (KFI), the beach end, is one short train ride south. Confirm train times at the station, or take a bus or auto.",
+   "src": "https://erail.in/trains-between-stations/paravur-PVU/kappil-KFI"
+  }
+ ],
+ "around": [
+  "Trains: Paravur (PVU) and Kappil (KFI) are a few minutes apart.",
+  "Buses: from Kappil to Varkala, Paravur, Kollam, Kottiyam and Kundara, roughly 6 am to 9 pm.",
+  "Autos: agree the fare before you ride.",
+  "The Paravur municipal bus stand is about 800 m from the station."
+ ],
+ "do": [
+  {
+   "name": "Mangrove Aquaventures",
+   "kind": "kayak",
+   "text": "Water sports and mangrove trips. Phone to ask which activities are running.",
+   "phone": "8089052220",
+   "lat": 8.83828,
+   "lon": 76.67937,
+   "src": "https://mangroveaquaventures.com"
+  },
+  {
+   "name": "Kalari Rasayana",
+   "kind": "craft",
+   "text": "Ayurveda centre near Paravur.",
+   "phone": "9446465111",
+   "lat": 8.83141,
+   "lon": 76.67004,
+   "src": "https://cghearthayurveda.com"
+  },
+  {
+   "name": "Paravur backwaters and lake",
+   "kind": "boat",
+   "text": "Backwater lake listed by the district tourism council. Ask locally for a boat.",
+   "src": "https://dtpckollam.com/destination/paravur-backwaters--lake"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Kutty's Kitchen",
+   "text": "Listed eatery near Kappil. Phone to ask what is cooking.",
+   "phone": "9995919661",
+   "lat": 8.77841,
+   "lon": 76.67622,
+   "src": "https://www.openstreetmap.org/?mlat=8.77841&mlon=76.67622"
+  },
+  {
+   "name": "Thachus Nadan Thattukada",
+   "text": "Roadside Kerala food stall; try it in the evening.",
+   "phone": "9778443538",
+   "lat": 8.77597,
+   "lon": 76.69195,
+   "src": "https://www.openstreetmap.org/?mlat=8.77597&mlon=76.69195"
+  },
+  {
+   "name": "New Seetha Bakery",
+   "text": "Bakery and restaurant in Paravur town for snacks and a quick meal.",
+   "phone": "9188492281",
+   "lat": 8.81038,
+   "lon": 76.67,
+   "src": "https://newseethabakery.com"
+  },
+  {
+   "name": "Sree Aryas Vegeterian",
+   "text": "Vegetarian meals in Paravur town.",
+   "veg": "veg",
+   "lat": 8.81045,
+   "lon": 76.66979,
+   "src": "https://www.openstreetmap.org/?mlat=8.81045&mlon=76.66979"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Mangrove Aquaventures and Kariyilakallu Toddy Restaurant",
+   "kind": "toddy",
+   "text": "Toddy restaurant by the backwater. Phone to confirm it is serving.",
+   "phone": "8089052220",
+   "lat": 8.83828,
+   "lon": 76.67937,
+   "src": "https://mangroveaquaventures.com"
+  },
+  {
+   "name": "Haritha toddy parlour",
+   "text": "Listed toddy shop north of Kappil, no phone. Ask an auto driver.",
+   "kind": "toddy",
+   "lat": 8.80674,
+   "lon": 76.71638,
+   "src": "https://www.openstreetmap.org/?mlat=8.80674&mlon=76.71638"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Kappil Paradise (M R Beach and Cottages)",
+   "kind": "resort",
+   "text": "Cottages near Kappil beach, also known as Kappil Paradise. The best reviewed beach stay found here.",
+   "good": [
+    "Food liked",
+    "Near the beach"
+   ],
+   "watch": [
+    "Small number of reviews"
+   ],
+   "src": "https://www.tripadvisor.in/Hotel_Review-g297639-d6468796-Reviews-Kappil_Paradise_Resort-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala.html",
+   "phone": "9995398787",
+   "web": "kappilparadise.com",
+   "lat": 8.77837,
+   "lon": 76.67709
+  },
+  {
+   "name": "Serene Lake Resort",
+   "kind": "resort",
+   "text": "A few cottages on the bank of the Kappil estuary. For quiet by the water, not for the beach.",
+   "good": [
+    "Estuary setting",
+    "Quiet, few cottages"
+   ],
+   "watch": [
+    "No direct beach access or sea view"
+   ],
+   "src": "https://www.tripadvisor.in/HotelsNear-g297639-d1754945-zff8-Kappil_Lake-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala.html",
+   "phone": "9562660132",
+   "lat": 8.77593,
+   "lon": 76.67945
+  },
+  {
+   "name": "Majestic Retreat Resort",
+   "kind": "resort",
+   "text": "Listed at Edava near Kappil beach. No clear reviews found; ask to see the room first.",
+   "good": [
+    "Near Kappil"
+   ],
+   "watch": [
+    "No clear reviews found"
+   ],
+   "band": "mid",
+   "src": "https://www.expedia.com/Kappil.dx6247453",
+   "phone": "9947773056",
+   "web": "voyehomes.com/majestic-retreat-varkala-by-voye-homes-ym",
+   "lat": 8.77458,
+   "lon": 76.67987
+  },
+  {
+   "name": "Kappil Meadows",
+   "kind": "hotel",
+   "text": "Listed right by Kappil beach. No reviews found; ask to see the room first.",
+   "good": [
+    "Near the beach"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "9526220500",
+   "lat": 8.78127,
+   "lon": 76.67508,
+   "src": "https://www.openstreetmap.org/?mlat=8.78127&mlon=76.67508"
+  },
+  {
+   "name": "Maadathil Cottages",
+   "kind": "homestay",
+   "text": "Cottages listed on the coast south of Kappil, towards Edava. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "8606113495",
+   "web": "maadathilcottages.com/index.php",
+   "lat": 8.75385,
+   "lon": 76.69115,
+   "src": "https://maadathilcottages.com/index.php"
+  },
+  {
+   "name": "Hotel Padippurayil",
+   "kind": "hotel",
+   "text": "In Paravur town near the railway station. Suits a late arrival who wants a bed close by.",
+   "good": [
+    "Near Paravur station"
+   ],
+   "watch": [
+    "Only one review seen",
+    "Not a beach stay"
+   ],
+   "src": "https://www.tripadvisor.in/HotelsNear-g297639-d1754945-zff8-Kappil_Lake-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala.html",
+   "phone": "4742065050",
+   "web": "hotelpadippurayil.com",
+   "lat": 8.80995,
+   "lon": 76.66982
+  },
+  {
+   "name": "Vishram Village",
+   "kind": "hotel",
+   "text": "Listed a few kilometres inland of Kappil. No reviews found; phone first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found",
+    "Not walkable to beach or station"
+   ],
+   "phone": "8075074341",
+   "web": "vishramvillage.com",
+   "lat": 8.77933,
+   "lon": 76.69799,
+   "src": "https://vishramvillage.com"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Kappil estuary beach",
+   "text": "Where the estuary meets the sea. Drownings have been reported and lifeguard cover is thin. Do not swim here.",
+   "swim": "no",
+   "lat": 8.78188,
+   "lon": 76.6743
+  }
+ ],
+ "tips": [
+  "Do not swim at the Kappil estuary.",
+  "On boat rides, insist on a life jacket and avoid crowded boats.",
+  "Few places here; if nothing has a room, Varkala is a short train ride south.",
+  "Carry cash."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Kappil",
+  "https://erail.in/trains-between-stations/paravur-PVU/kappil-KFI",
+  "https://www.onmanorama.com/travel/travel-news/2023/05/09/kerala-tourism-boat-ride-safety-precautions.html",
+  "https://onmanorama.com/travel/kerala/2024/07/04/kerala-tourism-kappil-beach-safety-thiruvananthapuram-dtpc.html",
+  "https://dtpckollam.com/destination/paravur-backwaters--lake",
+  "https://www.tripadvisor.in/Hotel_Review-g297639-d6468796-Reviews-Kappil_Paradise_Resort-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala.html",
+  "https://www.tripadvisor.in/HotelsNear-g297639-d1754945-zff8-Kappil_Lake-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala.html",
+  "https://www.expedia.com/Kappil.dx6247453",
+  "https://maadathilcottages.com/index.php",
+  "https://vishramvillage.com",
+  "https://newseethabakery.com",
+  "https://mangroveaquaventures.com",
+  "https://cghearthayurveda.com"
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "id": "fort-kochi",
+ "tagline": "Old Portuguese and Dutch lanes on the harbour",
+ "about": "Fort Kochi is the old trading quarter at the tip of the peninsula, with colonial churches, Chinese fishing nets and a waterfront. It suits walkers and people who like slow mornings, cafes and small guesthouses. It is not a beach resort: the sea is rough at times and the lanes are busy with visitors by day.",
+ "known_for": [
+  "Chinese fishing nets on the waterfront",
+  "Old churches and colonial houses",
+  "Ferry crossing to Ernakulam",
+  "Cycling and kayaking trips"
+ ],
+ "arrive": [
+  {
+   "station": "ERS",
+   "text": "Take a city bus to the Ernakulam Boat Jetty, then the ferry, about 20 minutes. Autos and taxis run direct and are faster. By road it is about 12 km.",
+   "src": "https://manishjaishree.com/how-to-reach-fort-kochi-from-ernakulam-train-station"
+  }
+ ],
+ "around": [
+  "Public ferries link Fort Kochi with Ernakulam Boat Jetty from early morning to about 9 pm; it is the cheapest and nicest way across.",
+  "Another ferry and vehicle jetty crosses to Vypeen, for buses towards Cherai.",
+  "Autos wait at the jetty; agree the fare before starting.",
+  "The old town is small: walk, or hire a bicycle. Mattancherry and Jew Town are a short auto ride."
+ ],
+ "do": [
+  {
+   "name": "Forte Kochi kayak and heritage cycle",
+   "kind": "kayak",
+   "text": "Operator's own activity list includes a mangrove kayak trip in the Kumbalangi waters and a cycling heritage walk in Fort Kochi.",
+   "phone": "4842704800",
+   "lat": 9.96678,
+   "lon": 76.24265,
+   "src": "https://fortekochi.in/activites.php"
+  },
+  {
+   "name": "Tropic Trails Cycling India",
+   "kind": "cycle",
+   "text": "Runs cycling tours from Fort Kochi. Phone ahead for the route, time and price.",
+   "phone": "9605606685",
+   "lat": 9.96303,
+   "lon": 76.24317,
+   "src": "https://tropictrailscyclingindia.com"
+  },
+  {
+   "name": "St. Francis Church",
+   "kind": "see",
+   "text": "Historic church in the old town, open to visitors.",
+   "phone": "4842217505",
+   "lat": 9.96599,
+   "lon": 76.24098,
+   "src": "raw/cand/fort-kochi.json"
+  },
+  {
+   "name": "Mattancherry Palace",
+   "kind": "see",
+   "text": "Palace museum in Mattancherry, a short auto ride from Fort Kochi.",
+   "lat": 9.95827,
+   "lon": 76.25936,
+   "src": "raw/cand/fort-kochi.json"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Kashi Art Cafe",
+   "text": "The town's best-known art cafe, on Burgher Street. Come for fresh juice, breakfast or a slow lunch among the paintings.",
+   "phone": "4842215769",
+   "lat": 9.96693,
+   "lon": 76.24312,
+   "src": "https://www.afar.com/places/kashi-art-cafe",
+   "veg": "both"
+  },
+  {
+   "name": "Fusion Bay",
+   "text": "Seafood and Kerala dishes. Order fish pollichathu (fish cooked in banana leaf) or a prawn curry with appam.",
+   "phone": "9995468085",
+   "lat": 9.96552,
+   "lon": 76.24365,
+   "src": "https://www.onmanorama.com/travel/kerala/2017/08/04/pineapple-beef-pumpkin-pasta-fusion-bay-review.html",
+   "veg": "both"
+  },
+  {
+   "name": "Kerala Cafe Fort Kochi",
+   "text": "Old-town restaurant for Kerala food; try a local meal or fish curry.",
+   "phone": "9895355939",
+   "lat": 9.96624,
+   "lon": 76.24158,
+   "src": "https://keralacafe.co",
+   "veg": "both"
+  },
+  {
+   "name": "Upstairs Italian Restaurant",
+   "text": "Upstairs Italian place for pasta and pizza when you want a change from curry.",
+   "phone": "9745682608",
+   "lat": 9.96559,
+   "lon": 76.24353,
+   "src": "https://upstairsitalianrestaurant.com",
+   "veg": "both"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Clubb 18",
+   "text": "Bar at the No 18 Hotel on Quiros Street.",
+   "phone": "8606047544",
+   "lat": 9.96735,
+   "lon": 76.24467,
+   "src": "https://no18.co.in",
+   "kind": "bar"
+  },
+  {
+   "name": "Seagull",
+   "kind": "bar",
+   "text": "Waterfront restaurant where people take a cold beer and watch harbour traffic; prawns are the usual order. Ask whether drinks are being served.",
+   "src": "https://magicpin.in/Kochi/Fort/Restaurant/Seagull-Restaurant/store/2869a2/menu"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Walton's Home Stay",
+   "kind": "homestay",
+   "phone": "9995955915",
+   "web": "waltonshomestay.com",
+   "text": "A small family-run homestay in an old house on Princess Street, a short walk from the waterfront. Rooms open towards a garden and the family hosts in person. Good for a solo traveller who wants help with plans.",
+   "band": "mid",
+   "good": [
+    "Warm, attentive hosts",
+    "Garden away from street noise",
+    "Breakfast well liked"
+   ],
+   "watch": [
+    "Old building; see the room first",
+    "Popular, so ring ahead"
+   ],
+   "lat": 9.96643,
+   "lon": 76.2423,
+   "src": "https://lbb.in/bangalore/waltons-homestay-fort-kochi"
+  },
+  {
+   "name": "Bastian Homestay",
+   "kind": "homestay",
+   "phone": "9496362151",
+   "web": "bastianhomestay.com",
+   "text": "A homestay on K B Jacob Road, in a quieter lane a walk of up to 15 minutes from the beach. Run by a couple, with plain clean rooms. Suits someone who wants calm and value.",
+   "good": [
+    "Helpful owners",
+    "Clean rooms",
+    "Quiet lane"
+   ],
+   "watch": [
+    "Breakfast may cost extra"
+   ],
+   "lat": 9.96158,
+   "lon": 76.24453,
+   "src": "https://www.expedia.com/Kochi-Hotels-Bastian-Homestay.h12005683.Hotel-Reviews"
+  },
+  {
+   "name": "Zostel Fort Kochi",
+   "kind": "hostel",
+   "phone": "4440115828",
+   "web": "zostel.com/zostel/kochi/zostel-kochi-fort-kochi-kchh080",
+   "text": "Backpacker hostel in Fort Kochi with dorms, some private rooms, a lounge and a cafe. The easiest place to meet other travellers.",
+   "good": [
+    "Friendly common spaces",
+    "Clean rooms"
+   ],
+   "watch": [
+    "Not the cheapest dorm",
+    "Some guests report indifferent service"
+   ],
+   "lat": 9.96244,
+   "lon": 76.24164,
+   "src": "https://www.hostelworld.com/hostels/p/282213/zostel-kochi-fort-kochi/"
+  },
+  {
+   "name": "Santa Maria Hostel",
+   "kind": "hostel",
+   "phone": "6238368009",
+   "web": "backpackstopover.in",
+   "text": "Hostel near the waterfront end of the old town, with a relaxed, social feel. Suits backpackers on a tight budget.",
+   "band": "low",
+   "good": [
+    "Welcoming staff",
+    "Easygoing atmosphere"
+   ],
+   "watch": [
+    "A few reviews complain about cleanliness"
+   ],
+   "lat": 9.96788,
+   "lon": 76.24571,
+   "src": "https://www.hostelworld.com/hostels/p/313475/santa-maria-hostel-fort-kochi/"
+  },
+  {
+   "name": "Raintree Lodge",
+   "kind": "hotel",
+   "phone": "4843251489",
+   "web": "fortcochin.com",
+   "text": "Small lodge on Peter Celli Street in the middle of the old town, a short walk from the beach and the sights. Suits someone who wants a simple, green, central room.",
+   "good": [
+    "Central",
+    "Plants and old-town feel"
+   ],
+   "watch": [
+    "Few rooms"
+   ],
+   "lat": 9.96562,
+   "lon": 76.2422,
+   "src": "https://www.agoda.com/raintree-lodge/hotel/kochi-in.html"
+  },
+  {
+   "name": "Sonnetta Residency",
+   "kind": "hotel",
+   "phone": "4842215744",
+   "web": "sonnettaresidency.com",
+   "text": "A handful of rooms in an old Portuguese-era house on Princess Street, close to the beach and cafes.",
+   "good": [
+    "Well-kept rooms",
+    "Friendly"
+   ],
+   "watch": [
+    "Princess Street can be busy"
+   ],
+   "lat": 9.96695,
+   "lon": 76.24291,
+   "src": "https://tripexpert.com/kerela/hotels/raintree-lodge-vs-sonnetta-residency"
+  },
+  {
+   "name": "Hotel Arches",
+   "kind": "hotel",
+   "phone": "9072815050",
+   "web": "hotelarches.com",
+   "text": "A small heritage-style hotel on Rose Street beside St. Francis Church, with its own restaurant. A step up in comfort, still within walking distance of the beach.",
+   "good": [
+    "Location",
+    "Helpful staff"
+   ],
+   "watch": [
+    "Ask the price; not a budget lodge"
+   ],
+   "lat": 9.9662,
+   "lon": 76.24152,
+   "src": "https://www.traveloka.com/en-ph/hotel/india/hotel-arches-1000000394663"
+  },
+  {
+   "name": "No 18 Hotel",
+   "kind": "hotel",
+   "phone": "8606047544",
+   "web": "no18.co.in",
+   "text": "Small hotel on Quiros Street in the old town with a bar on site. Handy if you arrive late and want a drink without going out.",
+   "band": "mid",
+   "good": [
+    "Central",
+    "Bar in the building"
+   ],
+   "watch": [
+    "The bar may bring some noise"
+   ],
+   "lat": 9.96726,
+   "lon": 76.24454,
+   "src": "https://www.akbartravels.com/in/blogs/best-budget-hotels-in-fort-kochi/"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Fort Kochi Beach",
+   "text": "Sandy beach on the western edge of the old town, with the Chinese nets. Lifeguard cover is reported as thin, and the coastal police say the sea is perilous in bad weather.",
+   "swim": "care",
+   "lat": 9.96711,
+   "lon": 76.23984
+  }
+ ],
+ "tips": [
+  "Carry cash for autos and small cafes.",
+  "Dress covered when entering churches.",
+  "Ferry timetables change. Check the jetty board before the last boat.",
+  "Check locally: the Fort Kochi to Vypeen ferry has been reported running with a single vessel, so allow extra time.",
+  "Do not swim off the town beach; the harbour mouth has strong currents and police close it in rough seas."
+ ],
+ "src": [
+  "https://manishjaishree.com/how-to-reach-fort-kochi-from-ernakulam-train-station",
+  "https://www.aanavandi.com/blog/ferry-boats-ernakulam-vypeen-island-mattancherry-fort-kochi",
+  "https://www.onmanorama.com/news/kerala/2026/11/04/vypin-fort-kochi-ferry-service-disrupted.amp.html",
+  "https://fortekochi.in/activites.php",
+  "https://www.akbartravels.com/in/blogs/best-budget-hotels-in-fort-kochi/",
+  "https://onmanorama.com/travel/travel-news/2017/05/24/fort-kochi-beach-erosion-danger.html",
+  "https://www.hostelworld.com/hostels/p/282213/zostel-kochi-fort-kochi/",
+  "https://lbb.in/bangalore/waltons-homestay-fort-kochi"
+ ]
+}

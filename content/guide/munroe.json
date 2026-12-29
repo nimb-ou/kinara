@@ -1,0 +1,271 @@
+{
+ "id": "munroe",
+ "tagline": "Canals, backwaters and village homestays",
+ "about": "Munroe Island is a cluster of small islands in Kollam district, between the Kallada River and Ashtamudi Lake. Visitors go for canoe and kayak trips through canals and mangroves, and for village homestays. It suits people who want a slow stay on the water. It is not a beach town.",
+ "known_for": [
+  "Canoe trips through canals",
+  "Mangroves and backwater villages",
+  "Village homestays",
+  "Fish curry and prawn fry"
+ ],
+ "arrive": [
+  {
+   "station": "MQO",
+   "text": "Munroturuttu station is on the island itself. Only some trains stop, so check yours; phone your homestay about a pickup or auto."
+  },
+  {
+   "station": "QLN",
+   "km": 25,
+   "text": "Munroe Island is about 25 km from Kollam Junction by road. Ask at Kollam for the bus or take an auto or taxi.",
+   "src": "https://tickettogetlost.com/2024/01/11/kollam-to-munroe-island-bus-timings"
+  }
+ ],
+ "around": [
+  "Buses: private buses run from Kollam via Kundara. Confirm times at the stand.",
+  "Bicycles: many homestays can arrange hire.",
+  "Canoes go where roads do not; book through your host or an operator.",
+  "Autos: agree the fare first."
+ ],
+ "do": [
+  {
+   "name": "Munroe Island Backwaters Canoe and Kayak Tours",
+   "kind": "kayak",
+   "text": "Canoe and kayak trips through the narrow canals; reviewers name the guide Vijeesh.",
+   "phone": "9048176186",
+   "src": "https://munroe-island-backwaters.wheree.com/"
+  },
+  {
+   "name": "Heaven of Munroe",
+   "kind": "kayak",
+   "text": "Kayaking and homestay; the number also takes WhatsApp.",
+   "phone": "9633836839",
+   "src": "https://www.heavenofmunroe.com/"
+  },
+  {
+   "name": "Scenic Mundro",
+   "kind": "boat",
+   "text": "Canoe trips starting near the viewpoint. One listing gives a three-hour trip at ₹1,800.",
+   "phone": "9633484349",
+   "src": "https://munroeislandboatingmasters.com/"
+  },
+  {
+   "name": "Munroe Coconut canoe trips",
+   "text": "Canoe and kayak trips from the homestay. Ask times and prices.",
+   "kind": "kayak",
+   "src": "https://www.booking.com/reviews/in/hotel/munroe-coconut-homestay.html",
+   "phone": "9567975454",
+   "lat": 9.00008,
+   "lon": 76.62013
+  },
+  {
+   "name": "Boating with Count of Mundro",
+   "kind": "boat",
+   "text": "Boat trips on the island. Confirm the route and price on the phone.",
+   "phone": "9747159270",
+   "lat": 8.99115,
+   "lon": 76.62366,
+   "src": "https://traveltriangle.com/blog/things-to-do-in-munroe-island/"
+  },
+  {
+   "name": "DTPC Kollam tourism office",
+   "kind": "boat",
+   "text": "The district tourism office, for government-arranged canoe trips.",
+   "phone": "4742745625",
+   "src": "https://hiddenroutes.in/guide/munroe-island"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Indian Cafe Restaurant",
+   "text": "Simple eatery near the Pattamthuruthu BSNL exchange. Ask for the day's fish.",
+   "src": "https://greenchromide.com/where-to-eat/",
+   "phone": "9495933354",
+   "lat": 9.00112,
+   "lon": 76.60197
+  },
+  {
+   "name": "S Valavu Restaurant and Toddy Shop",
+   "text": "Local fish dishes; ask for karimeen or fish curry with tapioca.",
+   "phone": "9645452270",
+   "src": "https://greenchromide.com/where-to-eat/"
+  },
+  {
+   "name": "Jai Jawan Restaurant",
+   "text": "Local restaurant at S Valavu. Ask what fish came in.",
+   "phone": "8547457713",
+   "src": "https://greenchromide.com/where-to-eat/"
+  },
+  {
+   "name": "Munroe Green Land Restaurant",
+   "text": "Restaurant at S Valavu, Manakadavu. Phone to ask if it is open.",
+   "phone": "9447150779",
+   "src": "https://greenchromide.com/where-to-eat/"
+  },
+  {
+   "name": "Thuruthu Restaurant",
+   "text": "Restaurant near the Pattamthuruthu BSNL exchange.",
+   "phone": "8590853192",
+   "src": "https://greenchromide.com/where-to-eat/"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Munroe Island Backwaters Homestay",
+   "kind": "homestay",
+   "text": "Family homestay on the backwaters. The host Vijeesh runs canoe trips and his mother cooks. Suits a solo traveller who wants canals and home food.",
+   "good": [
+    "Home cooking",
+    "Sunrise canoe trips"
+   ],
+   "watch": [
+    "One review describes the host intruding on personal space; most are positive"
+   ],
+   "src": "https://www.tripadvisor.in/Hotel_Review-g784581-d6649655-Reviews-or100-Munroe_Island_Backwaters_Homestay-Kollam_Kollam_District_Kerala.html",
+   "phone": "9048176186",
+   "web": "sites.google.com/site/munroeislandbackwaters",
+   "lat": 9.00076,
+   "lon": 76.6216
+  },
+  {
+   "name": "Prakruthi Residency Munroe Island",
+   "kind": "homestay",
+   "text": "Small stay among the canals with home-cooked Kerala meals and boat rides arranged by the owner. Good for a first visit on your own.",
+   "good": [
+    "Helpful owner",
+    "Home-cooked meals, veg on request",
+    "Sunset boat trip"
+   ],
+   "watch": [
+    "Power cuts are mentioned"
+   ],
+   "band": "mid",
+   "src": "https://www.agoda.com/prakruthi-residency-munroe/hotel/perumanseri-in.html",
+   "phone": "9895119312",
+   "web": "prakruthiresidency.com",
+   "lat": 8.99296,
+   "lon": 76.61607
+  },
+  {
+   "name": "Munroe Coconut Home Stay",
+   "kind": "homestay",
+   "text": "Homestay on the island that also runs canoe trips. Has many guest reviews on Booking.com.",
+   "good": [
+    "Well reviewed",
+    "Canoe trips offered"
+   ],
+   "watch": [
+    "Ask the rate on the phone"
+   ],
+   "band": "mid",
+   "src": "https://www.booking.com/reviews/in/hotel/munroe-coconut-homestay.html",
+   "phone": "9567975454",
+   "lat": 8.99735,
+   "lon": 76.6221
+  },
+  {
+   "name": "The Munroe Heritage Inn",
+   "kind": "homestay",
+   "text": "Family-run homestay. The few reviews praise the hosts and the food.",
+   "good": [
+    "Friendly family",
+    "Good food"
+   ],
+   "watch": [
+    "Only a handful of reviews"
+   ],
+   "src": "https://www.tripadvisor.com/Hotel_Review-g12436767-d21283167-Reviews-Munroe_Heritage_Inn_Homestay-Munroe_Island_Kollam_District_Kerala.html",
+   "phone": "9447609645",
+   "lat": 9.00177,
+   "lon": 76.62299
+  },
+  {
+   "name": "Kalloos Island Backwater Resort",
+   "kind": "resort",
+   "text": "Backwater resort in the island, for someone who wants more of a resort than a family house.",
+   "good": [
+    "Well rated on Booking.com",
+    "Staff praised"
+   ],
+   "watch": [
+    "Few review details found"
+   ],
+   "src": "https://www.booking.com/resorts/city/in/munroe-island.html",
+   "phone": "9778280033",
+   "lat": 8.99256,
+   "lon": 76.6158
+  },
+  {
+   "name": "Green Chromide Homestays",
+   "kind": "homestay",
+   "text": "Island homestay that guests like for its views. Its site also lists places to eat nearby.",
+   "good": [
+    "Views"
+   ],
+   "watch": [
+    "Few review details found"
+   ],
+   "src": "https://greenchromide.com/where-to-eat/",
+   "phone": "9986169845",
+   "web": "greenchromide.com",
+   "lat": 9.00452,
+   "lon": 76.63129
+  },
+  {
+   "name": "Lake and River Resort",
+   "kind": "resort",
+   "text": "Listed waterside resort at the southern part of the island. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "8848207990",
+   "web": "lakenriver.com",
+   "lat": 8.9871,
+   "lon": 76.62495,
+   "src": "https://lakenriver.com"
+  }
+ ],
+ "tips": [
+  "Check locally: the vehicle ferry to the island has been reported suspended.",
+  "June to September is monsoon: water rises and roads get muddy.",
+  "Phone a homestay before you come in the evening; dinner is often made to order.",
+  "Carry cash and mosquito repellent."
+ ],
+ "src": [
+  "https://www.onmanorama.com/news/kerala/2026/12/07/munroe-island-ferry-suspension-plunges-commuters-into-chaos.html",
+  "https://tickettogetlost.com/2024/01/11/kollam-to-munroe-island-bus-timings",
+  "https://www.booking.com/homestay/city/in/munroe-island.html?aid=394614",
+  "https://traveltriangle.com/blog/things-to-do-in-munroe-island/",
+  "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/index.php/trails/munroe-island",
+  "https://greenchromide.com/where-to-eat/",
+  "https://www.tripadvisor.in/Hotel_Review-g784581-d6649655-Reviews-or100-Munroe_Island_Backwaters_Homestay-Kollam_Kollam_District_Kerala.html",
+  "https://www.agoda.com/prakruthi-residency-munroe/hotel/perumanseri-in.html",
+  "https://www.booking.com/reviews/in/hotel/munroe-coconut-homestay.html",
+  "https://www.tripadvisor.com/Hotel_Review-g12436767-d21283167-Reviews-Munroe_Heritage_Inn_Homestay-Munroe_Island_Kollam_District_Kerala.html",
+  "https://www.booking.com/resorts/city/in/munroe-island.html",
+  "https://lakenriver.com",
+  "https://munroe-island-backwaters.wheree.com/",
+  "https://www.heavenofmunroe.com/",
+  "https://munroeislandboatingmasters.com/",
+  "https://hiddenroutes.in/guide/munroe-island"
+ ],
+ "drink": [
+  {
+   "name": "S Valavu Restaurant and Toddy Shop",
+   "kind": "toddy",
+   "text": "Toddy shop with food at S Valavu, Manakadavu.",
+   "phone": "9645452270",
+   "src": "https://greenchromide.com/where-to-eat/"
+  },
+  {
+   "name": "Munroe Shapp",
+   "text": "Listed toddy shop (shaap) on the island. No phone; ask your host.",
+   "kind": "toddy",
+   "lat": 8.98451,
+   "lon": 76.61935,
+   "src": "https://www.openstreetmap.org/?mlat=8.98451&mlon=76.61935"
+  }
+ ]
+}

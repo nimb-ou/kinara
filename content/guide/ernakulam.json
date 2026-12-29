@@ -1,0 +1,270 @@
+{
+ "id": "ernakulam",
+ "tagline": "Mainland city hub for trains, metro and ferries",
+ "about": "Ernakulam is the commercial centre of Kochi on the mainland, with the main railway stations, metro, shops on MG Road and several temples and churches. It suits people who need connections, city sights and a base for the ferries to Fort Kochi and Vypeen. It is not a beach town.",
+ "known_for": [
+  "Two main railway stations",
+  "Kochi Metro and water metro",
+  "Ferry jetties to Fort Kochi and Vypeen",
+  "MG Road shops and restaurants"
+ ],
+ "arrive": [
+  {
+   "station": "ERS",
+   "text": "Ernakulam Junction (South) is the main station. MG Road is a short auto ride and the metro stops at South.",
+   "src": "raw/cand/ernakulam.json"
+  },
+  {
+   "station": "ERN",
+   "text": "Ernakulam Town (North) is about 3 km north. Autos, city buses and the metro link it to the centre.",
+   "src": "raw/cand/ernakulam.json"
+  }
+ ],
+ "around": [
+  "Kochi Metro runs through the mainland and serves Ernakulam South, MG Road and Vyttila, among others.",
+  "Ferries to Fort Kochi and Mattancherry leave from the Ernakulam Boat Jetty, from about 06:00 to about 21:00.",
+  "Water metro terminals include the High Court terminal; its timetable is posted at each terminal.",
+  "Autos are common for short trips; meters and fixed fares vary by stand."
+ ],
+ "do": [
+  {
+   "name": "Scuba Cochin",
+   "kind": "dive",
+   "text": "Dive operator listed in Ernakulam. Ask about dives and conditions by phone.",
+   "phone": "9947365111",
+   "lat": 9.97089,
+   "lon": 76.29767,
+   "src": "raw/cand/ernakulam.json"
+  },
+  {
+   "name": "Kerala Folklore Museum",
+   "kind": "see",
+   "text": "Museum of Kerala folk art and everyday objects.",
+   "phone": "7034777499",
+   "lat": 9.93297,
+   "lon": 76.29897,
+   "src": "raw/cand/ernakulam.json"
+  },
+  {
+   "name": "Ferry ride from the Boat Jetty",
+   "kind": "boat",
+   "text": "The public ferry to Fort Kochi is a cheap harbour cruise.",
+   "src": "https://www.aanavandi.com/blog/ferry-boats-ernakulam-vypeen-island-mattancherry-fort-kochi"
+  },
+  {
+   "name": "Kerala Museum",
+   "kind": "see",
+   "text": "Museum of Kerala history and art at Edappally, easy by metro.",
+   "phone": "8129051881",
+   "lat": 10.03798,
+   "lon": 76.31494,
+   "src": "https://keralamuseum.org"
+  },
+  {
+   "name": "St Mary's Cathedral Basilica",
+   "kind": "see",
+   "text": "Large cathedral near the High Court and Marine Drive.",
+   "phone": "4842351516",
+   "lat": 9.98287,
+   "lon": 76.27547,
+   "src": "https://stmarysbasilica.com"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Gokul Oottupura",
+   "text": "On MG Road at Jos Junction, for dosa and South Indian thali; North Indian and Chinese in the evening.",
+   "veg": "veg",
+   "src": "https://wanderlog.com/list/geoCategory/206527/restaurants"
+  },
+  {
+   "name": "Sardarji Ka Dhaba",
+   "text": "Punjabi kitchen at the north end of MG Road, for roti with dal or a chicken curry.",
+   "phone": "9895188669",
+   "lat": 9.98579,
+   "lon": 76.28077,
+   "src": "https://zomato.com/kochi",
+   "veg": "both"
+  },
+  {
+   "name": "Green Spoon Pure Veg Haven",
+   "text": "Pure vegetarian meals.",
+   "phone": "4844525485",
+   "lat": 9.96792,
+   "lon": 76.30479,
+   "src": "https://swiggy.com/direct/brand/389409",
+   "veg": "veg"
+  },
+  {
+   "name": "East India Street Cafe",
+   "text": "Cafe for coffee and a light meal.",
+   "phone": "7994434840",
+   "lat": 9.95982,
+   "lon": 76.29664,
+   "src": "https://eastindiastreetcafe.com",
+   "veg": "both"
+  },
+  {
+   "name": "Cocoa Tree",
+   "text": "Cafe on MG Road for coffee and cake.",
+   "phone": "9072575074",
+   "lat": 9.96674,
+   "lon": 76.28654,
+   "src": "https://theavenueregent.com",
+   "veg": "both"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Mezzo",
+   "text": "Hotel bar at The Avenue Regent on MG Road.",
+   "phone": "4844119544",
+   "lat": 9.96692,
+   "lon": 76.28663,
+   "src": "https://theavenueregent.com",
+   "kind": "bar"
+  },
+  {
+   "name": "Couchyn at The Grand",
+   "text": "Bar at the Grand Hotel on MG Road.",
+   "phone": "9895721014",
+   "lat": 9.97055,
+   "lon": 76.28534,
+   "src": "https://grandhotelkerala.com",
+   "kind": "bar"
+  },
+  {
+   "name": "Shappu Curry",
+   "text": "Toddy-shop style food place; phone to ask whether toddy is served that day.",
+   "phone": "9539980592",
+   "lat": 10.00695,
+   "lon": 76.31622,
+   "src": "raw/cand",
+   "kind": "toddy"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Yuvarani Residency",
+   "kind": "hotel",
+   "phone": "9745055733",
+   "web": "yuvaraniresidency.com",
+   "text": "City hotel on the Ernakulam Junction (South) side, near MG Road. A dependable, clean mid-range room for a late arrival.",
+   "good": [
+    "Clean and well kept",
+    "Central"
+   ],
+   "watch": [
+    "Breakfast may cost extra"
+   ],
+   "lat": 9.96916,
+   "lon": 76.28658,
+   "src": "https://www.traveloka.com/en-en/hotel/india/yuvarani-residency-1000000321738"
+  },
+  {
+   "name": "Karthika Residency",
+   "kind": "hotel",
+   "phone": "9995875280",
+   "web": "karthikaresidency.com/index.aspx",
+   "text": "Plain lodge-style hotel about five minutes' walk from Ernakulam Junction (South). Suits a budget traveller with an early train.",
+   "good": [
+    "Close to the station",
+    "Polite reception"
+   ],
+   "watch": [
+    "Basic; no breakfast",
+    "Reviews are mixed"
+   ],
+   "lat": 9.96667,
+   "lon": 76.29288,
+   "src": "https://sg.hotels.com/ho742738848/karthika-residency-ernakulam-india"
+  },
+  {
+   "name": "Hotel Aiswarya",
+   "kind": "hotel",
+   "phone": "8129444551",
+   "web": "aiswaryahotels.com",
+   "text": "Modest hotel in the Ernakulam South area, within reach of the Junction station and the jetty. Fine for one night.",
+   "good": [
+    "Near South station",
+    "Simple and central"
+   ],
+   "watch": [
+    "Rooms can be worn"
+   ],
+   "lat": 9.96765,
+   "lon": 76.28489,
+   "src": "https://www.traveloka.com/en-en/hotel/india/hotel-aiswarya-1000000576024"
+  },
+  {
+   "name": "Paulson Park Hotel",
+   "kind": "hotel",
+   "phone": "4842378240",
+   "web": "paulsonparkhotel.com",
+   "text": "Two-star hotel by South Junction with a round-the-clock desk and air-conditioned rooms. Handy for very late trains.",
+   "good": [
+    "Near South station",
+    "24-hour desk"
+   ],
+   "watch": [
+    "No written reviews found"
+   ],
+   "lat": 9.96914,
+   "lon": 76.28926,
+   "src": "https://www.adanione.com/india-hotels/paulson-park-hotel-south-junction-kochi-358583"
+  },
+  {
+   "name": "Hotel SAAS Tower",
+   "kind": "hotel",
+   "phone": "4842365319",
+   "web": "saastower.com",
+   "text": "Three-star hotel towards Ernakulam Town (North) station, with a restaurant. A step up in comfort.",
+   "good": [
+    "Reviews mostly good",
+    "Restaurant on site"
+   ],
+   "watch": [
+    "Dearer than the lodges"
+   ],
+   "lat": 9.97397,
+   "lon": 76.28107,
+   "src": "https://ie.hotels.com/ho752865600/saas-tower-ernakulam-india"
+  },
+  {
+   "name": "North Centre Hotel",
+   "kind": "hotel",
+   "phone": "4842999338",
+   "web": "northcentre.in",
+   "text": "Listed near Ernakulam Town (North) station side; no reviews read. Ask the price and see the room.",
+   "lat": 9.99274,
+   "lon": 76.28745,
+   "src": "https://northcentre.in"
+  },
+  {
+   "name": "Zostel Kochi (Ernakulam)",
+   "kind": "hostel",
+   "phone": "",
+   "web": "zostel.com",
+   "text": "Backpacker hostel on the mainland with dorms and private rooms. Suits a solo traveller who wants company; book on the Zostel site.",
+   "good": [
+    "Social",
+    "Dorm beds"
+   ],
+   "watch": [
+    "Reviews of staff and food rules vary"
+   ],
+   "src": "https://www.hostelworld.com/hostels/p/320695/zostel-kochi-ernakulam/"
+  }
+ ],
+ "tips": [
+  "Ferry and water metro timetables change with weather and festivals. Check the terminal board before the last boat.",
+  "Carry cash for autos and small shops.",
+  "Dress covered when visiting churches and temples.",
+  "No safe swimming spot is listed in the city; there is no sea beach here."
+ ],
+ "src": [
+  "https://www.aanavandi.com/blog/ferry-boats-ernakulam-vypeen-island-mattancherry-fort-kochi",
+  "https://www.hostelworld.com/hostels/p/320695/zostel-kochi-ernakulam/",
+  "https://www.traveloka.com/en-en/hotel/india/yuvarani-residency-1000000321738"
+ ]
+}

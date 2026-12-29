@@ -1,0 +1,232 @@
+{
+ "id": "ponnani",
+ "tagline": "Old river port on the Nila, slow and unhurried",
+ "about": "Ponnani is an old port where the Bharathapuzha river meets the Arabian Sea. The beach is long and the river mouth is wide, and it suits walks and photography. The sea is not safe for swimming here, and the sandbank that formed after floods is not safe to walk out on. There are few places to stay, so phone ahead; Tirur, by the station, is the fallback.",
+ "known_for": [
+  "Long beach at the river mouth",
+  "Bird watching at Padinjarekkara",
+  "Biyyam Kayal backwater"
+ ],
+ "arrive": [
+  {
+   "station": "TIR",
+   "km": 20,
+   "text": "Tirur station is about 20 km away. Take a bus or an auto; agree the fare first.",
+   "src": "https://en.wikivoyage.org/wiki/Ponnani"
+  }
+ ],
+ "around": [
+  "Buses from Palakkad, Kozhikode and Thrissur reach Ponnani.",
+  "Autos and cabs run from the Ponnani bus stand to Biyyam Kayal.",
+  "Ask locally about the ferry across to Padinjarekkara before you go."
+ ],
+ "do": [
+  {
+   "name": "Biyyam Kayal kayaking",
+   "kind": "kayak",
+   "text": "Kayaks and canoes are reported for hire on the backwater. No operator number was found, so ask at the Biyyam bridge or your hotel.",
+   "src": "https://www.thrillophilia.com/attractions/biyyam-kayal"
+  },
+  {
+   "name": "Padinjarekkara bird watching",
+   "kind": "walk",
+   "text": "Across the river, where the Nila and Tirur rivers meet the sea, known for birds and sunsets.",
+   "src": "https://keralatourism.org/kerala-article/2022/padinjarekkara-beach/1214"
+  },
+  {
+   "name": "Ponnani Lighthouse",
+   "kind": "see",
+   "text": "A lighthouse on the Ponnani coast. Check access with the lighthouse office before you go.",
+   "phone": "4942666028",
+   "lat": 10.77793,
+   "lon": 75.91694,
+   "src": "https://dgll.nic.in/DGLL-light-house-location/about-kochi/ponnani-lighthouse"
+  }
+ ],
+ "eat": [
+  {
+   "name": "The Yemeni Kitchen",
+   "text": "Listed restaurant in town. No reviews found; ask what is fresh.",
+   "src": "https://www.district.in/dining/ponnani/ponnani-city-restaurants",
+   "phone": "8089777454",
+   "lat": 10.76724,
+   "lon": 75.9362,
+   "veg": "nonveg"
+  },
+  {
+   "name": "Creek restocafe",
+   "text": "Listed cafe in town. No reviews found.",
+   "src": "https://www.district.in/dining/ponnani/ponnani-city-restaurants",
+   "phone": "9072224446",
+   "lat": 10.76724,
+   "lon": 75.9362
+  },
+  {
+   "name": "Banavil Avil Milks",
+   "text": "Try avil milk, a thick Malabar drink of milk, banana and flattened rice.",
+   "src": "https://www.district.in/dining/ponnani/ponnani-city-restaurants",
+   "phone": "8330040087",
+   "lat": 10.78165,
+   "lon": 75.92779,
+   "veg": "veg"
+  },
+  {
+   "name": "Gracio Cafe",
+   "text": "A cafe in town for a light meal or coffee. No reviews found.",
+   "src": "https://www.district.in/dining/ponnani/ponnani-city-restaurants",
+   "phone": "9645606162",
+   "lat": 10.78288,
+   "lon": 75.93885
+  }
+ ],
+ "stay": [
+  {
+   "name": "Rouba Residency",
+   "kind": "hotel",
+   "text": "The best known hotel in Ponnani, in town and an auto ride from the beach. It has a restaurant. Guest opinions split sharply, so look at the room before paying.",
+   "good": [
+    "In town",
+    "Restaurant on site"
+   ],
+   "watch": [
+    "Some recent guests were unhappy with cleanliness and service"
+   ],
+   "src": "https://ae.trip.com/hotels/malappuram-hotel-detail-11267137/rouba-residency-hotel",
+   "phone": "7736713255",
+   "web": "roubaresidency.com",
+   "lat": 10.77707,
+   "lon": 75.9407
+  },
+  {
+   "name": "AKBAR Holidays",
+   "kind": "hotel",
+   "text": "Listed in Ponnani; no reviews found, ask to see the room first. It is on the north side of town, towards the river.",
+   "good": [
+    "Phone and website listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://akbarholidays.com",
+   "phone": "9526044811",
+   "web": "akbarholidays.com",
+   "lat": 10.78663,
+   "lon": 75.95209
+  },
+  {
+   "name": "Kaavilakam",
+   "kind": "hotel",
+   "text": "Listed in Ponnani; no reviews found, ask to see the room first. It is in the northern part of town, a short auto ride from the river mouth.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://en.wikivoyage.org/wiki/Ponnani",
+   "phone": "7025325111",
+   "lat": 10.78226,
+   "lon": 75.93132
+  },
+  {
+   "name": "Grovien Island",
+   "kind": "resort",
+   "text": "A rustic farmstay on the water towards Puthuponnani, south of town. It suits someone who wants quiet and greenery and does not mind arranging an auto. Phone before setting out.",
+   "good": [
+    "Quiet, rural setting"
+   ],
+   "watch": [
+    "Away from town",
+    "Very little review information"
+   ],
+   "src": "https://traveltriangle.com/blog/resorts-in-ponnani",
+   "phone": "9946355557",
+   "lat": 10.72508,
+   "lon": 75.94925
+  },
+  {
+   "name": "Jinnens Tourist Home",
+   "kind": "homestay",
+   "text": "A small tourist home south of Ponnani with rooms that have attached bathrooms. It is some kilometres from the town beach, so call first about transport.",
+   "good": [
+    "Family-size rooms listed"
+   ],
+   "watch": [
+    "Far from the station and town centre",
+    "No reviews found"
+   ],
+   "src": "https://hotel.routard.com/hotel/in/jinnens-tourist-home.en-gb.html",
+   "phone": "9895992204",
+   "lat": 10.72923,
+   "lon": 75.9472
+  },
+  {
+   "name": "Benzy Tourist Home",
+   "kind": "homestay",
+   "web": "https://www.expedia.com/Ponnani-Hotels-Benzy-Tourist-Home.h119517228.Hotel-Information",
+   "text": "A tourist home of about twenty rooms in Ponnani, listed on booking sites. No guest reviews were found, so see the room first.",
+   "good": [
+    "Listed on booking sites"
+   ],
+   "watch": [
+    "No reviews found",
+    "No phone number found"
+   ],
+   "src": "https://www.expedia.com/Ponnani-Hotels-Benzy-Tourist-Home.h119517228.Hotel-Information"
+  },
+  {
+   "name": "Tirur Tourist Home",
+   "kind": "hotel",
+   "web": "https://ph.hotels.com/ho1358442464/tirur-tourist-home-tirur-india",
+   "text": "On Court Road opposite Tirur railway station, about 20 km from Ponnani. The sensible choice if your train arrives late: sleep here and go to Ponnani in the morning.",
+   "good": [
+    "Two minutes from Tirur station",
+    "Reception open all day"
+   ],
+   "watch": [
+    "Not in Ponnani",
+    "Little parking"
+   ],
+   "src": "https://ph.hotels.com/ho1358442464/tirur-tourist-home-tirur-india"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Ponnani Beach",
+   "text": "A long crescent beach at the river mouth, good for evening walks. A newly formed sandbank runs out into the sea; police advise against walking out on it.",
+   "swim": "no",
+   "lat": 10.78359,
+   "lon": 75.9125
+  }
+ ],
+ "tips": [
+  "Do not swim at Ponnani beach. A travel guide says the currents and uneven seabed make it unsafe.",
+  "Do not walk out on the sandbank at the river mouth; tides there are hard to predict.",
+  "Carry some cash; small shops and autos may not take cards."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Ponnani",
+  "https://www.thrillophilia.com/attractions/biyyam-kayal",
+  "https://keralatourism.org/kerala-article/2022/padinjarekkara-beach/1214",
+  "https://dgll.nic.in/DGLL-light-house-location/about-kochi/ponnani-lighthouse",
+  "https://www.thenewsminute.com/article/newly-formed-sandbed-ponnani-beach-poses-threat-kerala-cops-caution-tourists-88422",
+  "https://ae.trip.com/hotels/malappuram-hotel-detail-11267137/rouba-residency-hotel",
+  "https://akbarholidays.com",
+  "https://traveltriangle.com/blog/resorts-in-ponnani",
+  "https://hotel.routard.com/hotel/in/jinnens-tourist-home.en-gb.html",
+  "https://www.expedia.com/Ponnani-Hotels-Benzy-Tourist-Home.h119517228.Hotel-Information",
+  "https://ph.hotels.com/ho1358442464/tirur-tourist-home-tirur-india",
+  "https://www.district.in/dining/ponnani/ponnani-city-restaurants"
+ ],
+ "drink": [
+  {
+   "name": "Malabar White House",
+   "text": "Listed as a bar in Ponnani. No reviews found; phone to check it is open.",
+   "src": "https://en.wikivoyage.org/wiki/Ponnani",
+   "phone": "8943799992",
+   "lat": 10.76579,
+   "lon": 75.93922,
+   "kind": "bar"
+  }
+ ]
+}

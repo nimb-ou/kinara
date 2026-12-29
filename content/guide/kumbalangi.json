@@ -1,0 +1,221 @@
+{
+ "id": "kumbalangi",
+ "tagline": "Backwater fishing village near Kochi",
+ "about": "Kumbalangi is a village on the backwaters south of Kochi, where fishing, coir and small homestays are part of daily life. It suits people who want a slow day on the water and a village walk. It is not a beach town, and it has few sights beyond the village itself.",
+ "known_for": [
+  "Backwater canals and mangroves",
+  "Coir and fishing village life",
+  "Village homestays near Kochi",
+  "Kayaking in the mangrove waters"
+ ],
+ "arrive": [
+  {
+   "station": "ERS",
+   "km": 14,
+   "text": "Take a private bus from near Ernakulam South bus stop, reported every 15 to 20 minutes, or an auto or taxi through Thoppumpady.",
+   "src": "https://www.keralatourism.org/destination/kumbalangi-kochi-tourist-village/353"
+  },
+  {
+   "station": "KUMM",
+   "text": "Kumbalam station is on the far side of the water from the village. Take an auto round by road; only slower trains stop.",
+   "src": "raw/cand/kumbalangi.json"
+  }
+ ],
+ "around": [
+  "Private buses run to the village from Ernakulam; autos cover the lanes.",
+  "Walk or cycle the bunds and lanes; distances inside the village are small.",
+  "Canoe and country-boat rides are arranged through homestays; agree time and price first."
+ ],
+ "do": [
+  {
+   "name": "Forte Kochi kayak trip",
+   "kind": "kayak",
+   "text": "Operator's own activity list includes a kayak tour in the Kumbalangi mangrove waters.",
+   "phone": "4842704800",
+   "src": "https://fortekochi.in/activites.php"
+  },
+  {
+   "name": "Country boat ride",
+   "kind": "boat",
+   "text": "A rowed canoe through the mangrove canals, past Chinese nets and crab farms. Ask your host; late afternoon is pleasant.",
+   "src": "https://www.keralatourism.org/kochi/kumbalangi-village-life.php"
+  },
+  {
+   "name": "Village walk",
+   "kind": "walk",
+   "text": "Walk the backwater shores to see coir making, palm-leaf thatching, net fishing and toddy tapping.",
+   "src": "https://www.keralatourism.org/kochi/kumbalangi-village-life.php"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Kayaloram Restaurant",
+   "text": "Local restaurant; ask for karimeen pollichathu, the backwater pearl spot cooked in banana leaf.",
+   "phone": "9778483133",
+   "lat": 9.88386,
+   "lon": 76.28989,
+   "src": "raw/cand",
+   "veg": "both"
+  },
+  {
+   "name": "Vallam Restaurant",
+   "text": "Restaurant in the village; ask for the day's fish with rice.",
+   "phone": "8714035458",
+   "lat": 9.88208,
+   "lon": 76.28692,
+   "src": "https://vallamrestaurant.com",
+   "veg": "both"
+  },
+  {
+   "name": "Cafe Rouge",
+   "text": "Cafe for a light meal or a drink of something cold.",
+   "phone": "9847014450",
+   "lat": 9.88171,
+   "lon": 76.28703,
+   "src": "raw/cand",
+   "veg": "both"
+  },
+  {
+   "name": "Kumbalam Puttu Kada",
+   "text": "Across the water at Kumbalam, for puttu with curry.",
+   "phone": "9847090859",
+   "lat": 9.90702,
+   "lon": 76.30495,
+   "src": "raw/cand",
+   "veg": "both"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Nettoor Toddy Shop",
+   "text": "Toddy shop at Nettoor, on the mainland side. Go at lunchtime and eat the fish.",
+   "phone": "9995594410",
+   "lat": 9.91855,
+   "lon": 76.31128,
+   "src": "raw/cand",
+   "kind": "toddy"
+  },
+  {
+   "name": "Kumbalam Toddy Shop",
+   "kind": "toddy",
+   "text": "Toddy shop at Kumbalam, across the water from the village. Daytime is best.",
+   "lat": 9.914,
+   "lon": 76.30601,
+   "src": "raw/cand/kumbalangi.json"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Gramam Homestay",
+   "kind": "homestay",
+   "phone": "4842240278",
+   "web": "gramamhomestay.com",
+   "text": "A converted coconut-farm house on the north side of the village, about 10 km from Fort Kochi. Quiet, green and family-run; suits someone who wants village life more than comfort.",
+   "good": [
+    "Peaceful and well kept",
+    "Guests rate it highly"
+   ],
+   "watch": [
+    "Ring ahead; few rooms",
+    "Well away from any station"
+   ],
+   "lat": 9.8951,
+   "lon": 76.28201,
+   "src": "https://www.i-escape.com/gramam-homestay"
+  },
+  {
+   "name": "Thanal Homestay",
+   "kind": "homestay",
+   "phone": "7356325801",
+   "web": "thanalhomestay.com",
+   "text": "Village homestay with air-conditioned rooms, private bathrooms and balconies. A sensible first call for a simple comfortable night.",
+   "good": [
+    "Private bathroom and balcony",
+    "Scores well with guests"
+   ],
+   "watch": [
+    "Reported to take cash only"
+   ],
+   "lat": 9.88102,
+   "lon": 76.2878,
+   "src": "https://www.booking.com/hotel/in/thanal-homestay.html"
+  },
+  {
+   "name": "Kallanchery Retreat",
+   "kind": "resort",
+   "phone": "9846440979",
+   "web": "kallancheryretreat.com/index.php",
+   "text": "Small backwater retreat in Kumbalangi with water views. Suits couples or a solo traveller wanting a calm stay by the water.",
+   "good": [
+    "Backwater setting",
+    "Good guest ratings"
+   ],
+   "watch": [
+    "Ask the price first"
+   ],
+   "lat": 9.88785,
+   "lon": 76.27795,
+   "src": "https://www.makemytrip.com/hotels/rooms-in-kallancherry_retreat_resort-details-cochin.html"
+  },
+  {
+   "name": "Michaels Land Resort",
+   "kind": "resort",
+   "phone": "4842248075",
+   "web": "michaelslandresort.com",
+   "text": "A few spacious rooms in large grounds by the water, with boating. Suits someone who wants to be left alone.",
+   "good": [
+    "Roomy",
+    "Outdoor space and boating"
+   ],
+   "watch": [
+    "Narrow, rough approach road"
+   ],
+   "lat": 9.87363,
+   "lon": 76.27475,
+   "src": "https://wanderlog.com/place/details/1840602"
+  },
+  {
+   "name": "The Cheenavala Homestays",
+   "kind": "homestay",
+   "phone": "9846512654",
+   "web": "cheenavala.in",
+   "text": "Homestay on the eastern side of the backwater; no reviews read. Ask which side of the water it is on before setting out.",
+   "lat": 9.88031,
+   "lon": 76.30807,
+   "src": "https://cheenavala.in"
+  },
+  {
+   "name": "Ente Kumbalanghi",
+   "kind": "homestay",
+   "phone": "9916073156",
+   "web": "amastaysandtrails.com/en-in/ente-kumbalanghi-kochi",
+   "text": "Village homestay near the Sree Krishna temple that lists meals with the stay; no reviews found.",
+   "lat": 9.88037,
+   "lon": 76.28065,
+   "src": "https://ph.trip.com/hotels/kochi-hotel-detail-28821153/ente-kumbalanghi"
+  },
+  {
+   "name": "Lal's Backwater Homestay",
+   "kind": "homestay",
+   "phone": "7907777672",
+   "web": "",
+   "text": "Listed in the village; no reviews found, ask to see the room first.",
+   "lat": 9.88311,
+   "lon": 76.28014,
+   "src": "raw/cand/kumbalangi.json"
+  }
+ ],
+ "tips": [
+  "No swimming safety report for the Kumbalangi backwaters was found. Do not swim in the canals without a local guide.",
+  "Monsoon months June to September bring heavy rain and high water in the canals.",
+  "Carry cash for autos and small shops.",
+  "Homestays are small: phone before you set out, especially in the evening."
+ ],
+ "src": [
+  "https://fortekochi.in/activites.php",
+  "https://www.responsibletravel.com/accommodation/95/cochin-homestay-accommodation",
+  "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi",
+  "https://www.keralatourism.org/kochi/kumbalangi-village-life.php",
+  "https://www.i-escape.com/gramam-homestay"
+ ]
+}

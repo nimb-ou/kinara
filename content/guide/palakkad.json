@@ -1,0 +1,284 @@
+{
+ "id": "palakkad",
+ "tagline": "Fort town at the Palghat Gap",
+ "about": "Palakkad is an inland town, not on the coast, with a fort in the centre and the Malampuzha dam a short drive away. It works as a base for the dam, Kalpathy village and the farm country around, or as a night between trains.",
+ "known_for": [
+  "Palakkad Fort in the town centre",
+  "Malampuzha dam and ropeway",
+  "Kalpathy village nearby"
+ ],
+ "arrive": [
+  {
+   "station": "PGT",
+   "km": 5,
+   "text": "Palakkad Junction is about 4 to 5 km from the fort by road, about 15 minutes. Sources differ, and one puts it at 6 km. Auto rickshaws, taxis and city buses run from the junction to the fort.",
+   "src": "https://palakkadtourism.org/how-to-reach.php"
+  }
+ ],
+ "around": [
+  "City buses and autos run from Palakkad Junction to the town and fort.",
+  "The KSRTC bus stand is about 1 km from the fort.",
+  "Buses, taxis and jeeps reach Malampuzha dam, roughly 9 to 12 km away."
+ ],
+ "do": [
+  {
+   "name": "Palakkad Fort",
+   "kind": "see",
+   "text": "A fort in the middle of the town, listed by Kerala Tourism as Tipu's Fort.",
+   "phone": "4912520000",
+   "lat": 10.76647,
+   "lon": 76.65678,
+   "src": "https://keralatourism.org/destination/tipus-fort-palakkad/130"
+  },
+  {
+   "name": "Malampuzha dam and ropeway",
+   "kind": "see",
+   "text": "Check locally: the garden has been closed for works. The dam entry and the ropeway are open. Entry is ₹25 for adults and ₹10 for children aged 3 to 12. Ropeway hours and fares differ between sites, so check at the dam.",
+   "phone": "4912815295",
+   "src": "https://www.keralatourism.org/destination/malampuzha-dam-garden-palakkad/124"
+  },
+  {
+   "name": "Malampuzha boating",
+   "kind": "boat",
+   "text": "Boating on the reservoir depends on availability. Sources give different fares and one says the booking closes around 5.30 pm. Ask at the dam before you go.",
+   "src": "https://www.trawell.in/kerala/palakkad/malampuzha-dam-gardens"
+  },
+  {
+   "name": "Kalpathy village walk",
+   "kind": "walk",
+   "text": "An old Tamil Brahmin village of rows of houses and temples. Walk quietly in the morning. Its car festival is in November.",
+   "lat": 10.7945,
+   "lon": 76.6532,
+   "src": "https://www.keralatourism.org/destination/kalpathy-palakkad/131"
+  }
+ ],
+ "eat": [
+  {
+   "name": "NMR Biriyani House",
+   "text": "Known for biryani, kebabs and a Kerala sadya. Open 11 am to 11 pm. AC and non-AC seating, and the menu is mostly meat and fish. Prices are not listed on the site.",
+   "phone": "9847770853",
+   "lat": 10.77115,
+   "lon": 76.65526,
+   "src": "https://www.nmrbiriyani.com/"
+  },
+  {
+   "name": "Kapilavasthu Restaurant",
+   "text": "A pure vegetarian restaurant near the KSRTC bus stand,. The site lists no menu prices; a reviewer calls them reasonable.",
+   "veg": "veg",
+   "phone": "9446379000",
+   "lat": 10.76738,
+   "lon": 76.6486,
+   "src": "https://kapilavasthu.com/"
+  },
+  {
+   "name": "Hotel Noorjahan",
+   "text": "An old, well-known non-vegetarian place in town. Ask for biryani.",
+   "src": "https://hotelnoorjahan.com",
+   "phone": "4912522717",
+   "lat": 10.77316,
+   "lon": 76.65438,
+   "veg": "nonveg"
+  },
+  {
+   "name": "Ashok Bhavan",
+   "text": "A vegetarian hotel for dosa, idli and meals at low prices. No reviews found.",
+   "src": "https://en.wikivoyage.org/wiki/Palakkad",
+   "phone": "4912530380",
+   "lat": 10.77344,
+   "lon": 76.65774,
+   "veg": "veg"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Fort Palace Hotel",
+   "kind": "hotel",
+   "price": "from ₹2,700 standard double; ₹5,400 to ₹6,300 for deluxe and suites (per night, plus taxes)",
+   "band": "mid",
+   "phone": "4912534621",
+   "web": "fortpalace.com",
+   "text": "A hotel on West Fort Road beside Fort Maidan, in the town centre. Its site lists standard, executive, deluxe and suite rooms with starting prices. It suits people who want to stay near the fort and the town.",
+   "good": [
+    "In the town centre",
+    "Prices posted on its site",
+    "Phone listed"
+   ],
+   "watch": [
+    "Upper room types cost more than the mid band",
+    "Prices are the site's starting rates"
+   ],
+   "lat": 10.76221,
+   "lon": 76.65386,
+   "src": "https://www.fortpalace.com"
+  },
+  {
+   "name": "ITL Residency",
+   "kind": "hotel",
+   "text": "A town hotel about 1 km from the fort. A large number of guests rate it reasonably well. It is a sensible middle choice for one night.",
+   "good": [
+    "Near the fort",
+    "Plenty of guest ratings, mostly good"
+   ],
+   "watch": [
+    "Town centre noise is possible",
+    "Far from Palakkad Junction"
+   ],
+   "src": "https://www.ixigo.com/hotels/hotels-in-palakkad",
+   "phone": "9447055035",
+   "lat": 10.76935,
+   "lon": 76.65475
+  },
+  {
+   "name": "Hotel Indraprastha",
+   "kind": "hotel",
+   "text": "An established hotel in the town centre with a restaurant, a bar and room service. It suits someone who wants food and a drink without going out.",
+   "good": [
+    "Restaurant and bar",
+    "Well reviewed"
+   ],
+   "watch": [
+    "About 5 km from Palakkad Junction"
+   ],
+   "src": "https://www.kayak.com/Palakkad-Hotels-KPM-Regency.646980.ksp",
+   "phone": "9496628339",
+   "web": "hotelindraprastha.com/Reservations/add",
+   "lat": 10.76612,
+   "lon": 76.65456,
+   "band": "mid"
+  },
+  {
+   "name": "Hotel Deepakam Inn",
+   "kind": "hotel",
+   "text": "A budget to mid hotel on the eastern side of the town centre. Booking site guests score it well. Take an auto from the junction.",
+   "good": [
+    "Good guest scores",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "Not walkable from the main station"
+   ],
+   "src": "https://www.booking.com/city/in/palakkad.html",
+   "phone": "8547961111",
+   "web": "hoteldeepakam.in",
+   "lat": 10.76915,
+   "lon": 76.66138
+  },
+  {
+   "name": "KPM Regency",
+   "kind": "hotel",
+   "text": "A cheap hotel on Robinson Road in the centre, close to the fort side of town. Fine for a short stay if price matters more than finish.",
+   "good": [
+    "Central",
+    "Low rates"
+   ],
+   "watch": [
+    "Middling guest scores"
+   ],
+   "src": "https://www.kayak.com/Palakkad-Hotels-KPM-Regency.646980.ksp",
+   "phone": "4912534602",
+   "web": "kpmregency.com",
+   "lat": 10.76942,
+   "lon": 76.65646,
+   "band": "mid"
+  },
+  {
+   "name": "Sreevalsam Residency Palakkad",
+   "kind": "hotel",
+   "text": "A hotel on the Olavakkode side, near Palakkad Junction. The easy choice for a late arrival. It has a bar. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Near Palakkad Junction",
+    "Bar on site"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://www.ixigo.com/hotels/hotels-in-palakkad",
+   "phone": "9495904425",
+   "lat": 10.79787,
+   "lon": 76.63747
+  },
+  {
+   "name": "Hasco Tower Business Hotel",
+   "kind": "hotel",
+   "text": "A business hotel near Palakkad Junction, useful before an early train. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Near Palakkad Junction"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://www.ixigo.com/hotels/hotels-in-palakkad",
+   "phone": "8943599000",
+   "lat": 10.79719,
+   "lon": 76.63995
+  },
+  {
+   "name": "KTDC Garden House",
+   "kind": "hotel",
+   "text": "The state tourism corporation hotel on a small hill above Malampuzha dam, about 8 km from the junction. Simple rooms, a restaurant and a quiet setting beside the gardens.",
+   "good": [
+    "Beside the dam",
+    "Government run"
+   ],
+   "watch": [
+    "Far from town and trains",
+    "Upkeep is uneven"
+   ],
+   "src": "https://www.ktdc.com/garden-house",
+   "phone": "9400008767",
+   "web": "keralatourism.org/destination/malampuzha-dam-garden-palakkad/124",
+   "lat": 10.8277,
+   "lon": 76.68114
+  }
+ ],
+ "tips": [
+  "Check locally: the Malampuzha garden has been closed; ask the dam office before you go.",
+  "Palakkad is hot from March to May; go out early or late.",
+  "Kalpathy car festival is in November and the town is busy then.",
+  "Palakkad Junction at Olavakkode is about 5 km from the town centre, so decide which end you want to sleep at."
+ ],
+ "src": [
+  "https://palakkadtourism.org/how-to-reach.php",
+  "https://keralatourism.org/destination/tipus-fort-palakkad/130",
+  "https://www.keralatourism.org/destination/malampuzha-dam-garden-palakkad/124",
+  "https://www.trawell.in/kerala/palakkad/malampuzha-dam-gardens",
+  "https://www.nmrbiriyani.com/",
+  "https://kapilavasthu.com/",
+  "https://www.fortpalace.com",
+  "https://www.ixigo.com/hotels/hotels-in-palakkad",
+  "https://www.kayak.com/Palakkad-Hotels-KPM-Regency.646980.ksp",
+  "https://www.booking.com/city/in/palakkad.html",
+  "https://www.ktdc.com/garden-house",
+  "https://hotelnoorjahan.com",
+  "https://en.wikivoyage.org/wiki/Palakkad",
+  "https://www.keralatourism.org/destination/kalpathy-palakkad/131"
+ ],
+ "drink": [
+  {
+   "name": "Bar at Hotel Indraprastha",
+   "kind": "bar",
+   "text": "A hotel bar in the town centre.",
+   "phone": "9496628339",
+   "lat": 10.76612,
+   "lon": 76.65456,
+   "src": "https://www.kayak.com/Palakkad-Hotels-KPM-Regency.646980.ksp"
+  },
+  {
+   "name": "KTDC Garden House bar",
+   "kind": "bar",
+   "text": "At the government hotel by Malampuzha dam; phone first to ask if non-residents are served.",
+   "phone": "4912815217",
+   "lat": 10.8277,
+   "lon": 76.68114,
+   "src": "https://www.ktdc.com/garden-house"
+  },
+  {
+   "name": "Quarter Restobar",
+   "kind": "bar",
+   "text": "A bar with food in the centre near the fort side. No reviews found.",
+   "lat": 10.76569,
+   "lon": 76.65415,
+   "src": "https://www.ixigo.com/hotels/hotels-in-palakkad"
+  }
+ ]
+}

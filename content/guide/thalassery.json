@@ -1,0 +1,276 @@
+{
+ "id": "thalassery",
+ "tagline": "Drive-in beach, rocky shallows, Mahe nearby",
+ "about": "Thalassery is a town in Kannur district. Its best-known sight is Muzhappilangad, a drive-in beach on the highway, where black rocks make the shallows calm. Mahe, a Puducherry enclave about 9 to 10 km south, is a short trip for a drink and a seafront walk.",
+ "known_for": [
+  "Muzhappilangad drive-in beach",
+  "Mahe seafront",
+  "Thalassery Fort and old houses"
+ ],
+ "arrive": [
+  {
+   "station": "TLY",
+   "text": "Muzhappilangad beach is about 8 km north of Thalassery station, off the road to Kannur. Take a bus, auto or taxi.",
+   "src": "https://kannur.nic.in/?p=24424"
+  }
+ ],
+ "around": [
+  "Dharmadam has a small station, but only a couple of local trains stop there. Edakkad station is about 1 to 2 km from the beach, but most major trains do not stop there.",
+  "The beach lies on National Highway 66 between Kannur and Thalassery. Turn off at the Edakkad bypass, Muzhappilangad Bazaar or near the Muzhappilangad Madhom."
+ ],
+ "do": [
+  {
+   "name": "Muzhappilangad Drive-in Beach",
+   "kind": "see",
+   "text": "Drive-in beach on National Highway 66, which local reporting calls the only drive-in beach in Kerala. Black rocks break the heavy waves, leaving shallow water. Rescue help can be far off if someone is swept out, so ask locals about the current.",
+   "phone": "4972706336",
+   "lat": 11.79421,
+   "lon": 75.44249,
+   "src": "https://www.keralatourism.org/destination/muzhapilangad-beach/85"
+  },
+  {
+   "name": "Thiruvangad Sree Rama Swami Temple",
+   "kind": "see",
+   "text": "Temple in Thalassery. Check the dress rules and timings with the temple.",
+   "phone": "4902322599",
+   "lat": 11.7454,
+   "lon": 75.50352
+  },
+  {
+   "name": "Dharmadam island",
+   "kind": "see",
+   "text": "Small island reached at low tide by walking or by boat from Moidu Bridge. Kerala Tourism says the island is privately owned and entry needs prior permission. No public ferry timetable was found.",
+   "src": "https://www.keralatourism.org/destination/dharmadam-island-kannur/89"
+  },
+  {
+   "name": "Dharmadam kayaking and camping",
+   "kind": "kayak",
+   "text": "An operator lists kayaking, mangrove visits and beach tents at Dharmadam. The listing is not new, so check that the number still answers.",
+   "phone": "8088120956",
+   "src": "https://www.letsgoforacamp.com/dharmadam/"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Paris Restaurant",
+   "text": "The well-known house for Thalassery biryani, in an old building on Logan's Road. End with tea.",
+   "veg": "nonveg",
+   "phone": "4902320370",
+   "lat": 11.74738,
+   "lon": 75.48978,
+   "src": "https://www.keralatourism.org/thalassery/harbour-town/paris-hotel-street"
+  },
+  {
+   "name": "Rara Avis Restaurant",
+   "text": "The other well-known biryani name; its version is praised as light and balanced.",
+   "veg": "nonveg",
+   "phone": "4902342299",
+   "lat": 11.7487,
+   "lon": 75.49525,
+   "src": "https://www.outlooktraveller.com/experiences/food-and-drink/these-5-restaurants-in-thalassery-kerala-serve-the-best-biryani"
+  },
+  {
+   "name": "Indian Coffee House",
+   "text": "Cheap South Indian food and coffee in the centre.",
+   "veg": "both",
+   "phone": "4902325574",
+   "lat": 11.74999,
+   "lon": 75.48811,
+   "src": "https://www.openstreetmap.org/?mlat=11.74999&mlon=75.48811"
+  },
+  {
+   "name": "Sree Ramachandra Vilas Brahmanal Hotel",
+   "text": "Traditional vegetarian eating house; try the meals or breakfast dishes.",
+   "veg": "veg",
+   "phone": "8075882744",
+   "lat": 11.74672,
+   "lon": 75.50422,
+   "src": "https://www.openstreetmap.org/?mlat=11.74672&mlon=75.50422"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Light House Restobar",
+   "text": "Restobar in Mahe.",
+   "kind": "bar",
+   "phone": "4902337111",
+   "lat": 11.70264,
+   "lon": 75.53171,
+   "src": "https://pearlmahe.com"
+  },
+  {
+   "name": "Victoria Bar",
+   "text": "Bar near the sea front in Thalassery.",
+   "kind": "bar",
+   "lat": 11.75742,
+   "lon": 75.47909,
+   "src": "https://www.openstreetmap.org/?mlat=11.75742&mlon=75.47909"
+  },
+  {
+   "name": "Pearl View",
+   "text": "Bar at the Pearl View hotel.",
+   "kind": "bar",
+   "lat": 11.76448,
+   "lon": 75.47945,
+   "src": "https://www.openstreetmap.org/?mlat=11.76448&mlon=75.47945"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Hotel BKM International",
+   "kind": "hotel",
+   "phone": "4902324544",
+   "web": "https://bkminternational.com",
+   "text": "Town hotel about 500 m from Thalassery station. The easiest choice off a train.",
+   "good": [
+    "Walk from the station",
+    "Central"
+   ],
+   "watch": [
+    "Breakfast described as limited and not hot"
+   ],
+   "lat": 11.74845,
+   "lon": 75.49339,
+   "src": "https://uk.trip.com/hotels/kannur-thalassery-railway-station/hotels-c74883r9544009"
+  },
+  {
+   "name": "Paris Presidency",
+   "kind": "hotel",
+   "phone": "4902342666",
+   "web": "https://parispresidency.com",
+   "text": "Hotel in the town centre near the station, linked to the Paris restaurant of biryani fame.",
+   "watch": [
+    "Little review information found"
+   ],
+   "lat": 11.74769,
+   "lon": 75.49007,
+   "src": "https://parispresidency.com"
+  },
+  {
+   "name": "Pearlview Regency",
+   "kind": "hotel",
+   "phone": "4902326702",
+   "web": "https://pearlviewregency.com",
+   "text": "Hotel towards the seaside part of town, about 2 km from the station, with good scores from a fair number of guests. It has a bar.",
+   "good": [
+    "Well scored",
+    "Near the sea front"
+   ],
+   "watch": [
+    "About 2 km from the station"
+   ],
+   "lat": 11.7642,
+   "lon": 75.47931,
+   "src": "https://nz.trip.com/hotels/kannur-hotel-detail-9998333/the-pearlview-regency"
+  },
+  {
+   "name": "Sithara Tourist Home",
+   "kind": "hotel",
+   "phone": "9747415857",
+   "web": "",
+   "text": "Plain tourist home in the town centre near the station, for a cheap night.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.74939,
+   "lon": 75.49143,
+   "src": "https://www.openstreetmap.org/?mlat=11.74939&mlon=75.49143"
+  },
+  {
+   "name": "Sangamam Residency",
+   "kind": "hotel",
+   "phone": "4902344457",
+   "web": "https://sangamamresidency.co.in",
+   "text": "Town-centre hotel close to the station.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.75142,
+   "lon": 75.49265,
+   "src": "https://sangamamresidency.co.in"
+  },
+  {
+   "name": "Park Lynne Beach Homestay",
+   "kind": "homestay",
+   "phone": "8589090387",
+   "web": "https://parklynnebeach.com",
+   "text": "Homestay on Holloway Road by the sea, near Bishop's House, described as having sea-facing rooms. Suits someone who wants the shore but stays in town.",
+   "good": [
+    "Sea-facing rooms",
+    "Walkable to town"
+   ],
+   "watch": [
+    "Parking is a problem",
+    "Few reviews, and they are mixed"
+   ],
+   "lat": 11.76075,
+   "lon": 75.47617,
+   "src": "https://www.tripadvisor.com/Hotel_Review-g1577416-d10296691-Reviews-Parklynne_Beach_Homestay-Thalassery_Kannur_District_Kerala.html"
+  },
+  {
+   "name": "Seaesta Beach House",
+   "kind": "homestay",
+   "phone": "7736344460",
+   "web": "https://seaestathebeachhouse.com",
+   "text": "Beach house at the Muzhappilangad and Dharmadam end, north of town. Suits someone here for the drive-in beach.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "Ask whether one person can take a single room"
+   ],
+   "lat": 11.79772,
+   "lon": 75.45038,
+   "src": "https://seaestathebeachhouse.com"
+  },
+  {
+   "name": "Villa De 1945",
+   "kind": "homestay",
+   "phone": "8138033833",
+   "web": "https://villade1945.com",
+   "text": "Homestay on the Mahe side, about 6 km south of Thalassery. A quieter base near Mahe station.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 11.70625,
+   "lon": 75.53487,
+   "src": "https://villade1945.com"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Muzhappilangad beach",
+   "text": "Drive-in beach on the highway. Black rocks shelter the shallow water, which suits swimming in calm weather. Monsoon months are unsafe.",
+   "swim": "care",
+   "lat": 11.79421,
+   "lon": 75.44249
+  },
+  {
+   "name": "Mahe beach",
+   "text": "Beach on the Mahe seafront. A travel blog says the water is calmer than many Kerala beaches; that source is low authority. Mahe is part of Puducherry.",
+   "swim": "care",
+   "lat": 11.70215,
+   "lon": 75.53009
+  }
+ ],
+ "tips": [
+  "June to September is monsoon; do not swim then because of strong currents.",
+  "Dharmadam island is privately owned; ask about permission before going.",
+  "Check locally: whether parts of Muzhappilangad beach are closed to vehicles or bathing.",
+  "Mahe is part of Puducherry, so rules there may differ from Kerala's."
+ ],
+ "src": [
+  "https://www.keralatourism.org/destination/muzhapilangad-beach/85",
+  "https://www.keralatourism.org/destination/dharmadam-island-kannur/89",
+  "https://kannur.nic.in/?p=24424",
+  "https://uk.trip.com/hotels/kannur-thalassery-railway-station/hotels-c74883r9544009",
+  "https://parispresidency.com",
+  "https://nz.trip.com/hotels/kannur-hotel-detail-9998333/the-pearlview-regency",
+  "https://sangamamresidency.co.in",
+  "https://www.tripadvisor.com/Hotel_Review-g1577416-d10296691-Reviews-Parklynne_Beach_Homestay-Thalassery_Kannur_District_Kerala.html",
+  "https://seaestathebeachhouse.com",
+  "https://villade1945.com",
+  "https://www.keralatourism.org/thalassery/harbour-town/paris-hotel-street",
+  "https://www.outlooktraveller.com/experiences/food-and-drink/these-5-restaurants-in-thalassery-kerala-serve-the-best-biryani",
+  "https://pearlmahe.com",
+  "https://www.letsgoforacamp.com/dharmadam/"
+ ]
+}

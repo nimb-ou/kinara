@@ -1,0 +1,252 @@
+{
+ "id": "thrissur",
+ "tagline": "Inland temple city known for its Pooram",
+ "about": "Thrissur is an inland city, not on the coast, with several large temples and the Thekkinkadu ground at its centre. It suits people who want temples, museums and the Pooram festival. The nearest beaches, such as Snehatheeram and Vadanappally, are about 25 km west.",
+ "known_for": [
+  "Thrissur Pooram festival",
+  "Vadakkunnathan temple grounds",
+  "Paramekkavu and Thiruvambadi temples",
+  "Railway station in the centre"
+ ],
+ "arrive": [
+  {
+   "station": "TCR",
+   "text": "Thrissur railway station is in the town centre. Several hotels are a short walk from it, and the KSRTC bus stand is nearby.",
+   "src": "raw/cand/thrissur.json"
+  }
+ ],
+ "around": [
+  "Autos are the usual way around the town.",
+  "KSRTC buses leave from the bus stand near the station; check timings locally."
+ ],
+ "do": [
+  {
+   "name": "Paramekkavu Bagavathi Temple",
+   "kind": "see",
+   "text": "Temple in the town, home to one of the Pooram temples.",
+   "phone": "4872331273",
+   "lat": 10.5246,
+   "lon": 76.21764,
+   "src": "raw/cand/thrissur.json"
+  },
+  {
+   "name": "Thiruvambadi Sri Krishna Temple",
+   "kind": "see",
+   "text": "Temple in the town, one of the Pooram temples.",
+   "phone": "4872334354",
+   "lat": 10.5334,
+   "lon": 76.21146,
+   "src": "raw/cand/thrissur.json"
+  },
+  {
+   "name": "The State Museum",
+   "kind": "see",
+   "text": "State museum in the town centre. Check opening days on the day.",
+   "phone": "4872333110",
+   "lat": 10.53003,
+   "lon": 76.22218,
+   "src": "raw/cand/thrissur.json"
+  },
+  {
+   "name": "Vadakkunnathan Temple and Thekkinkadu ground",
+   "kind": "walk",
+   "text": "Walk the Swaraj Round and the great open ground around the old Shiva temple. Temple dress rules apply inside.",
+   "src": "https://keralatourism.org/event/thirssur-pooram/7"
+  },
+  {
+   "name": "Our Lady of Lourdes Cathedral",
+   "kind": "see",
+   "text": "Large church with an underground shrine, east of the Round.",
+   "phone": "4872333995",
+   "lat": 10.52309,
+   "lon": 76.22777,
+   "src": "https://lourdescathedralthrissur.com"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Bharath Hotel",
+   "text": "Long-running vegetarian restaurant; take the Kerala sadhya at lunch, or snacks through the day. Often crowded.",
+   "phone": "4872421720",
+   "lat": 10.52158,
+   "lon": 76.21384,
+   "src": "https://www.makemytrip.com/tripideas/attractions/hotel-bharath",
+   "veg": "veg"
+  },
+  {
+   "name": "Indian Coffee House",
+   "text": "Coffee, cutlets and masala dosa in the old coffee-house style.",
+   "phone": "9072576931",
+   "lat": 10.52924,
+   "lon": 76.21431,
+   "src": "https://indiancoffehouse.com",
+   "veg": "both"
+  },
+  {
+   "name": "Alankar Restaurant",
+   "text": "Biryani, North Indian and Chinese.",
+   "phone": "4872422294",
+   "lat": 10.52023,
+   "lon": 76.21523,
+   "src": "https://alankarrestaurants.com",
+   "veg": "both"
+  },
+  {
+   "name": "Pathans",
+   "text": "Popular family restaurant in the centre; ask for the day's meals.",
+   "phone": "4872425620",
+   "lat": 10.52233,
+   "lon": 76.2141,
+   "src": "https://pathanshandicraftsfurniture.com",
+   "veg": "both"
+  }
+ ],
+ "drink": [
+  {
+   "name": "KTDC Beer Parlour",
+   "kind": "beer",
+   "text": "Government beer parlour on Regional Theatre Road, Chembukkavu; a directory gives hours of 9 am to 11 pm. Confirm on the day.",
+   "src": "https://yappe.in/kerala/thrissur/ktdc-beer-parlour/1265152"
+  },
+  {
+   "name": "Ashoka Inn",
+   "kind": "bar",
+   "text": "Bar in the town. Check the licence and hours on the day.",
+   "phone": "9745511055",
+   "lat": 10.52197,
+   "lon": 76.21679,
+   "src": "raw/cand/thrissur.json"
+  },
+  {
+   "name": "Sharabi",
+   "kind": "bar",
+   "text": "Bar in the town. Check the licence and hours on the day.",
+   "phone": "4872424699",
+   "lat": 10.51376,
+   "lon": 76.21187,
+   "src": "raw/cand/thrissur.json"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Hotel Pooram International",
+   "kind": "hotel",
+   "phone": "8606097004",
+   "web": "hotelpooram.com",
+   "text": "Mid-size hotel on Kuruppam Road, a short walk from the railway station. Air-conditioned rooms with hot water.",
+   "good": [
+    "Near the station",
+    "Service often praised"
+   ],
+   "watch": [
+    "Some complaints about cleanliness"
+   ],
+   "lat": 10.52226,
+   "lon": 76.21297,
+   "src": "https://www.kayak.com/Thrissur-Hotels-Pooram-International.533450.ksp"
+  },
+  {
+   "name": "Hotel Elite International",
+   "kind": "hotel",
+   "phone": "4872421033",
+   "web": "hoteleliteinternational.com",
+   "text": "Older hotel in the town centre between the station and the Round. Twin and double AC rooms.",
+   "good": [
+    "Central",
+    "Some find rooms roomy"
+   ],
+   "watch": [
+    "Reviews are split on upkeep; see the room"
+   ],
+   "lat": 10.52203,
+   "lon": 76.21377,
+   "src": "https://in.hotels.com/ho1559321760/hotel-elite-international-thrissur-thrissur-india"
+  },
+  {
+   "name": "Hotel National Tourist Home",
+   "kind": "hotel",
+   "phone": "4872424543",
+   "web": "nationaltouristhome.com",
+   "text": "Plain tourist home near the station; no reviews read. The kind of place for a cheap one-night room.",
+   "lat": 10.52375,
+   "lon": 76.21066,
+   "src": "https://nationaltouristhome.com"
+  },
+  {
+   "name": "Bharath Hotel",
+   "kind": "hotel",
+   "phone": "4872421720",
+   "web": "hotelbharathtcr.com",
+   "text": "In the town centre, best known for its vegetarian restaurant; ask by phone whether rooms are free.",
+   "good": [
+    "Good food on site"
+   ],
+   "watch": [
+    "Room reviews not found"
+   ],
+   "lat": 10.52158,
+   "lon": 76.21384,
+   "src": "https://hotelbharathtcr.com"
+  },
+  {
+   "name": "White Palace Hotel",
+   "kind": "hotel",
+   "phone": "8590200859",
+   "web": "whitepalace.in",
+   "text": "Listed a short walk from the station; no reviews found, ask to see the room first.",
+   "lat": 10.52111,
+   "lon": 76.21414,
+   "src": "https://whitepalace.in"
+  },
+  {
+   "name": "YMCA International Guest House",
+   "kind": "hostel",
+   "phone": "4872331190",
+   "web": "",
+   "text": "YMCA guest house near the Round; no reviews found. Often a fair-priced, quiet option, so worth a call.",
+   "lat": 10.52847,
+   "lon": 76.21823,
+   "src": "raw/cand/thrissur.json"
+  },
+  {
+   "name": "Hotel Merlin International",
+   "kind": "hotel",
+   "phone": "9745682444",
+   "web": "hotelmerlin.in",
+   "text": "Budget-to-mid hotel near the station.",
+   "good": [
+    "Among the cheaper options",
+    "Near the station"
+   ],
+   "watch": [
+    "Few reviews"
+   ],
+   "lat": 10.51722,
+   "lon": 76.20731,
+   "src": "https://in.hotels.com/de1688747/hotels-in-thrissur-india/"
+  },
+  {
+   "name": "Hotel Mangala Towers",
+   "kind": "hotel",
+   "phone": "9388325367",
+   "web": "mangalatowers.com",
+   "text": "City hotel close to the Round and bus routes; a comfortable step up. No reviews read.",
+   "lat": 10.52928,
+   "lon": 76.21391,
+   "src": "https://mangalatowers.com"
+  }
+ ],
+ "tips": [
+  "Thrissur Pooram is in the Malayalam month of Medam, April to May. The exact day changes each year with the star.",
+  "Carry cash for autos and small shops.",
+  "Dress covered when visiting temples.",
+  "The town is inland, so there is no sea swimming here."
+ ],
+ "src": [
+  "https://keralatourism.org/event/thirssur-pooram/7",
+  "https://www.incredibleindia.gov.in/en/festivals-and-events/kerala/thrissur-pooram",
+  "raw/cand/thrissur.json",
+  "https://www.kayak.com/Thrissur-Hotels-Pooram-International.533450.ksp",
+  "https://yappe.in/kerala/thrissur/ktdc-beer-parlour/1265152"
+ ]
+}

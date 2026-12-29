@@ -1,0 +1,298 @@
+{
+ "id": "kozhikode",
+ "tagline": "Old Malabar port city with a long beach",
+ "about": "Kozhikode, also called Calicut, is a busy city with a long beach and a lighthouse, and it is the base for Beypore, a boat-building village across the river mouth. Most visitors come for a night or two on the way to the backwaters or the hills. The beach is less built up than in some towns, but it is a city beach and not a quiet one.",
+ "known_for": [
+  "Long city beach with a lighthouse",
+  "Uru boat building at Beypore",
+  "Malabar food and toddy shops"
+ ],
+ "arrive": [
+  {
+   "station": "CLT",
+   "km": 3,
+   "text": "Sources put the beach 1 to 3 km from the railway station. Take an auto. Wikivoyage gives about ₹30 per km as the usual auto fare.",
+   "src": "https://en.wikivoyage.org/wiki/Kozhikode"
+  }
+ ],
+ "around": [
+  "Autos are the easy way between the station, the beach and SM Street.",
+  "Buses to Beypore leave from the city; an auto also does the trip.",
+  "Buses to the beach itself are infrequent."
+ ],
+ "do": [
+  {
+   "name": "Surfing at Gotheeswaram, Beypore",
+   "kind": "surf",
+   "text": "A surfing school backed by Kerala Tourism runs lessons of 45 to 90 minutes, 6 am to 6 pm. Ask the district tourism office for today's contact and whether the sea allows it.",
+   "src": "https://www.keralatourism.org/adventure-tourism/surfing/beypore"
+  },
+  {
+   "name": "Beypore boat yard",
+   "kind": "craft",
+   "text": "Watch uru boats, large wooden trading vessels, being built by hand and talk to the builders.",
+   "src": "https://www.keralatourism.org/destination/beypore/318"
+  },
+  {
+   "name": "Regional Science Centre and Planetarium",
+   "kind": "see",
+   "text": "A science centre and planetarium in the city. Check show times on its website before you go.",
+   "phone": "4952770571",
+   "lat": 11.2633,
+   "lon": 75.78574,
+   "src": "https://rscpcalicut.org.in"
+  },
+  {
+   "name": "Jellyfish Watersports",
+   "kind": "kayak",
+   "text": "Kayaking, stand-up paddling and rowing on the Chaliyar river at Cheruvannur, south of the city. Call for rates and tide times.",
+   "phone": "9400893112",
+   "src": "https://www.jellyfishwatersports.com"
+  },
+  {
+   "name": "Kozhikode beach at sunset",
+   "kind": "walk",
+   "text": "Walk the long front past the old piers towards the lighthouse, with the evening food carts.",
+   "lat": 11.2588,
+   "lon": 75.769,
+   "src": "https://en.wikivoyage.org/wiki/Kozhikode"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Paragon Restaurant",
+   "text": "The best known kitchen in town. Order the biryani or a fish curry with appam, and the tender coconut pudding. Expect a wait at meal times.",
+   "src": "https://www.outlooktraveller.com/explore/story/45216/oh-calicut",
+   "phone": "4952767020",
+   "lat": 11.25669,
+   "lon": 75.77858,
+   "veg": "both"
+  },
+  {
+   "name": "Rahmath Hotel",
+   "text": "A plain, busy eating house known locally for beef biryani. Go early at lunch.",
+   "veg": "nonveg",
+   "lat": 11.25175,
+   "lon": 75.77886,
+   "src": "https://blog.delhifoodwalks.com/tag/kozhikode/"
+  },
+  {
+   "name": "Zains Restaurant",
+   "text": "Malabar home-style food; ask for biryani and the pathiri rice breads.",
+   "src": "https://blog.delhifoodwalks.com/tag/kozhikode/",
+   "phone": "4952366311",
+   "lat": 11.25447,
+   "lon": 75.77375,
+   "veg": "nonveg"
+  },
+  {
+   "name": "Bombay Restaurant",
+   "text": "An old restaurant near the beach, counted among the city biryani specialists.",
+   "src": "https://blog.delhifoodwalks.com/tag/kozhikode/",
+   "phone": "4952366730",
+   "lat": 11.2515,
+   "lon": 75.77332,
+   "veg": "nonveg"
+  },
+  {
+   "name": "SM Street (Mittai Theruvu)",
+   "text": "The old sweet street. Buy Kozhikode halwa and banana chips by weight and taste before you buy.",
+   "veg": "veg",
+   "src": "https://www.sahapedia.org/culinary-mosaic"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Beach Hotel bar",
+   "text": "An old hotel bar across from the sea with courtyard seating.",
+   "src": "https://www.pinklungi.com/?p=41641",
+   "phone": "4952762055",
+   "lat": 11.25266,
+   "lon": 75.77119,
+   "kind": "bar"
+  },
+  {
+   "name": "Zirkon Bar at The Raviz",
+   "text": "Sports-themed hotel bar by the pool at The Raviz.",
+   "src": "https://www.pinklungi.com/?p=41641",
+   "phone": "4957112233",
+   "lat": 11.25986,
+   "lon": 75.78835,
+   "kind": "bar"
+  },
+  {
+   "name": "Queens Hotel",
+   "text": "A simple hotel bar a few minutes from the railway station.",
+   "src": "https://queenshotel.in",
+   "phone": "4952702233",
+   "lat": 11.24424,
+   "lon": 75.7841,
+   "kind": "bar"
+  }
+ ],
+ "stay": [
+  {
+   "name": "SAAS Residency",
+   "kind": "hotel",
+   "text": "A small, plain hotel right by the railway station. It suits a late arrival or an early train more than a beach holiday.",
+   "good": [
+    "A few minutes on foot from the station",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "Basic; guest scores are only middling"
+   ],
+   "src": "https://www.booking.com/landmark/in/calicut-railway-station.html",
+   "phone": "9645904904",
+   "web": "saasresidency.com",
+   "lat": 11.24696,
+   "lon": 75.78291
+  },
+  {
+   "name": "Hotel Sasthapuri",
+   "kind": "hotel",
+   "text": "A hotel in the old centre, a short walk or auto ride north of the station. It is a practical base for one night, with the city shops close by.",
+   "good": [
+    "Good guest scores",
+    "Near the station and markets"
+   ],
+   "watch": [
+    "City streets, not the beach"
+   ],
+   "src": "https://www.booking.com/landmark/in/calicut-railway-station.html",
+   "phone": "4952723281",
+   "web": "sasthapuri.com",
+   "lat": 11.25011,
+   "lon": 75.78613
+  },
+  {
+   "name": "Hotel Alakapuri",
+   "kind": "hotel",
+   "text": "An old, well-known hotel on M. M. Ali Road near Palayam, about ten minutes on foot from the station. Kerala Tourism lists it with a restaurant and a bar.",
+   "good": [
+    "Central",
+    "Restaurant and bar on site"
+   ],
+   "watch": [
+    "No recent reviews found; ask to see the room first"
+   ],
+   "src": "https://www.keralatourism.org/hotels/alakapuri-hotels-pvt-ltd/2050",
+   "phone": "4952723451",
+   "web": "hotelalakapuri.com",
+   "lat": 11.2504,
+   "lon": 75.78627
+  },
+  {
+   "name": "Manuelsons Malabar Palace",
+   "kind": "hotel",
+   "text": "A full-service city hotel close to Palayam and the station. A choice for someone who wants a reliable air-conditioned room without going far.",
+   "good": [
+    "Good guest scores",
+    "Short ride from the station"
+   ],
+   "watch": [
+    "A business hotel, without beach or garden"
+   ],
+   "src": "https://www.booking.com/landmark/in/calicut-railway-station.html",
+   "phone": "8593884499",
+   "web": "manuelsonsmalabarpalace.com",
+   "lat": 11.25285,
+   "lon": 75.78355
+  },
+  {
+   "name": "Hotel Maharani",
+   "kind": "hotel",
+   "text": "A long-running budget to mid hotel on the eastern side of the centre, with a garden and parking. Take an auto from the station. It suits people who want some quiet in the city.",
+   "good": [
+    "Garden",
+    "Liked for value"
+   ],
+   "watch": [
+    "Away from the beach"
+   ],
+   "src": "https://www.booking.com/hotel/in/maharani-kozhikode.html",
+   "phone": "4952723101",
+   "web": "hotelmaharani.com",
+   "lat": 11.25467,
+   "lon": 75.79085
+  },
+  {
+   "name": "Sea Queen Hotel",
+   "kind": "hotel",
+   "text": "A hotel on Beach Road, a couple of minutes from the sea and the promenade. Come for the position; the rooms are ordinary.",
+   "good": [
+    "By the beach",
+    "Restaurant on site"
+   ],
+   "watch": [
+    "Mixed reviews, cleanliness in particular"
+   ],
+   "src": "https://ae.trip.com/hotels/kozhikode-hotel-detail-10004727/sea-queen-hotel",
+   "phone": "9496593793",
+   "web": "linktr.ee/Seaqueenhotel",
+   "lat": 11.25104,
+   "lon": 75.77212
+  },
+  {
+   "name": "Beach Heritage (Beach Hotel)",
+   "kind": "hotel",
+   "phone": "4952762055",
+   "web": "beachheritage.com",
+   "lat": 11.25266,
+   "lon": 75.77119,
+   "text": "A small old-style hotel facing the sea on Beach Road, with a garden, a handful of rooms and a bar. It suits someone who likes old buildings and wants to walk on the beach in the evening.",
+   "good": [
+    "Opposite the beach",
+    "Old building with character"
+   ],
+   "watch": [
+    "Very few rooms, so phone first",
+    "Old fittings"
+   ],
+   "src": "https://keralatourism.org/hotels/beach-hotel/2312"
+  },
+  {
+   "name": "The Gateway Hotel Calicut",
+   "kind": "hotel",
+   "text": "The Taj group hotel near the beach, with a bar. It is the comfortable option here and is often praised by guests. Rates move a lot, so ask.",
+   "good": [
+    "Near the beach",
+    "Consistently good reviews"
+   ],
+   "watch": [
+    "Among the dearer places in town"
+   ],
+   "src": "https://www.tajhotels.com/en-in/hotels/gateway-calicut",
+   "phone": "4956613000",
+   "web": "tajhotels.com/en-in/hotels/gateway-calicut",
+   "lat": 11.25896,
+   "lon": 75.77355,
+   "band": "high"
+  }
+ ],
+ "tips": [
+  "Check locally: the vehicle ferry across the river mouth at Beypore has had stoppages.",
+  "Surfing needs booking ahead on weekends and in season. The sea is rough in the monsoon, June to September.",
+  "October to March is the easiest season for Beypore.",
+  "Bars and toddy shops keep set hours; toddy shops are best before lunch runs out."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Kozhikode",
+  "https://www.keralatourism.org/destination/beypore/318",
+  "https://www.keralatourism.org/adventure-tourism/surfing/beypore",
+  "https://www.pinklungi.com/?p=41641",
+  "https://onmanorama.com/news/kerala/2025/12/28/beypore-ro-ro-service-suspension-jhankar-docking-problems.html",
+  "https://www.booking.com/landmark/in/calicut-railway-station.html",
+  "https://www.keralatourism.org/hotels/alakapuri-hotels-pvt-ltd/2050",
+  "https://www.booking.com/hotel/in/maharani-kozhikode.html",
+  "https://ae.trip.com/hotels/kozhikode-hotel-detail-10004727/sea-queen-hotel",
+  "https://keralatourism.org/hotels/beach-hotel/2312",
+  "https://www.tajhotels.com/en-in/hotels/gateway-calicut",
+  "https://www.outlooktraveller.com/explore/story/45216/oh-calicut",
+  "https://blog.delhifoodwalks.com/tag/kozhikode/",
+  "https://www.sahapedia.org/culinary-mosaic",
+  "https://queenshotel.in",
+  "https://rscpcalicut.org.in",
+  "https://www.jellyfishwatersports.com"
+ ]
+}

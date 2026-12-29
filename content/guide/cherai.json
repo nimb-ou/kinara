@@ -1,0 +1,272 @@
+{
+ "id": "cherai",
+ "tagline": "Long beach with resorts and backwater lakes",
+ "about": "Cherai is a long sandy beach on the Vypeen side of the Kochi backwaters, lined with resorts, homestays and a few cafes. It suits families and people who want a quiet beach stay within reach of Kochi. Most of the beach is a resort strip, not a village, and the nights are quiet.",
+ "known_for": [
+  "Long sandy beach",
+  "Resort strip and homestays",
+  "Backwater lake and kayaks",
+  "Ferry to Vypeen and Ernakulam"
+ ],
+ "arrive": [
+  {
+   "station": "ERN",
+   "text": "From near Ernakulam Town station, go to the High Court junction and take a bus towards North Paravur via Vypeen. Get down at Cherai junction; the beach is about 2 km on, by auto.",
+   "src": "https://tapioca.co.in/ernakulam-to-cherai"
+  },
+  {
+   "station": "AWY",
+   "km": 22,
+   "text": "From Aluva take a bus to North Paravur and change for Cherai, or take a taxi.",
+   "src": "https://tapioca.co.in/ernakulam-to-cherai"
+  }
+ ],
+ "around": [
+  "Cherai junction to the beach is about 2 km; buses on this leg are few, so take an auto.",
+  "Ferries from Ernakulam's High Court and main jetties cross to Vypeen, where buses run north to Cherai.",
+  "A small ferry crosses the canal at Pallipuram.",
+  "The beach strip is walkable; autos serve longer trips."
+ ],
+ "do": [
+  {
+   "name": "Club Mahindra Cherai Beach Resort",
+   "kind": "kayak",
+   "text": "Resort lists bicycle hire and backwater kayaking as in-house activities. Ask at the desk whether non-guests can book.",
+   "phone": "4842861500",
+   "lat": 10.13805,
+   "lon": 76.18053,
+   "src": "https://keralatourism.org/hotels/club-mahindra-cherai/3293"
+  },
+  {
+   "name": "Cherai Beach",
+   "kind": "swim",
+   "text": "Walk the long sand early or late. Swim only where lifeguards allow.",
+   "lat": 10.13905,
+   "lon": 76.17908,
+   "src": "https://www.keralatourism.org/destination/cherai-beach-kochi/179/"
+  },
+  {
+   "name": "Pallipuram Fort",
+   "kind": "see",
+   "text": "Small old Portuguese fort a few kilometres north of the beach. Ask locally whether it is open.",
+   "lat": 10.17,
+   "lon": 76.18094,
+   "src": "raw/cand/cherai.json"
+  },
+  {
+   "name": "Azhikode Marthoma Shrine",
+   "kind": "see",
+   "text": "Shrine by the river mouth north of Vypeen, linked to the tradition of St Thomas landing here.",
+   "phone": "4802819358",
+   "lat": 10.19122,
+   "lon": 76.17883,
+   "src": "raw/cand/cherai.json"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Shivettende Kada",
+   "text": "Simple seafood place near the beach. Order karimeen fry, prawn fry or mussels.",
+   "phone": "9526702606",
+   "lat": 10.15207,
+   "lon": 76.17513,
+   "src": "https://wanderlog.com/place/details/1461827",
+   "veg": "nonveg"
+  },
+  {
+   "name": "Lilliput Multi Cuisine Restaurant",
+   "text": "Reasonably priced seafood and multi-cuisine on the beach road.",
+   "phone": "9037221433",
+   "lat": 10.14097,
+   "lon": 76.17894,
+   "src": "https://lilliputrestaurant.com",
+   "veg": "both"
+  },
+  {
+   "name": "Chilliout Cafe",
+   "text": "Relaxed cafe facing the beach for pizza, pasta and grills at sunset. No alcohol reported.",
+   "veg": "both",
+   "src": "https://wanderlog.com/place/details/1461827/chilli-out-cafe"
+  },
+  {
+   "name": "AD 52 Global Cafe",
+   "text": "Cafe further north along the coast; handy if you stay at that end. Ask what is cooking.",
+   "phone": "9447222242",
+   "lat": 10.17699,
+   "lon": 76.18005,
+   "src": "raw/cand",
+   "veg": "both"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Beer and Wine Parlour, Club Mahindra Cherai",
+   "kind": "beer",
+   "text": "Listed at the resort near the main beach. Phone to ask whether non-guests are served.",
+   "phone": "9946609444",
+   "lat": 10.14159,
+   "lon": 76.17828,
+   "src": "https://clubmahindra.com/restaurants"
+  },
+  {
+   "name": "Baywatch Toddy Shop",
+   "kind": "toddy",
+   "text": "Toddy shop listed on the beach road. Go by day and eat the fish curry if it is on.",
+   "lat": 10.14275,
+   "lon": 76.17815,
+   "src": "raw/cand/cherai.json"
+  },
+  {
+   "name": "Cee Cee Tower",
+   "text": "Bar in North Paravur, on the mainland side; useful when changing buses.",
+   "phone": "4842445885",
+   "lat": 10.14951,
+   "lon": 76.23695,
+   "src": "raw/cand",
+   "kind": "bar"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Cherai Beach Resorts",
+   "kind": "resort",
+   "phone": "4842481818",
+   "web": "cheraibeachresorts.com",
+   "text": "Cottage resort on the Cherai strip with the sea on one side and the backwater on the other. A mid-priced choice if you want to step onto the sand.",
+   "band": "mid",
+   "good": [
+    "Beach and backwater setting",
+    "Green grounds"
+   ],
+   "watch": [
+    "Guest ratings are only middling; see the room first"
+   ],
+   "lat": 10.13635,
+   "lon": 76.1807,
+   "src": "https://www.kayak.com/Kochi-Hotels-Cherai-Beach-Resort.301465.ksp"
+  },
+  {
+   "name": "Blue Waters Cherai",
+   "kind": "resort",
+   "phone": "9961165994",
+   "web": "bluewaterscherai.in",
+   "text": "Beach resort near the main beach, also listed as Renai Blue Waters. Suits couples, families and a solo traveller who wants a full-service stay.",
+   "good": [
+    "Near the beach",
+    "Reviews mostly good"
+   ],
+   "watch": [
+    "Ratings vary between sites"
+   ],
+   "lat": 10.14151,
+   "lon": 76.17919,
+   "src": "https://www.expedia.com.sg/Kochi-Hotels-Blue-Waters-Cherai.h5502405.Hotel-Reviews"
+  },
+  {
+   "name": "Sealine Beach Resort",
+   "kind": "resort",
+   "phone": "4842418055",
+   "web": "sealinebeachresort.com",
+   "text": "Resort on the beach north of the main junction. The draw is the setting by the water.",
+   "good": [
+    "Right by the sea",
+    "Praised as clean"
+   ],
+   "watch": [
+    "Staff and service get mixed marks"
+   ],
+   "lat": 10.14748,
+   "lon": 76.17656,
+   "src": "https://wanderlog.com/place/details/792004/sealine-beach-resort-cherai"
+  },
+  {
+   "name": "Cherai Beach Residency",
+   "kind": "resort",
+   "phone": "9744267337",
+   "web": "cheraibeachresidency.com",
+   "text": "Listed near the beach, south of the main stretch; no reviews found. Ask the price and see the room first.",
+   "lat": 10.13248,
+   "lon": 76.18143,
+   "src": "https://cheraibeachresidency.com"
+  },
+  {
+   "name": "Sea Pearl Guest house Cherai Beach",
+   "kind": "homestay",
+   "phone": "9656327512",
+   "web": "",
+   "text": "Guest house listed close to the main beach; no reviews found. Worth a call for a simple room.",
+   "lat": 10.13744,
+   "lon": 76.18007,
+   "src": "raw/cand"
+  },
+  {
+   "name": "Baywatch Beach Homes",
+   "kind": "homestay",
+   "phone": "8129044885",
+   "web": "",
+   "text": "Listed beside the beach road at the main beach; no reviews found. Ask to see the room first.",
+   "lat": 10.14284,
+   "lon": 76.17818,
+   "src": "raw/cand/cherai.json"
+  },
+  {
+   "name": "Bachan's Casa Cherai Beach",
+   "kind": "homestay",
+   "phone": "8139879077",
+   "web": "bachans.in",
+   "text": "Homestay on the backwater side, about 1.5 km inland from the beach. Rooms are roomy, with a kitchen, so it suits a longer or quieter stay.",
+   "band": "high",
+   "good": [
+    "Spacious room",
+    "Kitchen to use"
+   ],
+   "watch": [
+    "Not on the beach"
+   ],
+   "lat": 10.13296,
+   "lon": 76.19121,
+   "src": "https://www.booking.com/homestay/city/in/cherai-beach.html?aid=813495"
+  },
+  {
+   "name": "Melanna Cherai Beach",
+   "kind": "resort",
+   "phone": "9037544921",
+   "web": "",
+   "text": "Small resort at the main beach. A dearer option for a beach stay.",
+   "band": "high",
+   "good": [
+    "At the main beach"
+   ],
+   "watch": [
+    "Few reviews found"
+   ],
+   "lat": 10.14078,
+   "lon": 76.17925,
+   "src": "https://www.booking.com/city/in/cherai-beach.html?aid=378147"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Cherai Beach",
+   "text": "Long sandy beach with lifeguards reported at the beach. One review warns of undercurrents, and the monsoon months are unsafe.",
+   "swim": "care",
+   "lat": 10.13905,
+   "lon": 76.17908
+  }
+ ],
+ "tips": [
+  "Monsoon months June to September: the sea is rough and swimming is unsafe. Swim only inside any lifeguard flags.",
+  "Carry cash for autos and small shops.",
+  "Ferry timetables change. Check the jetty board before the last boat."
+ ],
+ "src": [
+  "https://www.onmanorama.com/news/kerala/2026/04/24/vypeen-beach-safety-crisis-seaside-dangers-holiday-surge.html",
+  "https://yatriyadien.blogspot.com/2020/01/my-tripadvisor-review-no605-cherai.html",
+  "https://www.aanavandi.com/blog/ferry-boats-ernakulam-vypeen-island-mattancherry-fort-kochi",
+  "https://www.onmanorama.com/news/kerala/2026/10/29/this-british-ferry-is-run-by-a-kochi-temple-it-s-free-for-students-mayilvahanam.html",
+  "https://keralatourism.org/hotels/club-mahindra-cherai/3293",
+  "https://www.kayak.com/Kochi-Hotels-Cherai-Beach-Resort.301465.ksp",
+  "https://www.booking.com/city/in/cherai-beach.html?aid=378147",
+  "https://tapioca.co.in/ernakulam-to-cherai"
+ ]
+}

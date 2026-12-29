@@ -1,0 +1,255 @@
+{
+ "id": "cherthala",
+ "tagline": "Market town near Arthunkal basilica",
+ "about": "Cherthala is a small town on the road to Alappuzha. Most visitors come for the Arthunkal basilica a few kilometres away. The town has bakeries, restaurants and Ayurveda clinics, and it is a practical base for the Marari coast about 10 km south-west.",
+ "known_for": [
+  "Arthunkal basilica",
+  "Ayurveda clinics",
+  "Bakeries and cafes"
+ ],
+ "arrive": [
+  {
+   "station": "SRTL",
+   "text": "Autos wait for the town. The Arthunkal basilica and beach are about 6 to 8 km from Cherthala station, by auto or bus.",
+   "src": "https://dtpcalappuzha.com/destination/arthunkal-church"
+  }
+ ],
+ "around": [
+  "Local buses run often from Cherthala to Arthunkal.",
+  "Autos are easy to find in town; agree the fare for trips to the coast.",
+  "The Marari coast is about 10 km away."
+ ],
+ "do": [
+  {
+   "name": "St. Andrew's Basilica, Arthunkal",
+   "kind": "see",
+   "text": "Old seaside church of St Andrew and a major pilgrimage for St Sebastian, with a beach close by.",
+   "phone": "9400152374",
+   "lat": 9.66109,
+   "lon": 76.30032,
+   "src": "https://arthunkalbasilica.com"
+  },
+  {
+   "name": "Kalavamkodam bird-watching by kayak",
+   "kind": "kayak",
+   "text": "Bird-watching by canoe, bamboo raft or kayak. Phone ahead.",
+   "phone": "8086331735",
+   "lat": 9.69099,
+   "lon": 76.33775,
+   "src": "https://birdwatchingkalavamkodam.com"
+  },
+  {
+   "name": "Velorvattom Sri Mahadeva Temple",
+   "kind": "see",
+   "text": "Well-known Shiva temple in town.",
+   "phone": "4782813466",
+   "lat": 9.69444,
+   "lon": 76.32755,
+   "src": "https://velorvattommahadevar.org"
+  },
+  {
+   "name": "Thanki Palli",
+   "kind": "see",
+   "text": "Church and pilgrimage site north-west of town.",
+   "phone": "9447017189",
+   "lat": 9.70752,
+   "lon": 76.29768,
+   "src": "https://thankeychurch.com"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Indian Coffee House",
+   "text": "Masala dosa, cutlets and filter coffee at low prices.",
+   "phone": "8606362592",
+   "lat": 9.68606,
+   "lon": 76.34325,
+   "src": "https://indiancoffeehouse.com"
+  },
+  {
+   "name": "Huts Restaurant",
+   "text": "Sit-down restaurant in town. No reviews found; ask for the day's fish with rice.",
+   "phone": "9778584825",
+   "lat": 9.68339,
+   "lon": 76.33351,
+   "src": "https://hutsrestaurant.com"
+  },
+  {
+   "name": "Bikash Babu Sweets and Chats",
+   "veg": "veg",
+   "text": "Sweets and North Indian chaat.",
+   "phone": "8075133266",
+   "lat": 9.67589,
+   "lon": 76.34048,
+   "src": "https://bikashbabusweets.com"
+  },
+  {
+   "name": "Onion Food Mall",
+   "text": "Central restaurant for a full meal. No reviews found.",
+   "phone": "9446975522",
+   "lat": 9.68625,
+   "lon": 76.34296
+  },
+  {
+   "name": "Open Restaurant",
+   "text": "Listed near the centre. No reviews found.",
+   "phone": "4782820532",
+   "lat": 9.6882,
+   "lon": 76.33783,
+   "src": "https://openrestaurant123.wixsite.com/openrestaurant-2"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Tuskers Rest O Bar",
+   "kind": "bar",
+   "text": "Listed as a bar east of town towards the lake.",
+   "phone": "9567318899",
+   "lat": 9.65512,
+   "lon": 76.38387
+  },
+  {
+   "name": "Kottaram Toddy Shop and Family Restaurant",
+   "kind": "toddy",
+   "text": "Toddy shop with air-conditioned family rooms near Kadakkarappally market, west of town."
+  },
+  {
+   "name": "Toddy shop, Cherthala town",
+   "kind": "toddy",
+   "text": "Listed just north of the centre. No phone.",
+   "lat": 9.69168,
+   "lon": 76.34147
+  }
+ ],
+ "stay": [
+  {
+   "name": "Aswini Residency",
+   "kind": "hotel",
+   "phone": "4782812271",
+   "text": "A town hotel on T.B. Road, listed by Kerala Tourism. The simplest choice for a late arrival, near shops and buses rather than the beach.",
+   "good": [
+    "In town",
+    "Listed by Kerala Tourism"
+   ],
+   "watch": [
+    "Only average ratings"
+   ],
+   "lat": 9.69368,
+   "lon": 76.34447,
+   "src": "https://keralatourism.org/hotels/aswini-residency/2108"
+  },
+  {
+   "name": "Keerthi Regency",
+   "kind": "hotel",
+   "phone": "4782823964",
+   "text": "A hotel in the middle of town with a bar listed at the same spot. No reviews found; ask to see the room first.",
+   "good": [
+    "Central"
+   ],
+   "watch": [
+    "No reviews found",
+    "Bar may be noisy"
+   ],
+   "lat": 9.68578,
+   "lon": 76.34808,
+   "src": "https://sg.trip.com/hotels/cherthala-hotels-list-96371/"
+  },
+  {
+   "name": "Ameya",
+   "kind": "hotel",
+   "phone": "7736297787",
+   "web": "ameyakerala.com",
+   "text": "A small hotel east of the town centre, about 3 to 4 km from the station by listing sites. Suits someone who wants a clean, newer room and will use autos.",
+   "good": [
+    "Very high ratings"
+   ],
+   "watch": [
+    "Only a handful of reviews",
+    "Not walkable to the beach"
+   ],
+   "lat": 9.69401,
+   "lon": 76.35947,
+   "src": "https://ameyakerala.com"
+  },
+  {
+   "name": "Treebo Travancore Palace",
+   "kind": "hotel",
+   "phone": "9947167000",
+   "web": "vghotels.in",
+   "text": "A larger hotel south of the town, with an indoor pool and a 24-hour front desk. Good if you want a chain standard at short notice.",
+   "good": [
+    "Desk open all night",
+    "Pool"
+   ],
+   "watch": [
+    "Outside the town centre",
+    "Few reviews"
+   ],
+   "lat": 9.65217,
+   "lon": 76.33742,
+   "src": "https://ae.trip.com/hotels/cherthala-hotels-list-96371"
+  },
+  {
+   "name": "Sailor Homes",
+   "kind": "resort",
+   "phone": "7306910819",
+   "web": "sailorhomes.com",
+   "text": "A beach stay on the Arthunkal side, west of Cherthala. The one to phone if you want to sleep by the sea; take an auto. No reviews found.",
+   "good": [
+    "By the beach"
+   ],
+   "watch": [
+    "No reviews found",
+    "Price not known"
+   ],
+   "lat": 9.67834,
+   "lon": 76.29126,
+   "src": "https://sailorhomes.com"
+  },
+  {
+   "name": "Anthraper Gardens",
+   "kind": "hotel",
+   "phone": "4782813211",
+   "web": "anthrapergardens.com",
+   "text": "A long-listed hotel near the town centre. No reviews found; phone to check rooms and price.",
+   "good": [
+    "Near the centre"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.68287,
+   "lon": 76.33804,
+   "src": "https://anthrapergardens.com"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Arthunkal Beach",
+   "text": "Fishing beach beside the basilica. Ask locally before swimming.",
+   "swim": "care"
+  },
+  {
+   "name": "Andhakaranazhi Beach",
+   "text": "Beach at a river mouth north-west of town. Currents near the mouth can be strong.",
+   "swim": "care"
+  }
+ ],
+ "tips": [
+  "The Arthunkal feast is in January; rooms and buses are crowded then.",
+  "Cover shoulders and knees at churches and temples.",
+  "The sea is rough in the monsoon, June to September."
+ ],
+ "src": [
+  "https://dtpcalappuzha.com/destination/arthunkal-church",
+  "https://www.rome2rio.com/s/Cherthala/Aryankavu",
+  "https://indiancoffeehouse.com",
+  "https://hutsrestaurant.com",
+  "https://bikashbabusweets.com",
+  "https://openrestaurant123.wixsite.com/openrestaurant-2",
+  "https://arthunkalbasilica.com",
+  "https://birdwatchingkalavamkodam.com",
+  "https://velorvattommahadevar.org",
+  "https://thankeychurch.com"
+ ]
+}

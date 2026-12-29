@@ -1,0 +1,270 @@
+{
+ "id": "trivandrum",
+ "tagline": "State capital with a famous temple",
+ "about": "Thiruvananthapuram, also called Trivandrum, is the state capital. Its main sights are the Sree Padmanabhaswamy temple and the Napier Museum, with Shanghumugham beach and Veli lake on the edge of the city. It is the easiest place to sleep between trains and buses; for a beach stay, go on to Kovalam.",
+ "known_for": [
+  "Sree Padmanabhaswamy Temple",
+  "Napier Museum and zoo",
+  "Shanghumugham beach and Veli lake"
+ ],
+ "arrive": [
+  {
+   "station": "TVC",
+   "text": "Thampanoor bus stand is about 0.4 km from Central station, so buses to the beaches leave from close by.",
+   "src": "https://12go.com/en/station/108262-thiruvananthapuram-central"
+  }
+ ],
+ "around": [
+  "Buses to the beaches leave from Thampanoor bus stand, close to the station.",
+  "Autos are easy to find; ask for the meter.",
+  "Check the last bus back from Shanghumugham or Veli before you go."
+ ],
+ "do": [
+  {
+   "name": "Sree Padmanabhaswamy Temple",
+   "kind": "see",
+   "text": "Only Hindus may enter. The dress code is strictly enforced, including for children: a mundu or dhoti for men, a saree, dhoti or pavada with a blouse for women, and no jeans or shorts. Dhotis can be rented near the temple. General darshan is free; special darshan is ₹150 and darshan with prasadam is ₹180, according to a third-party guide. Timings differ between sites, so check the temple site.",
+   "phone": "4712462626",
+   "lat": 8.48281,
+   "lon": 76.94643,
+   "src": "https://www.keralatourism.org/faq/is-there-any-dress-code-for-padmanabha-swamy-temple"
+  },
+  {
+   "name": "Napier Museum and zoo",
+   "kind": "see",
+   "text": "The museum and zoo share a campus. Third-party guides give an entry fee of ₹20 for adults and ₹5 for children, but their opening hours differ and may be out of date. Check the museum before you go.",
+   "phone": "9061916543",
+   "lat": 8.509,
+   "lon": 76.9551,
+   "src": "https://keralamuseumandzoo.org"
+  },
+  {
+   "name": "Shanghumugham beach",
+   "kind": "walk",
+   "text": "A long sandy beach on the edge of the city. Sources say it closes on some monsoon days and on days with high tides and rough seas.",
+   "src": "https://www.trawell.in/kerala/trivandrum/shanghumugham-beach"
+  },
+  {
+   "name": "Veli lake boating",
+   "kind": "boat",
+   "text": "Pedal boats and motor boats on the lagoon beside the sea at Veli tourist village. Go before dusk.",
+   "src": "https://www.trawell.in/kerala/trivandrum/shanghumugham-beach"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Mothers Veg Plaza",
+   "text": "A pure vegetarian restaurant at Palayam in the city centre. The site highlights a year-round Kerala sadhya and a long list of dosas. Menu prices are not stated on the site.",
+   "veg": "veg",
+   "phone": "4714012255",
+   "lat": 8.50031,
+   "lon": 76.95314,
+   "src": "https://www.mothersvegplaza.in/"
+  },
+  {
+   "name": "Indian Coffee House, Thampanoor",
+   "text": "The spiral brick coffee house beside the bus stand. Cheap dosa, cutlet, biryani and coffee.",
+   "veg": "both",
+   "src": "https://www.lonelyplanet.com/india/kerala/thiruvananthapuram-trivandrum/restaurants"
+  },
+  {
+   "name": "Azad Restaurant",
+   "text": "A local chain for Kerala-style chicken biryani. Reviews are mixed by branch.",
+   "src": "https://www.district.in/dining/trivandrum/azad-restaurant-ulloor",
+   "phone": "4713070603",
+   "lat": 8.48725,
+   "lon": 76.94788,
+   "veg": "nonveg"
+  },
+  {
+   "name": "Villa Maya",
+   "text": "A dear, special-evening dinner in an old Dutch-era mansion near the fort. Guests praise the biryani.",
+   "src": "https://wanderlog.com/list/geoCategory/206572",
+   "phone": "4712578901",
+   "lat": 8.48191,
+   "lon": 76.9371,
+   "veg": "both"
+  }
+ ],
+ "stay": [
+  {
+   "name": "KTDC Chaithram Trivandrum",
+   "kind": "hotel",
+   "text": "The state tourism corporation hotel at Thampanoor, about three minutes from Central station and the bus stand. It suits anyone arriving late or leaving early.",
+   "good": [
+    "Very close to station and bus stand",
+    "Government run"
+   ],
+   "watch": [
+    "Some guests find the rooms worn"
+   ],
+   "src": "https://za.hotels.com/ho357036/ktdc-chaithram-trivandrum-thiruvananthapuram-india",
+   "phone": "4712330977",
+   "web": "ktdc.com",
+   "lat": 8.48804,
+   "lon": 76.95058
+  },
+  {
+   "name": "Goodland Residency",
+   "kind": "hotel",
+   "text": "A small hotel about 500 m from the station, well rated by guests. A good value base for one or two nights.",
+   "good": [
+    "Near the station",
+    "Good guest scores"
+   ],
+   "watch": [
+    "City noise is possible"
+   ],
+   "src": "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+   "phone": "9747300004",
+   "web": "goodlandresidency.com",
+   "lat": 8.49046,
+   "lon": 76.95404
+  },
+  {
+   "name": "Hotel Apollo Dimora",
+   "kind": "hotel",
+   "text": "A larger hotel about a few minutes on foot from the station, with a large number of good reviews. It is the comfortable choice near Thampanoor.",
+   "good": [
+    "Next to the station area",
+    "Many good reviews"
+   ],
+   "watch": [
+    "Dearer than the small lodges"
+   ],
+   "src": "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+   "phone": "4713060333",
+   "web": "apollodimora.com",
+   "lat": 8.48797,
+   "lon": 76.95023
+  },
+  {
+   "name": "Hotel Galaxy Inn",
+   "kind": "hotel",
+   "text": "A budget hotel close to Central station and the KSRTC stand, also sold under the OYO Collection O name. For sleeping between journeys.",
+   "good": [
+    "Very close to station",
+    "Cheap"
+   ],
+   "watch": [
+    "Reviews are mixed"
+   ],
+   "src": "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+   "phone": "4712576157",
+   "web": "hotelgalaxytvm.com",
+   "lat": 8.48495,
+   "lon": 76.95244
+  },
+  {
+   "name": "Hotel Regency Grande",
+   "kind": "hotel",
+   "text": "A town hotel near Thampanoor. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Short walk or ride to station"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+   "phone": "9037915350",
+   "web": "regencygrande.com",
+   "lat": 8.49035,
+   "lon": 76.94958
+  },
+  {
+   "name": "Safire Residency",
+   "kind": "hotel",
+   "text": "A town hotel near Thampanoor. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Near the station area",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+   "phone": "4712325686",
+   "web": "safireresidency.com",
+   "lat": 8.48968,
+   "lon": 76.95528
+  },
+  {
+   "name": "Hotel Pankaj",
+   "kind": "hotel",
+   "text": "An older city hotel north of Thampanoor. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Central",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "A ride from the station",
+    "No reviews found"
+   ],
+   "src": "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+   "phone": "4712464645",
+   "web": "pankajhotel.com",
+   "lat": 8.49614,
+   "lon": 76.9481
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Shanghumugham beach",
+   "text": "A long sandy stretch on the edge of the city. Rough in places; do not swim without local advice.",
+   "swim": "no"
+  },
+  {
+   "name": "Veli lake",
+   "text": "A lagoon separated from the sea by a narrow sand bar, used for boating, not swimming.",
+   "swim": "no"
+  }
+ ],
+ "tips": [
+  "Only Hindus may enter Sree Padmanabhaswamy Temple. Check the dress rules before you go.",
+  "Shanghumugham closes on some monsoon days and on days with high tides and rough seas.",
+  "Kerala Tourism helpline: 1-800-425-4747."
+ ],
+ "src": [
+  "https://12go.com/en/station/108262-thiruvananthapuram-central",
+  "https://www.keralatourism.org/faq/is-there-any-dress-code-for-padmanabha-swamy-temple",
+  "https://keralamuseumandzoo.org",
+  "https://www.trawell.in/kerala/trivandrum/shanghumugham-beach",
+  "https://www.mothersvegplaza.in/",
+  "https://za.hotels.com/ho357036/ktdc-chaithram-trivandrum-thiruvananthapuram-india",
+  "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+  "https://www.lonelyplanet.com/india/kerala/thiruvananthapuram-trivandrum/restaurants",
+  "https://www.district.in/dining/trivandrum/azad-restaurant-ulloor",
+  "https://wanderlog.com/list/geoCategory/206572",
+  "https://www.ktdc.com",
+  "https://rajadhanigroup.com"
+ ],
+ "drink": [
+  {
+   "name": "KTDC Beer Parlour",
+   "text": "The state-run beer parlour near the city centre; simple and legal. Ask for opening hours.",
+   "src": "https://www.ktdc.com",
+   "phone": "9400008720",
+   "lat": 8.49846,
+   "lon": 76.94722,
+   "kind": "beer"
+  },
+  {
+   "name": "V Bar",
+   "text": "A bar near Palayam. No reviews found.",
+   "src": "https://www.booking.com/landmark/in/thiruvananthapuram-central.html",
+   "phone": "8111886844",
+   "lat": 8.4997,
+   "lon": 76.95034,
+   "kind": "bar"
+  },
+  {
+   "name": "Indraneel Restaurant",
+   "text": "A restaurant with a bar near Palayam. No reviews found.",
+   "src": "https://rajadhanigroup.com",
+   "phone": "4712332424",
+   "lat": 8.50005,
+   "lon": 76.9532,
+   "kind": "bar"
+  }
+ ]
+}

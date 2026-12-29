@@ -1,0 +1,1278 @@
+{
+ "seen": "2026-12-29",
+ "boats": [
+  {
+   "operator": "Kochi Water Metro",
+   "from": "High Court",
+   "to": "Fort Kochi",
+   "times": [
+    "08:00",
+    "08:30",
+    "09:00",
+    "09:30",
+    "09:50",
+    "10:10",
+    "10:25",
+    "10:40",
+    "11:00",
+    "11:20",
+    "11:35",
+    "11:50",
+    "12:10",
+    "12:30",
+    "12:50",
+    "13:05",
+    "13:25",
+    "13:45",
+    "14:00",
+    "14:15",
+    "14:35",
+    "14:55",
+    "15:10",
+    "15:25",
+    "15:45",
+    "16:05",
+    "16:25",
+    "16:45",
+    "17:10",
+    "17:35",
+    "17:55",
+    "18:20",
+    "18:45",
+    "19:05",
+    "19:30",
+    "20:00",
+    "20:30"
+   ],
+   "first": "08:00",
+   "last": "20:30",
+   "mins": 20,
+   "fare": "₹40",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Fort Kochi",
+   "to": "High Court",
+   "times": [
+    "08:25",
+    "08:55",
+    "09:25",
+    "09:55",
+    "10:15",
+    "10:35",
+    "10:50",
+    "11:05",
+    "11:25",
+    "11:45",
+    "12:00",
+    "12:15",
+    "12:35",
+    "12:55",
+    "13:15",
+    "13:30",
+    "13:50",
+    "14:10",
+    "14:25",
+    "14:40",
+    "15:00",
+    "15:20",
+    "15:35",
+    "15:50",
+    "16:10",
+    "16:30",
+    "16:50",
+    "17:10",
+    "17:35",
+    "18:00",
+    "18:20",
+    "18:45",
+    "19:10",
+    "19:30",
+    "19:55",
+    "20:25",
+    "20:55"
+   ],
+   "first": "08:25",
+   "last": "20:55",
+   "mins": 20,
+   "fare": "₹40",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "High Court",
+   "to": "Vypin",
+   "times": [
+    "09:00",
+    "09:50",
+    "10:25",
+    "11:20",
+    "12:10",
+    "13:05",
+    "14:00",
+    "14:55",
+    "16:05",
+    "16:45",
+    "17:35",
+    "18:20",
+    "19:05"
+   ],
+   "first": "09:00",
+   "last": "19:05",
+   "mins": 16,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Vypin",
+   "to": "Fort Kochi",
+   "times": [
+    "09:18",
+    "10:08",
+    "10:43",
+    "11:38",
+    "12:28",
+    "13:23",
+    "14:18",
+    "15:13",
+    "16:23",
+    "17:03",
+    "17:53",
+    "18:38",
+    "19:23"
+   ],
+   "first": "09:18",
+   "last": "19:23",
+   "mins": 5,
+   "fare": "₹20",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "High Court",
+   "to": "Mattancherry",
+   "times": [
+    "07:55",
+    "08:25",
+    "08:55",
+    "09:25",
+    "09:55",
+    "10:25",
+    "10:55",
+    "11:25",
+    "11:55",
+    "12:15",
+    "12:45",
+    "13:15",
+    "13:45",
+    "14:15",
+    "14:45",
+    "15:15",
+    "15:45",
+    "16:15",
+    "16:45",
+    "17:15",
+    "17:45",
+    "18:15",
+    "18:45",
+    "19:15"
+   ],
+   "first": "07:55",
+   "last": "19:15",
+   "mins": 28,
+   "fare": "₹40",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Mattancherry",
+   "to": "High Court",
+   "times": [
+    "07:20",
+    "08:10",
+    "08:45",
+    "09:15",
+    "09:45",
+    "10:15",
+    "10:45",
+    "11:15",
+    "11:45",
+    "12:15",
+    "12:45",
+    "13:15",
+    "13:45",
+    "14:15",
+    "14:35",
+    "15:05",
+    "15:35",
+    "16:05",
+    "16:35",
+    "17:05",
+    "17:35",
+    "18:05",
+    "18:35",
+    "19:30"
+   ],
+   "first": "07:20",
+   "last": "19:30",
+   "mins": 28,
+   "fare": "₹40",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "High Court",
+   "to": "Willingdon Island",
+   "times": [
+    "07:55",
+    "08:25",
+    "08:55",
+    "09:25",
+    "09:55",
+    "10:25",
+    "10:55",
+    "11:25",
+    "11:55",
+    "12:15",
+    "12:45",
+    "13:15",
+    "13:45",
+    "14:15",
+    "14:45",
+    "15:15",
+    "15:45",
+    "16:15",
+    "16:45",
+    "17:15"
+   ],
+   "first": "07:55",
+   "last": "17:15",
+   "mins": 20,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Willingdon Island",
+   "to": "High Court",
+   "times": [
+    "08:18",
+    "08:53",
+    "09:23",
+    "09:53",
+    "10:23",
+    "10:53",
+    "11:23",
+    "11:53",
+    "12:23",
+    "12:53",
+    "13:23",
+    "13:53",
+    "14:23",
+    "14:43",
+    "15:13",
+    "15:43",
+    "16:13",
+    "16:43",
+    "17:13",
+    "19:38"
+   ],
+   "first": "08:18",
+   "last": "19:38",
+   "mins": 20,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Mattancherry",
+   "to": "Willingdon Island",
+   "times": [
+    "08:10",
+    "08:45",
+    "09:15",
+    "09:45",
+    "10:15",
+    "10:45",
+    "11:15",
+    "11:45",
+    "12:15",
+    "12:45",
+    "13:15",
+    "13:45",
+    "14:15",
+    "14:35",
+    "15:05",
+    "15:35",
+    "16:05",
+    "16:35",
+    "17:05",
+    "19:30"
+   ],
+   "first": "08:10",
+   "last": "19:30",
+   "mins": 7,
+   "fare": "₹20",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Willingdon Island",
+   "to": "Mattancherry",
+   "times": [
+    "08:16",
+    "08:46",
+    "09:16",
+    "09:46",
+    "10:16",
+    "10:46",
+    "11:16",
+    "11:46",
+    "12:16",
+    "12:36",
+    "13:06",
+    "13:36",
+    "14:06",
+    "14:36",
+    "15:06",
+    "15:36",
+    "16:06",
+    "16:36",
+    "17:06"
+   ],
+   "first": "08:16",
+   "last": "17:06",
+   "mins": 7,
+   "fare": "₹20",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Vytilla",
+   "to": "Kakkanad",
+   "times": [
+    "07:35",
+    "07:55",
+    "08:15",
+    "08:35",
+    "08:55",
+    "09:15",
+    "09:45",
+    "10:15",
+    "10:45",
+    "11:15",
+    "11:50",
+    "12:25",
+    "13:00",
+    "13:35",
+    "14:10",
+    "14:45",
+    "15:15",
+    "15:45",
+    "16:15",
+    "16:45",
+    "17:05",
+    "17:25",
+    "17:45",
+    "18:05",
+    "18:30",
+    "19:00"
+   ],
+   "first": "07:35",
+   "last": "19:00",
+   "mins": 25,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Kakkanad",
+   "to": "Vytilla",
+   "times": [
+    "08:05",
+    "08:25",
+    "08:45",
+    "09:05",
+    "09:25",
+    "09:50",
+    "10:20",
+    "10:50",
+    "11:25",
+    "11:55",
+    "12:30",
+    "13:05",
+    "13:40",
+    "14:15",
+    "14:50",
+    "15:20",
+    "15:50",
+    "16:20",
+    "16:55",
+    "17:15",
+    "17:35",
+    "17:55",
+    "18:15",
+    "18:35",
+    "19:00",
+    "19:30"
+   ],
+   "first": "08:05",
+   "last": "19:30",
+   "mins": 25,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "High Court",
+   "to": "South Chittoor",
+   "times": [
+    "09:10",
+    "16:45",
+    "17:30"
+   ],
+   "first": "09:10",
+   "last": "17:30",
+   "mins": 35,
+   "fare": "₹40",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "South Chittoor",
+   "to": "High Court",
+   "times": [
+    "08:15",
+    "08:57",
+    "16:32"
+   ],
+   "first": "08:15",
+   "last": "16:32",
+   "mins": 35,
+   "fare": "₹40",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "High Court",
+   "to": "Cheranalloor",
+   "times": [
+    "09:10",
+    "16:45",
+    "17:30"
+   ],
+   "first": "09:10",
+   "last": "17:30",
+   "mins": 78,
+   "fare": "₹60",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Cheranalloor",
+   "to": "High Court",
+   "times": [
+    "07:30",
+    "08:15",
+    "15:50"
+   ],
+   "first": "07:30",
+   "last": "15:50",
+   "mins": 77,
+   "fare": "₹60",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "High Court",
+   "to": "Eloor",
+   "times": [
+    "09:10",
+    "16:45",
+    "17:30"
+   ],
+   "first": "09:10",
+   "last": "17:30",
+   "mins": 72,
+   "fare": "₹60",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Eloor",
+   "to": "High Court",
+   "times": [
+    "07:38",
+    "08:20",
+    "15:55"
+   ],
+   "first": "07:38",
+   "last": "15:55",
+   "mins": 72,
+   "fare": "₹60",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "South Chittoor",
+   "to": "Cheranalloor",
+   "times": [
+    "07:30",
+    "09:55",
+    "11:30",
+    "13:25",
+    "15:00",
+    "17:30",
+    "18:15"
+   ],
+   "first": "07:30",
+   "last": "18:15",
+   "mins": 33,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Cheranalloor",
+   "to": "South Chittoor",
+   "times": [
+    "07:30",
+    "08:15",
+    "10:40",
+    "12:15",
+    "14:10",
+    "15:50",
+    "18:20"
+   ],
+   "first": "07:30",
+   "last": "18:20",
+   "mins": 32,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "South Chittoor",
+   "to": "Eloor",
+   "times": [
+    "07:30",
+    "09:55",
+    "11:30",
+    "13:25",
+    "15:00",
+    "17:30",
+    "18:15"
+   ],
+   "first": "07:30",
+   "last": "18:15",
+   "mins": 27,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "Kochi Water Metro",
+   "from": "Eloor",
+   "to": "South Chittoor",
+   "times": [
+    "07:38",
+    "08:20",
+    "15:55",
+    "18:25"
+   ],
+   "first": "07:38",
+   "last": "18:25",
+   "mins": 27,
+   "fare": "₹30",
+   "phone": "7511165656, 8129910777",
+   "note": "Times from the operator's timetable feed (entries last updated between 2024 and January 2026); no operating days published. Fare from the operator website's own route table.",
+   "src": "https://watermetro.co.in/boat-schedule"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Alappuzha",
+   "to": "Kottayam",
+   "times": [
+    "07:15",
+    "09:35",
+    "11:30",
+    "14:30",
+    "17:15"
+   ],
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; times read from a search engine's copy of the official page, which looked about three years old. Phone is the SWTD directorate in Alappuzha. Confirm before travelling. 07:15, 09:35 and 11:30 are on the official page; 14:30 and 17:15 come only from alappuzhaonline.com (unofficial, undated).",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromalappuzha"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Alappuzha",
+   "to": "Nedumudi",
+   "times": [
+    "07:30",
+    "08:30",
+    "10:00",
+    "12:30",
+    "16:45",
+    "17:30"
+   ],
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; times read from a search engine's copy of the official page, which looked about three years old. Phone is the SWTD directorate in Alappuzha. Confirm before travelling. Partial list, not every departure. An unofficial site gives different super-fast times; the official ones are kept.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromalappuzha"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Alappuzha",
+   "to": "Pulinkunnu",
+   "times": [
+    "13:00",
+    "13:45"
+   ],
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; times read from a search engine's copy of the official page, which looked about three years old. Phone is the SWTD directorate in Alappuzha. Confirm before travelling.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromalappuzha"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Pulinkunnu",
+   "to": "Alappuzha",
+   "times": [
+    "10:15",
+    "16:20"
+   ],
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; times read from a search engine's copy of the official page, which looked about three years old. Phone is the SWTD directorate in Alappuzha. Confirm before travelling. Possibly a partial list.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfrompulincunnu"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Kavalam",
+   "to": "Alappuzha",
+   "times": [
+    "13:30"
+   ],
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; times read from a search engine's copy of the official page, which looked about three years old. Phone is the SWTD directorate in Alappuzha. Confirm before travelling. Partial: only one departure could be read.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromkavalam"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Muhamma",
+   "to": "Kumarakom",
+   "times": [
+    "05:45",
+    "07:15",
+    "09:00",
+    "11:00",
+    "13:00",
+    "14:45",
+    "16:30",
+    "18:15"
+   ],
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; times read from a search engine's copy of the official page, which looked about three years old. Phone is the SWTD directorate in Alappuzha. Confirm before travelling. Official page heads the table '11 o'clock schedule'. Muhamma rescue boat: 9400050331.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfrommuhamma"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Kumarakom",
+   "to": "Muhamma",
+   "times": [
+    "06:30",
+    "08:00",
+    "10:00",
+    "11:45",
+    "13:45",
+    "15:30",
+    "17:15",
+    "19:00"
+   ],
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; times read from a search engine's copy of the official page, which looked about three years old. Phone is the SWTD directorate in Alappuzha. Confirm before travelling. Official page heads the table '11 o'clock schedule'. Muhamma rescue boat: 9400050331.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfrommuhamma"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Kottayam",
+   "to": "Alappuzha",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromkottayam"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Changanassery",
+   "to": "Alappuzha",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromchanganassery"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Vaikom",
+   "to": "Thavanakadavu",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha. Vaikom rescue boat: 9400050359.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromvaikom"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Ernakulam",
+   "to": "Vypin",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha. Ernakulam rescue boat: 9400050350. Regional office 0484-2360215.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromernakulam"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Ernakulam",
+   "to": "Fort Kochi",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha. Regional office 0484-2360215.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromernakulam"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Panavally",
+   "to": "Perumbalam",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfrompanavally"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Panavally",
+   "to": "Poothotta",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfrompanavally"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Kollam",
+   "to": "Sambranikodi",
+   "phone": "0477-2252015",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD directorate in Alappuzha.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromkollam"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Ayitti",
+   "to": "Padanna",
+   "phone": "0467-2213566",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD regional office for Payyanur/Trikkaripur.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromayitti"
+  },
+  {
+   "operator": "SWTD",
+   "from": "Ayitti",
+   "to": "Kotti",
+   "phone": "0467-2213566",
+   "note": "SWTD site did not open on 29 Dec 2026; the route appears on the official station page (seen only through search), but no times could be read reliably. Phone is the SWTD regional office for Payyanur/Trikkaripur.",
+   "src": "https://swtd.kerala.gov.in/pages-en-IN/bsfromayitti"
+  },
+  {
+   "operator": "Kochi Metro",
+   "from": "Aluva",
+   "to": "Thripunithura Terminal",
+   "last": "23:00",
+   "note": "Metro train, not a boat. Last departure from the terminal since 15 Feb 2026, from a news report of a KMRL release; holidays can differ. First train time not confirmed (the official site was broken).",
+   "src": "https://www.devdiscourse.com/article/business/3804018-kochi-metro-services-extended-to-11-pm-from-feb-15-kmrl"
+  },
+  {
+   "operator": "Kochi Metro",
+   "from": "Thripunithura Terminal",
+   "to": "Aluva",
+   "last": "23:00",
+   "note": "Metro train, not a boat. Last departure from the terminal since 15 Feb 2026, from a news report of a KMRL release; holidays can differ. First train time not confirmed (the official site was broken).",
+   "src": "https://www.devdiscourse.com/article/business/3804018-kochi-metro-services-extended-to-11-pm-from-feb-15-kmrl"
+  }
+ ],
+ "busstands": [
+  {
+   "name": "KSRTC bus stand Kasaragod",
+   "town": "Kasaragod",
+   "phone": [
+    "9188933826"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kanhangad",
+   "town": "Kanhangad",
+   "phone": [
+    "9188933825"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Payyanur",
+   "town": "Payyanur",
+   "phone": [
+    "9188933823"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kannur",
+   "town": "Kannur",
+   "phone": [
+    "9188933822"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Thalassery",
+   "town": "Thalassery",
+   "phone": [
+    "9188933804"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Vadakara",
+   "town": "Vadakara",
+   "phone": [
+    "9188933814"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kozhikode",
+   "town": "Kozhikode",
+   "phone": [
+    "9188933809"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Ponnani",
+   "town": "Ponnani",
+   "phone": [
+    "9188933807"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC (Kerala) enquiry Tirur",
+   "town": "Tirur",
+   "phone": [
+    "9188933808"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Guruvayur",
+   "town": "Guruvayur",
+   "phone": [
+    "9188933792"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Thrissur",
+   "town": "Thrissur",
+   "phone": [
+    "9188933797"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Irinjalakuda",
+   "town": "Irinjalakuda",
+   "phone": [
+    "9188933793"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kodungallur",
+   "town": "Kodungallur",
+   "phone": [
+    "9188933794"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand North Paravur",
+   "town": "North Paravur",
+   "phone": [
+    "9188933787"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Aluva",
+   "town": "Aluva",
+   "phone": [
+    "9188933776"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Ernakulam",
+   "town": "Ernakulam",
+   "phone": [
+    "9188933779"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Vaikom",
+   "town": "Vaikom",
+   "phone": [
+    "9188933765"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Cherthala",
+   "town": "Cherthala",
+   "phone": [
+    "9188933751"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Alappuzha",
+   "town": "Alappuzha",
+   "phone": [
+    "9188933748"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Edathua",
+   "town": "Edathua",
+   "phone": [
+    "9188933752"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Changanassery",
+   "town": "Changanassery",
+   "phone": [
+    "9188933757"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kottayam",
+   "town": "Kottayam",
+   "phone": [
+    "9188933760"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC (Kerala) enquiry Ettumanoor",
+   "town": "Ettumanoor",
+   "phone": [
+    "9188933761"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Thiruvalla",
+   "town": "Thiruvalla",
+   "phone": [
+    "9188933746"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Haripad",
+   "town": "Haripad",
+   "phone": [
+    "9188933753"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kayamkulam",
+   "town": "Kayamkulam",
+   "phone": [
+    "9188933754"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC (Kerala) enquiry Ochira",
+   "town": "Ochira",
+   "phone": [
+    "9188933755"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Mavelikara",
+   "town": "Mavelikara",
+   "phone": [
+    "9188933756"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Chengannur",
+   "town": "Chengannur",
+   "phone": [
+    "9188933750"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Karunagappally",
+   "town": "Karunagappally",
+   "phone": [
+    "9188933736"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kollam",
+   "town": "Kollam",
+   "phone": [
+    "9188933739"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Chathannoor",
+   "town": "Chathannoor",
+   "phone": [
+    "9188933729"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Attingal",
+   "town": "Attingal",
+   "phone": [
+    "9188933701"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Kaniyapuram",
+   "town": "Kaniyapuram",
+   "phone": [
+    "9188933703"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Thiruvananthapuram Central",
+   "town": "Thiruvananthapuram",
+   "phone": [
+    "9188933716"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC (Kerala) enquiry Nagercoil",
+   "town": "Nagercoil",
+   "phone": [
+    "9188933717"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Thiruvananthapuram City (South, North)",
+   "town": "Thiruvananthapuram",
+   "phone": [
+    "9188933718",
+    "9188933719"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Vizhinjam",
+   "town": "Vizhinjam",
+   "phone": [
+    "9188933725"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Poovar",
+   "town": "Poovar",
+   "phone": [
+    "9188933711"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Neyyattinkara",
+   "town": "Neyyattinkara",
+   "phone": [
+    "9188933708"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Parassala",
+   "town": "Parassala",
+   "phone": [
+    "9188933712"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC (Kerala) enquiry Kaliyikkavila",
+   "town": "Kaliyikkavila",
+   "phone": [
+    "9188933713"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC (Kerala) enquiry Nagercoil",
+   "town": "Nagercoil",
+   "phone": [
+    "9188933714"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC Mangaluru bus stand",
+   "town": "Mangaluru",
+   "phone": [
+    "7760990720",
+    "9663211337"
+   ],
+   "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  },
+  {
+   "name": "KSRTC State Bank bus stand Mangaluru",
+   "town": "Mangaluru",
+   "phone": [
+    "9663266001",
+    "7760990729"
+   ],
+   "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  },
+  {
+   "name": "KSRTC Udupi bus stand (AWATAR booking counter)",
+   "town": "Udupi",
+   "phone": [
+    "9663266400"
+   ],
+   "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  },
+  {
+   "name": "Udupi Rural bus stand traffic controller",
+   "town": "Udupi",
+   "phone": [
+    "7795984182"
+   ],
+   "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  },
+  {
+   "name": "KSRTC Kundapura depot (traffic supervisor, not the bus stand)",
+   "town": "Kundapura",
+   "phone": [
+    "7760990731"
+   ],
+   "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  },
+  {
+   "name": "KSRTC Byndoor bus stand traffic controller",
+   "town": "Byndoor",
+   "phone": [
+    "7760997980"
+   ],
+   "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  }
+ ],
+ "rail_rules": [
+  {
+   "topic": "Buying on a phone",
+   "text": "RailOne, the official Indian Railways app, sells unreserved, reserved and platform tickets. You need a network to buy, so do it before you lose signal, or use the counter.",
+   "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2298355&reg=48&lang=2",
+   "official": true
+  },
+  {
+   "topic": "How soon you must start",
+   "text": "Up to 199 km: within three hours of buying it, or by the first train to your destination if that leaves later. From 200 km you can buy it up to three days ahead.",
+   "src": "https://rlyrbe.blogspot.com/2024/03/validity-of-unreserved-tickets-over-non.html",
+   "official": false,
+   "note": "From a 2016 railway circular, read on a copy."
+  },
+  {
+   "topic": "Without a proper ticket",
+   "text": "You pay the fare and the same again on top, at least ₹500.",
+   "src": "https://egazette.gov.in/WriteReadData/2026/271642.pdf",
+   "official": true,
+   "note": "Penalties as raised by the Jan Vishwas Act, 2026; the date they began is from news reports."
+  },
+  {
+   "topic": "In a sleeper or reserved coach",
+   "text": "A general ticket gives no right to a reserved seat or berth. Refusing to leave one when asked costs ₹2,000. Ask the ticket examiner first.",
+   "src": "https://egazette.gov.in/WriteReadData/2026/271642.pdf",
+   "official": true,
+   "note": "Penalties as raised by the Jan Vishwas Act, 2026; the date they began is from news reports."
+  },
+  {
+   "topic": "Women's coaches",
+   "text": "Some coaches and compartments are only for women. A man who stays in one can lose his ticket and pay ₹2,500.",
+   "src": "https://egazette.gov.in/WriteReadData/2026/271642.pdf",
+   "official": true,
+   "note": "Penalties as raised by the Jan Vishwas Act, 2026; the date they began is from news reports."
+  },
+  {
+   "topic": "Bags",
+   "text": "35 kg is free in second class, and 70 kg is the most you can keep with you. Heavier bags must be booked before the train.",
+   "src": "https://www.indianrail.gov.in/luggage_Rule.html",
+   "official": true
+  },
+  {
+   "topic": "A bicycle",
+   "text": "Cycles are not part of the free luggage. Book yours at the station luggage or parcel office before the train.",
+   "src": "https://www.indianrail.gov.in/luggage_Rule.html",
+   "official": true
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "id": "kollam",
+ "tagline": "Lake port with an old lighthouse",
+ "about": "Kollam is a working port town on Ashtamudi Lake, the entry point to Kerala's backwaters. Visitors come for the Thangassery lighthouse and fort, boat rides on the lake and canal trips toward Munroe Island. It is a busy town with markets and traffic, not a resort. Kollam Beach is not safe for swimming.",
+ "known_for": [
+  "Thangassery lighthouse and fort",
+  "Ashtamudi Lake boat rides and houseboats",
+  "Gateway to Munroe Island canoe trips",
+  "Seafood and Kerala meals"
+ ],
+ "arrive": [
+  {
+   "station": "QLN",
+   "text": "Kollam Junction is the town station. Take an auto to the beach, the lake front or Thangassery, and agree the fare first.",
+   "src": "https://en.wikivoyage.org/wiki/Kollam"
+  }
+ ],
+ "around": [
+  "Kollam Junction is the main station; the beach is south-west of the centre, a short auto ride.",
+  "Buses: long-distance and city buses run from the town. Ask at the stand for Thangassery and the beach.",
+  "Boats: houseboat and boat operators work on Ashtamudi Lake. The long Kollam to Alappuzha boat trip takes about eight hours.",
+  "Autos: agree the fare or ask for the meter."
+ ],
+ "do": [
+  {
+   "name": "DTPC Ashtamudi Water Sports Centre",
+   "kind": "boat",
+   "text": "Water sports and boat rides on Ashtamudi Lake. Ask about routes and prices.",
+   "phone": "9567510279",
+   "lat": 8.89165,
+   "lon": 76.59331,
+   "src": "https://www.dtpckollam.com"
+  },
+  {
+   "name": "SahaYathri Houseboat Tours",
+   "kind": "boat",
+   "text": "Houseboat tours on Ashtamudi Lake.",
+   "phone": "9385305370",
+   "lat": 8.89147,
+   "lon": 76.58627,
+   "src": "https://www.sahayathri.com"
+  },
+  {
+   "name": "Southern Backwaters Houseboats Tours",
+   "kind": "boat",
+   "text": "Houseboat tours on the backwaters.",
+   "phone": "9447146037",
+   "lat": 8.89151,
+   "lon": 76.58476,
+   "src": "https://www.southernbackwaters.com"
+  },
+  {
+   "name": "Thangassery Lighthouse",
+   "kind": "see",
+   "text": "Lighthouse with views over the Arabian Sea. Wikivoyage notes a small entry fee with no amount given.",
+   "src": "https://theleela.com/travel-diaries/thangassery-gem-of-kollam"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Fayalwan Hotel",
+   "text": "Old favourite for lunch meals; order the mutton curry.",
+   "src": "https://traveltriangle.com/blog/restaurants-in-kollam/",
+   "phone": "9895236654",
+   "lat": 8.88492,
+   "lon": 76.58522
+  },
+  {
+   "name": "Salim Hotel",
+   "text": "Known for biryani; try the mutton.",
+   "veg": "nonveg",
+   "src": "https://www.tripadvisor.in/Restaurants-g784581-Kollam_Kollam_District_Kerala.html",
+   "phone": "4742747823",
+   "lat": 8.88369,
+   "lon": 76.59108
+  },
+  {
+   "name": "8 Point Art Cafe",
+   "text": "Gallery cafe in an old building at Ashramam: kanji and payar, kappa biryani, sulaimani tea.",
+   "src": "https://www.keralatourism.org/kerala-article/2018/8point-art-cafe/789",
+   "phone": "4742970256",
+   "lat": 8.8964,
+   "lon": 76.58617
+  },
+  {
+   "name": "Sree Anandha Bhavans Pure Veg",
+   "text": "Pure vegetarian meals and tiffin.",
+   "veg": "veg",
+   "phone": "8129186363",
+   "lat": 8.88832,
+   "lon": 76.59742,
+   "src": "https://sreeanandhabhavans.com"
+  },
+  {
+   "name": "Indian Coffee House",
+   "text": "Cheap, reliable coffee and simple dishes.",
+   "lat": 8.88562,
+   "lon": 76.58945,
+   "src": "https://indiancoffeehouse.com"
+  }
+ ],
+ "drink": [
+  {
+   "name": "RICE & Co",
+   "text": "Listed bar in the town centre near Chandra Inn. Phone for hours.",
+   "kind": "bar",
+   "phone": "8606380008",
+   "lat": 8.88685,
+   "lon": 76.59229,
+   "src": "https://www.openstreetmap.org/?mlat=8.88685&mlon=76.59229"
+  },
+  {
+   "name": "Aswahy Beer and Wine",
+   "text": "Listed beer and wine parlour near Ashramam.",
+   "kind": "beer",
+   "lat": 8.89295,
+   "lon": 76.59554,
+   "src": "https://www.openstreetmap.org/?mlat=8.89295&mlon=76.59554"
+  },
+  {
+   "name": "Mariyalayam Bar",
+   "kind": "bar",
+   "text": "Bar and restaurant at Sakthikulangara, about 6 km out. Listed hours 9 am to 11 pm.",
+   "src": "https://en.wikivoyage.org/wiki/Kollam"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Nani Hotels and Resorts",
+   "kind": "hotel",
+   "text": "Central hotel at Chinnakada by the clock tower, close to the station. The safest all-round choice in the reviews read.",
+   "good": [
+    "Clean",
+    "Polite staff",
+    "Central"
+   ],
+   "watch": [
+    "Rooms are ageing",
+    "Noise from a theatre next door is mentioned"
+   ],
+   "src": "https://www.tripadvisor.in/Hotel_Review-g784581-d1149704-Reviews-Hotel_Nani-Kollam_Kollam_District_Kerala.html",
+   "phone": "9207736707",
+   "web": "hotelnani.com",
+   "lat": 8.88474,
+   "lon": 76.59094
+  },
+  {
+   "name": "Chandra INN",
+   "kind": "hotel",
+   "text": "Small central hotel near the station side of town. Suits a one-night stop.",
+   "good": [
+    "Good rooms and service",
+    "Central"
+   ],
+   "watch": [
+    "No lift",
+    "No dining room"
+   ],
+   "src": "https://www.tripadvisor.in/Hotel_Review-g784581-d16755783-Reviews-Chandra_Inn-Kollam_Kollam_District_Kerala.html",
+   "phone": "7034033399",
+   "web": "chandrainn.in",
+   "lat": 8.88685,
+   "lon": 76.59229
+  },
+  {
+   "name": "Hotel Sea Pearl",
+   "kind": "hotel",
+   "text": "About 1.3 km from Kollam Junction. Reviews are mixed, so look at the room before paying.",
+   "good": [
+    "Near the station",
+    "Views praised"
+   ],
+   "watch": [
+    "A guest reported discoloured water in the flush"
+   ],
+   "src": "https://www.tripadvisor.com/HotelsNear-g784581-d4143844-Kollam_Junction_Station-Kollam_Kollam_District_Kerala.html",
+   "phone": "4742768907",
+   "web": "hotelseapearl.info",
+   "lat": 8.89026,
+   "lon": 76.60574
+  },
+  {
+   "name": "Hotel Sea Bee",
+   "kind": "hotel",
+   "text": "Plain hotel near the bus stand, boat jetty and station. For an early ferry or bus, not for comfort.",
+   "good": [
+    "Close to transport"
+   ],
+   "watch": [
+    "Weak ratings",
+    "Breakfast starts late"
+   ],
+   "src": "https://www.tripadvisor.com/HotelsNear-g784581-d4143844-Kollam_Junction_Station-Kollam_Kollam_District_Kerala.html",
+   "phone": "9496333677",
+   "web": "hotelseabee.com",
+   "lat": 8.88925,
+   "lon": 76.58474
+  },
+  {
+   "name": "The Quilon Beach Hotel & Convention Centre",
+   "kind": "hotel",
+   "text": "Large hotel near Kollam beach with restaurant and bar. The comfortable beach-side option.",
+   "good": [
+    "Near the beach",
+    "Restaurant and bar"
+   ],
+   "watch": [
+    "Dearer than the town lodges"
+   ],
+   "band": "high",
+   "src": "https://www.expedia.com/Quilon.dx553248635939579017",
+   "phone": "4742769999",
+   "web": "qresorts.in",
+   "lat": 8.87518,
+   "lon": 76.59237
+  },
+  {
+   "name": "KTDC Aqua Land",
+   "kind": "hotel",
+   "text": "Kerala government tourism hotel by Ashtamudi Lake at Ashramam. No reviews found; ask to see the room first.",
+   "good": [
+    "Government run",
+    "Lake side"
+   ],
+   "watch": [
+    "Away from station and beach",
+    "No reviews found"
+   ],
+   "phone": "4742745538",
+   "web": "ktdc.com/tamarind-kollam.php",
+   "lat": 8.89383,
+   "lon": 76.58607,
+   "src": "https://ktdc.com/tamarind-kollam.php"
+  },
+  {
+   "name": "Hotel Railview",
+   "kind": "hotel",
+   "text": "Listed near Kollam Junction. No reviews found; ask to see the room first.",
+   "good": [
+    "Near the station"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "7356499003",
+   "web": "hotelrailview.com",
+   "lat": 8.88515,
+   "lon": 76.59481,
+   "src": "https://hotelrailview.com"
+  },
+  {
+   "name": "Sreenivas Tourist Home",
+   "kind": "homestay",
+   "text": "Listed lodge in the town centre, a likely cheap bed. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "4742768910",
+   "lat": 8.88546,
+   "lon": 76.58782,
+   "src": "https://www.openstreetmap.org/?mlat=8.88546&mlon=76.58782"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Kollam Beach",
+   "text": "Town beach about 2 km from Kollam Junction, with seafood stalls. Wikivoyage warns not to swim because of untreated sewage.",
+   "swim": "no"
+  },
+  {
+   "name": "Thangassery Beach",
+   "text": "Fishing harbour near the lighthouse. The source gives no swimming advice."
+  }
+ ],
+ "tips": [
+  "Do not swim at Kollam Beach: the water is reported polluted.",
+  "Thangassery Lighthouse charges a small entry fee.",
+  "November to February is the most comfortable time.",
+  "Check locally: the ferry to Munroe Island has been reported suspended."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Kollam",
+  "https://www.keralatourism.org/districts/kollam",
+  "https://theleela.com/travel-diaries/thangassery-gem-of-kollam",
+  "https://www.expedia.com/Quilon.dx553248635939579017",
+  "https://www.tripadvisor.in/Hotel_Review-g784581-d1149704-Reviews-Hotel_Nani-Kollam_Kollam_District_Kerala.html",
+  "https://www.tripadvisor.in/Hotel_Review-g784581-d16755783-Reviews-Chandra_Inn-Kollam_Kollam_District_Kerala.html",
+  "https://www.tripadvisor.com/HotelsNear-g784581-d4143844-Kollam_Junction_Station-Kollam_Kollam_District_Kerala.html",
+  "https://ktdc.com/tamarind-kollam.php",
+  "https://hotelrailview.com",
+  "https://traveltriangle.com/blog/restaurants-in-kollam/",
+  "https://www.tripadvisor.in/Restaurants-g784581-Kollam_Kollam_District_Kerala.html",
+  "https://www.keralatourism.org/kerala-article/2018/8point-art-cafe/789",
+  "https://sreeanandhabhavans.com",
+  "https://indiancoffeehouse.com",
+  "https://www.dtpckollam.com",
+  "https://www.sahayathri.com",
+  "https://www.southernbackwaters.com"
+ ]
+}

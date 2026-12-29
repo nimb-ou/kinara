@@ -1,0 +1,239 @@
+{
+ "id": "kodungallur",
+ "tagline": "Temple town on the backwaters near Cherai",
+ "about": "Kodungallur is an old town on the Thrissur side of the Muziris backwaters, known for its Bhagavathy temple and the Bharani festival. It suits people interested in temples and local life. It is not a beach resort, and the stays are simple hotels near the town centre.",
+ "known_for": [
+  "Kodungallur Bhagavathy temple",
+  "Bharani festival in March and April",
+  "Backwaters near Muziris",
+  "Local shops and bakeries"
+ ],
+ "arrive": [
+  {
+   "station": "IJK",
+   "text": "Irinjalakuda station; take an auto to Irinjalakuda town and a bus to Kodungallur.",
+   "src": "raw/cand/kodungallur.json"
+  },
+  {
+   "station": "AWY",
+   "text": "From Aluva, buses run towards North Paravur and Kodungallur; ask at the KSRTC stand by the station.",
+   "src": "https://tapioca.co.in/ernakulam-to-cherai"
+  }
+ ],
+ "around": [
+  "Private and KSRTC buses link the town with its neighbours; autos cover the short hops.",
+  "The bus stand is in the town centre near the temple."
+ ],
+ "do": [
+  {
+   "name": "Kodungallur Bhagavathy Temple",
+   "kind": "see",
+   "text": "Main temple of the town. Dress modestly and check the entry rules on the day.",
+   "phone": "4802803061",
+   "lat": 10.22713,
+   "lon": 76.19844,
+   "src": "raw/cand/kodungallur.json"
+  },
+  {
+   "name": "Muziris heritage boat trip",
+   "kind": "boat",
+   "text": "Boats of the Muziris Heritage Project link sites on the backwaters towards Munambam. Ask at the Kottappuram jetty whether they are running.",
+   "src": "https://www.onmanorama.com/travel/kerala/2019/06/21/muziris-boat-ride-trip-back-kerala-glorious-past.html"
+  },
+  {
+   "name": "Munakkal Beach, Azhikode",
+   "kind": "swim",
+   "text": "A wide open beach at the river mouth, good for an evening walk.",
+   "src": "https://www.keralatourism.org/muziris/beaches"
+  },
+  {
+   "name": "Azhikode Marthoma Shrine",
+   "kind": "see",
+   "text": "Pilgrim shrine by the water, part of the Muziris heritage sites.",
+   "phone": "4802819358",
+   "lat": 10.19122,
+   "lon": 76.17883,
+   "src": "https://marthomaresearchacademy.com"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Saffron Restaurant",
+   "text": "Restaurant at Seashore Residency in the town centre; try the fish curry or biryani.",
+   "phone": "9846509846",
+   "lat": 10.23334,
+   "lon": 76.19366,
+   "src": "https://seashoreresidency.com",
+   "veg": "both"
+  },
+  {
+   "name": "Cochin Majlis Restaurant",
+   "text": "Town-centre restaurant for biryani and Malabar-style dishes.",
+   "phone": "9496778899",
+   "lat": 10.23308,
+   "lon": 76.19452,
+   "src": "https://cochinmajlis.com",
+   "veg": "both"
+  },
+  {
+   "name": "Kottappuram waterfront restaurant",
+   "text": "Restaurant at the Muziris heritage waterfront in Kottappuram, known for seafood with Portuguese touches. Check that it is open before going.",
+   "veg": "both",
+   "src": "https://www.keralatourism.org/muziris/other-places/gothuruthu-restaurant"
+  },
+  {
+   "name": "Portuguese Cafetria",
+   "text": "Cafe south of the town for a snack and a drink.",
+   "phone": "8943770099",
+   "lat": 10.19862,
+   "lon": 76.20453,
+   "src": "raw/cand",
+   "veg": "both"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Kairali Bar",
+   "kind": "bar",
+   "text": "Bar listed in Kodungallur. Check the licence and hours on the day.",
+   "lat": 10.20565,
+   "lon": 76.2006,
+   "src": "raw/cand/kodungallur.json"
+  },
+  {
+   "name": "Toddy shop, Kodungallur",
+   "kind": "toddy",
+   "text": "Toddy shop listed in the town. Check the licence on the day.",
+   "lat": 10.24253,
+   "lon": 76.1782,
+   "src": "raw/cand/kodungallur.json"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Seashore Residency",
+   "kind": "hotel",
+   "phone": "8111990896",
+   "web": "seashoreresidency.com",
+   "text": "Town-centre hotel on the temple side of Kodungallur, described as looking over the backwaters. The best-reviewed stay found here; suits anyone arriving late by bus.",
+   "good": [
+    "Guest ratings are consistently good",
+    "Parking and wifi"
+   ],
+   "watch": [
+    "Ask for a room with a water view"
+   ],
+   "lat": 10.23343,
+   "lon": 76.1937,
+   "src": "https://www.kayak.com/Kodungallur-Hotels-Seashore-Residency.2764608.ksp"
+  },
+  {
+   "name": "Hotel Aswathy",
+   "kind": "hotel",
+   "phone": "4802802646",
+   "web": "",
+   "text": "Simple two-star hotel in town, near the temple area. A value choice for one night.",
+   "good": [
+    "Good value",
+    "Rated well by guests"
+   ],
+   "watch": [
+    "Basic"
+   ],
+   "lat": 10.22457,
+   "lon": 76.19762,
+   "src": "https://traveltriangle.com/blog/hotels-in-kodungallur/"
+  },
+  {
+   "name": "JJ Castle",
+   "kind": "hotel",
+   "phone": "7511106699",
+   "web": "jjcastle.com",
+   "text": "Hotel close to the Bhagavathy temple; no reviews found. Ask the price and see the room first.",
+   "lat": 10.22885,
+   "lon": 76.19906,
+   "src": "https://jjcastle.com"
+  },
+  {
+   "name": "Olive Homes Residency",
+   "kind": "hotel",
+   "phone": "9495578575",
+   "web": "olivehomesresidency.com",
+   "text": "Three-star residency in the town; no reviews found. A reasonable second call.",
+   "lat": 10.22716,
+   "lon": 76.19646,
+   "src": "https://olivehomesresidency.com"
+  },
+  {
+   "name": "Queens Residency",
+   "kind": "hotel",
+   "phone": "7902362914",
+   "web": "retnaresidency.in",
+   "text": "Listed in the town centre; no reviews found, ask to see the room first.",
+   "lat": 10.23223,
+   "lon": 76.19431,
+   "src": "https://retnaresidency.in"
+  },
+  {
+   "name": "Hotel Kairali",
+   "kind": "hotel",
+   "phone": "6238550977",
+   "web": "hotelkairali.com",
+   "text": "Hotel about 3 km south of the temple, with a bar listed alongside; no reviews found.",
+   "watch": [
+    "Bar next door may be noisy"
+   ],
+   "lat": 10.20567,
+   "lon": 76.20064,
+   "src": "https://hotelkairali.com"
+  },
+  {
+   "name": "Vedic Village Retreat",
+   "kind": "resort",
+   "phone": "4802224020",
+   "web": "vedicvillagehotels.com",
+   "text": "Waterfront retreat within a short drive of the Cheraman Juma Masjid and Thiruvanchikulam temple. For a calmer, more comfortable night.",
+   "good": [
+    "On the water",
+    "Near the old sites"
+   ],
+   "watch": [
+    "No reliable review score found; ask the price"
+   ],
+   "lat": 10.22894,
+   "lon": 76.19805,
+   "src": "https://vedicvillagehotels.com"
+  },
+  {
+   "name": "Kailasam Hotel",
+   "kind": "hotel",
+   "phone": "8547111005",
+   "web": "",
+   "text": "Listed in the town centre; no reviews found, ask to see the room first.",
+   "lat": 10.23273,
+   "lon": 76.19608,
+   "src": "raw/cand/kodungallur.json"
+  }
+ ],
+ "tips": [
+  "Bharani festival at the temple falls in March to April, in the Malayalam months Kumbham and Meenam. Its dates follow the Malayalam calendar and change each year.",
+  "Thalappoli festival is in January to February, starting on Makara Sankranti.",
+  "Carry cash for autos and small shops.",
+  "Monsoon months June to September bring heavy rain and high water.",
+  "Swim at Azhikode only on local advice; the river mouth has currents."
+ ],
+ "src": [
+  "https://www.kayak.co.in/Thrissur-Hotels-Park-Residency-Kodungallur.6146623.ksp",
+  "https://www.incredibleindia.gov.in/en/festivals-and-events/kerala/kodungalloor-bharani",
+  "https://www.keralatourism.org/1000festivals//assets/uploads/pdf/1510135087-0.pdf",
+  "https://www.kayak.com/Kodungallur-Hotels-Seashore-Residency.2764608.ksp",
+  "https://www.keralatourism.org/muziris/beaches"
+ ],
+ "beaches": [
+  {
+   "name": "Munakkal Beach",
+   "text": "Broad beach at Azhikode. No safety report found; ask locally before going in.",
+   "swim": "care"
+  }
+ ]
+}

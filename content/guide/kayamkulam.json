@@ -1,0 +1,284 @@
+{
+ "id": "kayamkulam",
+ "tagline": "Market town on the backwaters",
+ "about": "Kayamkulam is a market town on the backwaters of central Kerala. It has a palace museum at Krishnapuram, temples including Oachira Parabrahma Temple, and trains from Ernakulam through Kottayam or Alappuzha. Azheekal beach, about 12 km away, lies in Kollam district. The town itself has little for a beach visitor. Take care if you swim at Azheekal.",
+ "known_for": [
+  "Krishnapuram Palace Museum",
+  "Oachira Parabrahma Temple",
+  "Azheekal beach and mangroves",
+  "Trains from Ernakulam through Kottayam or Alappuzha"
+ ],
+ "arrive": [
+  {
+   "station": "KYJ",
+   "text": "Kayamkulam Junction is about 1.5 km from the town centre. For Azheekal beach, about 12 km away, take an auto or ask at the bus stand.",
+   "src": "https://en.wikivoyage.org/wiki/Kayamkulam"
+  }
+ ],
+ "around": [
+  "Autos, taxis and private buses cover the town. Agree auto fares first.",
+  "Azheekal beach is about 12 km away; fix the return ride before evening.",
+  "Boat rides: ask the operator about availability and safety before booking."
+ ],
+ "do": [
+  {
+   "name": "Krishnapuram Palace Museum",
+   "kind": "see",
+   "text": "Old palace with a museum, known for its large Gajendra Moksham mural.",
+   "phone": "4792441133",
+   "lat": 9.15031,
+   "lon": 76.50882,
+   "src": "https://www.incredibleindia.gov.in/en/kerala/alappuzha/krishnapuram-palace",
+   "hours": "About 9:30 am to 4:30 pm; closed Mondays and national holidays"
+  },
+  {
+   "name": "Oachira Parabrahma Temple",
+   "kind": "see",
+   "text": "Temple at Oachira. Visiting hours were not checked.",
+   "phone": "4762690721",
+   "lat": 9.12724,
+   "lon": 76.5162,
+   "src": "https://oachiraparabrahmatemple.org/oachira-temple"
+  },
+  {
+   "name": "Dhathri Ayurveda Hospital",
+   "kind": "craft",
+   "text": "Ayurveda hospital.",
+   "phone": "8129225555",
+   "lat": 9.16982,
+   "lon": 76.49895,
+   "src": "https://dhathriayurveda.com"
+  },
+  {
+   "name": "Azheekal beach and bridge",
+   "kind": "see",
+   "text": "Sunset, the long sea wall or bridge and nearby mangrove islands, about 12 km from town. Few places to eat and no toilets close by.",
+   "src": "https://en.wikipedia.org/wiki/Azheekal_Beach"
+  }
+ ],
+ "eat": [
+  {
+   "name": "KTDC Aahaar Restaurant",
+   "text": "Government tourism restaurant at Krishnapuram; Kerala meals near the palace.",
+   "phone": "9400008690",
+   "lat": 9.14899,
+   "lon": 76.51292,
+   "src": "https://www.openstreetmap.org/?mlat=9.14899&mlon=76.51292"
+  },
+  {
+   "name": "King Food Corner",
+   "text": "Town eatery near the station side. Ask what is fresh.",
+   "phone": "8606122228",
+   "lat": 9.17349,
+   "lon": 76.50124,
+   "src": "https://www.openstreetmap.org/?mlat=9.17349&mlon=76.50124"
+  },
+  {
+   "name": "Thaza Family Food Park, Kayamkulam",
+   "text": "Family food spot for an evening meal.",
+   "phone": "9495231111",
+   "lat": 9.18653,
+   "lon": 76.48924,
+   "src": "https://www.openstreetmap.org/?mlat=9.18653&mlon=76.48924"
+  },
+  {
+   "name": "Nizamiaz Cafe",
+   "text": "Cafe for snacks and drinks.",
+   "phone": "9846767699",
+   "lat": 9.1699,
+   "lon": 76.49909,
+   "src": "https://nizamiaz.com"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Motel Aaram",
+   "kind": "hotel",
+   "text": "Kerala tourism (KTDC) motel at Krishnapuram, near the palace museum. No reviews found; a sensible government-run choice.",
+   "good": [
+    "Government run",
+    "Food and beer nearby"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "4792444183",
+   "web": "ktdc.com",
+   "lat": 9.14938,
+   "lon": 76.51292,
+   "src": "https://ktdc.com"
+  },
+  {
+   "name": "Royale Plaza Hotel",
+   "kind": "hotel",
+   "text": "In town, convenient for the railway station. Rooms get better marks than the hotel as a whole.",
+   "good": [
+    "Spacious AC rooms",
+    "Near the station"
+   ],
+   "watch": [
+    "Damp smell and poor housekeeping reported",
+    "Street-facing rooms are loud"
+   ],
+   "src": "https://www.tripadvisor.in/Hotel_Review-g8465329-d3967661-Reviews-Royale_Plaza_Hotel-Kayamkulam_Alappuzha_District_Kerala.html",
+   "phone": "4792448080",
+   "lat": 9.17554,
+   "lon": 76.51267
+  },
+  {
+   "name": "Hotel Kalai",
+   "kind": "hotel",
+   "text": "Town hotel with a bar. Look at the room first.",
+   "good": [
+    "Home-style meals liked"
+   ],
+   "watch": [
+    "AC and toilet smell complaints",
+    "Some rooms very small"
+   ],
+   "src": "https://www.tripadvisor.in/Hotel_Review-g8465329-d8461525-Reviews-Hotel_Kalai-Kayamkulam_Alappuzha_District_Kerala.html",
+   "phone": "4792449000",
+   "lat": 9.17838,
+   "lon": 76.52702
+  },
+  {
+   "name": "Royal Regency Hotel&Convention Centre Oachira",
+   "kind": "hotel",
+   "text": "Hotel at Oachira, south of Kayamkulam, near the temple and on the way to Azheekal.",
+   "good": [
+    "Clean, spacious rooms",
+    "Good food"
+   ],
+   "watch": [
+    "Outside Kayamkulam town"
+   ],
+   "src": "https://www.tripadvisor.co.uk/Hotels-g8465329-Kayamkulam_Alappuzha_District_Kerala-Hotels.html",
+   "phone": "4762698888",
+   "web": "royaleregency.com",
+   "lat": 9.12658,
+   "lon": 76.51662
+  },
+  {
+   "name": "Mayfair Luxury Hotel",
+   "kind": "hotel",
+   "text": "Town hotel north of the centre. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "4792478882",
+   "web": "hotelmayfair.in",
+   "lat": 9.19469,
+   "lon": 76.53268,
+   "src": "https://hotelmayfair.in"
+  },
+  {
+   "name": "Sreelakshmi Residency",
+   "kind": "hotel",
+   "text": "Hotel east of town with a beer parlour at the same spot. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found",
+    "A ride from the station"
+   ],
+   "phone": "4792337300",
+   "web": "sreelakshmiresidency.com",
+   "lat": 9.13963,
+   "lon": 76.5528,
+   "src": "https://sreelakshmiresidency.com"
+  },
+  {
+   "name": "Amarnath Tourist Home",
+   "kind": "homestay",
+   "text": "Listed lodge west of town, a likely cheap bed. No reviews found; phone first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "9446191393",
+   "web": "amarnathtouristhome.com",
+   "lat": 9.19307,
+   "lon": 76.4834,
+   "src": "https://amarnathtouristhome.com"
+  },
+  {
+   "name": "Elan Plaza",
+   "kind": "hotel",
+   "text": "Listed town hotel near the highway. No reviews found; ask to see the room first.",
+   "good": [
+    "Phone listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "9526600066",
+   "web": "highwayplaza.com",
+   "lat": 9.16688,
+   "lon": 76.50082,
+   "src": "https://highwayplaza.com"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Azheekal beach",
+   "text": "About 12 km from Kayamkulam. Lifeguards may not be on duty; check locally before going in.",
+   "swim": "care"
+  }
+ ],
+ "tips": [
+  "Azheekal has only small snack and tea shops, so eat before you go.",
+  "Take care in the sea; ask locals about currents.",
+  "Krishnapuram Palace is closed on Mondays.",
+  "Carry cash."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Kayamkulam",
+  "https://oachiraparabrahmatemple.org/oachira-temple",
+  "https://sandee.com/india/kerala/azheekal/azheekkal-south-beach",
+  "https://sandee.com/india/kerala/azheekal/azheekal-beach",
+  "https://ktdc.com",
+  "https://www.tripadvisor.in/Hotel_Review-g8465329-d3967661-Reviews-Royale_Plaza_Hotel-Kayamkulam_Alappuzha_District_Kerala.html",
+  "https://www.tripadvisor.in/Hotel_Review-g8465329-d8461525-Reviews-Hotel_Kalai-Kayamkulam_Alappuzha_District_Kerala.html",
+  "https://www.tripadvisor.co.uk/Hotels-g8465329-Kayamkulam_Alappuzha_District_Kerala-Hotels.html",
+  "https://hotelmayfair.in",
+  "https://sreelakshmiresidency.com",
+  "https://amarnathtouristhome.com",
+  "https://highwayplaza.com",
+  "https://nizamiaz.com",
+  "https://www.incredibleindia.gov.in/en/kerala/alappuzha/krishnapuram-palace",
+  "https://dhathriayurveda.com",
+  "https://en.wikipedia.org/wiki/Azheekal_Beach"
+ ],
+ "drink": [
+  {
+   "name": "KTDC Beer Parlour",
+   "kind": "beer",
+   "text": "Government beer parlour at the Krishnapuram side. No phone.",
+   "lat": 9.15896,
+   "lon": 76.52043,
+   "src": "https://www.openstreetmap.org/?mlat=9.15896&mlon=76.52043"
+  },
+  {
+   "name": "Sreelekshmi Beer Parlour",
+   "kind": "beer",
+   "text": "Beer parlour at Sreelakshmi Residency, east of town.",
+   "lat": 9.13963,
+   "lon": 76.55258,
+   "src": "https://www.openstreetmap.org/?mlat=9.13963&mlon=76.55258"
+  },
+  {
+   "name": "Kalai Bar",
+   "kind": "bar",
+   "text": "Bar at Hotel Kalai in town.",
+   "lat": 9.17842,
+   "lon": 76.52676,
+   "src": "https://www.openstreetmap.org/?mlat=9.17842&mlon=76.52676"
+  }
+ ]
+}

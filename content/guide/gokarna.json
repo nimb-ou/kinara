@@ -1,0 +1,265 @@
+{
+ "id": "gokarna",
+ "tagline": "Temple town with Om, Kudle and Half Moon beaches",
+ "about": "Gokarna is a temple town on the Karnataka coast, with a string of small beaches reached by road, foot or boat. Om and Kudle have cafes and shacks; Paradise and Half Moon are quieter and need a walk or a boat. It suits slow travellers who like cafes and beach huts. Several beaches have strong currents, so swimming needs care.",
+ "known_for": [
+  "Om, Kudle, Half Moon and Paradise beaches",
+  "Cafes on the beaches",
+  "Several beach stays at Kudle",
+  "Shiva Ratri chariots in February or March"
+ ],
+ "arrive": [
+  {
+   "station": "GOK",
+   "km": 10,
+   "text": "Gokarna Road station is about 10 km from town. A taxi costs about ₹250 and a rickshaw ₹120 to ₹200, more at night in the monsoon.",
+   "src": "https://en.wikivoyage.org/wiki/Gokarna"
+  }
+ ],
+ "around": [
+  "Government buses from Kumta and Ankola cost about ₹10 to ₹15. Get off at Madangeri junction.",
+  "NWKRTC buses run from Ankola to Gokarna about every 30 minutes.",
+  "Om is a few kilometres south of town by road, best by auto. Kudle is about a 20 minute walk south of town.",
+  "Half Moon and Paradise are reached on foot from Om. Shared boats to Paradise cost about ₹100 from Om and ₹150 to ₹175 from Gokarna.",
+  "Shared boats run in high season during the day once enough people gather. Charter boats cost about ₹400 return to Paradise."
+ ],
+ "do": [
+  {
+   "name": "Om Beach",
+   "kind": "swim",
+   "text": "Beach with two crescents and a calmer pool between them. Swimming is officially banned in places and dangerous in rough seas. Check signs and local advice first.",
+   "src": "https://en.wikivoyage.org/wiki/Gokarna"
+  },
+  {
+   "name": "Half Moon Beach",
+   "kind": "walk",
+   "text": "Walk from Om. Swimming is generally considered safe in calm weather. Carry a map or GPS, since the path is unmarked.",
+   "src": "https://en.wikivoyage.org/wiki/Gokarna"
+  },
+  {
+   "name": "Paradise Beach",
+   "kind": "boat",
+   "text": "Reached by shared boat or on foot from Om. Waves are very strong, and swimming far out is dangerous.",
+   "price": "boat about ₹100 from Om, ₹150 to ₹175 from Gokarna",
+   "src": "https://en.wikivoyage.org/wiki/Gokarna"
+  },
+  {
+   "name": "Cocopelli Surf School",
+   "text": "Long-running surf school near the main beach with short courses and board hire. The number comes from one guidebook listing.",
+   "src": "https://www.lonelyplanet.fr/poi/inde-karnatakaindeess-cocopelli-surf-school",
+   "kind": "surf",
+   "phone": "8105764969",
+   "lat": 14.55215,
+   "lon": 74.31127
+  },
+  {
+   "name": "Paddle Tribe surf club",
+   "text": "Kayak and paddle operator near Kudle. Phone to ask what runs that day.",
+   "src": "https://paddletribesurfclub.com",
+   "kind": "kayak",
+   "phone": "6361819093",
+   "web": "paddletribesurfclub.com",
+   "lat": 14.5437,
+   "lon": 74.31405
+  }
+ ],
+ "eat": [
+  {
+   "name": "Chez Christophe",
+   "text": "French cafe. Listed as the top seafood place in town; try the calamari and the fish dishes.",
+   "phone": "6366421875",
+   "veg": "nonveg",
+   "lat": 14.55346,
+   "lon": 74.31046,
+   "src": "https://traveltriangle.com/blog/restaurants-in-gokarna"
+  },
+  {
+   "name": "Namaste Cafe",
+   "text": "Beachside cafe at Om with sea views and a mix of Indian and Continental food. Breakfast and seafood are often praised. About ₹150 to ₹300 a person by one guide.",
+   "phone": "7996466565",
+   "veg": "both",
+   "lat": 14.51951,
+   "lon": 74.31858,
+   "src": "https://traveltriangle.com/blog/restaurants-in-gokarna"
+  },
+  {
+   "name": "Mantra Cafe",
+   "text": "Cafe close to Kudle beach with desi Chinese, Continental and North Indian dishes.",
+   "phone": "7760096769",
+   "veg": "both",
+   "lat": 14.54009,
+   "lon": 74.315,
+   "src": "https://traveltriangle.com/blog/restaurants-in-gokarna"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Green Bar and Restaurant",
+   "kind": "bar",
+   "text": "Next to the bus stand. A wine shop on the ground floor, and an eating and drinking area on the first-floor balcony. Staff bring the bottles and you mix your own drinks.",
+   "src": "https://en.wikivoyage.org/wiki/Gokarna"
+  },
+  {
+   "name": "Tribe Village",
+   "text": "Listed bar on the Kudle side. No reviews read; phone before walking over.",
+   "src": "https://wanderlog.com/list/geoCategory/283014/cafes",
+   "kind": "bar",
+   "phone": "9535765874",
+   "lat": 14.52993,
+   "lon": 74.31637
+  }
+ ],
+ "stay": [
+  {
+   "name": "Zostel Gokarna",
+   "text": "Hostel with dorms and private cottages on the Kudle road, a few steps from the beach by listings, with a cafe looking over the sea. Best for a solo traveller who wants company.",
+   "src": "https://www.kayak.co.in/Gokarna-Hotels-Zostel-Gokarna.2734904.ksp",
+   "kind": "hostel",
+   "good": [
+    "View",
+    "Friendly staff"
+   ],
+   "watch": [
+    "Complaints of no hot water and hard beds",
+    "Can be loud"
+   ],
+   "band": "low",
+   "phone": "4440115827",
+   "lat": 14.53983,
+   "lon": 74.31562
+  },
+  {
+   "name": "The Hosteller Gokarna",
+   "text": "Hostel about 400 m from Kudle beach with its own cafe. Another social option for one.",
+   "src": "https://www.hostelworld.com/hostels/p/320875/the-hosteller-gokarna/",
+   "kind": "hostel",
+   "good": [
+    "Close to Kudle",
+    "Cafe on site"
+   ],
+   "watch": [
+    "Walk with bags is uphill in places"
+   ],
+   "band": "low",
+   "phone": "9810187717",
+   "web": "thehosteller.com/hostels/the-hosteller-gokarna",
+   "lat": 14.52684,
+   "lon": 74.31857
+  },
+  {
+   "name": "Namaste Cafe (Om Beach)",
+   "text": "Simple rooms behind a popular cafe right on Om beach. For backpackers who want to sleep by the water and eat downstairs.",
+   "src": "https://12go.asia/en/india/gokarna/stay",
+   "kind": "homestay",
+   "good": [
+    "On Om beach",
+    "Very popular cafe"
+   ],
+   "watch": [
+    "Basic rooms",
+    "Far from the station and town"
+   ],
+   "band": "low",
+   "phone": "7996466565",
+   "web": "namastegokarna.com",
+   "lat": 14.51951,
+   "lon": 74.31858
+  },
+  {
+   "name": "Namaste Sanjeevini",
+   "text": "Rooms on the hill above Kudle beach, run under the Namaste name. Suits those who want a quieter room with the beach below.",
+   "src": "https://www.tripoto.com/gokarna/trips/10-best-budget-friendly-gokarna-hotels-to-stay-in-3ad5ac22f16111134",
+   "kind": "resort",
+   "good": [
+    "Above Kudle beach",
+    "Mid price"
+   ],
+   "watch": [
+    "Basic rooms",
+    "Steps or a slope to the beach"
+   ],
+   "band": "mid",
+   "phone": "8088777444",
+   "web": "namastegokarna.com",
+   "lat": 14.53386,
+   "lon": 74.31598
+  },
+  {
+   "name": "Kudle Beach View Resort and Spa",
+   "text": "Resort by Kudle beach with well rated rooms. For a more comfortable beach night.",
+   "src": "https://au.trip.com/hotels/gokarn-hotel-detail-10743926/kudle-beach-view-resort-and-spa-gokarna",
+   "kind": "resort",
+   "good": [
+    "High guest scores",
+    "At Kudle"
+   ],
+   "watch": [
+    "Rooms called very basic by one guest"
+   ],
+   "phone": "8386256059",
+   "lat": 14.53394,
+   "lon": 74.31711
+  },
+  {
+   "name": "Kudle Ocean Front Resort",
+   "text": "Resort facing the sea at Kudle. Ask for a room towards the water.",
+   "src": "https://ph.trip.com/hotels/gokarn-hotel-detail-9258472/kudle-ocean-front",
+   "kind": "resort",
+   "good": [
+    "Sea front"
+   ],
+   "watch": [
+    "No reviews read; ask the rate"
+   ],
+   "phone": "9448153614",
+   "web": "kudleoceanfront.com",
+   "lat": 14.52936,
+   "lon": 74.31756
+  },
+  {
+   "name": "Gokarna International Beach Resort",
+   "kind": "resort",
+   "band": "mid",
+   "phone": "8884741005",
+   "web": "gokarnabeachresort.com",
+   "text": "Beach resort at Kudle, about 8 km from Gokarna Road station. Plain non-AC and dearer AC rooms by the beach, for someone who wants comfort without leaving the sand.",
+   "good": [
+    "At Kudle beach"
+   ],
+   "watch": [
+    "No recent reviews read; confirm the rate"
+   ],
+   "lat": 14.52601,
+   "lon": 74.31602,
+   "src": "https://en.wikivoyage.org/wiki/Gokarna"
+  },
+  {
+   "name": "Green Land Guest House",
+   "text": "Listed in the town near the bus stand side, not on a beach; no reviews found. A fallback after a late arrival; ask to see the room.",
+   "src": "https://www.booking.com/guest-house/city/in/gokarna-in.html",
+   "kind": "homestay",
+   "good": [
+    "In town",
+    "Can be phoned"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "8904041926",
+   "lat": 14.54823,
+   "lon": 74.32334
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Om is officially closed to swimming in places. People have drowned in rough seas, so check the signs and ask locals before going in.",
+  "Kudle to Om is a muddy, rocky track. It is hard going when it rains.",
+  "Wine shops sit near the bus stand. Beer at Om guesthouses costs about ₹240 a bottle.",
+  "Shiva Ratri falls in February or March and runs for four days, with two large chariots.",
+  "Many beach cafes and shacks close for the monsoon, June to September. Phone before going down."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Gokarna",
+  "https://traveltriangle.com/blog/restaurants-in-gokarna"
+ ]
+}

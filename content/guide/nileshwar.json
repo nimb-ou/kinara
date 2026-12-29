@@ -1,0 +1,246 @@
+{
+ "id": "nileshwar",
+ "tagline": "Backwater houseboats and a quiet northern beach",
+ "about": "Nileshwar is a town in Kasaragod district, with the Valiyaparamba (Kottappuram) backwaters to the south and Azhithala beach to the north. Visitors come for houseboat and backwater boat cruises through areca and coconut groves, and for a calm estuary beach. It has few sights in the town itself and is a base rather than a place for a long stay.",
+ "known_for": [
+  "Valiyaparamba backwater cruises",
+  "Houseboats",
+  "Azhithala estuary beach"
+ ],
+ "arrive": [
+  {
+   "station": "NLE",
+   "text": "Autos go from Nileshwaram Market Junction on the national highway to the Kottappuram houseboat terminal. Kerala Tourism says speed boats and shikara boats are not available at the terminal."
+  }
+ ],
+ "around": [
+  "Frequent buses run between Kanhangad and Nileshwar.",
+  "Azhithala has limited buses from the Kanhangad Old Bus Stand, about 30 minutes; a road also reaches the estuary directly.",
+  "Autos go from Nileshwar Market Junction on the highway to the Kottappuram houseboat terminal."
+ ],
+ "do": [
+  {
+   "name": "Kottappuram backwater boat cruise",
+   "kind": "boat",
+   "text": "Two-hour cruises on the Valiyaparamba backwaters run from the Kottappuram terminal. Kerala Tourism says the cruises are run by a private agency. A day cruise with meals is also sold, starting from Nileshwar.",
+   "price": "",
+   "hours": "",
+   "lat": 12.1764,
+   "lon": 75.14577,
+   "src": "https://www.keralatourism.org/destination/kottappuram-neeleswaram-backwaters-kasaragod/688/"
+  },
+  {
+   "name": "Happy Houseboat",
+   "text": "Houseboat operator on the Valiyaparamba backwaters. Phone for day trips or an overnight boat and agree the price first.",
+   "phone": "9526200400",
+   "lat": 12.23127,
+   "lon": 75.11928,
+   "src": "https://happyhouseboat.com",
+   "kind": "boat"
+  },
+  {
+   "name": "Kerala Bekal Houseboat",
+   "text": "Another houseboat operator on these backwaters. Ask what the trip covers and how long it lasts.",
+   "phone": "9995902369",
+   "lat": 12.26001,
+   "lon": 75.12936,
+   "src": "https://keralabekalhouseboat.com",
+   "kind": "boat"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Parippuvada Vibhava Shala",
+   "text": "The town's well-known snack counter near the bus station: parippu vada, uzhunnu vada and pazham pori with tea.",
+   "veg": "veg",
+   "phone": "9447646489",
+   "lat": 12.2554,
+   "lon": 75.13024,
+   "src": "https://wanderlog.com/place/details/10692362/parippuvada-vibavashala"
+  },
+  {
+   "name": "Pacha Mulaku Restaurant",
+   "text": "Restaurant at Padnekkad opposite the Nehru college, for a full meal on the Kanhangad road.",
+   "lat": 12.26375,
+   "lon": 75.11565,
+   "src": "https://kwx.liehendr.com/content/wikivoyage_en_all_maxi_2025-02/A/Nileshwar"
+  },
+  {
+   "name": "Taste Buds Restaurant",
+   "text": "Restaurant east of town; phone to check it is open before going.",
+   "phone": "9447317242",
+   "lat": 12.23251,
+   "lon": 75.15414,
+   "src": "https://www.openstreetmap.org/?mlat=12.23251&mlon=75.15414"
+  },
+  {
+   "name": "Koodaram",
+   "text": "Listed restaurant in town; no reviews found.",
+   "phone": "9539188811",
+   "lat": 12.25118,
+   "lon": 75.12453,
+   "src": "https://www.openstreetmap.org/?mlat=12.25118&mlon=75.12453"
+  }
+ ],
+ "drink": [
+  {
+   "name": "KTDC Beer and Wine Parlour",
+   "text": "Kerala Tourism's beer and wine parlour in Nileshwar. Check hours at the door.",
+   "kind": "beer",
+   "lat": 12.25655,
+   "lon": 75.13611,
+   "src": "https://www.openstreetmap.org/?mlat=12.25655&mlon=75.13611"
+  },
+  {
+   "name": "Toddy Shop",
+   "text": "Listed toddy shop east of the backwaters; ask an auto driver whether it is open.",
+   "kind": "toddy",
+   "lat": 12.22808,
+   "lon": 75.15624,
+   "src": "https://www.openstreetmap.org/?mlat=12.22808&mlon=75.15624"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Poothali Homestay",
+   "kind": "homestay",
+   "phone": "9449663870",
+   "web": "https://poothali.com",
+   "text": "Homestay near Thaikadappuram, roughly a 17 minute walk from the beach, with a garden and shared lounge. Guests say it feels like home. Good for a solo traveller.",
+   "good": [
+    "Homely welcome",
+    "Garden, near the beach"
+   ],
+   "watch": [
+    "Few reviews"
+   ],
+   "lat": 12.25419,
+   "lon": 75.10675,
+   "src": "https://hotel.routard.com/hotel/in/poothali-homestay.en-gb.html"
+  },
+  {
+   "name": "Kailani Beach Resort Villa",
+   "kind": "homestay",
+   "phone": "9744006291",
+   "web": "",
+   "text": "Small beach villa on the coast west of Nileshwar. Booking sites show high scores, especially for service.",
+   "good": [
+    "Well rated for service",
+    "By the beach"
+   ],
+   "watch": [
+    "Small number of reviews; phone to check a room"
+   ],
+   "lat": 12.25109,
+   "lon": 75.10125,
+   "src": "https://www.agoda.com/en-in/city/nileshwar-in.html"
+  },
+  {
+   "name": "Kanan Beach Resort",
+   "kind": "resort",
+   "phone": "4672288880",
+   "web": "https://kananbeachresort.com",
+   "text": "Beach resort between Bekal and Nileshwar beaches, with a pool and massage. Guests call it quiet and praise the food. Suits a restful night or two.",
+   "good": [
+    "Very quiet",
+    "Food praised",
+    "Pool"
+   ],
+   "watch": [
+    "Far from the station; take an auto"
+   ],
+   "lat": 12.25976,
+   "lon": 75.0984,
+   "src": "https://www.kayak.com/Neeleshwar-Hotels-Kanan-Beach-Resort.646957.ksp"
+  },
+  {
+   "name": "Happy Home Stay",
+   "kind": "homestay",
+   "phone": "9526200400",
+   "web": "https://happyhomestay.in",
+   "text": "Homestay towards the backwaters south-west of town, run under the same number as Happy Houseboat, so one call covers a room and a boat.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 12.22961,
+   "lon": 75.10988,
+   "src": "https://happyhomestay.in"
+  },
+  {
+   "name": "Grand View Residency",
+   "kind": "hotel",
+   "phone": "8606840636",
+   "web": "",
+   "text": "Lodging in Nileshwar town, not far from the station and away from the beach. The practical choice for a late train.",
+   "watch": [
+    "Little review information found"
+   ],
+   "lat": 12.25454,
+   "lon": 75.12981,
+   "src": "https://www.openstreetmap.org/?mlat=12.25454&mlon=75.12981"
+  },
+  {
+   "name": "Hotel Bekal International",
+   "kind": "hotel",
+   "band": "mid",
+   "phone": "4672202017",
+   "web": "https://bekalinternational.com",
+   "text": "Hotel in Kanhangad town, about 6 km north of Nileshwar and near Kanhangad station. Booking sites score it well. Useful when Nileshwar is full.",
+   "good": [
+    "Good scores on booking sites",
+    "Town location with food nearby"
+   ],
+   "watch": [
+    "Not in Nileshwar and not on the beach"
+   ],
+   "lat": 12.29589,
+   "lon": 75.10215,
+   "src": "https://www.ixigo.com/hotels/budget-hotels-in-nileshwar"
+  },
+  {
+   "name": "Balaji Regency",
+   "kind": "hotel",
+   "phone": "7902333222",
+   "web": "https://balajiregency.com",
+   "text": "Another Kanhangad town hotel, about 6 km from Nileshwar. Well reviewed as good value.",
+   "good": [
+    "Good value",
+    "Town location"
+   ],
+   "watch": [
+    "Scores differ a lot between sites",
+    "Not on the beach"
+   ],
+   "lat": 12.29589,
+   "lon": 75.10215,
+   "src": "https://www.booking.com/city/in/nileswaram.html"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Azhithala beach",
+   "text": "Calm estuary beach where the Tejaswini river meets the Arabian Sea, reached by road from Kanhangad. Kerala Tourism describes it as calm and secluded."
+  }
+ ],
+ "tips": [
+  "Azhithala is a river mouth with no lifeguards that we found. Ask locals about the current before swimming.",
+  "Check locally: boat and bus times, and whether cruises run in the monsoon (June to September).",
+  "DTPC Kasaragod, the district tourism office, can tell you about current conditions.",
+  "Carry cash for autos and small eating places."
+ ],
+ "src": [
+  "https://www.keralatourism.org/destination/kottappuram-neeleswaram-backwaters-kasaragod/688/",
+  "https://www.keralatourism.org/destination/thaikadappuram-beach-unexplored/759/",
+  "https://www.keralatourism.org/bekal/azhithala-beach-kasargod.php",
+  "https://hotel.routard.com/hotel/in/poothali-homestay.en-gb.html",
+  "https://www.agoda.com/en-in/city/nileshwar-in.html",
+  "https://www.kayak.com/Neeleshwar-Hotels-Kanan-Beach-Resort.646957.ksp",
+  "https://happyhomestay.in",
+  "https://www.ixigo.com/hotels/budget-hotels-in-nileshwar",
+  "https://www.booking.com/city/in/nileswaram.html",
+  "https://wanderlog.com/place/details/10692362/parippuvada-vibavashala",
+  "https://kwx.liehendr.com/content/wikivoyage_en_all_maxi_2025-02/A/Nileshwar",
+  "https://happyhouseboat.com",
+  "https://keralabekalhouseboat.com"
+ ]
+}

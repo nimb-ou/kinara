@@ -1,0 +1,264 @@
+{
+ "id": "chavakkad",
+ "tagline": "Small beach town beside Guruvayur temple",
+ "about": "Chavakkad is a small coastal town a few kilometres from Guruvayur, the temple town. Its beach is popular with local families and has beachside seafood places. Punnathur Kotta, the elephant camp, is close by, and the Chettuva backwaters are a short trip inland. Stay at the beach, or in the many temple-town lodges of Guruvayur.",
+ "known_for": [
+  "Chavakkad beach",
+  "Punnathur Kotta elephant camp",
+  "Chettuva backwaters"
+ ],
+ "arrive": [
+  {
+   "station": "GUV",
+   "km": 4,
+   "text": "Guruvayur station is about 4 km from Chavakkad. Autos and buses run from Guruvayur.",
+   "src": "https://www.wikipedia.org/wiki/Chavakad"
+  }
+ ],
+ "around": [
+  "Buses from Guruvayur and other northern towns stop at Chavakkad.",
+  "Autos run from Guruvayur to Chavakkad beach.",
+  "Chettuva backwater boating starts at Vettakkorumakan boat landing, about 21 km from Thrissur town."
+ ],
+ "do": [
+  {
+   "name": "Punnathur Kotta elephant camp",
+   "kind": "see",
+   "text": "The camp where the Guruvayur temple elephants are kept, near the town. Go in the morning and ask the hours at your lodge.",
+   "src": "https://www.trawell.in/kerala/guruvayur/punnathur-kotta"
+  },
+  {
+   "name": "Nalumanikattu kayaking",
+   "kind": "kayak",
+   "text": "A kayaking spot on the Blangad to Chettuva road with stand-up boards and pedal boats. No phone number was found, so ask locally whether it is running.",
+   "src": "https://www.pinklungi.com/?p=34519"
+  },
+  {
+   "name": "Chetwai Lighthouse",
+   "kind": "see",
+   "text": "A lighthouse on the Chavakkad coast. Check access with the lighthouse office before you go.",
+   "phone": "4872532232",
+   "lat": 10.55393,
+   "lon": 76.01732,
+   "src": "https://dgll.nic.in/DGLL-light-house-location/about-kochi/chetwai-lighthouse"
+  },
+  {
+   "name": "Guruvayur Sri Krishna Temple",
+   "kind": "see",
+   "text": "The main Krishna temple in Guruvayur, the town next to Chavakkad. Check the temple's own service page for entry rules and timings.",
+   "phone": "4872556335",
+   "lat": 10.59476,
+   "lon": 76.03926,
+   "src": "https://guruvayurtemple.org/?p=15372"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Samudra restaurant",
+   "text": "A multi-cuisine restaurant on the Chavakkad beach side. Seafood is the specialty, cooked in several ways with fresh catch. The site does not say whether vegetarian dishes are served.",
+   "veg": "nonveg",
+   "phone": "8533020606",
+   "lat": 10.58011,
+   "lon": 76.02428,
+   "src": "https://samudrarestaurant.in/"
+  },
+  {
+   "name": "Indian Coffee House",
+   "text": "Cheap and reliable: dosa, cutlet and coffee.",
+   "src": "https://indiancoffeehouse.com",
+   "phone": "9072576936",
+   "lat": 10.59444,
+   "lon": 76.04299,
+   "veg": "both"
+  },
+  {
+   "name": "Saravana Bhavan",
+   "text": "Vegetarian South Indian meals and tiffin near the temple.",
+   "src": "https://www.booking.com/city/in/guruvayur.html",
+   "phone": "4872556687",
+   "lat": 10.5946,
+   "lon": 76.04279,
+   "veg": "veg"
+  },
+  {
+   "name": "Pazhayidom Ruchi, Mukundam Restaurant",
+   "text": "Vegetarian food; try the Kerala meals at lunch.",
+   "src": "https://www.booking.com/city/in/guruvayur.html",
+   "phone": "9400044299",
+   "lat": 10.59257,
+   "lon": 76.03947,
+   "veg": "veg"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Samudra restaurant rooms",
+   "kind": "hotel",
+   "price": "from ₹2,000 (Deluxe); from ₹3,000 (Superior Deluxe), as shown on the hotel's site",
+   "band": "mid",
+   "phone": "8533020606",
+   "web": "samudrarestaurant.in",
+   "text": "Rooms on the beach side at Chavakkad, next to the seafood restaurant. The site shows Deluxe and Superior Deluxe rooms and mentions sea breeze and ocean views. It suits people who want to stay close to the beach.",
+   "good": [
+    "Beach side",
+    "Restaurant on site",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "Rates are from the hotel's own site and may have changed"
+   ],
+   "lat": 10.58011,
+   "lon": 76.02428,
+   "src": "https://samudrarestaurant.in/"
+  },
+  {
+   "name": "Hotel Devaragam",
+   "kind": "hotel",
+   "text": "In Guruvayur, about 200 metres from the railway station. Handy for a late arrival or an early train; the beach is a short auto ride away. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Very close to Guruvayur station"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://hotels.flytap.com/hotel/in/devaragam.en-gb.html",
+   "phone": "4872560203",
+   "web": "youtube.com/@Hoteldevaragamgvr",
+   "lat": 10.59551,
+   "lon": 76.04433
+  },
+  {
+   "name": "Krishna Inn",
+   "kind": "hotel",
+   "text": "A mid-range hotel in Guruvayur, on the temple and station side. Guest scores are good. It suits someone who wants a dependable room and will go to the beach by auto.",
+   "good": [
+    "Good guest scores",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "Not at the beach",
+    "Temple festival days fill up"
+   ],
+   "src": "https://krishnainn.in",
+   "phone": "4872550777",
+   "web": "krishnainn.in",
+   "lat": 10.59483,
+   "lon": 76.04417
+  },
+  {
+   "name": "Sree Gokulam Sabari",
+   "kind": "hotel",
+   "text": "A larger hotel near the Guruvayur temple with its own restaurant. Guests describe it as well kept with friendly staff.",
+   "good": [
+    "Well maintained",
+    "Helpful staff"
+   ],
+   "watch": [
+    "Food there is on the costly side"
+   ],
+   "src": "https://wanderlog.com/place/details/5556821/sree-gokulam-sabari-guruvayur",
+   "phone": "4872560148",
+   "web": "gokulamhotels.com",
+   "lat": 10.59666,
+   "lon": 76.04245
+  },
+  {
+   "name": "Sreevalsam Guest House",
+   "kind": "homestay",
+   "text": "A guest house close to the Guruvayur temple. Plain rooms used mostly by pilgrims, fine for one night. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Near temple and station",
+    "Phone listed"
+   ],
+   "watch": [
+    "Often full on festival days"
+   ],
+   "src": "https://www.booking.com/city/in/guruvayur.html",
+   "phone": "4872556539",
+   "lat": 10.59264,
+   "lon": 76.0398
+  },
+  {
+   "name": "Sreeja Lodge",
+   "kind": "hotel",
+   "text": "A simple lodge in Guruvayur near the temple, for a backpacker who only needs a bed and a bath. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Central in Guruvayur",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "Basic"
+   ],
+   "src": "https://sreejagroup.com",
+   "phone": "8848834058",
+   "web": "sreejagroup.com",
+   "lat": 10.59312,
+   "lon": 76.03749
+  },
+  {
+   "name": "Mayura Residency",
+   "kind": "hotel",
+   "text": "A hotel in the Guruvayur lodge area, a short walk from the station and temple. No recent reviews found; ask to see the room first.",
+   "good": [
+    "Central",
+    "Phone and website listed"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "src": "https://hotelmayuraguruvayur.com",
+   "phone": "4872553608",
+   "web": "hotelmayuraguruvayur.com",
+   "lat": 10.59256,
+   "lon": 76.03757
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Chavakkad beach",
+   "text": "A beach about 2 km from Chavakkad town on the Arabian Sea, with a seafood restaurant beside it. Ask locally before swimming.",
+   "lat": 10.58011,
+   "lon": 76.02428
+  }
+ ],
+ "tips": [
+  "Guruvayur lodges fill up on temple festival days, on weekends and in the Sabarimala season, November to January. Phone ahead.",
+  "The temple has a dress code: men wear a mundu without a shirt, women a sari, churidar or long skirt.",
+  "The sea is rough in the monsoon, June to September; ask before entering the water.",
+  "Check locally: the Punnathur Kotta elephant camp hours and entry rules."
+ ],
+ "src": [
+  "https://www.wikipedia.org/wiki/Chavakad",
+  "https://www.trawell.in/kerala/guruvayur/punnathur-kotta",
+  "https://www.pinklungi.com/?p=34519",
+  "https://dgll.nic.in/DGLL-light-house-location/about-kochi/chetwai-lighthouse",
+  "https://guruvayurtemple.org/?p=15372",
+  "https://samudrarestaurant.in/",
+  "https://keralatourism.org/kerala-article/2022/chettuva-backwaters-thrissur/1168",
+  "https://hotels.flytap.com/hotel/in/devaragam.en-gb.html",
+  "https://krishnainn.in",
+  "https://wanderlog.com/place/details/5556821/sree-gokulam-sabari-guruvayur",
+  "https://www.booking.com/city/in/guruvayur.html",
+  "https://sreejagroup.com",
+  "https://hotelmayuraguruvayur.com",
+  "https://indiancoffeehouse.com"
+ ],
+ "drink": [
+  {
+   "name": "Amaravathi Bar",
+   "kind": "bar",
+   "text": "A liquor listing named as a bar, on the Chavakkad beach side. No reviews found; check locally that it serves drinks.",
+   "lat": 10.58109,
+   "lon": 76.02705,
+   "src": "https://www.booking.com/city/in/guruvayur.html"
+  },
+  {
+   "name": "Solar Beer and Wine",
+   "kind": "beer",
+   "text": "A beer and wine parlour listed inland towards Pavaratty. Take an auto. No reviews found.",
+   "lat": 10.56422,
+   "lon": 76.06355,
+   "src": "https://www.booking.com/city/in/guruvayur.html"
+  }
+ ]
+}

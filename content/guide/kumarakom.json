@@ -1,0 +1,238 @@
+{
+ "id": "kumarakom",
+ "tagline": "Backwater village on Vembanad lake",
+ "about": "Kumarakom is a village on Vembanad lake, reached by road from Kottayam or by public boat across the lake from Muhamma. Resorts and the bird sanctuary sit along the water. It suits people who want lake views, boat trips and resort stays rather than beaches.",
+ "known_for": [
+  "Kumarakom bird sanctuary",
+  "Vembanad lake boat trips",
+  "Resorts and Ayurveda centres"
+ ],
+ "arrive": [
+  {
+   "station": "KTYM",
+   "km": 15,
+   "text": "A bus or taxi from Kottayam reaches Kumarakom; Kerala Tourism gives about 13 km to the bird sanctuary.",
+   "src": "https://keralatourism.org/destination/kumarakom-bird-sanctuary/525"
+  }
+ ],
+ "around": [
+  "Buses run between Kottayam and Kumarakom; autos cover the village.",
+  "The ferry from Kumarakom to Muhamma crosses the lake towards Alappuzha."
+ ],
+ "do": [
+  {
+   "name": "Kumarakom Bird Sanctuary",
+   "kind": "see",
+   "text": "Walk through the sanctuary where the Meenachil river meets Vembanad lake. Early morning is best for birds.",
+   "src": "https://www.veenaworld.com/blog/kumarakom-bird-sanctuary-a-complete-travel-guide"
+  },
+  {
+   "name": "Babilu Tourist Boat Service",
+   "kind": "boat",
+   "text": "Boat trips on the lake. Phone and agree the price.",
+   "phone": "9447013903",
+   "lat": 9.59337,
+   "lon": 76.43358,
+   "src": "https://babiluboats.in"
+  },
+  {
+   "name": "Lily Paddles",
+   "kind": "kayak",
+   "text": "Paddle and kayak trips. Phone ahead.",
+   "phone": "6238889188",
+   "lat": 9.58975,
+   "lon": 76.5224
+  },
+  {
+   "name": "Ferry to Muhamma",
+   "kind": "boat",
+   "text": "State Water Transport ferry across Vembanad lake, about 40 minutes and very cheap. Check times at the jetty.",
+   "src": "https://www.onmanorama.com/travel/kerala/2017/12/10/kumarakom-muhamma-boat-schedule.html"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Kilikkoodu Shaap",
+   "text": "Toddy shop restaurant. Order karimeen pollichathu (pearl spot in banana leaf) or duck mappas with appam.",
+   "src": "https://www.onmanorama.com/food/features/2023/09/14/kilikkoodu-shaap-toddy-shop-kumarakom-curries-delicious.html"
+  },
+  {
+   "name": "Tharavadu Family Restaurant",
+   "text": "Family restaurant on the main road; ask for karimeen with rice.",
+   "phone": "9447159232",
+   "lat": 9.62996,
+   "lon": 76.4299
+  },
+  {
+   "name": "Menani Seafood and Grill",
+   "text": "Seafood and grills.",
+   "phone": "9061234528",
+   "lat": 9.63016,
+   "lon": 76.43015,
+   "src": "https://kumarakompearlspotresort.com"
+  },
+  {
+   "name": "Dubai Hotel and Restaurant",
+   "text": "Plain restaurant for an everyday meal. No reviews found.",
+   "phone": "9447052582",
+   "lat": 9.5922,
+   "lon": 76.44112,
+   "src": "https://dubaihotelkumarakom.com"
+  },
+  {
+   "name": "Ettukettu",
+   "text": "Restaurant inside a resort; phone to ask if outside diners are welcome.",
+   "phone": "4812524900",
+   "lat": 9.61233,
+   "lon": 76.43073,
+   "src": "https://thepaul.in"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Kumarakom Toddy Parlour and Family Restaurant",
+   "kind": "toddy",
+   "text": "Toddy with karimeen pollichathu. Lunch is the busy time.",
+   "lat": 9.61801,
+   "lon": 76.43156,
+   "src": "https://www.onmanorama.com/travel/kerala/2016/07/23/kumarakom-toddy-parlour-restaurant-family-toddy.html"
+  },
+  {
+   "name": "Thollayiram Chira Toddy Parlour",
+   "kind": "toddy",
+   "text": "Toddy shop out among the fields east of the village.",
+   "phone": "8301057561",
+   "lat": 9.61922,
+   "lon": 76.45927
+  },
+  {
+   "name": "Baker's Bar",
+   "kind": "bar",
+   "text": "Listed as a bar near the lake. No phone.",
+   "lat": 9.62624,
+   "lon": 76.42647
+  }
+ ],
+ "stay": [
+  {
+   "name": "Illikkalam Lakeside Cottages",
+   "kind": "resort",
+   "band": "mid",
+   "phone": "9495735152",
+   "web": "klcottages.com",
+   "text": "Cottages by the lake on New Nazareth Road, south of the boat jetty. A lakeside night at a modest price for Kumarakom.",
+   "good": [
+    "Comfortable and clean",
+    "Hospitable staff"
+   ],
+   "watch": [
+    "Some hot water complaints",
+    "Some call it poor value"
+   ],
+   "lat": 9.5844,
+   "lon": 76.42243,
+   "src": "https://kayak.com/Kumarakom-Hotels-Illikkalam-Lakeside-Cottages.443190.ksp"
+  },
+  {
+   "name": "Aqualillies Water Front Heritage Homestay",
+   "kind": "homestay",
+   "band": "mid",
+   "phone": "7994470099",
+   "web": "homestaykerala.org",
+   "text": "A waterfront homestay at the southern end of Kumarakom. Suits a solo traveller on a budget who wants to sleep by the water.",
+   "good": [
+    "On the water",
+    "Low price"
+   ],
+   "watch": [
+    "Ratings are moderate",
+    "Short on recent detail"
+   ],
+   "lat": 9.57558,
+   "lon": 76.43414,
+   "src": "https://www.booking.com/homestay/city/in/kumaragam.html"
+  },
+  {
+   "name": "Babira Brookside Heritage Resort",
+   "kind": "resort",
+   "phone": "9446434432",
+   "web": "babirahotels.com",
+   "text": "A small resort by the backwater with a pool and garden. Good for a couple of quiet days.",
+   "good": [
+    "Friendly hosts",
+    "Peaceful backwater view"
+   ],
+   "watch": [
+    "Ratings are only fair to good"
+   ],
+   "lat": 9.58931,
+   "lon": 76.43391,
+   "src": "https://www.booking.com/budget/city/in/kumaragam.html"
+  },
+  {
+   "name": "Cocobay Resort",
+   "kind": "resort",
+   "phone": "7306099395",
+   "web": "cocobayresort.net",
+   "text": "Listed near the lake close to the bird sanctuary side. No reviews found; ask price and see the room.",
+   "good": [
+    "Near the sanctuary"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.61843,
+   "lon": 76.42722,
+   "src": "https://cocobayresort.net"
+  },
+  {
+   "name": "Lake Residency",
+   "kind": "hotel",
+   "phone": "9744297123",
+   "web": "lakeresidency.in",
+   "text": "Listed south of the boat jetty. No reviews found; phone first.",
+   "good": [
+    "South of the boat jetty"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.58509,
+   "lon": 76.42428,
+   "src": "https://lakeresidency.in"
+  },
+  {
+   "name": "Lakshmi Hotel and Resorts",
+   "kind": "hotel",
+   "phone": "4812523313",
+   "text": "On the main road near the bird sanctuary, handy by bus from Kottayam. No reviews found.",
+   "good": [
+    "On the bus road"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.62019,
+   "lon": 76.43077,
+   "src": "https://www.booking.com/city/in/kumaragam.html"
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Entry to the sanctuary is charged; carry cash and ask the current rate.",
+  "Carry mosquito repellent for lake evenings.",
+  "The sanctuary is busiest with migratory birds in the cooler months."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Kumarakom",
+  "https://keralatourism.org/destination/kumarakom-bird-sanctuary/525",
+  "https://www.onmanorama.com/food/features/2023/09/14/kilikkoodu-shaap-toddy-shop-kumarakom-curries-delicious.html",
+  "https://kumarakompearlspotresort.com",
+  "https://dubaihotelkumarakom.com",
+  "https://thepaul.in",
+  "https://www.veenaworld.com/blog/kumarakom-bird-sanctuary-a-complete-travel-guide",
+  "https://babiluboats.in",
+  "https://www.onmanorama.com/travel/kerala/2017/12/10/kumarakom-muhamma-boat-schedule.html",
+  "https://www.onmanorama.com/travel/kerala/2016/07/23/kumarakom-toddy-parlour-restaurant-family-toddy.html"
+ ]
+}

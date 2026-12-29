@@ -1,0 +1,268 @@
+{
+ "id": "poovar",
+ "tagline": "Backwater, mangroves and a river-mouth beach",
+ "about": "Poovar is a fishing village where the Neyyar river meets the Arabian Sea in a long estuary. Boats run through mangrove canals to a stretch of golden sand. It suits people who want to float, eat fish and do little else. It is not a place with nightlife, and the sea at the river mouth can pull hard.",
+ "known_for": [
+  "Estuary and mangrove boat rides",
+  "Golden sand at the river mouth",
+  "Ayurveda resorts",
+  "Fishing village life"
+ ],
+ "arrive": [
+  {
+   "station": "NYY",
+   "km": 12,
+   "text": "Neyyattinkara is the nearest station, about 12 km away. Autos and taxis wait outside.",
+   "src": "https://en.wikivoyage.org/wiki/Poovar"
+  },
+  {
+   "station": "TVC",
+   "text": "Thiruvananthapuram Central is the main railhead. An auto from it costs about ₹300 to ₹400, a taxi ₹500 to ₹600, and the road takes about 50 minutes to an hour.",
+   "src": "https://en.wikivoyage.org/wiki/Poovar"
+  }
+ ],
+ "around": [
+  "KSRTC buses run from Thiruvananthapuram Central Bus Station in 1 to 1.5 hours. Private minibuses also run the route. Ask about the last bus back when you arrive.",
+  "Buses drop passengers at the Poovar junction. Autos go on to the jetty area.",
+  "Boats leave from the jetty. A shared one-hour cruise costs about ₹600 to ₹1,000 a person; private charters cost more.",
+  "Boat services are routinely suspended from June to September because of rough water."
+ ],
+ "do": [
+  {
+   "name": "Poovar Backwater Cruise",
+   "kind": "boat",
+   "text": "Backwater and beach cruise through mangrove canals to the sand.",
+   "phone": "9947067526",
+   "price": "₹600 to ₹1,000 a person, shared boat (general figure)",
+   "hours": "",
+   "lat": 8.31035,
+   "lon": 77.08604,
+   "src": "https://en.wikivoyage.org/wiki/Poovar"
+  },
+  {
+   "name": "King Fisher Boat Club",
+   "kind": "boat",
+   "text": "Boat club on the backwater for estuary trips.",
+   "phone": "9495999567",
+   "price": "",
+   "hours": "",
+   "lat": 8.31036,
+   "lon": 77.08641,
+   "src": "https://www.keralatourism.org/destination/poovar-beach/350"
+  },
+  {
+   "name": "Poovar Boating Club",
+   "text": "Boat operator for backwater and river-mouth trips. Ask for the length of the trip and the price for one person before going.",
+   "src": "https://poovarboatingclub.com",
+   "kind": "boat",
+   "phone": "9778500322",
+   "web": "poovarboatingclub.com",
+   "lat": 8.31665,
+   "lon": 77.0751
+  },
+  {
+   "name": "Poovar Azhimala Siva Temple",
+   "kind": "see",
+   "text": "Hillside Shiva temple near the coast, a few kilometres north of the village.",
+   "phone": "9809494490",
+   "price": "",
+   "hours": "",
+   "lat": 8.35695,
+   "lon": 77.01195,
+   "src": "https://www.keralatourism.org/destination/poovar-beach/350"
+  },
+  {
+   "name": "Adimalathura Beach",
+   "kind": "walk",
+   "text": "Long sandy beach to the north, with a temple nearby. Swim only with local advice.",
+   "phone": "4712267042",
+   "price": "",
+   "hours": "",
+   "lat": 8.35099,
+   "lon": 77.02477,
+   "src": "https://www.keralatourism.org/destination/poovar-beach/350"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Floating Restaurant",
+   "text": "On the water near the jetty, reached by boat. Order the local fish and agree the price first.",
+   "src": "https://en.wikivoyage.org/wiki/Poovar",
+   "veg": "nonveg",
+   "phone": "9995596259",
+   "lat": 8.30833,
+   "lon": 77.0804
+  },
+  {
+   "name": "Chilli's Floating Restaurant",
+   "text": "Mid-priced floating place on the backwater, usually open through the day until evening. Seafood is the thing to order; add it to a boat trip.",
+   "src": "https://www.explurger.com/pd/7031y7y9f7xetjwel",
+   "hours": "9 am to 9 pm",
+   "phone": "9947396236",
+   "lat": 8.30939,
+   "lon": 77.11223
+  },
+  {
+   "name": "Samudra Floating Restaurant",
+   "text": "Another floating restaurant, listed north-west of the village. Phone before going and ask for the fish of the day.",
+   "src": "https://en.wikivoyage.org/wiki/Poovar",
+   "phone": "9744299499",
+   "lat": 8.32221,
+   "lon": 77.05996
+  },
+  {
+   "name": "Saravana Bhavan",
+   "text": "Listed on land near the estuary. A choice for a cheap South Indian vegetarian meal; no reviews found.",
+   "src": "https://en.wikivoyage.org/wiki/Poovar",
+   "lat": 8.30934,
+   "lon": 77.07759
+  }
+ ],
+ "drink": [
+  {
+   "name": "Poovar Island Resort lounge",
+   "text": "Beer and wine bar inside the resort on the estuary. Phone first to ask whether non-residents can come.",
+   "src": "https://hotelplanner.com/Hotels/158172/Reservations-Poovar-Island-Resort-Trivandrum-Pozhiyoor-Post-Poovar-695513",
+   "kind": "bar",
+   "hours": "8 am to 11 pm",
+   "phone": "4712212068",
+   "lat": 8.30687,
+   "lon": 77.08261
+  }
+ ],
+ "stay": [
+  {
+   "name": "Whispering Kera",
+   "text": "Homestay in the greenery by the Poovar backwaters, on the road north of the village; a short auto ride from the jetty, about 15 km from Neyyattinkara station. A good first call for a solo traveller who wants a quiet room and home food.",
+   "src": "https://www.keralatourism.org/homestays/whispering-kera-homestay/4265",
+   "kind": "homestay",
+   "good": [
+    "Staff and food praised",
+    "Green, calm setting"
+   ],
+   "watch": [
+    "No tariff published; ask on the phone"
+   ],
+   "phone": "7034010345",
+   "web": "whisperingkera.com",
+   "lat": 8.32008,
+   "lon": 77.07883
+  },
+  {
+   "name": "Hotel Geethu International",
+   "text": "Plain hotel in the village near the bus stand, away from the island resorts. It suits someone arriving late by bus who wants a simple base.",
+   "src": "https://www.goindigo.in/hotels/hotels-in-poovar",
+   "kind": "hotel",
+   "good": [
+    "Near the bus stand",
+    "Cheaper than the estuary resorts"
+   ],
+   "watch": [
+    "Few written reviews; see the room first"
+   ],
+   "band": "mid",
+   "phone": "4712213333",
+   "web": "poovargeethuresort.com",
+   "lat": 8.31855,
+   "lon": 77.07453
+  },
+  {
+   "name": "Leela Backwaters Inn",
+   "text": "Small property by the backwater on the village side, not connected with the Leela hotel at Kovalam. Suits someone who wants water nearby at a middle price.",
+   "src": "https://www.expedia.com/Poovar-Hotels.d6053211.Travel-Guide-Hotels",
+   "kind": "resort",
+   "good": [
+    "Backwater side",
+    "Middle price on booking sites"
+   ],
+   "watch": [
+    "No reviews found; ask to see the room first"
+   ],
+   "band": "mid",
+   "phone": "4712210009",
+   "web": "leelabackwater.com",
+   "lat": 8.31794,
+   "lon": 77.07059
+  },
+  {
+   "name": "Kayaloram Resort",
+   "text": "Lakeside cottages on the backwater near the boat clubs, with local food. It suits travellers who want to step from the room to a boat.",
+   "src": "https://www.goindigo.in/hotels/hotels-in-poovar",
+   "kind": "resort",
+   "good": [
+    "Lakeside cottages",
+    "Close to the boats"
+   ],
+   "watch": [
+    "Reviews conflict; some call it overpriced"
+   ],
+   "phone": "8139031924",
+   "web": "poovarkayaloram.com",
+   "lat": 8.30611,
+   "lon": 77.08623
+  },
+  {
+   "name": "Ocean Queen Palace",
+   "text": "Cottage resort near the estuary and beach with a pool and play area, popular with families. A solo traveller gets a pool and cottage without the top resort rates.",
+   "src": "https://www.goindigo.in/hotels/hotels-in-poovar",
+   "kind": "resort",
+   "good": [
+    "Spacious cottages",
+    "Pool"
+   ],
+   "watch": [
+    "Guest scores are only middling"
+   ],
+   "phone": "9847271023",
+   "web": "oceanqueenpalace.com",
+   "lat": 8.30923,
+   "lon": 77.08056
+  },
+  {
+   "name": "Joys Resort Poovar",
+   "text": "Listed on the backwater near the jetty area; no reviews found. Ask the price and see the room first.",
+   "src": "https://www.booking.com/city/in/puvar.html",
+   "kind": "resort",
+   "good": [
+    "Can be phoned directly"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "phone": "8606384999",
+   "lat": 8.30817,
+   "lon": 77.08427
+  },
+  {
+   "name": "Poovar Island Resort",
+   "text": "The best known resort here, on the estuary with floating cottages, reached by boat and close to the river-mouth beach. A splurge for someone who wants to sleep on the water.",
+   "src": "https://nz.trip.com/hotels/thiruvananthapuram-1-hotel-detail-760023/poovar-island-resort",
+   "kind": "resort",
+   "good": [
+    "Floating cottages",
+    "Food and staff often praised"
+   ],
+   "watch": [
+    "Some reviews complain of poor service and housekeeping",
+    "Can cost more than ₹7,000"
+   ],
+   "band": "high",
+   "phone": "4712212068",
+   "web": "poovarislandresorts.com",
+   "lat": 8.30687,
+   "lon": 77.08261
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Carry cash. Small boats, autos and the village eateries may not take cards.",
+  "Boat rides stop in heavy rain and rough water. Ask the boatman before you pay.",
+  "The estuary is calmer than open beaches, but currents run strongly near the river mouth. Swim only where a local says it is safe.",
+  "Shared boats cost less than private charters. Agree the price before boarding.",
+  "June to September is the monsoon. Boats are often suspended then."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Poovar",
+  "https://www.keralatourism.org/destination/poovar-beach/350"
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "id": "kuttanad",
+ "tagline": "Backwater villages by canal and paddy fields",
+ "about": "Kuttanad is a region of backwater villages, canals and paddy fields, reached from Alappuzha and along the Alappuzha to Changanassery road. Houseboats are the usual way to stay. It suits people who want slow canal travel and village life rather than beaches.",
+ "known_for": [
+  "Houseboat travel",
+  "Narrow canal kayaking",
+  "Village churches and temples"
+ ],
+ "arrive": [
+  {
+   "station": "ALLP",
+   "text": "Take an auto or bus from Alappuzha, then a boat if your stay is on an island. The Alappuzha to Changanassery road runs through the middle of the region.",
+   "src": "https://www.keralatourism.org/destination/kuttanad-alappuzha/59/"
+  }
+ ],
+ "around": [
+  "Buses follow the Alappuzha to Changanassery road.",
+  "Public boats link villages from Alappuzha jetty; ask there for the right one.",
+  "Water weed can block small canals, so boat trips sometimes turn back."
+ ],
+ "do": [
+  {
+   "name": "Kuttanad Kayak Club",
+   "kind": "kayak",
+   "text": "Guided paddles through narrow village canals. Phone ahead.",
+   "phone": "8921363971",
+   "lat": 9.44972,
+   "lon": 76.44884,
+   "src": "https://kuttanadkayakclub.com"
+  },
+  {
+   "name": "Amphibianz Kayaking Club, Alleppey",
+   "kind": "kayak",
+   "text": "Kayak trips through the canals. Phone ahead.",
+   "phone": "7907965715",
+   "lat": 9.43943,
+   "lon": 76.39935
+  },
+  {
+   "name": "Edathuappalli church",
+   "kind": "see",
+   "text": "St George's church at Edathua, a big pilgrimage church.",
+   "phone": "4772212234",
+   "lat": 9.36653,
+   "lon": 76.47581,
+   "src": "https://edathuapalli.org"
+  },
+  {
+   "name": "Public boat through Kuttanad",
+   "kind": "boat",
+   "text": "The Alappuzha to Kottayam public boat crosses the backwaters in about two hours and is the cheapest cruise. Check times at Alappuzha jetty.",
+   "src": "https://en.wikivoyage.org/wiki/Alappuzha"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Avees Mutto Restaurant",
+   "text": "Restaurant on the Alappuzha to Changanassery road. No reviews found; ask what fish is fresh.",
+   "phone": "4772707876",
+   "lat": 9.43069,
+   "lon": 76.43974,
+   "src": "https://aveesfoods.com"
+  },
+  {
+   "name": "River Grill Restaurant",
+   "text": "Roadside restaurant by the water side of the district. No reviews found.",
+   "phone": "4772702662",
+   "lat": 9.43346,
+   "lon": 76.42906
+  },
+  {
+   "name": "Memories Multi Cuisine Restaurant",
+   "text": "Kerala and North Indian dishes.",
+   "phone": "9048215559",
+   "lat": 9.4278,
+   "lon": 76.45081
+  },
+  {
+   "name": "Aatumukham Toddy Shop, Kainakary",
+   "text": "Known for fish dishes and tapioca (puzhukku) with them.",
+   "phone": "9446077555",
+   "lat": 9.46392,
+   "lon": 76.39032,
+   "src": "https://www.onmanorama.com/food/features/2023/03/17/kainakary-aatumukham-shappu-fish-delicasies-puzhukku.html"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Aatumukham Family Restaurant and Toddy Shop",
+   "kind": "toddy",
+   "text": "Toddy with fish curry and tapioca, with family seating.",
+   "phone": "9446077555",
+   "lat": 9.46392,
+   "lon": 76.39032
+  },
+  {
+   "name": "Rajapuram Kayal Shaap",
+   "kind": "toddy",
+   "text": "Lakeside toddy shop near Kavalam; order fish curry with tapioca.",
+   "phone": "9387737366",
+   "lat": 9.49031,
+   "lon": 76.44593,
+   "src": "https://www.onmanorama.com/travel/kerala/2019/08/02/rajapuram-toddy-shop-kavalam-fish-curry-tapioca.html"
+  },
+  {
+   "name": "A/C Canal Toddy Shop and Restaurant",
+   "kind": "toddy",
+   "text": "Toddy shop by the Alappuzha to Changanassery canal.",
+   "phone": "9447707383",
+   "lat": 9.46268,
+   "lon": 76.4527
+  }
+ ],
+ "stay": [
+  {
+   "name": "Green Palm Homes",
+   "kind": "homestay",
+   "price": "₹3,500 to ₹5,000 with meals",
+   "band": "high",
+   "phone": "4772724497",
+   "web": "greenpalmhomes.com",
+   "text": "A family-run group of houses on Chennamkary island among rice fields, hosting since 1987. Rates include all meals. Also phone 9496956665 and ask how to get across by boat.",
+   "good": [
+    "Real village setting",
+    "Meals included",
+    "Family hosts"
+   ],
+   "watch": [
+    "Island: arrive before the last boat"
+   ],
+   "lat": 9.45262,
+   "lon": 76.39935,
+   "src": "https://greenpalmhomes.com"
+  },
+  {
+   "name": "The Pamba Heritage Villa",
+   "kind": "homestay",
+   "band": "high",
+   "phone": "9847411483",
+   "web": "pambaheritage.com",
+   "text": "Waterfront rooms on the Pamba river near Nedumudy jetty, run by Rajiv Thomas. Pickup from Nedumudy jetty is included. Suits someone who wants a calm night and good conversation.",
+   "good": [
+    "All rooms face water or fields",
+    "Attentive host"
+   ],
+   "watch": [
+    "Meals cost extra",
+    "Dearer in late December"
+   ],
+   "lat": 9.44752,
+   "lon": 76.40564,
+   "src": "https://pambaheritage.com"
+  },
+  {
+   "name": "Aqua Palace",
+   "kind": "homestay",
+   "phone": "9633884817",
+   "web": "aquapalacehomestay.com",
+   "text": "A homestay on the water near Nedumudy. No reviews found; phone to ask the price and the way in.",
+   "good": [
+    "On the backwater"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.44833,
+   "lon": 76.40557,
+   "src": "https://aquapalacehomestay.com"
+  },
+  {
+   "name": "Gokulam Heritage Homestay",
+   "kind": "homestay",
+   "phone": "9446597575",
+   "web": "stayatgokulam.com",
+   "text": "A homestay near Moncompu, among the paddy fields. No reviews found; ask to see the room first.",
+   "good": [
+    "Village setting"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.44667,
+   "lon": 76.41509,
+   "src": "https://stayatgokulam.com"
+  },
+  {
+   "name": "Nelpura Heritage Homestay",
+   "kind": "homestay",
+   "phone": "4772702336",
+   "text": "Listed as a heritage home in the Nedumudy area. No reviews found, so phone first and ask how to get there.",
+   "good": [
+    "Old-house stay"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.44679,
+   "lon": 76.41969,
+   "src": "https://www.keralatourism.org/destination/kuttanad-alappuzha/59/"
+  },
+  {
+   "name": "Palmdale Heritage",
+   "kind": "homestay",
+   "phone": "9946009882",
+   "web": "palmdaleheritage.com",
+   "text": "A garden and river-view house with its own restaurant near Champakulam, about 13 km from Alappuzha station.",
+   "good": [
+    "River and garden views",
+    "Food on site"
+   ],
+   "watch": [
+    "Very few reviews"
+   ],
+   "lat": 9.44925,
+   "lon": 76.40587,
+   "src": "https://bag2bag.in/homestays/alleppey/alappuzha/palm-dale-heritage"
+  },
+  {
+   "name": "Ayana's Homestay",
+   "kind": "homestay",
+   "phone": "8156804006",
+   "text": "A homestay on the Ambalappuzha side of Kuttanad. No reviews found; phone and ask the way before setting out.",
+   "good": [
+    "Away from houseboat crowds"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.39874,
+   "lon": 76.38709,
+   "src": "https://www.keralatourism.org/destination/kuttanad-alappuzha/59/"
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Phone your stay before dark and ask which jetty to use; some houses have no road.",
+  "Carry cash and mosquito repellent.",
+  "Fresh toddy is sweet; older toddy is sour and stronger.",
+  "Check locally: canals and fields can flood in the monsoon."
+ ],
+ "src": [
+  "https://www.keralatourism.org/destination/kuttanad-alappuzha/59/",
+  "https://aveesfoods.com",
+  "https://www.onmanorama.com/food/features/2023/03/17/kainakary-aatumukham-shappu-fish-delicasies-puzhukku.html",
+  "https://kuttanadkayakclub.com",
+  "https://edathuapalli.org",
+  "https://en.wikivoyage.org/wiki/Alappuzha",
+  "https://www.onmanorama.com/travel/kerala/2019/08/02/rajapuram-toddy-shop-kavalam-fish-curry-tapioca.html"
+ ]
+}

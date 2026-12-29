@@ -1,0 +1,234 @@
+{
+ "id": "bekal",
+ "tagline": "Laterite fort on a headland, near Kasaragod",
+ "about": "Bekal is a coastal village in Kasaragod district with a seventeenth-century fort on a headland, a long beach and a few resorts along the coast. It suits visitors who want to see the fort, walk the cliffs and sit by the sea for a day or two. Beyond the fort and beaches there is little to do, and the stays are mostly resorts.",
+ "known_for": [
+  "Bekal Fort on the headland",
+  "Long beach and cliffs",
+  "Resort coast"
+ ],
+ "arrive": [
+  {
+   "station": "KGQ",
+   "text": "Kasaragod station is the main rail gateway. Distances to Bekal Fort are given as about 16 km by Kerala Tourism and 18 km by Kerala Police. Autorickshaws are the main local transport.",
+   "src": "https://www.keralatourism.org/destination/bekal-kasaragod/259/"
+  },
+  {
+   "station": "BFR",
+   "text": "Bekal Fort station, at Pallikkara, is about 1 km from the fort. Mostly local trains stop there.",
+   "src": "https://www.keralatourism.org/related-destinations/bekal-kasaragod/ds259"
+  }
+ ],
+ "around": [
+  "Autorickshaws are the easiest way between the fort, Pallikkara and Kappil; agree the fare.",
+  "Kappil beach is 5 to 6 km from Bekal Fort."
+ ],
+ "do": [
+  {
+   "name": "Bekal Fort",
+   "kind": "see",
+   "text": "Laterite fort on a headland above the sea. Kerala Tourism describes it as a monument of the Kerala coast; check the opening times at the gate.",
+   "lat": 12.39221,
+   "lon": 75.03348,
+   "src": "https://www.keralatourism.org/destination/bekal-kasaragod/259/"
+  },
+  {
+   "name": "Kayaking on the Kappil backwaters at Taj Bekal Resort",
+   "kind": "kayak",
+   "text": "The Taj resort at Bekal advertises kayaking on the Kappil river backwaters. It is a resort activity, and it is not confirmed whether non-guests can book it.",
+   "phone": "4672302000",
+   "lat": 12.42388,
+   "lon": 75.01465,
+   "src": "https://www.tajhotels.com/en-in/blog/travel-inspiration/adventurous-fun-activities-in-bekal"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Apple Restaurant",
+   "text": "Near the fort entrance. Reviewers call it affordable with quick, polite staff and a separate family section.",
+   "lat": 12.39549,
+   "lon": 75.03466,
+   "src": "https://wanderlog.com/place/details/2681196/apple-restaurant-and-cool-house"
+  },
+  {
+   "name": "Kudumbasree Restaurant",
+   "text": "Run under Kudumbashree, Kerala's women's collective, near the beach park. Ask for the meals of the day.",
+   "lat": 12.38875,
+   "lon": 75.04272,
+   "src": "https://www.openstreetmap.org/?mlat=12.38875&mlon=75.04272"
+  },
+  {
+   "name": "Beach Cafe",
+   "text": "By Bekal beach, for tea and snacks after the fort.",
+   "lat": 12.38776,
+   "lon": 75.04095,
+   "src": "https://www.openstreetmap.org/?mlat=12.38776&mlon=75.04095"
+  },
+  {
+   "name": "Kanjikudukka",
+   "text": "Eating place near Pallikkara, named for kanji (rice gruel). Phone to check hours.",
+   "phone": "9895124464",
+   "lat": 12.38315,
+   "lon": 75.04843,
+   "src": "https://www.openstreetmap.org/?mlat=12.38315&mlon=75.04843"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Ivory Bar, Taj Bekal Resort",
+   "kind": "bar",
+   "text": "Bar at the Taj Bekal resort. Check hours and whether non-guests may enter.",
+   "lat": 12.42342,
+   "lon": 75.01514,
+   "src": "https://www.keralatourism.org/destination/bekal-kasaragod/259/",
+   "phone": "4676616612"
+  },
+  {
+   "name": "Toddy shop (kallu shap)",
+   "kind": "toddy",
+   "text": "Listed toddy shop inland at Pakkam; ask locally whether it is open.",
+   "lat": 12.4014,
+   "lon": 75.0634,
+   "src": "https://www.openstreetmap.org/?mlat=12.4014&mlon=75.0634"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Oaks Residency",
+   "kind": "hotel",
+   "phone": "9847653443",
+   "web": "https://oaksresidency.com",
+   "text": "Hotel close to Bekal Fort and not far from Bekal Fort station. A simple, convenient base for an evening arrival.",
+   "watch": [
+    "Little review information found"
+   ],
+   "lat": 12.39452,
+   "lon": 75.03837,
+   "src": "https://oaksresidency.com"
+  },
+  {
+   "name": "Bekal Beach Residency",
+   "kind": "hotel",
+   "phone": "4672275558",
+   "web": "https://bekalbeachresidency.com",
+   "text": "Near Bekal beach and the beach park, south of the fort and walkable from it.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 12.39062,
+   "lon": 75.04063,
+   "src": "https://bekalbeachresidency.com"
+  },
+  {
+   "name": "KTDC Bekal Beach Camp",
+   "kind": "camp",
+   "phone": "9400008653",
+   "web": "https://ktdc.com",
+   "text": "Kerala Tourism Development Corporation's camp by the beach south of the fort. Phone first to ask what kind of rooms or tents are open.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "May be closed in the monsoon; ask"
+   ],
+   "lat": 12.38635,
+   "lon": 75.04208,
+   "src": "https://ktdc.com"
+  },
+  {
+   "name": "Bekal Fort Homestay",
+   "kind": "homestay",
+   "phone": "9809800984",
+   "web": "https://bookmytrip.world",
+   "text": "Homestay inland, about 3 km east of the fort. Reviews of a similarly named stay praise the caretakers; confirm on the phone which house you are booking.",
+   "watch": [
+    "Not on the beach; you will need an auto",
+    "No reviews found under this exact name"
+   ],
+   "lat": 12.3996,
+   "lon": 75.06062,
+   "src": "https://bookmytrip.world"
+  },
+  {
+   "name": "Chandralayam Heritage Homestay",
+   "kind": "homestay",
+   "phone": "9567664224",
+   "web": "https://bookmytrip.world",
+   "text": "Heritage-style house at Thiruvakkoli, north of the fort towards Kappil. Suits someone who wants a house rather than a hotel.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "A few kilometres from the fort"
+   ],
+   "lat": 12.42024,
+   "lon": 75.03093,
+   "src": "https://www.ixigo.com/hotels/chandralayam-heritage-homestay-in-bekal-1704832-d"
+  },
+  {
+   "name": "Hotel Bekal Palace",
+   "kind": "hotel",
+   "phone": "4672265636",
+   "web": "",
+   "text": "Hotel on the road north of Bekal towards Udma, near Kappil. A plain road-side option.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 12.42598,
+   "lon": 75.02271,
+   "src": "https://www.openstreetmap.org/?mlat=12.42598&mlon=75.02271"
+  },
+  {
+   "name": "ShriGo Bekal Fort Resort & Spa",
+   "kind": "resort",
+   "phone": "9037893790",
+   "web": "https://shrigohotels.com",
+   "text": "Just a short walk from the fort, with simple rooms and outdoor seating.",
+   "good": [
+    "Very close to the fort"
+   ],
+   "watch": [
+    "Only a couple of reviews, and they are middling"
+   ],
+   "lat": 12.39442,
+   "lon": 75.03249,
+   "src": "https://www.expedia.com/Bekal-Fort-Hotels.0-l6223631-0.Travel-Guide-Filter-Hotels"
+  },
+  {
+   "name": "Redmoon Bekal Beach Villa",
+   "kind": "homestay",
+   "phone": "8500108000",
+   "web": "",
+   "text": "Villa near the beach south of the fort. Ask whether a single room can be taken.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 12.38244,
+   "lon": 75.0433,
+   "src": "https://www.openstreetmap.org/?mlat=12.38244&mlon=75.0433"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Bekal beach",
+   "text": "Long beach below the fort, with casuarina trees and beach park. Sources disagree on whether swimming is allowed, and lifeguards may not always be on duty.",
+   "lat": 12.38804,
+   "lon": 75.04007
+  }
+ ],
+ "tips": [
+  "Sources disagree on swimming at Bekal beach. Ask the coastal police or lifeguards before going in.",
+  "Stay out of deep water off Pallikkara, especially in the monsoon (June to September); people have been swept away.",
+  "Check locally: whether trains you want stop at Bekal Fort station, and bus and boat times.",
+  "Carry cash for autos and small eating places."
+ ],
+ "src": [
+  "https://www.keralatourism.org/destination/bekal-kasaragod/259/",
+  "https://www.keralatourism.org/destination/bekal-beach-kasaragod-a-coastal-retreat-steeped-in-history/736/",
+  "https://www.onmanorama.com/news/kerala/2026/06/15/youths-vanish-bekal-beach.html",
+  "https://oaksresidency.com",
+  "https://bekalbeachresidency.com",
+  "https://ktdc.com",
+  "https://bookmytrip.world",
+  "https://www.ixigo.com/hotels/chandralayam-heritage-homestay-in-bekal-1704832-d",
+  "https://www.expedia.com/Bekal-Fort-Hotels.0-l6223631-0.Travel-Guide-Filter-Hotels",
+  "https://wanderlog.com/place/details/2681196/apple-restaurant-and-cool-house",
+  "https://www.tajhotels.com/en-in/blog/travel-inspiration/adventurous-fun-activities-in-bekal"
+ ]
+}

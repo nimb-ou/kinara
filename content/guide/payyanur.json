@@ -1,0 +1,260 @@
+{
+ "id": "payyanur",
+ "tagline": "Kavvayi backwater islands, kayaks and an inland town",
+ "about": "Payyanur is an inland market and clinic town in Kannur district, about 6 km from the Kavvayi backwaters. The draw is the Kavvayi islands, reached by kayak through mangrove along a route of about 5 km that covers two islands and ends at Valiyaparamba beach. It is not a beach town: there is little to do in the centre apart from eating, shopping and Ayurveda clinics.",
+ "known_for": [
+  "Kavvayi island kayaking",
+  "Mangrove backwaters",
+  "Ayurveda clinics"
+ ],
+ "arrive": [
+  {
+   "station": "PAY",
+   "km": 2,
+   "text": "Payyanur station is on the Ezhimala Naval Academy road. Tourism material gives the Kavvayi kayaking point as about 2 km from the station; another source says about 6 km. Ask the operator where to meet.",
+   "src": "https://en.wikipedia.org/wiki/Payyanur_railway_station"
+  }
+ ],
+ "around": [
+  "Payyanur station is about 3.6 km from the New Bus Stand; take an auto.",
+  "Cycle shops in the town centre may or may not hire out bicycles; ask before you plan a ride."
+ ],
+ "do": [
+  {
+   "name": "Mangrove Vibes Kayaking",
+   "kind": "kayak",
+   "text": "Kayak operator listed for the Kavvayi backwaters. Kerala Tourism describes the route as through mangrove, two islands and on to Valiyaparamba beach, about 2 hours.",
+   "phone": "7994580619",
+   "price": "",
+   "hours": "",
+   "lat": 12.10111,
+   "lon": 75.17403,
+   "src": "https://www.keralatourism.org/destination/kavvayi-backwater-payyanur/376/"
+  },
+  {
+   "name": "Al-Ameen Kayaks",
+   "kind": "kayak",
+   "text": "Kayak operator listed for the Kavvayi backwaters. Rowing experience is not needed, but kayaking takes some physical strength.",
+   "phone": "9995379202",
+   "price": "",
+   "hours": "",
+   "lat": 12.10593,
+   "lon": 75.20589,
+   "src": "https://www.keralatourism.org/destination/kavvayi-backwater-payyanur/376/"
+  },
+  {
+   "name": "Kavvayi country boat cruise",
+   "kind": "boat",
+   "text": "Kerala Tourism lists a country boat cruise on the Kavvayi backwaters as an alternative to kayaking. Ask the operator for the route and duration.",
+   "phone": "",
+   "price": "",
+   "hours": "",
+   "lat": 12.10593,
+   "lon": 75.20589,
+   "src": "https://www.keralatourism.org/destination/kavvayi-backwater-payyanur/376/"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Hotel Topform Payyanur",
+   "text": "Porotta and biryani are what reviewers single out. Parking is tight.",
+   "veg": "nonveg",
+   "phone": "4985205882",
+   "lat": 12.10731,
+   "lon": 75.21029,
+   "src": "https://wanderlog.com/place/details/11597432/hotel-topform-payyanur"
+  },
+  {
+   "name": "Indian Coffee House",
+   "text": "Plain, cheap South Indian food and coffee in the town centre.",
+   "veg": "both",
+   "phone": "4985203244",
+   "lat": 12.10663,
+   "lon": 75.20775,
+   "src": "https://indiancoffeehouse.com"
+  },
+  {
+   "name": "Bombay Vegetarian Hotel",
+   "text": "Vegetarian eating house in the centre; try the meals or dosa.",
+   "veg": "veg",
+   "phone": "4985202934",
+   "lat": 12.10711,
+   "lon": 75.20955,
+   "src": "https://www.openstreetmap.org/?mlat=12.10711&mlon=75.20955"
+  },
+  {
+   "name": "The Bamboo Restaurant",
+   "text": "Town restaurant for a sit-down meal, a short auto ride from the centre.",
+   "veg": "both",
+   "phone": "4985209430",
+   "lat": 12.10488,
+   "lon": 75.20174,
+   "src": "https://bamboofreshpayyanur.com"
+  }
+ ],
+ "drink": [
+  {
+   "name": "KTDC Beer Parlour",
+   "text": "Kerala Tourism's beer parlour in town. Check hours at the door.",
+   "kind": "beer",
+   "lat": 12.10942,
+   "lon": 75.20974,
+   "src": "https://www.openstreetmap.org/?mlat=12.10942&mlon=75.20974"
+  },
+  {
+   "name": "Vyshak",
+   "text": "Bar at the Vyshak hotel in town.",
+   "kind": "bar",
+   "lat": 12.11277,
+   "lon": 75.21057,
+   "src": "https://www.openstreetmap.org/?mlat=12.11277&mlon=75.21057"
+  },
+  {
+   "name": "Archana Bar",
+   "text": "Town-centre bar, listed only; check that it is open.",
+   "kind": "bar",
+   "lat": 12.10656,
+   "lon": 75.20944,
+   "src": "https://www.openstreetmap.org/?mlat=12.10656&mlon=75.20944"
+  }
+ ],
+ "stay": [
+  {
+   "name": "KK Residency",
+   "kind": "hotel",
+   "phone": "7510201111",
+   "web": "https://kkresidencypnr.com",
+   "text": "Town hotel near the centre, about 2 km from the station by one booking site. Guests mostly find the rooms spacious and clean, with a vegetarian dining option. The easiest choice for a late arrival.",
+   "good": [
+    "Spacious, clean rooms",
+    "Central, with food on site"
+   ],
+   "watch": [
+    "Some reviews are old and report small faults such as a weak minibar"
+   ],
+   "lat": 12.1074,
+   "lon": 75.21178,
+   "src": "https://www.tripadvisor.com/Hotel_Review-g8477917-d12169727-Reviews-K_K_Residency-Payyanur_Kannur_District_Kerala.html"
+  },
+  {
+   "name": "Vyshak International",
+   "kind": "hotel",
+   "phone": "4985208668",
+   "web": "https://payyannurvyshakhotel.com",
+   "text": "Hotel in Payyanur town, a few kilometres from the station and not on the beach. It has a bar, so it suits someone who wants a room and a drink in one place.",
+   "watch": [
+    "Little review information found"
+   ],
+   "lat": 12.11273,
+   "lon": 75.21044,
+   "src": "https://payyannurvyshakhotel.com"
+  },
+  {
+   "name": "Hotel Juju International",
+   "kind": "hotel",
+   "phone": "4985203861",
+   "web": "https://jujuinternational.com",
+   "text": "Town hotel in central Payyanur, a practical base before a morning on the backwaters.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 12.11433,
+   "lon": 75.21008,
+   "src": "https://jujuinternational.com"
+  },
+  {
+   "name": "KBC Green Park Hotel",
+   "kind": "hotel",
+   "phone": "8589999071",
+   "web": "https://kbcgreenparkhotel.com",
+   "text": "Hotel on the eastern side of Payyanur, farther from the station and the water than the town-centre places. It has a bar.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "Out of the centre; you will need an auto"
+   ],
+   "lat": 12.09951,
+   "lon": 75.23212,
+   "src": "https://kbcgreenparkhotel.com"
+  },
+  {
+   "name": "Kavvayi Beach House",
+   "kind": "resort",
+   "phone": "9567888085",
+   "web": "https://kavvayibeachhouse.com",
+   "text": "On a strip between the sea and the Kavvayi backwaters, reached by boat from Kavvayi. Reviewers describe rooms for two or three with attached bathrooms, some air-conditioned. It suits someone who wants the beach and quiet, not town.",
+   "good": [
+    "Sea on one side, backwater on the other",
+    "Roomy, with AC rooms available"
+   ],
+   "watch": [
+    "Phone first to arrange the boat",
+    "Reviews are some years old"
+   ],
+   "lat": 12.08936,
+   "lon": 75.16592,
+   "src": "https://www.tripadvisor.com/Hotel_Feature-g8146505-d7390351-zft1-Kavvayi_Beach_House.html"
+  },
+  {
+   "name": "Avisa Beach House",
+   "kind": "homestay",
+   "phone": "9847304309",
+   "web": "https://avisabeachhouse.com",
+   "text": "Small beach stay on the coast west of Payyanur, near the Kavvayi backwaters. Suits a quiet night by the sea.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "Away from town and food choices"
+   ],
+   "lat": 12.11196,
+   "lon": 75.15611,
+   "src": "https://avisabeachhouse.com"
+  },
+  {
+   "name": "Candlehut Homestay",
+   "kind": "homestay",
+   "phone": "9846035584",
+   "web": "https://candlehutkerala.com",
+   "text": "Homestay near the coast north of Kavvayi, towards Trikaripur. Suits someone who prefers a family house to a town hotel.",
+   "watch": [
+    "No recent reviews found; ask to see the room first.",
+    "Some kilometres from Payyanur station"
+   ],
+   "lat": 12.14192,
+   "lon": 75.15257,
+   "src": "https://candlehutkerala.com"
+  },
+  {
+   "name": "The Camp Club Beach Villa",
+   "kind": "homestay",
+   "phone": "9656842405",
+   "web": "",
+   "text": "Beach villa listed on the coast south-west of town. Phone to ask whether a single traveller can take one room.",
+   "watch": [
+    "No recent reviews found; ask to see the room first."
+   ],
+   "lat": 12.10011,
+   "lon": 75.16125,
+   "src": "https://www.openstreetmap.org/?mlat=12.10011&mlon=75.16125"
+  }
+ ],
+ "beaches": [],
+ "tips": [
+  "Kayak prices and durations change; ask the operator when you phone.",
+  "Operators may run island camping on the Kavvayi islands. Ask when you book the kayak.",
+  "Island and beach houses around Kavvayi can need a boat to reach. Phone before you set out, especially after dark.",
+  "Carry cash for autos, boats and small eating places."
+ ],
+ "src": [
+  "https://www.keralatourism.org/destination/kavvayi-backwater-payyanur/376/",
+  "https://en.wikipedia.org/wiki/Payyanur_railway_station",
+  "https://www.tripadvisor.com/Hotel_Review-g8477917-d12169727-Reviews-K_K_Residency-Payyanur_Kannur_District_Kerala.html",
+  "https://payyannurvyshakhotel.com",
+  "https://jujuinternational.com",
+  "https://kbcgreenparkhotel.com",
+  "https://www.tripadvisor.com/Hotel_Feature-g8146505-d7390351-zft1-Kavvayi_Beach_House.html",
+  "https://avisabeachhouse.com",
+  "https://candlehutkerala.com",
+  "https://wanderlog.com/place/details/11597432/hotel-topform-payyanur",
+  "https://indiancoffeehouse.com",
+  "https://bamboofreshpayyanur.com"
+ ]
+}

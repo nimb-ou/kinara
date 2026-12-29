@@ -1,0 +1,221 @@
+{
+ "id": "ambalappuzha",
+ "tagline": "Temple town with Thottappally spillway beach",
+ "about": "Ambalappuzha is known for its Sree Krishna temple, one of Kerala's seven great Vaishnava temples, and for the sweet palpayasam offered there. Thottappally, to the south, has a beach and a spillway where fresh and salt water meet. Stays are simple, and most of the listings found are guesthouses and budget hotels.",
+ "known_for": [
+  "Sree Krishna temple",
+  "Palpayasam offering",
+  "Thottappally spillway and beach"
+ ],
+ "arrive": [
+  {
+   "station": "AMPA",
+   "text": "Take an auto from the station to the temple. Thottappally is about 7.8 km from the station.",
+   "src": "https://dtpcalappuzha.com/destination/thottapally-beach"
+  }
+ ],
+ "around": [
+  "Autos cover the temple, the station and Thottappally.",
+  "Buses run to Alappuzha, about 16 km away."
+ ],
+ "do": [
+  {
+   "name": "Ambalappuzha Sree Krishna Swamy Temple",
+   "kind": "see",
+   "text": "One of Kerala's great Vishnu temples, known for palpayasam and wall paintings. Allow about an hour and dress modestly.",
+   "phone": "4772272090",
+   "lat": 9.38331,
+   "lon": 76.36952,
+   "src": "https://www.makemytrip.com/tripideas/attractions/ambalapuzha-sree-krishna-temple-alleppey"
+  },
+  {
+   "name": "Kuttanad Kayak Club",
+   "kind": "kayak",
+   "text": "Canal paddles a short drive north-east. Phone ahead.",
+   "phone": "8921363971",
+   "lat": 9.44972,
+   "lon": 76.44884,
+   "src": "https://kuttanadkayakclub.com"
+  },
+  {
+   "name": "Thottappally spillway and beach",
+   "kind": "see",
+   "text": "Where the backwater meets the sea, with a fishing harbour. Good towards evening.",
+   "src": "https://dtpcalappuzha.com/destination/thottapally-beach"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Temple palpayasam",
+   "veg": "veg",
+   "text": "The sweet milk pudding offered at the Krishna temple. Ask at the temple counter early in the day how to get some.",
+   "phone": "4772272090",
+   "lat": 9.38331,
+   "lon": 76.36952
+  },
+  {
+   "name": "Krishnasree Vegetarian Hotel",
+   "veg": "veg",
+   "text": "Vegetarian meals next to the temple.",
+   "lat": 9.38417,
+   "lon": 76.36955
+  },
+  {
+   "name": "Cake Hut",
+   "text": "Bakery for snacks and cakes.",
+   "phone": "7561096047",
+   "lat": 9.38358,
+   "lon": 76.36118
+  },
+  {
+   "name": "Lavanya Bakery",
+   "text": "Bakery west of the temple.",
+   "phone": "4772272805",
+   "lat": 9.3829,
+   "lon": 76.35532
+  },
+  {
+   "name": "Accadio Bake Cafe",
+   "text": "Cafe near the junction. No reviews found.",
+   "phone": "7909790949",
+   "lat": 9.38359,
+   "lon": 76.35596
+  }
+ ],
+ "drink": [
+  {
+   "name": "New York City Toddy Shop",
+   "kind": "toddy",
+   "text": "Listed as a toddy shop. Ask locally that it is licensed and open.",
+   "phone": "8111856669",
+   "lat": 9.40208,
+   "lon": 76.4256
+  },
+  {
+   "name": "Capshurry Restaurant and Toddy Parlour",
+   "kind": "toddy",
+   "text": "Listed as a toddy parlour with a restaurant. Ask locally that it is licensed and open.",
+   "phone": "9447348954",
+   "lat": 9.37354,
+   "lon": 76.41039
+  }
+ ],
+ "stay": [
+  {
+   "name": "Ramanilayam Tourist Home",
+   "kind": "homestay",
+   "phone": "9446582750",
+   "web": "ramanilayamambalapuzha.com",
+   "text": "A simple tourist home within about eight minutes' walk of the Krishna temple, with air-conditioned and family rooms. Suits pilgrims and budget travellers.",
+   "good": [
+    "Near the temple",
+    "Helpful staff"
+   ],
+   "watch": [
+    "Middling ratings"
+   ],
+   "lat": 9.38352,
+   "lon": 76.36744,
+   "src": "https://ph.trip.com/hotels/ambalapulai-hotel-detail-75858416/ramanilayam-tourist-home"
+  },
+  {
+   "name": "JJ Homestay",
+   "kind": "homestay",
+   "phone": "9447463489",
+   "web": "jjhomestay.in",
+   "text": "A homestay at the east gate of the Sreekrishna temple, classed Gold by Kerala Tourism, with an air-conditioned room. Phone before going.",
+   "good": [
+    "At the temple gate",
+    "Kerala Tourism classed"
+   ],
+   "watch": [
+    "No guest reviews found"
+   ],
+   "lat": 9.38429,
+   "lon": 76.36969,
+   "src": "https://www.keralatourism.org/homestays/jj-homestay/8603"
+  },
+  {
+   "name": "Hotel Coral Heights",
+   "kind": "hotel",
+   "phone": "4772278554",
+   "web": "hotelcoralheights.com",
+   "text": "A 20-room hotel about 1 km west of the temple. The most hotel-like choice in Ambalappuzha.",
+   "good": [
+    "Good location",
+    "Good rooms"
+   ],
+   "watch": [
+    "Price seen as a bit high"
+   ],
+   "lat": 9.38322,
+   "lon": 76.35876,
+   "src": "https://uk.trip.com/hotels/ambalapulai-hotel-detail-3693016/hotel-coral-heights"
+  },
+  {
+   "name": "Gabi's",
+   "kind": "hotel",
+   "phone": "8129701824",
+   "web": "gabisgroup.in",
+   "text": "Listed by the temple area. No reviews found; ask to see the room first.",
+   "good": [
+    "Near the temple"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.3834,
+   "lon": 76.36743,
+   "src": "https://gabisgroup.in"
+  },
+  {
+   "name": "Aagaman Inn",
+   "kind": "hotel",
+   "phone": "9961098999",
+   "web": "aagamaninn.com",
+   "text": "A small hotel south of the temple. No reviews found; phone to check rooms and price.",
+   "good": [
+    "Easy by auto from the station"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.3698,
+   "lon": 76.36768,
+   "src": "https://aagamaninn.com"
+  },
+  {
+   "name": "Hotel Jeelani",
+   "kind": "hotel",
+   "phone": "4772281011",
+   "text": "A plain hotel north-west of town on the highway side. No reviews found.",
+   "good": [
+    "On the main road side"
+   ],
+   "watch": [
+    "No reviews found",
+    "Away from the temple"
+   ],
+   "lat": 9.40363,
+   "lon": 76.35123,
+   "src": "https://in.hotels.com/de1765547-at30/guest-houses-hotels-in-ambalapuzha-india"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Thottappally Beach",
+   "text": "Beach at the spillway and river mouth, with fishing boats. Currents near the mouth make swimming risky.",
+   "swim": "care"
+  }
+ ],
+ "tips": [
+  "Temple dress: men remove shirts, shoulders and legs covered; follow the signs.",
+  "The sea is rough in the monsoon, June to September.",
+  "Stays are few and small, so phone before the evening; Alappuzha is the fallback."
+ ],
+ "src": [
+  "https://dtpcalappuzha.com/destination/thottapally-beach",
+  "https://www.makemytrip.com/tripideas/attractions/ambalapuzha-sree-krishna-temple-alleppey",
+  "https://kuttanadkayakclub.com"
+ ]
+}

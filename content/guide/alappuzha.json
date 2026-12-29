@@ -1,0 +1,294 @@
+{
+ "id": "alappuzha",
+ "tagline": "Backwater town with houseboats and canals",
+ "about": "Alappuzha is the main base for the Kerala backwaters, with canals through the town, a boat jetty, a lighthouse and a beach a short way west. It suits people who want boats, canal walks and slow evenings. Wikivoyage advises only strong, experienced swimmers to go into the sea at Alleppey beach.",
+ "known_for": [
+  "Houseboats and backwater cruises",
+  "Public boat to Kottayam",
+  "Canal walks in town"
+ ],
+ "arrive": [
+  {
+   "station": "ALLP",
+   "text": "The station is near the sea: about 2 km from the beach by road, and about 4 km from the boat jetty and KSRTC bus stand in town. Take an auto.",
+   "src": "https://en.wikivoyage.org/wiki/Alappuzha"
+  }
+ ],
+ "around": [
+  "Public boats to Kottayam leave from the jetty opposite the KSRTC bus stand, a few times a day; the trip takes about two hours. Check today's times at the jetty.",
+  "Water taxis are hired by the hour from the same jetty. Phone 4772252015.",
+  "There are no direct buses from the KSRTC stand to the beach; take an auto.",
+  "KSRTC buses run to Kochi and Thiruvananthapuram."
+ ],
+ "do": [
+  {
+   "name": "Canoe Ville",
+   "kind": "kayak",
+   "text": "Canoe and kayak trips through small canals. Phone to fix a time.",
+   "phone": "9895213162",
+   "lat": 9.52919,
+   "lon": 76.35439,
+   "src": "https://canoeville.com"
+  },
+  {
+   "name": "Kerala boating",
+   "kind": "boat",
+   "text": "Shikara rides, the small open boats, cheaper than a houseboat. Agree the price and hours first.",
+   "phone": "8848373199",
+   "lat": 9.50572,
+   "lon": 76.35276,
+   "src": "https://aleppyshikaraboatride.com"
+  },
+  {
+   "name": "Bamboostix Island Resort",
+   "kind": "kayak",
+   "text": "Wikivoyage says it runs overnight canoe trips.",
+   "phone": "9895407909",
+   "src": "https://en.wikivoyage.org/wiki/Alappuzha"
+  },
+  {
+   "name": "Revi Karuna Karan Memorial Museum",
+   "kind": "see",
+   "text": "Private museum of art and antiques.",
+   "phone": "4772242923",
+   "lat": 9.49886,
+   "lon": 76.32861,
+   "src": "https://rkkmuseum.com"
+  },
+  {
+   "name": "Alappuzha Lighthouse",
+   "kind": "see",
+   "text": "Lighthouse near the beach; ask at the gate when visitors can climb.",
+   "phone": "4772253459",
+   "lat": 9.4939,
+   "lon": 76.32095,
+   "src": "https://en.wikivoyage.org/wiki/Alappuzha"
+  }
+ ],
+ "eat": [
+  {
+   "name": "Halais Restaurant",
+   "text": "Known for chicken biryani; some reviewers say skip the beef.",
+   "phone": "9447053338",
+   "lat": 9.49468,
+   "lon": 76.33144,
+   "src": "https://halaisrestaurants.com"
+  },
+  {
+   "name": "Harbour Restaurant",
+   "text": "On Beach Road, run by Raheem Residency. Order seafood; expect a wait.",
+   "phone": "4772239767",
+   "lat": 9.49413,
+   "lon": 76.31856,
+   "src": "https://raheemresidency.com/restaurant.html"
+  },
+  {
+   "name": "Thaff Restaurant",
+   "text": "Busy local choice. Reviewers suggest appam or porotta with chicken roast, or the fish.",
+   "src": "https://wanderlog.com/explore/86872/alappuzha-district"
+  },
+  {
+   "name": "Hotel Brothers",
+   "text": "Long-standing town restaurant for Kerala meals.",
+   "phone": "4772238844",
+   "lat": 9.49162,
+   "lon": 76.33769,
+   "src": "https://hotelbrothersalpy.com"
+  },
+  {
+   "name": "Kream Korner",
+   "text": "Restaurant on Mullackal Road in the town centre, listed by Wikivoyage.",
+   "phone": "4772260005",
+   "lat": 9.49643,
+   "lon": 76.34251,
+   "src": "https://en.wikivoyage.org/wiki/Alappuzha"
+  }
+ ],
+ "drink": [
+  {
+   "name": "Harbour Bar and Beer Parlour",
+   "kind": "beer",
+   "text": "Beer and wine with seafood on Beach Road. Service can be slow.",
+   "phone": "4772239767",
+   "lat": 9.49413,
+   "lon": 76.31856,
+   "src": "https://raheemresidency.com/restaurant.html"
+  },
+  {
+   "name": "Hotel Arcadia bar",
+   "kind": "bar",
+   "text": "Hotel bar in town.",
+   "phone": "4772251354",
+   "lat": 9.50136,
+   "lon": 76.34422
+  },
+  {
+   "name": "Panachuvadu Toddy Shop",
+   "kind": "toddy",
+   "text": "Toddy shop south of town. No phone; ask a driver if it is open.",
+   "lat": 9.44057,
+   "lon": 76.33655
+  }
+ ],
+ "stay": [
+  {
+   "name": "Zostel Alleppey",
+   "kind": "hostel",
+   "web": "zostel.com/zostel/alleppey",
+   "text": "Backpacker hostel on Neela Waters Road, about 100 m from the beach, with a terrace. Best for a solo traveller who wants a dorm bed and company. Book on the site or walk in.",
+   "good": [
+    "Near the beach",
+    "Friendly staff and social"
+   ],
+   "watch": [
+    "Mixed reviews on cleanliness",
+    "No breakfast"
+   ],
+   "src": "https://www.zostel.com/zostel/alleppey"
+  },
+  {
+   "name": "Johnson's The Nest Homestay",
+   "kind": "homestay",
+   "phone": "9961466399",
+   "text": "A long-running homestay in town, between the beach and the centre, popular with foreign backpackers. Suits someone who wants a host who helps with boats and buses.",
+   "good": [
+    "Warm, helpful host",
+    "Homemade food",
+    "Many good reviews"
+   ],
+   "watch": [
+    "In town, not on the beach"
+   ],
+   "lat": 9.49785,
+   "lon": 76.32644,
+   "src": "https://www.keralatourism.org/homestays/johnson-s-homestay/290"
+  },
+  {
+   "name": "Thoms Beach Homestay",
+   "kind": "homestay",
+   "phone": "9656281423",
+   "text": "A homestay by Alleppey beach with a homemade breakfast. A fair pick if you want to walk out to the sand in the evening.",
+   "good": [
+    "Close to the beach",
+    "Homemade breakfast"
+   ],
+   "watch": [
+    "Review scores differ widely between sites"
+   ],
+   "lat": 9.49714,
+   "lon": 76.31813,
+   "src": "https://www.hostelworld.com/fr/auberges-de-jeunesse/p/279723/thoms-beach-homestay/"
+  },
+  {
+   "name": "Funky Art Beach House",
+   "kind": "hostel",
+   "phone": "7403572116",
+   "web": "funkyartbeachhouse.blogspot.in",
+   "text": "A relaxed beachside guest house with painted rooms, used by backpackers. It is good value if you care more about the setting than polish.",
+   "good": [
+    "Beachside spot",
+    "Welcoming mood"
+   ],
+   "watch": [
+    "Some complaints about cleanliness",
+    "Thin curtains in private rooms"
+   ],
+   "lat": 9.50062,
+   "lon": 76.31646,
+   "src": "https://www.hostelworld.com/hosteldetails.php/Funky-Art-Beach-House/Alleppey/67384"
+  },
+  {
+   "name": "Pine Beach House",
+   "kind": "homestay",
+   "phone": "6235253218",
+   "web": "pinebeachalleppey.com",
+   "text": "A renovated house a few steps from the beach. Suits couples and solo travellers who want a quiet room near the sea.",
+   "good": [
+    "Steps from the beach",
+    "High ratings"
+   ],
+   "watch": [
+    "Ratings come from few reviews"
+   ],
+   "lat": 9.49852,
+   "lon": 76.31688,
+   "src": "https://pinebeachalleppey.com"
+  },
+  {
+   "name": "Mom and Pop Thyparambil Heritage",
+   "kind": "homestay",
+   "phone": "9995967362",
+   "web": "thyparambilheritage.com",
+   "text": "An old family house about 2 km from the beach, in town and handy for the boat jetty side.",
+   "good": [
+    "Kind, helpful family",
+    "Good home food"
+   ],
+   "watch": [
+    "Not on the beach"
+   ],
+   "lat": 9.50083,
+   "lon": 76.3327,
+   "src": "https://www.keralatourism.org/homestays/mom-pop/3376"
+  },
+  {
+   "name": "Mandala Beach House and Cottages",
+   "kind": "homestay",
+   "phone": "9995662678",
+   "web": "mandalabeachhouse.com",
+   "text": "Simple beach house and cottages right by Alleppey beach. No reviews found, so ask to see the room first. Wikivoyage lists another number, 7736650843.",
+   "good": [
+    "By the beach"
+   ],
+   "watch": [
+    "No reviews found"
+   ],
+   "lat": 9.49933,
+   "lon": 76.31645,
+   "src": "https://en.wikivoyage.org/wiki/Alappuzha"
+  },
+  {
+   "name": "Hotel Royale Park",
+   "kind": "hotel",
+   "phone": "4772264828",
+   "web": "hotelroyalepark.com",
+   "text": "An ordinary town hotel in the centre, near the canals and within a short auto ride of the boat jetty. Useful when you want a hotel desk that is open late. No reviews found.",
+   "good": [
+    "Central",
+    "Near buses and boats"
+   ],
+   "watch": [
+    "No reviews found",
+    "Far from the beach"
+   ],
+   "lat": 9.49861,
+   "lon": 76.3386,
+   "src": "https://hotelroyalepark.com"
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Alleppey Beach",
+   "text": "Town beach for an evening walk. Currents make swimming risky.",
+   "swim": "care",
+   "lat": 9.494,
+   "lon": 76.317
+  }
+ ],
+ "tips": [
+  "Currents at Alappuzha beach are stronger during and after the monsoon; only strong swimmers should go in.",
+  "Dress modestly on the town beach.",
+  "The last public boat leaves in the late afternoon.",
+  "Agree boat hours and price before you board."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Alappuzha",
+  "https://halaisrestaurants.com",
+  "https://raheemresidency.com/restaurant.html",
+  "https://wanderlog.com/explore/86872/alappuzha-district",
+  "https://hotelbrothersalpy.com",
+  "https://canoeville.com",
+  "https://aleppyshikaraboatride.com",
+  "https://rkkmuseum.com"
+ ]
+}

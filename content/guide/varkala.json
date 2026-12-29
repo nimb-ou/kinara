@@ -1,0 +1,296 @@
+{
+ "id": "varkala",
+ "tagline": "Clifftop town above small beaches",
+ "about": "Varkala is a small town where a cliff road runs above the Arabian Sea. The cliff top has restaurants and guest houses. It suits people who want a few quiet days with yoga, Ayurveda or a surf lesson, and it is busy at the cliff in the tourist season. It is not a city, and the beaches are not all equally safe for swimming.",
+ "known_for": [
+  "North Cliff restaurants and guest houses",
+  "Papanasam beach and its natural spring",
+  "Yoga and Ayurveda retreats",
+  "Surfing from October to April"
+ ],
+ "arrive": [
+  {
+   "station": "VAK",
+   "km": 3.5,
+   "text": "Papanasam Beach is about 3.5 km by road from Varkala railway station. Autos wait at the station. One guide lists a fare of ₹40 to ₹50 to Papanasam, so agree the price before you set off.",
+   "src": "https://en.wikivoyage.org/wiki/Varkala"
+  }
+ ],
+ "around": [
+  "Trains: Varkala Sivagiri station is served by trains to Thiruvananthapuram, Kollam, Kochi and Chennai.",
+  "Buses: many buses use Attingal, about 16 km away. Check routes and times locally.",
+  "Autos and hired bicycles are the usual local transport. Agree the fare before you ride.",
+  "Walking: the North Cliff and the nearby beaches are close together."
+ ],
+ "do": [
+  {
+   "name": "Soul and Surf",
+   "kind": "surf",
+   "text": "Surf school and retreat in Varkala. Kerala Tourism lists surfing here from October to April and marks June to September as high risk.",
+   "phone": "9961711099",
+   "lat": 8.73077,
+   "lon": 76.70802,
+   "src": "https://www.keralatourism.org/adventure-tourism/surfing/varkala"
+  },
+  {
+   "name": "Sharanagati Yogahaus",
+   "kind": "yoga",
+   "text": "Yoga classes near the North Cliff. Phone for class times.",
+   "phone": "9048694762",
+   "lat": 8.74254,
+   "lon": 76.7001,
+   "src": "https://sharanagati-yogahaus.com"
+  },
+  {
+   "name": "Sanjeevani Ayurveda Hospital",
+   "kind": "craft",
+   "text": "Ayurveda hospital in Varkala for treatment and massage.",
+   "phone": "9846010812",
+   "lat": 8.73603,
+   "lon": 76.70956,
+   "src": "https://keralaayurveda.com"
+  },
+  {
+   "name": "North Cliff",
+   "kind": "walk",
+   "text": "The clifftop road lined with restaurants, cafes and guest houses. It is the main place to eat and stay in town.",
+   "lat": 8.73634,
+   "lon": 76.70377,
+   "src": "https://en.wikivoyage.org/wiki/Varkala"
+  },
+  {
+   "name": "Papanasam Beach",
+   "kind": "walk",
+   "text": "Beach about 5 km from the station, known for a natural spring that is believed to have medicinal properties.",
+   "lat": 8.73619,
+   "lon": 76.70284,
+   "src": "https://www.traveltriangle.com/kerala-tourism/varkala/how-to-reach"
+  }
+ ],
+ "eat": [
+  {
+   "name": "God's Own Country Kitchen",
+   "text": "Kerala food on the cliff: try karimeen pollichathu (pearl spot in banana leaf), fish moilee or prawn coconut curry with parotta. Fills up after 7 pm.",
+   "veg": "both",
+   "src": "https://trekgo.in/blog/best-clifftop-cafes-in-varkala-north-cliff",
+   "phone": "8589829935",
+   "lat": 8.73646,
+   "lon": 76.70332
+  },
+  {
+   "name": "Darjeeling Cafe Varkala",
+   "text": "Cliff-edge cafe for momos, dal and chai. People go for the view; views on the food are mixed.",
+   "src": "https://storiesofraku.com/best-cafes-and-restaurants-in-varkala/",
+   "phone": "7558822899",
+   "lat": 8.74016,
+   "lon": 76.69972
+  },
+  {
+   "name": "Cafe del Mar",
+   "text": "Sea-facing cafe for breakfast, iced coffee, thin-crust pizza and evening seafood.",
+   "src": "https://theunstumbled.com/best-restaurants-and-cafes-in-varkala-to-try-out/",
+   "phone": "9746819009",
+   "lat": 8.73763,
+   "lon": 76.70188
+  },
+  {
+   "name": "Abba Restaurant and German Bakery",
+   "text": "Open-air garden restaurant and German bakery; order the brick-oven breads.",
+   "phone": "9567520319",
+   "src": "https://wanderlog.com/list/geoCategory/198010/where-to-eat-best-restaurants-in-varkala",
+   "lat": 8.73784,
+   "lon": 76.70167
+  }
+ ],
+ "drink": [
+  {
+   "name": "Beer & Wine Parlour",
+   "text": "Beer and wine parlour near Papanasam, the closest to the cliff in the listings.",
+   "kind": "beer",
+   "phone": "8592888865",
+   "lat": 8.73531,
+   "lon": 76.70492,
+   "src": "https://www.openstreetmap.org/?mlat=8.73531&mlon=76.70492"
+  },
+  {
+   "name": "KTDC Beer Parlour",
+   "text": "Government beer parlour, towards the station side.",
+   "kind": "beer",
+   "src": "https://en.wikivoyage.org/wiki/Varkala",
+   "lat": 8.73261,
+   "lon": 76.7303
+  },
+  {
+   "name": "Velliyazhchakavu Toddy Shop",
+   "text": "Toddy shop inland, about 7 km east of the cliff. Phone first and take an auto.",
+   "kind": "toddy",
+   "phone": "9645154144",
+   "lat": 8.72353,
+   "lon": 76.76672,
+   "src": "https://www.openstreetmap.org/?mlat=8.72353&mlon=76.76672"
+  }
+ ],
+ "stay": [
+  {
+   "name": "Zebra Hostels",
+   "kind": "hostel",
+   "text": "Backpacker hostel a short walk behind the North Cliff. Suits a solo traveller on a tight budget who wants company.",
+   "good": [
+    "Cheap beds",
+    "A solo travel guide calls it safe for women"
+   ],
+   "watch": [
+    "Few detailed reviews found; ask if a bed is free before walking over"
+   ],
+   "band": "low",
+   "src": "https://www.solotales.in/post/hostels-in-varkala-for-solo-travelers",
+   "phone": "8891083130",
+   "web": "booking.com/Share-eKcFC9",
+   "lat": 8.73811,
+   "lon": 76.7052
+  },
+  {
+   "name": "Mad About Coco",
+   "kind": "hotel",
+   "text": "Small stay at the North Cliff, close to the cafes and the steps to the beach. Guests rate it highly.",
+   "good": [
+    "Strong guest ratings",
+    "Cliff location"
+   ],
+   "watch": [
+    "Cliff front can be noisy in season; ask for a quiet room"
+   ],
+   "src": "https://www.tripadvisor.com/Hotels-g297639-zff8-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala-Hotels.html",
+   "phone": "9061932651",
+   "web": "linktr.ee/madaboutcocovarkala",
+   "lat": 8.73816,
+   "lon": 76.70172
+  },
+  {
+   "name": "Lilypad Resort",
+   "kind": "resort",
+   "text": "Well-kept stay with a pool a few minutes on foot from the cliff and the beach. Suits someone who wants comfort without being on the cliff path.",
+   "good": [
+    "Clean rooms",
+    "Pool",
+    "Short walk to beach and shops"
+   ],
+   "watch": [
+    "Wi-Fi can drop during power cuts"
+   ],
+   "src": "https://www.tripadvisor.com/Hotel_Review-g17794977-d5001378-Reviews-Lilypad_Resort-Varkala_Thiruvananthapuram_District_Kerala.html",
+   "phone": "9567020440",
+   "web": "lilypadresort.com",
+   "lat": 8.73785,
+   "lon": 76.70457
+  },
+  {
+   "name": "InDa Hotel",
+   "kind": "hotel",
+   "text": "At the North Cliff with its own cafe. Suits a traveller who wants breakfast and the sea close by.",
+   "good": [
+    "Breakfast and cafe liked",
+    "Good overall rating"
+   ],
+   "watch": [
+    "Reviews read were only a summary; see the room first"
+   ],
+   "src": "https://www.oreateai.com/blog/inda-hotel-your-cozy-varkala-beach-haven-with-a-touch-of-charm/13f7a3e4e35de54258cbc5b0525947d0",
+   "phone": "7025029861",
+   "web": "indafamily.in",
+   "lat": 8.73857,
+   "lon": 76.70204
+  },
+  {
+   "name": "Sunview Beach Resort",
+   "kind": "resort",
+   "text": "At the quieter northern end of the cliff, towards Odayam beach. Guests mention staff who help with bookings and local advice.",
+   "good": [
+    "Helpful staff",
+    "Quieter end of the cliff"
+   ],
+   "watch": [
+    "Ratings differ between listings; check recent ones"
+   ],
+   "src": "https://www.tripadvisor.com/Hotels-g297639-zff8-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala-Hotels.html",
+   "phone": "8592979772",
+   "web": "sunviewbeachresort.com",
+   "lat": 8.74455,
+   "lon": 76.69805
+  },
+  {
+   "name": "Palm Tree Heritage",
+   "kind": "resort",
+   "text": "Right in front of the beach at the Odayam side, north of the cliff. Suits someone who puts the beach before polish.",
+   "good": [
+    "Beachfront",
+    "Food and staff praised"
+   ],
+   "watch": [
+    "Several reviews report tired rooms, old linen or ants; see the room first"
+   ],
+   "src": "https://www.tripadvisor.com/Hotel_Review-g297639-d1874813-Reviews-or810-Palm_Tree_Heritage-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala.html",
+   "phone": "8137994513",
+   "web": "palmtreeheritage.com",
+   "lat": 8.74928,
+   "lon": 76.69492
+  },
+  {
+   "name": "Skylar Seaview",
+   "kind": "hotel",
+   "text": "Sea-facing resort and spa south of Papanasam beach, a ride from the North Cliff. Suits a traveller wanting a more comfortable beach stay.",
+   "good": [
+    "Clean rooms",
+    "Smooth check-in"
+   ],
+   "watch": [
+    "Some reviews report flies or building noise",
+    "Away from the cliff cafes"
+   ],
+   "src": "https://www.tripadvisor.com/Hotel_Review-g297639-d23663165-Reviews-Skylar_Seaview_Beach_Resort_Spa-Varkala_Town_Varkala_Thiruvananthapuram_District_Kera.html",
+   "phone": "8714019666",
+   "web": "Skylarseaview.com",
+   "lat": 8.72619,
+   "lon": 76.7123
+  }
+ ],
+ "beaches": [
+  {
+   "name": "Papanasam Beach",
+   "text": "Main beach by the natural spring. Swimming safety was not confirmed in the sources.",
+   "lat": 8.73619,
+   "lon": 76.70284
+  },
+  {
+   "name": "Odayam Beach",
+   "text": "Wikivoyage describes a long breaker or surf zone here. Take the advice of locals before going into the water.",
+   "swim": "care",
+   "lat": 8.74849,
+   "lon": 76.69518
+  }
+ ],
+ "tips": [
+  "Agree the auto fare from the station before you ride.",
+  "Surfing season is October to April; June to September is marked as high risk.",
+  "Currents can be strong. Swim only where lifeguards or locals say it is safe.",
+  "Carry some cash for autos and small places."
+ ],
+ "src": [
+  "https://en.wikivoyage.org/wiki/Varkala",
+  "https://www.keralatourism.org/adventure-tourism/surfing/varkala",
+  "https://www.kayak.co.in/Varkala-Hotels-Varkala-Marine-Palace.2783419.ksp",
+  "https://www.traveltriangle.com/kerala-tourism/varkala/how-to-reach",
+  "https://www.solotales.in/post/hostels-in-varkala-for-solo-travelers",
+  "https://www.tripadvisor.com/Hotels-g297639-zff8-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala-Hotels.html",
+  "https://www.tripadvisor.com/Hotel_Review-g17794977-d5001378-Reviews-Lilypad_Resort-Varkala_Thiruvananthapuram_District_Kerala.html",
+  "https://www.oreateai.com/blog/inda-hotel-your-cozy-varkala-beach-haven-with-a-touch-of-charm/13f7a3e4e35de54258cbc5b0525947d0",
+  "https://www.tripadvisor.com/Hotel_Review-g297639-d1874813-Reviews-or810-Palm_Tree_Heritage-Varkala_Town_Varkala_Thiruvananthapuram_District_Kerala.html",
+  "https://www.tripadvisor.com/Hotel_Review-g297639-d23663165-Reviews-Skylar_Seaview_Beach_Resort_Spa-Varkala_Town_Varkala_Thiruvananthapuram_District_Kera.html",
+  "https://trekgo.in/blog/best-clifftop-cafes-in-varkala-north-cliff",
+  "https://storiesofraku.com/best-cafes-and-restaurants-in-varkala/",
+  "https://theunstumbled.com/best-restaurants-and-cafes-in-varkala-to-try-out/",
+  "https://wanderlog.com/list/geoCategory/198010/where-to-eat-best-restaurants-in-varkala",
+  "https://sharanagati-yogahaus.com",
+  "https://keralaayurveda.com"
+ ]
+}
