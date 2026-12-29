@@ -1,0 +1,60 @@
+// Trip: the tools that are yours. Each has its own page; this is the list, with where each stands now.
+import { rupees, onDay } from "./money";
+import { go, now, online } from "../app/state";
+import { plural } from "../core/format";
+import { newVersion, off, upd, useNew } from "../app/offline";
+import { native } from "../app/native";
+import { Btn, Head, Icon, Row } from "../ui/kit";
+import { budget, spent } from "./moneyview";
+import { notes } from "./notes";
+import { nextStop } from "./plan";
+import { plans, thePlan } from "./plans";
+import { saved } from "./saved";
+import { sayMB } from "./files";
+import { today } from "./util";
+import "./trip.css";
+export { AboutView } from "./about";
+export { HelpView } from "./help";
+export { MoneyView } from "./moneyview";
+export { NotesView } from "./notes";
+export { OfflineView } from "./offline";
+export { PlanView } from "./planview";
+export { SavedView } from "./savedview";
+
+function offLine(): string {
+  if (native) return upd.value.state === "ready" ? "New version ready" : "Everything is on the phone";
+  const o = off.value;
+  switch (o.step) {
+    case "checking": return "Checking what is on the phone";
+    case "done": return "Everything is on the phone";
+    case "old": return `New map files, ${sayMB(o.total - o.have)}`;
+    case "loading": return `Downloading, ${sayMB(o.have)} of ${sayMB(o.total)}`;
+    case "waiting": return online.value ? "Trying again" : "Waiting for a network";
+    case "part": return `${sayMB(o.total - o.have)} still to download`;
+    case "none": return `Not downloaded yet, ${sayMB(o.total)}`;
+    case "unavailable": return "Works in the published app only";
+    default: return o.why ?? "Could not check";
+  }
+}
+export function TripView() {
+  void now.value;
+  const p = thePlan(), next = nextStop(p, today()), t = onDay(spent.value, today()), n = notes.value.length;
+  const caret = <Icon n="caret-right" size={18} />;
+  const line = (id: string, icon: string, title: string, sub: string, cls = "") => <Row lead={<span class={`tp-ic ${cls}`}><Icon n={icon} size={24} /></span>} title={title} sub={sub} end={caret} onTap={() => go(id)} />;
+  const need = !native && ["none", "part", "error"].includes(off.value.step);
+  return <>
+    <Head title="Trip" noBack />
+    {newVersion.value && <div class="tp-new"><span>A new version of Kinara is ready.</span><Btn onTap={() => void useNew()}>Use it</Btn></div>}
+    <div class="tp-tools">
+      {line("plan", "flag", "Plan", next ? `Next: ${next.name}` : p?.days.some((d) => d.stops.length) ? "All stops ticked off" : plans.value.length ? "No stops yet" : "Days and stops, in your order")}
+      {line("saved", "bookmark-simple", "Saved places", saved.value.length ? plural(saved.value.length, "place") : "Nothing saved yet")}
+      {line("money", "wallet", "Money", budget.value ? `${rupees(t)} of ${rupees(budget.value)} today` : t ? `${rupees(t)} today` : spent.value.length ? "Nothing spent today" : "What you spend, by day")}
+      {line("notes", "note-pencil", "Notes", n ? `${plural(n, "note")}. Last: ${notes.value[0].text.split("\n")[0]}` : "A diary with time and town")}
+      {line("words", "chat-circle-text", "Useful words", "Malayalam, Kannada and Tamil, to say or show")}
+      {line("boats", "boat", "Boats and bus stands", "Public boat times and stand numbers")}
+      {line("help", "lifebuoy", "Emergency", "112, your position, nearest hospital", "bad")}
+      {line("offline", need ? "warning" : "download-simple", "Offline files", offLine(), need ? "bad" : "")}
+      {line("about", "info", "About the information", "Where it comes from and how old it is")}
+    </div>
+  </>;
+}

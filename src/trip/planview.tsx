@@ -1,0 +1,110 @@
+// The plan: days, stops in order, how far it is from one to the next. Order by buttons, by dragging, or the shortest way.
+import { signal } from "@preact/signals";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { sayKm, sayMins } from "../app/location";
+import { tick } from "../app/native";
+import { sheet } from "../app/sheet";
+import { go, here, toast } from "../app/state";
+import { newId } from "../app/store";
+import { toPath, type Spot } from "../app/types";
+import { dayLabel } from "../core/days";
+import { towns } from "../guide/data";
+import { map, mapReady, type LatLon } from "../map/map";
+import { catOf } from "../places/cats";
+import { find } from "../places/data";
+import { Btn, Chips, Empty, Field, Head, Icon, Row, Wait } from "../ui/kit";
+import { dropStop, lay, moveTo, pathKm, placed, planText, rough, shortest, step, type Plan, type Stop } from "./plan";
+import { addStop, dayOn, newPlan, planOn, plans, setPlan, stopOf, thePlan } from "./plans";
+import { openSpot, savedByDistance } from "./savedview";
+import { copy, sayDay } from "./util";
+
+const open = signal(""), adding = signal<string | null>(null), naming = signal(false);
+const undoable = (p: Plan, next: Plan, text: string) => { setPlan(next); toast(text, "Undo", () => { if (plans.value.some((x) => x.id === p.id)) setPlan(p); else plans.value = [...plans.value, p]; }); };
+
+export function PlanView() {
+  const p = thePlan(), rows = p ? lay(p) : [], pts = rows.filter((r) => placed(r.stop)), sig = pts.map((r) => `${r.n}${r.stop.name}${r.stop.lat}${r.stop.lon}`).join();
+  useEffect(() => {
+    if (!mapReady.value) return;
+    if (!pts.length) { map.dots("plan", null); map.line("plan", null); return; }
+    const at = pts.map((r): LatLon => [r.stop.lat!, r.stop.lon!]);
+    map.line("plan", at.length > 1 ? at : null, { width: 3, dash: true });
+    map.dots("plan", pts.map((r) => ({ lat: r.stop.lat!, lon: r.stop.lon!, label: `${r.n} ${r.stop.name}`, kind: "town", key: r.stop.id })), (id) => { open.value = id; sheet.open("half"); requestAnimationFrame(() => document.querySelector(`[data-stop="${id}"]`)?.scrollIntoView({ block: "center" })); });
+    const t = setTimeout(() => map.fit(at, 14), 120); return () => clearTimeout(t);
+  }, [sig, mapReady.value]);
+  useEffect(() => () => { map.dots("plan", null); map.line("plan", null); adding.value = null; naming.value = false; }, []);
+  if (!p) return <><Head title="Plan" home="trip" /><Empty icon="flag" title="No plan yet" text="Put towns, places and anything else in order, by day if you like. Nothing has to have a date." act="Start a plan" onTap={() => { dayOn.value = newPlan().days[0].id; adding.value = dayOn.value; sheet.to("full"); }} /></>;
+  if (adding.value) return <Add p={p} />;
+  const stops = rows.length, put = (days: Plan["days"]) => setPlan({ ...p, days });
+  const order = () => { const days = p.days.map((d) => ({ ...d, stops: shortest(d.stops) })); const was = pathKm(pts.map((r) => r.stop as Stop & { lat: number; lon: number })), next = { ...p, days }, now = pathKm(lay(next).filter((r) => placed(r.stop)).map((r) => r.stop as Stop & { lat: number; lon: number })); if (days.every((d, i) => d.stops === p.days[i].stops)) toast("This is already the shortest order."); else undoable(p, next, was - now >= 0.1 ? `${sayKm(was - now)} shorter. Each day still starts where it did.` : "Order changed. Each day still starts where it did."); };
+  return <>
+    <Head title={naming.value ? "Name of the plan" : p.name} sub={stops ? `${stops} ${stops === 1 ? "stop" : "stops"}${pts.length > 1 ? `, ${sayKm(pathKm(pts.map((r) => r.stop as Stop & { lat: number; lon: number })))} in straight lines` : ""}` : undefined} home="trip" end={<Btn icon="pencil-simple" label="Rename or delete this plan" onTap={() => (naming.value = !naming.value)} />} />
+    {naming.value && <form class="tp-budget" onSubmit={(e) => { e.preventDefault(); naming.value = false; }}><label class="field"><input type="text" aria-label="Name of the plan" value={p.name} autoFocus onPointerDown={() => sheet.open("full")} onInput={(e) => setPlan({ ...p, name: e.currentTarget.value.slice(0, 60) })} onBlur={() => { if (!p.name.trim()) setPlan({ ...p, name: "My plan" }); }} /></label><Btn onTap={() => (naming.value = false)}>Done</Btn><Btn icon="trash" kind="danger" label="Delete this plan" onTap={() => { naming.value = false; plans.value = plans.value.filter((x) => x.id !== p.id); toast(`Deleted ${p.name}`, "Undo", () => { plans.value = [...plans.value, p]; planOn.value = p.id; }); }} /></form>}
+    {(plans.value.length > 1 || stops > 0) && <Chips label="Plans" value={p.id} options={[...plans.value.map((x) => ({ v: x.id, t: x.name || "Unnamed" })), { v: "+", t: "New plan", icon: "map-trifold" }]} onChange={(v) => { open.value = ""; if (v === "+") newPlan(); else planOn.value = v; }} />}
+    <Days p={p} rows={rows} />
+    <div class="acts"><Btn icon="plus" onTap={() => put([...p.days, { id: newId(), stops: [] }])}>Add a day</Btn>{pts.length > 2 && <Btn icon="path" onTap={order}>Shortest order</Btn>}</div>
+    {stops > 0 && <div class="acts"><Btn icon="copy" onTap={() => void copy(planText(p, dayLabel, sayKm), "Plan copied as text")}>Copy as text</Btn></div>}
+    {stops > 1 && <p class="note">Distances are straight lines and times are rough guesses. Use Directions for the real way.</p>}
+  </>;
+}
+
+interface Drag { id: string; y0: number; dy: number; day: number; at: number }
+function Days({ p, rows }: { p: Plan; rows: ReturnType<typeof lay> }) {
+  const box = useRef<HTMLDivElement>(null), [drag, setDrag] = useState<Drag | null>(null), live = useRef<{ y: number; top: number; raf: number } | null>(null);
+  const scroller = () => box.current!.closest<HTMLElement>(".scroller")!;
+  // where a finger at height y would drop the stop: the day, and the place among its other stops
+  const target = (y: number, id: string) => {
+    const days = [...box.current!.querySelectorAll<HTMLElement>("[data-day]")]; let day = days.findIndex((d) => y < d.getBoundingClientRect().bottom); if (day < 0) day = days.length - 1;
+    const others = [...days[day].querySelectorAll<HTMLElement>("[data-stop]")].filter((e) => e.dataset.stop !== id);
+    const at = others.findIndex((e) => { const r = e.getBoundingClientRect(); return y < r.top + r.height / 2; });
+    return { day, at: at < 0 ? others.length : at };
+  };
+  const down = (e: PointerEvent, id: string) => {
+    if (e.button) return; e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); tick("select"); open.value = "";
+    const s = scroller(), y0 = e.clientY; live.current = { y: y0, top: s.scrollTop, raf: 0 };
+    const run = () => { const l = live.current; if (!l) return; const edge = l.y < 130 ? -8 : l.y > innerHeight - 150 ? 8 : 0; if (edge) s.scrollTop += edge; setDrag({ id, y0, dy: l.y - y0 + s.scrollTop - l.top, ...target(l.y, id) }); l.raf = requestAnimationFrame(run); };
+    s.style.scrollSnapType = "none"; run();
+  };
+  const move = (e: PointerEvent) => { if (live.current) live.current.y = e.clientY; };
+  const up = (e: PointerEvent, ok: boolean) => { const l = live.current; if (!l) return; cancelAnimationFrame(l.raf); live.current = null; scroller().style.scrollSnapType = ""; const id = drag?.id; setDrag(null); if (ok && id) { const t = target(e.clientY, id); setPlan(moveTo(p, id, t.day, t.at)); tick("tap"); } };
+  useEffect(() => () => { if (live.current) cancelAnimationFrame(live.current.raf); }, []);
+  const next = rows.find((r) => !r.stop.done)?.stop.id;
+  return <div ref={box} class={drag ? "tp-dragging" : ""}>{p.days.map((d, i) => {
+    const mine = rows.filter((r) => r.day === i); let k = 0;
+    return <section class={`tp-dayplan${drag && drag.day === i && drag.at >= mine.filter((r) => r.stop.id !== drag.id).length ? " drop-end" : ""}`} data-day={i} key={d.id}>
+      <h2><span>{p.days.length > 1 || d.date ? `Day ${i + 1}` : "Stops"}{d.date && <small> {sayDay(d.date)}</small>}</span>
+        <label class="tp-date"><Icon n="calendar-blank" size={20} /><span>{d.date ? "Change" : "Date"}</span><input type="date" aria-label={`Date of day ${i + 1}`} value={d.date ?? ""} onInput={(e) => { const v = e.currentTarget.value; setPlan({ ...p, days: p.days.map((x) => (x.id === d.id ? { ...x, date: v || undefined } : x)) }); }} /></label>
+        {p.days.length > 1 && <button type="button" class="tp-x" aria-label={`Remove day ${i + 1}`} onClick={() => undoable(p, { ...p, days: p.days.filter((x) => x.id !== d.id) }, d.stops.length ? `Day ${i + 1} and its stops removed` : `Day ${i + 1} removed`)}><Icon n="x" size={18} /></button>}</h2>
+      {mine.map((r) => { const s = r.stop, on = open.value === s.id, me = drag?.id === s.id, slot = me ? -1 : k++, leg = r.km !== null ? rough(r.km) : null, first = i === 0 && r.at === 0, last = i === p.days.length - 1 && r.at === d.stops.length - 1;
+        return <div key={s.id} data-stop={s.id} class={`tp-stop${me ? " held" : ""}${drag && drag.day === i && drag.at === slot ? " drop" : ""}${s.done ? " done" : ""}${on ? " on" : ""}`} style={me ? { transform: `translateY(${drag!.dy}px)` } : undefined}>
+          {leg && !me && <p class="tp-leg">{sayKm(r.km!)}, about {sayMins(leg.mins)} {leg.by === "walk" ? "on foot" : "by road"}</p>}
+          <div class="tp-line"><button type="button" class="tp-main" aria-expanded={on} onClick={() => { tick("select"); open.value = on ? "" : s.id; }}><span class={`tp-num${s.id === next ? " next" : ""}`}>{s.done ? <Icon n="check" size={17} /> : r.n}</span><span class="tp-mid"><b>{s.name}</b>{s.cat && <span>{catOf(s.cat).t}</span>}</span></button>
+            <button type="button" class="tp-grip" aria-label={`Drag to move ${s.name}`} tabIndex={-1} onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={(e) => up(e, true)} onPointerCancel={(e) => up(e, false)}><Icon n="list" size={22} /></button></div>
+          {on && <div class="tp-open"><div class="acts"><Btn icon="caret-up" label={`Move ${s.name} up`} disabled={first} onTap={() => setPlan(step(p, s.id, -1))} /><Btn icon="caret-down" label={`Move ${s.name} down`} disabled={last} onTap={() => setPlan(step(p, s.id, 1))} /><Btn icon="check" onTap={() => { setPlan({ ...p, days: p.days.map((x) => ({ ...x, stops: x.stops.map((y) => (y.id === s.id ? { ...y, done: !y.done } : y)) })) }); open.value = ""; }}>{s.done ? "Not done" : "Done"}</Btn><Btn icon="trash" kind="danger" label={`Remove ${s.name}`} onTap={() => undoable(p, dropStop(p, s.id), `Removed ${s.name}`)} /></div>
+            {placed(s) && <div class="acts"><Btn onTap={() => openSpot(s)}>Open</Btn><Btn icon="navigation-arrow" onTap={() => go(toPath(s))}>Directions</Btn></div>}</div>}
+        </div>; })}
+      <Row lead={<Icon n="plus" />} title={mine.length ? "Add a stop" : "Add the first stop"} onTap={() => { dayOn.value = d.id; adding.value = d.id; sheet.to("full"); }} />
+    </section>;
+  })}</div>;
+}
+
+function Add({ p }: { p: Plan }) {
+  const [q, setQ] = useState(""), [hits, setHits] = useState<Spot[] | null>(null), [bad, setBad] = useState(false), seq = useRef(0), k = q.trim();
+  const i = p.days.findIndex((d) => d.id === adding.value), n = p.days[i]?.stops.length ?? 0;
+  useEffect(() => {
+    const me = ++seq.current; setBad(false);
+    if (k.length < 2) { setHits(null); return; }
+    const t = setTimeout(() => find(k, here.value ?? map.center, 25).then((x) => { if (me === seq.current) setHits(x.map((f) => f.spot)); }, () => { if (me === seq.current) { setBad(true); setHits([]); } }), 160);
+    return () => clearTimeout(t);
+  }, [k]);
+  const add = (s: Stop) => { addStop(s); setQ(""); toast(`Added ${s.name}`); };
+  const row = (s: Spot, key: string) => { const c = catOf(s.cat); return <Row key={key} lead={<span class="dotc" style={{ background: `var(${c.color})` }}><Icon n={c.icon} fill size={18} /></span>} title={s.name} sub={[c.t, s.area].filter(Boolean).join(", ")} end={<Icon n="plus" />} onTap={() => add(stopOf(s))} />; };
+  const mine = savedByDistance();
+  return <>
+    <header class="head"><button type="button" class="nav" aria-label="Back to the plan" onClick={() => (adding.value = null)}><Icon n="caret-left" size={22} /></button><div class="ht"><h1>Add stops</h1><p>{p.days.length > 1 ? `Day ${i + 1}, ` : ""}{n} so far</p></div><Btn onTap={() => (adding.value = null)}>Done</Btn></header>
+    <Field value={q} onInput={setQ} hint="Town, place, or anything" />
+    {k && <Row lead={<Icon n="note-pencil" />} title={`Add “${k}” as written`} sub="Without a place on the map" end={<Icon n="plus" />} onTap={() => add({ id: newId(), name: k })} />}
+    {k.length >= 2 ? <>{hits === null ? <Wait text="Looking" /> : hits.map((s, n) => row(s, `${n}${s.name}`))}{bad && <p class="note">The list of places did not load. You can still add it as written.</p>}</>
+      : !k && <>{mine.length > 0 && <section class="sect"><h2>Saved places</h2>{mine.slice(0, 12).map((s, n) => row(s, `s${n}`))}</section>}
+        <section class="sect"><h2>Towns in the guide</h2>{towns.value.map((t) => row({ name: t.name, cat: "town", lat: t.lat, lon: t.lon, town: t.id, area: t.state }, t.id))}{!towns.value.length && <Wait text="Opening the guide" />}</section></>}
+  </>;
+}

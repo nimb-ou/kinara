@@ -1,0 +1,26 @@
+// The basemap's colours: pale land, clear water, roads you can still see in the sun. Yellow is kept for the railway.
+import { layers, namedFlavor, type Flavor } from "@protomaps/basemaps";
+import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
+const day: Partial<Flavor> = {
+  background: "#b9dfe2", earth: "#f3f5ee", water: "#b9dfe2", park_a: "#dcebd3", park_b: "#cfe4c4", wood_a: "#dcebd3", wood_b: "#cbe1bf", scrub_a: "#e4eeda", scrub_b: "#d9e8cc", sand: "#f6e7bd", beach: "#f8e2a6", hospital: "#f6e0db", school: "#ece9dc", industrial: "#e7e9e4", pedestrian: "#ebe9de", aerodrome: "#e4e8e8", runway: "#d3dadb", zoo: "#dcebd3", military: "#e5e4da",
+  buildings: "#e0e2da", minor_service_casing: "#cfd6d1", minor_casing: "#c6cfca", link_casing: "#bcc6c1", major_casing_early: "#bcc6c1", major_casing_late: "#bcc6c1", highway_casing_early: "#c79a7c", highway_casing_late: "#c79a7c", other: "#ffffff", minor_service: "#ffffff", minor_a: "#ffffff", minor_b: "#ffffff", link: "#ffffff", major: "#ffffff", highway: "#fbdcc5", railway: "#2c3f42", boundaries: "#93a3a1", pier: "#ffffff",
+  bridges_other: "#ffffff", bridges_minor: "#ffffff", bridges_link: "#ffffff", bridges_major: "#ffffff", bridges_highway: "#fbdcc5", bridges_other_casing: "#aab7b3", bridges_minor_casing: "#aab7b3", bridges_link_casing: "#aab7b3", bridges_major_casing: "#aab7b3", bridges_highway_casing: "#c79a7c", tunnel_other: "#eceee8", tunnel_minor: "#eceee8", tunnel_link: "#eceee8", tunnel_major: "#eceee8", tunnel_highway: "#f6e4d6",
+  roads_label_minor: "#4d5f5f", roads_label_minor_halo: "#ffffff", roads_label_major: "#3b4d4d", roads_label_major_halo: "#ffffff", ocean_label: "#2f7e88", subplace_label: "#566766", subplace_label_halo: "#f3f5ee", city_label: "#17302f", city_label_halo: "#f3f5ee", state_label: "#7d8f8d", state_label_halo: "#f3f5ee", country_label: "#7d8f8d",
+  landcover: { grassland: "#e6efdd", barren: "#f5ecd2", urban_area: "#eceee8", farmland: "#e9f1de", glacier: "#ffffff", scrub: "#e4eeda", forest: "#d6e8cb" },
+};
+const night: Partial<Flavor> = {
+  background: "#092830", earth: "#142a2e", water: "#092830", park_a: "#17342f", park_b: "#19392f", wood_a: "#17342f", wood_b: "#19392f", scrub_a: "#17322f", scrub_b: "#183630", sand: "#3a3a2a", beach: "#4a452c", hospital: "#33282b", school: "#1d3234", industrial: "#1a3033", pedestrian: "#1d3336", aerodrome: "#1a3135", runway: "#27424a", zoo: "#17342f", military: "#1c3131",
+  buildings: "#1f3a3f", minor_service_casing: "#142a2e", minor_casing: "#142a2e", link_casing: "#142a2e", major_casing_early: "#142a2e", major_casing_late: "#142a2e", highway_casing_early: "#142a2e", highway_casing_late: "#142a2e", other: "#345156", minor_service: "#2f4b50", minor_a: "#3a585d", minor_b: "#3a585d", link: "#4a686c", major: "#4f6f73", highway: "#77675a", railway: "#a9bdbd", boundaries: "#557072", pier: "#345156",
+  bridges_other: "#345156", bridges_minor: "#3a585d", bridges_link: "#4a686c", bridges_major: "#4f6f73", bridges_highway: "#77675a", bridges_other_casing: "#142a2e", bridges_minor_casing: "#142a2e", bridges_link_casing: "#142a2e", bridges_major_casing: "#142a2e", bridges_highway_casing: "#142a2e",
+  roads_label_minor: "#a9bdbd", roads_label_minor_halo: "#142a2e", roads_label_major: "#c4d4d3", roads_label_major_halo: "#142a2e", ocean_label: "#5da2ab", subplace_label: "#9fb5b5", subplace_label_halo: "#142a2e", city_label: "#e9f2f1", city_label_halo: "#142a2e", state_label: "#6d8788", state_label_halo: "#142a2e", country_label: "#6d8788",
+  landcover: { grassland: "#16302f", barren: "#2a3129", urban_area: "#182f33", farmland: "#17322f", glacier: "#2a4448", scrub: "#17322f", forest: "#18362f" },
+};
+export function style(isDark: boolean): StyleSpecification {
+  const flavor = { ...namedFlavor(isDark ? "dark" : "light"), ...(isDark ? night : day), regular: "Noto Sans Regular", bold: "Noto Sans Medium", italic: "Noto Sans Italic" } as Flavor;
+  const base = (layers("k", flavor, { lang: "en" }) as LayerSpecification[])
+    .filter((l) => !/pois|address|shield|oneway/.test(l.id))
+    .map((l) => { if (l.type === "symbol" && l.layout) { const { "icon-image": _, ...layout } = l.layout as any; return { ...l, layout }; } return l; });
+  const at = base.findIndex((l) => l.id === "roads_rail"), rail = base[at] as any;
+  if (rail) base.splice(at, 1, { ...rail, layout: {}, paint: { "line-color": flavor.railway, "line-width": ["interpolate", ["exponential", 1.4], ["zoom"], 10, 1.4, 14, 3, 18, 8] } }, { ...rail, id: "roads_rail_ties", minzoom: 12, layout: {}, paint: { "line-color": flavor.earth, "line-dasharray": [3, 3], "line-width": ["interpolate", ["exponential", 1.4], ["zoom"], 12, 0.8, 14, 1.4, 18, 4.5] } });
+  return { version: 8, glyphs: new URL("./fonts/{fontstack}/{range}.pbf", document.baseURI).href.replace(/%7B/g, "{").replace(/%7D/g, "}"), sources: { k: { type: "vector", tiles: ["k://{z}/{x}/{y}"], maxzoom: 14, attribution: "© OpenStreetMap · Overture" } }, layers: base };
+}

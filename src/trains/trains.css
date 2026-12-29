@@ -1,0 +1,73 @@
+/* Train pages. Yellow is the painted board and the part of the line you ride; everything else is plain. */
+.tr .rly-list > * + *, .tr .rly-list > * + * > .rly-leave { position: relative; }
+.tr .num { font-variant-numeric: tabular-nums; }
+.tr .rly-foot { margin-top: 18px; } .tr .rly-nogps { padding: 12px 0 4px; display: grid; gap: 8px; justify-items: start; } .tr .rly-sc { font-weight: 650; color: var(--ink); }
+.tr .rly-old, .tr em { font-style: normal; color: var(--bad); }
+.tr > .btn.wide { margin-top: 12px; }
+
+/* from and to: a short piece of line with two stops */
+.rly-ends { position: relative; margin-top: 4px; background: var(--press); border-radius: 12px; padding-right: 58px; }
+.rly-ends .rly-end { width: 100%; min-height: 54px; padding: 8px 0 8px 14px; display: flex; align-items: center; gap: 10px; }
+.rly-ends .rly-end + .rly-end { box-shadow: inset 0 1px 0 var(--line); }
+.rly-ends .rly-ring { flex: none; position: relative; width: 14px; height: 14px; border: 3px solid var(--ink); border-radius: 50%; background: var(--card); z-index: 1; }
+.rly-ends .rly-end:first-child .rly-ring::after { content: ""; position: absolute; left: 1px; top: 11px; width: 6px; height: 48px; background: var(--rail); box-shadow: 0 0 0 1px var(--ink); z-index: -1; }
+.rly-ends .rly-w { width: 42px; flex: none; color: var(--ink2); font-size: 15px; }
+.rly-ends .rly-v { flex: 1; min-width: 0; line-height: 1.2; } .rly-ends .rly-v b { display: block; font-weight: 700; font-size: 18px; overflow-wrap: anywhere; } .rly-ends .rly-v b.rly-any { color: var(--ink2); font-weight: 600; } .rly-ends .rly-v small { font-size: 14px; color: var(--ink2); }
+.rly-ends .rly-swap { position: absolute; right: 6px; top: 50%; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; border-radius: 10px; } .rly-ends .rly-swap:disabled { opacity: .3; } .rly-ends .rly-swap:active { background: var(--line); }
+.tr .rly-when { display: flex; align-items: center; margin-top: 10px; } .tr .rly-when .chips { flex: 1; min-width: 0; margin: 0 -16px 0 0; padding: 4px 16px 4px 8px; }
+.tr .rly-time { position: relative; flex: none; min-height: 44px; padding: 6px 12px 6px 10px; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--ink2); font-weight: 650; font-variant-numeric: tabular-nums; }
+.tr .rly-time input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 17px; } .tr .rly-time:focus-within { outline: 3px solid var(--you); outline-offset: 2px; }
+.tr .rly-reset { flex: none; width: 40px; height: 44px; display: grid; place-items: center; color: var(--ink2); }
+.rly-switch { width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-top: 2px; }
+.rly-switch i { position: relative; width: 51px; height: 31px; border-radius: 16px; background: var(--line); transition: background .15s; } .rly-switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(8 34 38 / .3); transition: transform .15s; }
+.rly-switch[aria-checked="true"] i { background: var(--sea); } .rly-switch[aria-checked="true"] i::after { transform: translateX(20px); }
+.rly-two { display: flex; gap: 22px; margin: 6px -16px 0; padding: 0 16px; border-bottom: 1px solid var(--line); } .rly-two button { min-height: 46px; font-weight: 650; font-size: 18px; color: var(--ink2); box-shadow: none; } .rly-two button[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
+.rly-two + .chips { margin-top: 8px; }
+
+/* a train that leaves */
+.rly-leave, .rly-farr { width: calc(100% + 32px); margin: 0 -16px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px; position: relative; } .rly-leave:active, .rly-farr:active, .rly-leg:active, .rly-wh:active, .rly-tl button.rly-stop:active { background: var(--press); }
+.rly-list > div + div > .rly-leave::before, .rly-list > .rly-leave + .rly-leave::before, .rly-farr + .rly-farr::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--line); }
+.rly-leave .rly-when1 { flex: none; width: 74px; } .rly-leave .rly-when1 b { display: block; font-size: 23px; line-height: 1.1; font-weight: 720; font-stretch: 88%; } .rly-leave .rly-when1 small { font-size: 14px; color: var(--ink2); }
+.rly-leave .rly-what { flex: 1; min-width: 0; } .rly-leave .rly-what > *, .rly-farr .rly-mid > * { display: block; } .rly-leave .rly-what > b, .rly-farr .rly-mid > b { font-size: 18px; line-height: 1.22; font-weight: 700; overflow-wrap: anywhere; } .rly-leave .rly-nb { white-space: nowrap; }
+.tr .rly-k { font-size: 15px; color: var(--ink2); line-height: 1.34; } .tr .rly-via { font-size: 15.5px; line-height: 1.36; margin-top: 3px; } .rly-leave .rly-old { font-size: 15px; margin-top: 2px; } .rly-leave > .ic { align-self: center; color: var(--ink2); }
+.rly-dayh { margin: 16px 0 2px; font-size: 16px; font-weight: 700; } .rly-dayh + .rly-leave::before { display: none; }
+.rly-sibs { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; } .rly-sibs .note { width: 100%; }
+.rly-farr { justify-content: space-between; } .rly-farr .rly-mid { flex: 1; min-width: 0; } .rly-farr .rly-arr { flex: none; text-align: right; } .rly-farr .rly-arr b { display: block; font-size: 23px; line-height: 1.1; font-weight: 720; font-stretch: 88%; } .rly-farr .rly-arr small { font-size: 14px; color: var(--ink2); }
+
+/* ways to a place */
+.rly-ways { list-style: none; margin-top: 6px; } .rly-way { margin: 0 -16px; padding: 0 16px; border-top: 1px solid var(--line); } .rly-way:first-child { border-top: 0; }
+.rly-wh { width: calc(100% + 32px); margin: 0 -16px; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; } .rly-wh .rly-tt { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; font-size: 23px; line-height: 1.15; font-weight: 720; font-stretch: 88%; } .rly-wh .rly-tt .ic { color: var(--ink2); } .rly-wh .rly-du { font-weight: 600; padding-top: 3px; } .rly-wh .rly-k, .rly-wh .rly-via { grid-column: 1 / -1; }
+.rly-legs { padding-bottom: 14px; }
+.rly-leg { position: relative; width: 100%; display: grid; grid-template-columns: 50px 20px 1fr 18px; gap: 0 8px; padding: 6px 0; align-items: start; line-height: 1.3; }
+.rly-leg .rly-a, .rly-leg .rly-b { grid-column: 1; font-weight: 650; } .rly-leg .rly-an, .rly-leg .rly-bn { grid-column: 3 / -1; font-weight: 700; } .rly-leg .rly-a, .rly-leg .rly-an { grid-row: 1; } .rly-leg .rly-b, .rly-leg .rly-bn { grid-row: 3; }
+.rly-leg .rly-bar { grid-column: 2; grid-row: 1 / 4; justify-self: center; align-self: stretch; width: 8px; margin: 8px 0; background: var(--rail); box-shadow: 0 0 0 1.5px var(--railink); border-radius: 4px; }
+.rly-leg .rly-tn { grid-column: 3; grid-row: 2; padding: 5px 0 7px; font-size: 15px; color: var(--ink2); } .rly-leg .rly-tn > * { display: block; } .rly-leg .rly-tn b { color: var(--ink); font-weight: 600; font-size: 16px; } .rly-leg > .ic { grid-column: 4; grid-row: 2; align-self: center; color: var(--ink2); }
+.rly-chg { display: flex; gap: 8px; margin: 2px 0 4px 20px; padding: 6px 0 6px 13px; font-size: 15.5px; color: var(--ink2); border-left: 2px dotted var(--ink2); } .rly-chg .ic { margin-top: 1px; } .rly-chg.tight { color: var(--bad); }
+
+/* one train */
+.rly-facts { margin: 2px 0 14px; } .rly-facts > div { display: flex; gap: 12px; padding: 5px 0; } .rly-facts dt { flex: none; width: 82px; color: var(--ink2); } .rly-facts dd { flex: 1; min-width: 0; }
+.rly-lh { font-size: 19px; font-weight: 700; font-stretch: 90%; margin: 24px 0 6px; } .rly-earlier { min-height: 46px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--sea); }
+.rly-tl { list-style: none; margin: 0 -16px; } .rly-tl li { position: relative; }
+.rly-tl .rly-stop { width: 100%; padding: 8px 16px; min-height: 48px; display: grid; grid-template-columns: 50px 24px 1fr 16px; gap: 0 8px; align-items: start; text-align: left; } .rly-tl .rly-stop > .ic { color: var(--ink2); margin-top: 6px; }
+.rly-tl .rly-tm { padding-top: 3px; font-weight: 650; line-height: 1.2; } .rly-tl .rly-nm { min-width: 0; padding-top: 1px; } .rly-tl .rly-nm > * { display: block; } .rly-tl .rly-n { font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; } .rly-tl .rly-lo { font-size: 14px; color: var(--ink2); line-height: 1.3; }
+.rly-tl .rly-nm .board { display: inline-flex; max-width: 100%; } .rly-tl .rly-nm .board .bn { font-size: 17px; overflow-wrap: anywhere; } .rly-tl .rly-kn { margin-top: 3px; font-size: 15.5px; line-height: 1.34; } .rly-tl .rly-un { font-size: 15px; color: var(--ink2); line-height: 1.34; } .rly-tl .rly-un:empty { display: none; }
+/* the line itself: thin where you are not, a painted band where you are */
+.rly-tl li::before { content: ""; position: absolute; left: 84px; top: 0; bottom: 0; width: 4px; background: var(--line); } .rly-tl li.first::before { top: 20px; } .rly-tl li.last::before { bottom: auto; height: 20px; } .rly-tl li.first.last::before { display: none; }
+.rly-tl li.go::after { content: ""; position: absolute; left: 82px; top: 20px; bottom: -20px; width: 8px; background: var(--rail); box-shadow: 0 0 0 1.5px var(--railink); z-index: 1; }
+.rly-tl .rly-mk { position: relative; z-index: 2; justify-self: center; margin-top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 3px solid var(--ink2); } .rly-tl li.on .rly-mk { border-color: var(--ink); } .rly-tl li.town .rly-mk { width: 20px; height: 20px; margin-top: 4px; border-width: 4px; }
+.rly-tl li.past .rly-tm, .rly-tl li.past .rly-n, .rly-tl li.past .rly-kn { color: var(--ink2); } .rly-tl li.past .board { opacity: .6; }
+.rly-tl .rly-you { position: absolute; left: 76px; width: 20px; height: 20px; border-radius: 50%; background: var(--you); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--ink); z-index: 3; margin-top: 6px; transition: top .6s linear; }
+.rly-tl .rly-sb { position: relative; padding: 4px 16px 14px 98px; display: flex; flex-wrap: wrap; gap: 8px; } .rly-tl .rly-sb .btn { min-height: 46px; padding: 8px 13px; }
+@media (prefers-color-scheme: dark) { .rly-ends .rly-end:first-child .rly-ring::after { box-shadow: 0 0 0 1px var(--railink); } }
+
+/* on the train */
+.rly-onnow { width: 100%; min-height: 56px; margin: 0 0 12px; padding: 9px 12px; display: flex; align-items: center; gap: 12px; border-radius: 10px; background: var(--rail); color: var(--railink); font-size: 15.5px; line-height: 1.25; } .rly-onnow span:not(.ic) { flex: 1; min-width: 0; } .rly-onnow b { display: block; font-size: 17px; }
+.rly-nowon { padding: 4px 0 8px; } .rly-nowon .rly-lab { color: var(--ink2); margin-bottom: 6px; } .rly-nowon .board { max-width: 100%; } .rly-nowon .board .bn { font-size: 26px; overflow-wrap: anywhere; } .rly-nowon .figs { margin-top: 16px; } .rly-nowon .rly-late { margin-top: 12px; font-weight: 650; font-size: 18px; color: var(--good); } .rly-nowon .rly-late.bad { color: var(--bad); }
+.rly-alarm { margin: 14px 0 4px; padding: 14px 0; border-block: 1px solid var(--line); } .rly-alarm h2 { display: flex; gap: 8px; align-items: center; font-size: 19px; line-height: 1.2; font-weight: 700; margin-bottom: 6px; } .rly-alarm p { margin-top: 6px; font-size: 15px; } .rly-alarm .bad { color: var(--bad); }
+.rly-wk { width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; } .rly-wk + .rly-wk { border-top: 1px solid var(--line); }
+.rly-ring[role="alert"] { margin: 0 -16px 14px; padding: 18px 16px; background: var(--ink); color: var(--card); display: grid; gap: 4px; } .rly-ring[role="alert"] b { font-size: 26px; line-height: 1.15; } .rly-ring[role="alert"] .btn { margin-top: 12px; min-height: 60px; font-size: 19px; }
+
+/* on the first screen */
+.rly-nextt .rly-nb1 { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } .rly-nextt .rly-nb1 .board { min-width: 0; } .rly-nextt .rly-nb1 > .num { flex: none; color: var(--ink2); font-size: 15px; } .rly-nextt .note { padding: 6px 0; } .rly-nextt .rly-leave { padding-block: 9px; }
+.rly-alt { font-weight: 600; color: var(--bad); }
+.rly-more { display: block; color: var(--sea); font-weight: 650; min-height: 44px; text-align: left; padding: 0; }

@@ -1,0 +1,17 @@
+import { render } from "preact";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "./ui/base.css";
+import { resumeLocation } from "./app/location";
+import { ask, native } from "./app/native";
+import { loadRail } from "./app/rail";
+import { Shell } from "./app/shell";
+import { dark } from "./app/state";
+import { loadGuide } from "./guide/data";
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => (dark.value = e.matches));
+render(<Shell />, document.getElementById("app")!);
+void resumeLocation();
+void loadGuide().catch(() => {});
+void loadRail().catch(() => {});
+if (native) requestAnimationFrame(() => void ask("ready"));
+else if ("serviceWorker" in navigator && import.meta.env.PROD) void navigator.serviceWorker.register("./sw.js");
+void navigator.storage?.persist?.();

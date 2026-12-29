@@ -1,0 +1,182 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { applyPaths, decodeNetwork, type Network, type Train } from "../src/core/network";
+import { seatOf } from "../src/trains/kinds";
+import { haltAt, kmAt, lateAt, lineOf, midnight, nowOn, onLine, runOf, timeAt, track, weekdayOf, type Track } from "../src/trains/onboard";
+import { alsoNo, board, CHANGE, DAY, nextDep, indexOf, plan, reach, seatIn, type Journey } from "../src/trains/plan";
+import { findStations } from "../src/trains/search";
+
+const ab = (f: string) => { const b = readFileSync(`data/${f}`); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length) as ArrayBuffer; };
+const net: Network = decodeNetwork(JSON.parse(readFileSync("data/meta.json", "utf8")), ab("timetable.bin"), JSON.parse(readFileSync("data/trains.json", "utf8")));
+applyPaths(net, ab("paths.bin"));
+const s = (code: string) => net.stations.find((x) => x.code === code)!.i, tr = (no: string) => net.trains.find((t) => t.no === no)!;
+const at = (day: number, h: number, m = 0) => day * DAY + h * 60 + m;
+const go = (a: string, b: string, t: number, unreserved = true, latest?: number) => plan(net, { from: s(a), at: t, unreserved, latest }, s(b));
+
+/** Every ride runs on that day and at those times, every change has time, and it starts and ends where it was asked to. */
+function sound(j: Journey, a: string, b: string, t: number) {
+  expect(j.dep).toBeGreaterThanOrEqual(t);
+  expect(net.placeOf[j.rides[0].train.st[j.rides[0].from]]).toBe(net.placeOf[s(a)]);
+  const z = j.rides[j.rides.length - 1];
+  expect(net.placeOf[z.train.st[z.to]]).toBe(net.placeOf[s(b)]);
+  for (const r of j.rides) {
+    const start = r.dep - r.train.dep[r.from];
+    expect(Math.abs(start % DAY)).toBe(0);
+    expect(r.arr - r.dep).toBe(r.train.arr[r.to] - r.train.dep[r.from]);
+    expect(r.to).toBeGreaterThan(r.from);
+    if (r.train.days) expect((r.train.days >> (((start / DAY) % 7 + 7) % 7)) & 1).toBe(1);
+  }
+  j.changes.forEach((c, i) => {
+    expect(c.wait).toBe(j.rides[i + 1].dep - j.rides[i].arr);
+    expect(c.wait).toBeGreaterThanOrEqual(c.at === c.to ? CHANGE : 45);
+    expect(net.placeOf[c.at]).toBe(net.placeOf[c.to]);
+  });
+}
+
+describe("journeys", () => {
+  it("16377 goes from Bengaluru to Ernakulam in one ride", () => {
+    const js = go("SBC", "ERS", at(2, 5, 30)), j = js.find((x) => x.rides.length === 1 && x.rides[0].train.no === "16377")!;
+    expect(j).toBeTruthy();
+    expect(j.dep).toBe(at(2, 6, 10)); expect(j.arr).toBe(at(2, 17, 10));
+  });
+  it("Bengaluru to Alappuzha on 16377 and an evening local", () => {
+    const js = go("SBC", "ALLP", at(2, 5));
+    js.forEach((j) => sound(j, "SBC", "ALLP", at(2, 5)));
+    expect(js.map((j) => j.rides.map((r) => r.train.no).join(">"))).toContain("16377>56319");
+  });
+  it("Ernakulam to Alappuzha by the morning MEMU, and by the locals down the coast to Kollam", () => {
+    expect(go("ERS", "ALLP", at(2, 7, 30))[0].rides[0].train.no).toBe("66300");
+    const js = go("ERS", "MQO", at(2, 7, 30)); // Munroe Island: only locals and a few expresses stop
+    js.forEach((j) => sound(j, "ERS", "MQO", at(2, 7, 30)));
+    expect(js.length).toBeGreaterThan(1);
+  });
+  it("a change in the night, on the right day", () => {
+    const js = go("SBC", "ALLP", at(6, 20)); // Sunday evening: arrives Monday of the next week
+    expect(js.length).toBeGreaterThan(0);
+    js.forEach((j) => sound(j, "SBC", "ALLP", at(6, 20)));
+    expect(js.some((j) => j.changes.length > 0 && j.rides[0].arr >= 7 * DAY - 120)).toBe(true);
+  });
+  it("trains that left their first station a day or two before count on the right weekday", () => {
+    const t = tr("12697"), j = t.st.indexOf(s("ALLP")), off = Math.floor(t.dep[j] / DAY); // Sundays from Chennai, early Monday here
+    expect(off).toBe(1); expect(t.days).toBe(64);
+    expect(nextDep(t, j, at(0, 1))).toBe(at(0, 3, 20));
+    expect(nextDep(t, j, at(1, 1))).toBe(at(7, 3, 20));
+    expect(board(net, s("ALLP"), at(0, 1), true).some((r) => r.train === t)).toBe(true);
+    expect(board(net, s("ALLP"), at(1, 1), true).some((r) => r.train === t)).toBe(false);
+  });
+  it("is sound between many pairs, days and hours", () => {
+    const codes = ["SBC", "ALLP", "GOK", "CAPE", "TVC", "PGT", "NGP", "MAO", "VAK", "CLT", "MAS", "HWH", "KTYM", "GUV", "UD"];
+    let n = 0;
+    for (let k = 0; k < 60; k++) {
+      const a = codes[k % codes.length], b = codes[(k * 7 + 3) % codes.length], t = at(k % 7, (k * 5) % 24, 13);
+      if (net.placeOf[s(a)] === net.placeOf[s(b)]) continue;
+      for (const j of go(a, b, t)) { sound(j, a, b, t); n++; for (const r of j.rides) expect(["open", "general"]).toContain(seatIn(net, r.train)); }
+    }
+    expect(n).toBeGreaterThan(150);
+  });
+  it("finds the same soonest arrival as looking everywhere at once", () => {
+    for (const [a, b, h] of [["ALLP", "CLT", 8], ["TVC", "GOK", 5], ["MAS", "ALLP", 12]] as const) {
+      const all = reach(net, { from: s(a), at: at(3, h), unreserved: true, latest: at(5, h) }, (i) => net.placeOf[i] === net.placeOf[s(b)]);
+      const soonest = Math.min(...go(a, b, at(3, h)).map((j) => j.arr));
+      expect(soonest).toBeLessThanOrEqual(Math.min(...all.map((r) => r.journey.arr)));
+    }
+  });
+  it("keeps to a latest arrival, and says nothing when there is no way", () => {
+    for (const j of go("ERS", "TVC", at(1, 8), true, at(1, 16))) expect(j.arr).toBeLessThanOrEqual(at(1, 16));
+    expect(go("ERS", "TVC", at(1, 8), true, at(1, 8, 30))).toEqual([]);
+  });
+  it("answers quickly", () => {
+    const t1 = performance.now(); indexOf({ ...net, trains: [...net.trains] }); expect(performance.now() - t1).toBeLessThan(900);
+    go("SBC", "ALLP", at(2, 9)); const t = performance.now(); for (let i = 0; i < 5; i++) go("SBC", "ALLP", at(2, 9 + i));
+    expect((performance.now() - t) / 5).toBeLessThan(150);
+  });
+});
+
+describe("where you can be", () => {
+  it("everything found is sound, in time, and in order", () => {
+    const q = { from: s("ALLP"), at: at(2, 14), unreserved: true, latest: at(2, 20) }, r = reach(net, q, () => true);
+    expect(r.length).toBeGreaterThan(40);
+    r.forEach((x, i) => { sound(x.journey, "ALLP", net.stations[x.station].code, q.at); expect(x.journey.arr).toBeLessThanOrEqual(q.latest); if (i) expect(x.journey.arr).toBeGreaterThanOrEqual(r[i - 1].journey.arr); });
+    expect(r.some((x) => net.stations[x.station].code === "MAKM")).toBe(true);
+  });
+});
+
+describe("the board", () => {
+  it("shows a train printed under two numbers once", () => {
+    const rows = board(net, s("ALLP"), at(0, 6), true).filter((r) => r.dep === at(0, 6, 18));
+    expect(rows.length).toBe(1);
+    expect([rows[0].train.no, ...rows[0].also].sort()).toEqual(["16238", "16606"]);
+    expect(alsoNo(net, tr("16606"))).toEqual(["16238"]);
+  });
+  it("leaves out trains that need a booking, under either number", () => {
+    const nos = board(net, s("ALLP"), at(0, 0), true).flatMap((r) => [r.train.no, ...r.also]);
+    for (const no of ["20631", "26659", "12431", "12075", "16375"]) expect(nos).not.toContain(no);
+    expect(nos).toContain("66314");
+    expect(board(net, s("ALLP"), at(0, 0), false).some((r) => r.train.no === "20631")).toBe(true);
+  });
+  it("judges by name as well as type", () => {
+    const seat = (type: string, name: string, no = "12345") => seatOf({ type, name, no });
+    expect(seat("Exp", "Yesvantpur AC Express")).toBe("reserved"); expect(seat("SF", "Chennai Egmore Madurai Tejas Express")).toBe("reserved");
+    expect(seat("SF", "Bhuj AC S F")).toBe("reserved"); expect(seat("SF", "Udaipur Superfast")).toBe("general");
+    expect(seat("Exp", "Kochuveli Antyodaya Express")).toBe("open"); expect(seat("AB", "Amrit Bharat")).toBe("general"); expect(seat("Toy", "Ooty")).toBe("ask");
+  });
+});
+
+describe("finding a station", () => {
+  const towns = [{ id: "marari", name: "Mararikulam (Marari beach)", stations: ["MAKM"] }, { id: "fort-kochi", name: "Fort Kochi and Mattancherry", stations: ["ERS", "ERN"] }];
+  const first = (q: string) => findStations(net, towns, q)[0]?.st.code;
+  it("by name, old name, code, town and with a slip", () => {
+    expect(first("alapp")).toBe("ALLP"); expect(first("Alleppey")).toBe("ALLP"); expect(first("allp")).toBe("ALLP"); expect(first("quilon")).toBe("QLN");
+    expect(first("fort kochi")).toBe("ERS"); expect(first("banglore")).toBe("SBC"); expect(first("varkla")).toBe("VAK"); expect(findStations(net, towns, "zzqx")).toEqual([]);
+  });
+});
+
+describe("on the train", () => {
+  const t: Train = tr("56301"), l = lineOf(net, t), start = midnight(Date.parse("2026-12-30T06:00:00Z")); // Alappuzha 13:15 to Kollam 15:20
+  const ms = (m: number) => start + m * 60_000, st = (c: string) => net.stations[s(c)], j = (c: string) => t.st.indexOf(s(c));
+  const mid = (a: string, b: string, f: number, east = 0) => ({ lat: st(a).lat! + f * (st(b).lat! - st(a).lat!), lon: st(a).lon! + f * (st(b).lon! - st(a).lon!) + east });
+  const fix = (p: { lat: number; lon: number }, m: number, o = {}) => ({ ...p, t: ms(m), acc: 15, speed: null, ...o });
+  it("counts days in India, whatever the phone's zone", () => {
+    expect(new Date(start).toISOString()).toBe("2026-12-29T18:30:00.000Z"); expect(weekdayOf(start)).toBe(2);
+    expect(midnight(Date.parse("2026-12-29T18:29:00Z"))).toBe(start - 86_400_000);
+  });
+  it("timetable and line agree both ways", () => { for (let m = 795; m < 920; m += 7) expect(kmAt(t, timeAt(t, kmAt(t, m)))).toBeCloseTo(kmAt(t, m), 1); expect(haltAt(t, t.km[j("HAD")])).toBe(j("HAD")); });
+  it("knows how late it is, and what is next", () => {
+    const k = track(t, l, start, null, fix(mid("AMPA", "HAD", 0.5, 0.02), timeAt(t, (t.km[j("AMPA")] + t.km[j("HAD")]) / 2) + 20))!;
+    expect(Math.abs(k.late - 20)).toBeLessThan(4);
+    const n = nowOn(t, start, k, k.t);
+    expect(n.from).toBe("gps"); expect(n.ahead[n.ahead.length - 1].j).toBe(t.st.length - 1);
+    expect(n.ahead[n.ahead.length - 1].eta).toBeGreaterThan(t.arr[t.st.length - 1] + 14);
+    for (let i = 1; i < n.ahead.length; i++) { expect(n.ahead[i].eta).toBeGreaterThan(n.ahead[i - 1].eta); expect(n.ahead[i].km).toBeGreaterThan(n.ahead[i - 1].km); }
+  });
+  it("standing still makes it later, not further", () => {
+    const p = mid("HAD", "CHPD", 0.4), t0 = timeAt(t, onLine(l, p, null)!.km);
+    let k: Track | null = null;
+    for (let i = 0; i <= 15; i++) k = track(t, l, start, k, fix({ lat: p.lat + (i % 2) * 0.0003, lon: p.lon }, t0 + i, { speed: 0 }));
+    const n = nowOn(t, start, k, k!.t);
+    expect(n.late).toBeGreaterThanOrEqual(13); expect(n.speed).toBe(0); expect(t.st[n.next]).toBe(s("CHPD"));
+  });
+  it("waiting in a station before it is due out is not late", () => { expect(lateAt(t, 0, 780)).toBe(0); expect(lateAt(t, 0, 805)).toBe(10); });
+  it("waiting on the platform for a train that has not come is not early", () => {
+    const n = tr("66311"), ln = lineOf(net, n), hj = n.st.indexOf(s("HAD")), f = { ...(st("HAD") as { lat: number; lon: number }), t: ms(n.arr[hj] - 25), acc: 15, speed: 0 };
+    const k = track(n, ln, start, null, f, hj)!; expect(k.late).toBe(0);
+    const x = nowOn(n, start, k, f.t, hj); expect(x.late).toBe(0); expect(x.at).toBe(hj); expect(x.ahead[0].eta).toBe(n.arr[hj + 1]);
+  });
+  it("carries on through a gap in GPS with the delay it had", () => {
+    const k = track(t, l, start, null, fix(st("AMPA") as { lat: number; lon: number }, t.dep[j("AMPA")] + 12))!, n = nowOn(t, start, k, k.t + 25 * 60_000);
+    expect(n.from).toBe("carried"); expect(n.late).toBe(12); expect(n.km).toBeGreaterThan(k.km + 5); expect(n.km).toBeCloseTo(kmAt(t, t.dep[j("AMPA")] + 25), 1);
+  });
+  it("takes no fix from somewhere else, and none that is too rough", () => {
+    expect(track(t, l, start, null, fix({ lat: 12.97, lon: 77.59 }, 830))).toBeNull();
+    const k = track(t, l, start, null, fix(st("AMPA") as { lat: number; lon: number }, 810))!; expect(track(t, l, start, k, fix(mid("HAD", "KYJ", 0.5), 812, { acc: 9000 }))).toBe(k);
+  });
+  it("without any fix it follows the timetable", () => { const n = nowOn(t, start, null, ms(t.arr[j("KYJ")] + 1)); expect(n.from).toBe("timetable"); expect(n.at).toBe(j("KYJ")); expect(nowOn(t, start, null, ms(1000)).over).toBe(true); });
+  it("picks the run you are on, also one that left yesterday", () => {
+    const n = tr("16128"), ln = lineOf(net, n), a = n.st.indexOf(s("ALLP")), now = start + (n.dep[a] % DAY) * 60_000; // 02:20 here, left the day before
+    expect(runOf(n, ln, now + 25 * 60_000, st("ALLP") as { lat: number; lon: number })).toBe(start - 86_400_000);
+    expect(runOf(n, ln, now, null, a)).toBe(start - 86_400_000);
+    expect(runOf(t, l, ms(800), null)).toBe(start);
+    const m = tr("66314"), lm = lineOf(net, m), here = st("ALLP") as { lat: number; lon: number }; // 07:25 daily, asked at 20:00 and at 09:00
+    expect(runOf(m, lm, ms(20 * 60), here, 0)).toBe(start + 86_400_000); expect(runOf(m, lm, ms(9 * 60), here, 0)).toBe(start);
+  });
+});
