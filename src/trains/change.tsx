@@ -16,7 +16,8 @@ const Box = ({ children }: { children: ComponentChildren }) => <div class="warnb
 /** Over a list of trains from a station of the south, for a day after the change. */
 export function StationChange({ state, name, day, today }: { state: string; name: string; day: number; today: number }) {
   if (!SOUTH.has(state) || !change.value) return null;
-  if (day >= changeDay()) return <Box>New timetable from 1 January 2027. The times for {name} are not published yet, so most of these are December’s. Of the changes known so far, half are under 10 minutes, one in ten is over half an hour. Be there early and check on 139.</Box>;
+  if (day >= changeDay()) return <details class="rly-late"><summary><Icon n="warning" size={20} /><span>December’s times. The new ones are not published yet.</span><Icon n="caret-down" size={16} /></summary>
+    <p>A new timetable starts on 1 January 2027. The railway has not said yet which trains at {name} move. Of the changes known so far, half are under 10 minutes and one in ten is over half an hour. Trains that say “new time” already have theirs. Be there early and check on 139.</p></details>;
   return changeDay() - today <= 7 ? <p class="note rly-soon">New times start on 1 January. Choose that day to see what is known.</p> : null;
 }
 /** On a train's own page. */

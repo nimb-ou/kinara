@@ -10,8 +10,8 @@ import type { Network, Train } from "../core/network";
 import type { Dot } from "../map/map";
 import { Btn, Empty, Head, Icon } from "../ui/kit";
 import { TrainChange, toldWord } from "./change";
-import { seatLong } from "./kinds";
-import { clock, dayAt, dotAt, Line, Need, path, townsAt, townShort, useDrawn, weekMinute, type Stop } from "./parts";
+import { seatLong, seatShort } from "./kinds";
+import { clock, dotAt, Line, Need, path, townsAt, townShort, useDrawn, weekMinute, type Stop, dateFull } from "./parts";
 import { alsoNo, DAY, nextDep, seatIn, startOf } from "./plan";
 import { byNo, noAt, renumOf } from "./renum";
 import { ride, riding, setAlarm } from "./riding";
@@ -41,6 +41,7 @@ function One({ net, all }: { net: Network; all: Train[] }) {
   const [open, setOpen] = useState(-1), [early, setEarly] = useState(false);
   const next = nextDep(t, a, when), start = next === null ? Math.floor(when / DAY) : startOf(t, a, next), days = shiftDays(t.days, Math.floor(t.dep[a] / DAY)), seat = seatIn(net, t), also = useMemo(() => alsoNo(net, t), [t]), ren = useMemo(() => renumOf(net, t), [t]), no = noAt(net, t, start);
   const mine = riding.value?.no === t.no, board = net.stations[t.st[a]];
+  const dep = next ?? start * DAY + t.dep[a], arr = dep + t.arr[b] - t.dep[a], ahead = Math.floor(dep / DAY) - Math.floor(wk / DAY), runs = daysLabel(days);
 
   const dots = useMemo(() => [...t.st].map((s, j) => { const x = net.stations[s], tw = townsAt(x.code).length > 0, end = j === a || j === b; return dotAt(x, end ? "end" : tw ? "stop" : "small", end || tw ? x.name : undefined); }).filter((d): d is Dot => !!d), [t, a, b, townsAt("ALLP")]);
   useDrawn([...(a > 0 ? [{ pts: path(net, t, 0, a), faint: true }] : []), ...(b < last ? [{ pts: path(net, t, b, last), faint: true }] : []), { pts: path(net, t, a, b) }], dots, `t${t.no}${a}${b}`);
@@ -55,18 +56,23 @@ function One({ net, all }: { net: Network; all: Train[] }) {
   }
   if (wake) return <><Head title="Wake me before" sub={`${t.typeLabel} ${no}`} home={`train/${t.no}`} /><p class="note">Choose where you get off. It rings 6 km before; you can change that next.</p><Line label="Choose a stop" stops={rows} onTap={get} /></>;
   return <><Head title={t.name} sub={`${no}${!ren && also.length ? `, also ${also.join(", ")}` : ""} · ${t.typeLabel}`} home="trains" />
+    <div class="rly-run">
+      <p class="rly-tt num">{fmtTime(dep)}<Icon n="arrow-right" size={22} />{clock(arr, dep)}<small>{sayMins(arr - dep)}</small></p>
+      <p class="rly-ab">{board.name} to {net.stations[t.st[b]].name}</p>
+      <p>{next === null ? "Running days not known. Ask at the station." : `${ahead === 0 ? "Today" : ahead === 1 ? "Tomorrow" : dateFull(Math.floor(dep / DAY))}${dep - wk < 720 ? `, in ${sayMins(dep - wk)}` : ""}. Runs ${runs === "Daily" ? "daily" : runs}.`}</p>
+      <p class={seat === "reserved" ? "rly-old" : ""}>{seatShort(t, seat).replace(/^./, (c) => c.toUpperCase())}.</p>
+    </div>
+    <Btn kind="main" icon="train" wide onTap={() => (mine ? go("riding") : get(-1))}>{mine ? "Show where this train is" : "I’m on this train"}</Btn>
+    <div class="acts"><Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}&wake=1`)}>Wake me up</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live status</Btn></div>
+    <TrainChange net={net} t={t} day={start} from={board.code} />
+    <h2 class="rly-lh">Where it stops</h2>
+    {!early && a > 1 && <button type="button" class="rly-earlier" onClick={() => setEarly(true)}><Icon n="caret-up" size={16} />{a} stops before {board.name}</button>}
+    <Line label={`Stops of ${no}`} stops={rows} onTap={(j) => setOpen(open === j ? -1 : j)} />
+    <h2 class="rly-lh">About this train</h2>
     <dl class="rly-facts">
-      <div><dt>Runs</dt><dd>{t.days ? daysLabel(days) : "Days not known"}{a > 0 && t.days && days !== 127 ? ` from ${board.name}` : ""}</dd></div>
-      <div><dt>Leaves</dt><dd>{next === null ? `${board.name} at ${fmtTime(t.dep[a])}` : `${board.name} ${dayAt(next, wk)}${next - wk < 720 ? `, in ${sayMins(next - wk)}` : ""}`}</dd></div>
       <div><dt>Ticket</dt><dd>{seatLong(t, seat)}{seat !== "reserved" && <button type="button" class="rly-more" onClick={() => go("tickets")}>Unreserved ticket rules</button>}</dd></div>
       <div><dt>Times</dt><dd>{t.source}<button type="button" class="rly-more" onClick={() => go("about")}>How sure is this?</button></dd></div>
       {ren && <div><dt>Number</dt><dd>{start < ren.from ? `${ren.old} becomes ${ren.now} on ${ren.day}` : `${ren.now} since ${ren.day}, before that ${ren.old}`}</dd></div>}
     </dl>
-    <TrainChange net={net} t={t} day={start} from={board.code} />
-    <Btn kind="main" icon="train" wide onTap={() => (mine ? go("riding") : get(-1))}>{mine ? "Show where this train is" : "I’m on this train"}</Btn>
-    <div class="acts"><Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}&wake=1`)}>Wake me before…</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live running status</Btn></div>
-    <h2 class="rly-lh">Where it stops</h2>
-    {!early && a > 1 && <button type="button" class="rly-earlier" onClick={() => setEarly(true)}><Icon n="caret-up" size={16} />{a} stops before {board.name}</button>}
-    <Line label={`Stops of ${no}`} stops={rows} onTap={(j) => setOpen(open === j ? -1 : j)} />
   </>;
 }

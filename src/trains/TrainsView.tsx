@@ -11,7 +11,7 @@ import { Btn, Chips, Empty, Head, Icon } from "../ui/kit";
 import type { Dot } from "../map/map";
 import { dayQuery, StationChange, toldWord } from "./change";
 import { seatShort } from "./kinds";
-import { clock, dateFull, dayNum, dayShort, dotAt, Need, path, shortName, townOwn, townsAt, townShort, useDrawn, weekMinute } from "./parts";
+import { clock, dateFull, dayNum, dayShort, dotAt, inShort, Need, path, shortName, townOwn, townsAt, townShort, useDrawn, weekMinute } from "./parts";
 import { PickStation, used } from "./pick";
 import { board, DAY, plan, reach, seatIn, startOf, type Journey, type Leaving, type Reached } from "./plan";
 import { noAt } from "./renum";
@@ -45,7 +45,7 @@ const recentFix = () => { const f = lastFix(); return f && now.value - f.t < 6 *
 export function TrainsView() {
   const a = useAsk(), pick = a.q.get("pick");
   if (pick) return <PickStation key={pick} to={pick === "to"} onPick={(c) => a.open(pick === "to" ? { to: c } : { from: c })} onNone={() => a.open(pick === "to" ? { to: "" } : { from: "-" })} />;
-  return <div class="tr"><Head title="Trains" noBack={!a.to && a.from === "-"} home="trains" /><OnNow /><Ends a={a} /><When a={a} />
+  return <div class="tr"><Head title="Trains" noBack={!a.to && a.from === "-"} home="trains" end={<button type="button" class="rly-switch" role="switch" aria-checked={!a.all} onClick={() => { tick("select"); a.open({ all: a.all ? null : "1" }); }}><span>Unreserved only</span><i /></button>} /><OnNow /><Ends a={a} /><When a={a} />
     <Need>{() => (a.badFrom || a.badTo ? <Empty title="No such station" text={`There is no station with the code ${a.badFrom ? a.from : a.to}.`} act="Choose a station" onTap={() => a.open({ pick: a.badFrom ? "from" : "to" }, false)} />
       : !a.src ? <NoStart a={a} /> : a.dst ? (a.dst === a.src ? <Empty title="From and to are the same station" /> : <Ways a={a} src={a.src} dst={a.dst} />) : <Anywhere a={a} src={a.src} />)}</Need></div>;
 }
@@ -70,7 +70,6 @@ function When({ a }: { a: Asked }) {
     <div class="rly-when"><label class="rly-time"><Icon n="clock" size={18} /><span>{a.isToday && !a.timed ? "Now" : fmtTime(a.at)}</span><input type="time" aria-label="Leaving at or after" value={fmtTime(a.at)} onClick={(e) => { try { e.currentTarget.showPicker?.(); } catch { /* opens by itself */ } }} onChange={(e) => a.open({ at: e.currentTarget.value || null })} /></label>
       {a.timed && <button type="button" class="rly-reset" aria-label={a.isToday ? "Back to now" : "Back to 05:00"} onClick={() => a.open({ at: null })}><Icon n="x" size={16} /></button>}
       <Chips label="Day" options={days} value={a.chosen} onChange={(d) => a.open({ day: d === a.today ? null : String(d % 7) })} /></div>
-    <button type="button" class="rly-switch" role="switch" aria-checked={!a.all} onClick={() => { tick("select"); a.open({ all: a.all ? null : "1" }); }}><span>Unreserved trains only</span><i /></button>
   </>;
 }
 function NoStart({ a }: { a: Asked }) {
@@ -94,7 +93,7 @@ export function worth(net: Network, l: Leaving, most = 4) {
 export function LeaveRow({ net, l, wk, short }: { net: Network; l: Leaving; wk: number; short?: boolean }) {
   const w = worth(net, l, short ? 3 : 4), mins = l.dep - wk, t = l.train, code = net.stations[t.st[l.j]].code, word = toldWord(t, l.j);
   return <button type="button" class="rly-leave" onClick={() => { tick("select"); go(`train/${t.no}?from=${code}&on=${dayQuery(Math.floor(l.dep / DAY))}`); }}>
-    <span class="rly-when1"><b class="num">{fmtTime(l.dep)}</b><small>{mins < 0 ? "left" : mins === 0 ? "now" : mins < 600 ? `in ${sayMins(mins)}` : dayShort(Math.floor(l.dep / DAY))}</small></span>
+    <span class="rly-when1"><b class="num">{fmtTime(l.dep)}</b><small>{mins < 0 ? "left" : mins === 0 ? "now" : mins < 600 ? inShort(mins) : dayShort(Math.floor(l.dep / DAY))}</small></span>
     <span class="rly-what"><b>{shortName(w.end.st)}</b><span class="rly-k">{t.typeLabel} {noAt(net, t, startOf(t, l.j, l.dep))}{!short && `, ${seatShort(t, l.seat)}`}</span>{word && <span class="rly-new">{word}</span>}
       {w.pick.length > 0 && <span class="rly-via">{w.pick.map((x, i) => <span key={x.st.code}>{i > 0 && ", "}<span class="rly-nb">{shortName(x.st)} <span class="num">{fmtTime(x.m)}</span></span></span>)}{w.more > 0 && ` and ${w.more} more`}</span>}
       {!short && !t.days && <span class="rly-old">Running days not known. Ask at the station.</span>}</span>

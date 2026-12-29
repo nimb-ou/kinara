@@ -77,6 +77,7 @@ def read(n, official):
     if want and abs(out[-1][1] - t0 - want) > 600: why['a day too many or too few'].append(n); return None
     return mend(n, out)
 
+STOPS = json.load(open(HERE/'content/stops.json'))
 QUICK = 2.9  # kilometres a minute, straight: no train here does that between two stops
 def fast(p, q): km = q[3] - p[3]; return km > 8 and km / max(q[1] - p[2], 1) > QUICK
 def mend(n, H):
@@ -92,8 +93,10 @@ def mend(n, H):
             if room < 2: stay = min(stay, 1); room = q[1] - p[2] - stay
             ways = [p[2] + min(round(room * (x[3]-p[3]) / max(q[3]-p[3], .1)), math.ceil((x[3]-p[3]) / 1.25))]  # rather too early than too late: you may be waiting for it
             if x[0] in old and old[x[0]]['arr']: m = mins(old[x[0]]['arr'].partition('+')[0]); ways.insert(0, p[2] + (m - p[2]) % 1440)
+            sure = STOPS.get(f'{n}|{x[0]}')  # looked up on three other timetable websites
+            if sure: ways = [p[2] + (mins(sure) - p[2]) % 1440]; stay = min(stay, 1)
             for t in ways:
-                y = [x[0], t, t + stay, x[3], '1', None]
+                y = [x[0], t, t + stay, x[3], '' if sure else '1', None]
                 if t <= p[2] or y[2] >= q[1] or fast(p, y) or fast(y, q): continue
                 v = [max(b[3]-a[3], .5) / (b[1]-a[2]) for a, b in ((p, y), (y, q))]; score = max(v) / min(v)
                 if best is None or score < best[0]: best = (score, j, y)
