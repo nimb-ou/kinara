@@ -1,0 +1,11 @@
+raw/
+db/
+node_modules/
+dist/
+.venv/
+.env
+*.log
+ios/build*/
+ios/web/
+.DS_Store
+__pycache__/
