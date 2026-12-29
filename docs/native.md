@@ -1,0 +1,65 @@
+# The iPhone shell
+
+`ios/Kinara.xcodeproj` is a thin SwiftUI app around one full-screen WKWebView. The web app in `dist/` is copied into the
+bundle as the folder `web/` and served from `kinara://app/` by a WKURLSchemeHandler. The shell adds what a web page cannot do:
+GPS and alarms with the screen locked, updates over the air, safe file copies, sharing.
+
+## Serving files
+`kinara://app/<path>` → newest update folder that has the file, else `web/` in the bundle. `/` → `index.html`.
+Must support `Range: bytes=a-b` (reply 206, Content-Range, Accept-Ranges) by seeking in the file, never loading a whole map file.
+Correct Content-Type (html, js, css, json, webmanifest, svg, png, woff2, pbf, gz as application/octet-stream with NO Content-Encoding).
+Missing file → 404. A request that WebKit stopped must not be answered (that crashes).
+
+## Page → shell
+`await webkit.messageHandlers.kinara.postMessage({cmd, ...})`, answered with WKScriptMessageHandlerWithReply. Unknown cmd → error text.
+
+| cmd | takes | answers |
+|---|---|---|
+| `hello` | | `{app, build, ios, web, from: "bundle" or "update"}` |
+| `ready` | | `{}`: the page has started; ends the start-up watch below |
+| `loc` | `on, precise` | `{state: "on","off","asking","denied"}`; fixes then arrive as `loc` events, at most one a second |
+| `heading` | `on` | `{}` |
+| `track.start` | `id, kind` | `{ok}` |
+| `track.pause` `track.resume` `track.stop` | `id` | `{ok}` |
+| `track.points` | `id, from` | `{points: [[ms, lat, lon, acc, alt or null, speed or null], …], total}` from index `from` |
+| `track.active` | | `{id, kind, started, paused}` or `null`; still right after the app was killed |
+| `alarm.set` | `id, lat, lon, meters, title, body, eta` (ms, optional) | `{ok, sound: "alarm","notification","none"}` |
+| `alarm.clear` | `id` | `{ok}` |
+| `alarm.list` | | `{alarms: […]}` |
+| `remind.set` | `id, title, body, at` (ms) | `{ok}` local notification |
+| `remind.clear` | `id` | `{ok}` |
+| `share` | `name, mime, text` or `base64` | `{ok}` share sheet with a real file |
+| `open` | `url` | `{ok}` tel, sms, whatsapp, maps, comgooglemaps via the system; https in an in-app Safari sheet |
+| `can` | `url` | `{ok}` whether an app can open it |
+| `haptic` | `kind: select,tap,success,warning` | `{}` |
+| `awake` | `on` | `{}` keep the screen on |
+| `keep` | `key, json` (string) | `{ok}` written atomically to Application Support/keep/<key>.json |
+| `kept` | `key` | `{json}` or `{json: null}` |
+| `battery` | | `{level 0..1, charging}` |
+| `update.check` | | `{current, latest, bytes, state: "none","available","offline"}` |
+| `update.get` | | `{ok}`; then `update` events |
+| `update.apply` | | reloads the page from the update |
+
+## Shell → page
+`window.kinaraNative?.(type, payload)`:
+`loc {t, lat, lon, acc, alt, speed, course}` · `locstate {state}` · `heading {deg}` · `alarm {id}` (fired) · `resume {}` (back in front) · `update {state: "downloading","ready","failed", done, total, version}`.
+
+## Recording
+CLLocationManager, When In Use permission, `allowsBackgroundLocationUpdates` while a track or alarm is on, no automatic pausing.
+Every accepted fix (accuracy better than 50 m, newer than the last) is appended to `Documents/tracks/<id>.jsonl` straight away, so a
+crash or a flat battery loses nothing. If iOS ends the app during a track, the next launch carries on with the same track.
+
+## Station alarm
+Wakes someone asleep on a train. Runs with the screen locked. On each fix, distance to the point; inside `meters` → fire once:
+AlarmKit alarm (sounds in silent mode) if allowed, plus a notification, plus a looping sound until the app is opened.
+Coarse accuracy while far away, best accuracy inside 8 km, so a day on the train does not drain the battery.
+If `eta` is given, a backup alarm is always scheduled with the system (so it rings even if the app dies or GPS is lost),
+and every fresh fix moves it to the new estimate (distance left at the average speed so far, minus 8 minutes).
+Clearing the alarm, or firing it, cancels the backup.
+
+## Updates over the air
+`files.json` at the web root lists every file: `{"version": "…", "files": {"index.html": {"h": "<sha256 hex>", "n": 1234}, …}}`; the bundle has its own copy.
+Check `https://nimb-ou.github.io/kinara/files.json` at launch and on `update.check` when online. Only files whose hash differs from
+the bundle and the current update are downloaded, to a new folder under Application Support, each checked against its hash; the folder becomes current only when all
+are there. It is used from the next launch or on `update.apply`. On mobile data, skip an automatic download above 15 MB.
+**Start-up watch:** if the page has not sent `ready` within 15 seconds of loading an update, or the last start with it never became ready, drop the update, go back to the bundle and reload.

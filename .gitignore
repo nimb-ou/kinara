@@ -9,3 +9,5 @@ ios/build*/
 ios/web/
 .DS_Store
 __pycache__/
+.claude/
+data/
