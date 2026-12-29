@@ -57,8 +57,13 @@ async function piece(path) {
   return v;
 }
 async function data(req, path) {
-  const b = await piece(path);
-  if (!b) return fetch(req);
+  let b = await piece(path), r = null;
+  if (!b) {
+    try { r = await fetch(req); if (r.ok) return r; } catch { /* no network */ }
+    // kept, but the phone's store did not answer: ask again before the map stays empty
+    for (const ms of [120, 500, 1500]) { await new Promise((go) => setTimeout(go, ms)); set = null; if ((b = await piece(path))) break; }
+    if (!b) return r ?? Response.error();
+  }
   const type = path.endsWith(".json") ? "application/json" : "application/octet-stream";
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") ?? "");
   if (!m || (!m[1] && !m[2])) return new Response(b, { headers: { "Content-Type": type, "Content-Length": String(b.size), "Accept-Ranges": "bytes" } });
