@@ -77,13 +77,14 @@ function Directions({ to, name }: { to: { lat: number; lon: number }; name: stri
   useEffect(() => {
     const line = way?.points ?? null;
     map.line("way", line, { width: 6 });
+    const wet = way?.turns.findIndex((t) => t.kind === "ferry") ?? -1; map.line("way-boat", line && wet >= 0 ? line.slice(way!.turns[wet].i, (way!.turns[wet + 1]?.i ?? line.length - 1) + 1) : null, { width: 4.5, dash: true }); // the boat part in dots
     const last = line?.[line.length - 1], first = line?.[0];
     map.line("way-end", last && way!.gapEnd > 25 ? [last, [to.lat, to.lon]] : !line && from ? [[from.lat, from.lon], [to.lat, to.lon]] : null, { width: 4, dash: true });
     map.line("way-start", !active && first && from && way!.gapStart > 25 ? [[from.lat, from.lon], first] : null, { width: 4, dash: true });
     const dots: Dot[] = [{ ...to, label: r.parts[2] || "Here", kind: "end" }]; if (chosen) dots.push({ ...chosen, label: chosen.name, kind: "end", color: "--ink" });
     map.dots("way", null); map.dots("way", dots); // again, so the names lie over the line
   }, [way, fromKey, !!active, name]);
-  useEffect(() => () => { map.line("way", null); map.line("way-end", null); map.line("way-start", null); map.dots("way", null); }, []);
+  useEffect(() => () => { map.line("way", null); map.line("way-boat", null); map.line("way-end", null); map.line("way-start", null); map.dots("way", null); }, []);
   const settled = res !== undefined, want = active ? "" : `${mode}${chosenRaw ?? ""}${settled}${mapReady.value}`;
   useEffect(() => {
     if (!want || shown.current === want) return;
@@ -109,11 +110,12 @@ function Directions({ to, name }: { to: { lat: number; lon: number }; name: stri
     {from && <>
       <div class="modes" role="group" aria-label="How to go">{MODES.map((m) => { const w = ways[m.v]; return <button type="button" key={m.v} aria-pressed={m.v === mode} onClick={() => { tick("select"); link({ by: m.v }); }}>
         <span class="mt"><Icon n={m.icon} fill size={19} />{m.t}</span>
-        {w === undefined ? <><b class="dim">…</b><i>working out</i></> : typeof w === "string" ? <><b class="dim">–</b><i>{w === "noway" ? "no way" : "not known"}</i></> : <><b>{w.mins > 1440 ? "over a day" : sayMins(w.mins)}</b><i>{sayKm(w.km)}</i></>}
+        {w === undefined ? <><b class="dim">…</b><i>working out</i></> : typeof w === "string" ? <><b class="dim">–</b><i>{w === "noway" ? "no way" : "not known"}</i></> : <><b>{w.mins > 1440 ? "over a day" : sayMins(w.mins)}</b><i>{sayKm(w.km)}{w.ferry ? ", with a boat" : ""}</i></>}
       </button>; })}</div>
       {res === undefined && <Wait text={roadsPart.value !== null && roadsPart.value < 1 ? `Opening the road map, ${Math.round(roadsPart.value * 100)} %` : "Working out the way"} />}
       {way && <>
-        <p class="arrive">Arrive about <b class="num">{clock(arrive)}</b>{days ? ` ${days === 1 ? "tomorrow" : `in ${days} days`}` : ""}.{way.ferry && " This includes a ferry, with 12 min guessed for the wait. Ask for its times at the jetty."}</p>
+        {way.ferry ? <div class="warnbox"><Icon n="boat" fill /><span><b>This way needs a boat, and its times are not known here.</b> Ask before you set out. The time above guesses 12 minutes of waiting. <button type="button" onClick={() => go("boats")}>Boats and numbers to call</button></span></div>
+          : <p class="arrive">Arrive about <b class="num">{clock(arrive)}</b>{days ? ` ${days === 1 ? "tomorrow" : `in ${days} days`}` : ""}.</p>}
         {note && <p class="light"><Icon n="moon" size={18} /><span>{note}</span></p>}
         {chosen ? <Btn kind="main" wide icon="navigation-arrow" onTap={() => link({ from: null })}>Go from where you are instead</Btn>
           : <Btn kind="main" wide icon="navigation-arrow" onTap={() => startNav({ key, name, ...to }, mode, way)}>Start</Btn>}

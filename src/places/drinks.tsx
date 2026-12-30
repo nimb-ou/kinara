@@ -18,8 +18,10 @@ const STATES: Record<string, string> = { Keralam: "Kerala", Karnataka: "Karnatak
 /** The state a point is in, by its nearest station: the law on drinks is the state's. */
 export const stateAt = (p: { lat: number; lon: number } | null) => (p ? (STATES[nearStations(p, 1)[0]?.station.state ?? ""] ?? "") : "");
 /** "Friday 1 January is a dry day", from two days before. Only for Kerala, whose days are known. */
-export function DryNote({ at }: { at: { lat: number; lon: number } | null }) {
+export function DryNote({ at, toddy }: { at: { lat: number; lon: number } | null; /** on the page of a toddy shop */ toddy?: boolean }) {
   const today = dayNo(now.value), d = stateAt(at) === "Kerala" ? nextDry(today, 2) : null; if (!d) return null;
+  const day = d.day === today ? "today" : d.day === today + 1 ? "tomorrow" : `on ${dateFull(d.day)}`;
+  if (toddy && d.toddy) return <p class="note" style="margin-top:10px">Toddy shops may open {day}, a dry day in Kerala ({d.why}). Bars and government shops close then.</p>;
   return <div class="warnbox"><Icon n="calendar-x" /><span><b>{d.day === today ? "Today" : d.day === today + 1 ? "Tomorrow" : dateFull(d.day)} is a dry day in Kerala</b> ({d.why}). Bars and government shops are closed{d.toddy ? ", toddy shops open." : ", toddy shops too."}</span></div>;
 }
 /** What the official list says about a shop, and how old the list is. */

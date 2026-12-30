@@ -48,8 +48,8 @@ const kin = (a: string, b: string) => a === b || a === "town" || KIN.some((k) =>
 /** What is sold there: two shops at one spot stay two. */
 const TRADE = new Set(GROUPS.filter((g) => ["stay", "eat", "drink"].includes(g.id)).flatMap((g) => g.cats));
 const words = (s: Spot) => plain(s.name).split(" ").filter((w) => w.length > 2 && !["the", "and", "sree", "sri", "shri"].includes(w));
-/** At one spot, and every word of the shorter name is in the longer: "Guruvayur Temple", "Guruvayur Sri Krishna Temple". */
-const within = (a: Spot, b: Spot) => { if (TRADE.has(a.cat) || TRADE.has(b.cat) || !kin(a.cat, b.cat) || km(a, b) > (a.cat === "beach" && b.cat === "beach" ? 0.7 : 0.08)) return false; const [p, q] = [words(a), words(b)].sort((x, y) => x.length - y.length), miss = p.filter((w) => !q.some((v) => v.startsWith(w) || w.startsWith(v))).length; return p.length > 1 && q.length - p.length < 4 && (miss === 0 || (miss === 1 && p.length > 3)); };
+/** At one spot, and every word of the shorter name is in the longer: "Guruvayur Temple", "Guruvayur Sri Krishna Temple"; a word may be the end of another: "Devi", "Sreedevi". */
+const within = (a: Spot, b: Spot) => { if (TRADE.has(a.cat) || TRADE.has(b.cat) || !kin(a.cat, b.cat) || km(a, b) > (a.cat === "beach" && b.cat === "beach" ? 0.7 : 0.08)) return false; const [p, q] = [words(a), words(b)].sort((x, y) => x.length - y.length), part = (v: string, w: string) => v.startsWith(w) || (w.length > 3 && v.endsWith(w)), miss = p.filter((w) => !q.some((v) => part(v, w) || part(w, v))).length; return p.length > 1 && q.length - p.length < 4 && (miss === 0 || (miss === 1 && p.length > 3)); };
 const isSame = (a: Spot, b: Spot) => same(a, b) || alikeSight(a, b) || within(a, b);
 /** Places by small squares of the map, to find the one that is meant without comparing them all. */
 class Near { private m = new Map<number, number[]>(); constructor(readonly list: Spot[] = []) { list.forEach((s, i) => this.put(s, i)); }

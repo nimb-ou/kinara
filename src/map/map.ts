@@ -113,6 +113,8 @@ function rails() {
   gl.addLayer({ id: "stations-pin", type: "symbol", source: "stations", minzoom: 10.8, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 11, 11, 15, 13.5], "text-max-width": 12, "icon-image": "board", "icon-text-fit": "both", "icon-text-fit-padding": [1, 3, 0, 3], "text-anchor": "bottom", "text-offset": [0, -0.95], "symbol-sort-key": ["-", 0, ["get", "halts"]] }, paint: { "text-color": "#191500" } }, under());
 }
 const under = () => (gl!.getLayer("me-acc") ? "me-acc" : undefined);
+/** The upper layer gets its room first: station boards before the boards of places, the chosen place before all. */
+const stack = () => { for (const l of ["db-pin", "dsel-pin"]) if (gl!.getLayer(l)) gl!.moveLayer(l, under()); };
 /** Lines go under every dot, pin and board. */
 const low = () => gl!.getStyle().layers.find((l) => "source" in l && /^[dpb]:/.test(String(l.source)))?.id ?? under();
 
@@ -153,18 +155,18 @@ export const map = {
     if (onTap) taps.set(id, onTap);
     whenStyled(`b:${id}`, () => {
       rails(); geo(`b:${id}`, fc(list.map((s) => pt(s, { key: s.key, name: s.name, sort: s.on ? 0 : 1 })))); if (gl!.getLayer(`${id}-pin`) || !gl!.hasImage("board")) return;
-      gl!.addLayer({ id: `${id}-pin`, type: "symbol", source: `b:${id}`, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Medium"], "text-size": 11.5, "text-max-width": 14, "icon-image": "board", "icon-text-fit": "both", "icon-text-fit-padding": [1, 3, 0, 3], "text-variable-anchor": ["left", "right"], "text-radial-offset": 1, "text-justify": "auto", "symbol-sort-key": ["get", "sort"] }, paint: { "text-color": "#191500" } }, under());
+      gl!.addLayer({ id: `${id}-pin`, type: "symbol", source: `b:${id}`, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Medium"], "text-size": 11.5, "text-max-width": 14, "icon-image": "board", "icon-text-fit": "both", "icon-text-fit-padding": [1, 3, 0, 3], "text-variable-anchor": ["left", "right"], "text-radial-offset": 1, "text-justify": "auto", "symbol-sort-key": ["get", "sort"] }, paint: { "text-color": "#191500" } }, under()); stack();
     });
   },
   /** Places with a picture in a round badge. `on` is the chosen one, drawn larger. Null removes them. */
-  pins(id: string, pins: Pin[] | null, onTap?: (key: string) => void, on?: string) {
+  pins(id: string, pins: Pin[] | null, onTap?: (key: string) => void, on?: string, /** never left out for want of room */ always = false) {
     if (!pins) { taps.delete(id); whenStyled(`p:${id}`, null); drop([`${id}-pin`], `p:${id}`); return; }
     if (onTap) taps.set(id, onTap);
     whenStyled(`p:${id}`, () => {
-      geo(`p:${id}`, fc(pins.map((p) => pt(p, { key: p.key, label: p.sign ? "" : (p.label ?? ""), post: !!p.sign, img: p.sign ? post(p.sign, p.key === on) : badge(p.icon, color(p.color), p.key === on), sort: p.key === on ? -1e6 : -(p.rank ?? 0) }))));
+      geo(`p:${id}`, fc(pins.map((p) => pt(p, { key: p.key, label: p.sign && p.key !== on ? "" : (p.label ?? ""), post: !!p.sign, img: p.sign ? post(p.sign, p.key === on) : badge(p.icon, color(p.color), p.key === on), sort: p.key === on ? -1e6 : -(p.rank ?? 0) }))));
       if (gl!.getLayer(`${id}-pin`)) return;
       const isDark = dark.peek();
-      gl!.addLayer({ id: `${id}-pin`, type: "symbol", source: `p:${id}`, layout: { "icon-image": ["get", "img"], "icon-anchor": ["case", ["get", "post"], "bottom", "center"], "icon-padding": 0, "icon-allow-overlap": ["step", ["zoom"], false, 16.8, true] as any, "symbol-sort-key": ["get", "sort"], "text-field": ["step", ["zoom"], "", 13.5, ["get", "label"]], "text-font": ["Noto Sans Medium"], "text-size": 12.5, "text-variable-anchor": ["left", "right", "bottom"], "text-radial-offset": 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 8 }, paint: { "text-color": isDark ? "#e9f2f1" : "#0f2629", "text-halo-color": isDark ? "#0c1b1e" : "#ffffff", "text-halo-width": 1.8 } }, under());
+      gl!.addLayer({ id: `${id}-pin`, type: "symbol", source: `p:${id}`, layout: { "icon-image": ["get", "img"], "icon-anchor": ["case", ["get", "post"], "bottom", "center"], "icon-padding": 0, "icon-allow-overlap": always || (["step", ["zoom"], false, 16.8, true] as any), "symbol-sort-key": ["get", "sort"], "text-field": always ? ["get", "label"] : ["step", ["zoom"], "", 13.5, ["get", "label"]], "text-font": ["Noto Sans Medium"], "text-size": always ? 13.5 : 12.5, "text-variable-anchor": always ? ["top", "left", "right"] : ["left", "right", "bottom"], "text-radial-offset": always ? 0.7 : 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 8 }, paint: { "text-color": isDark ? "#e9f2f1" : "#0f2629", "text-halo-color": isDark ? "#0c1b1e" : "#ffffff", "text-halo-width": 1.8 } }, under()); stack();
     });
   },
   /** A finger held on the map, and a plain tap that hit nothing. */

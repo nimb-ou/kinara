@@ -1,19 +1,21 @@
 // Discover: follow a railway, the shore or a road and see what lies along it, or look around one piece of the map.
 // The map stays above and the list runs below it; each shows what the other is at. Yellow boards say where to get off the train.
 import { signal } from "@preact/signals";
-import type { ComponentChildren } from "preact";
+import { Fragment, type ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { km, sayKm, sayMins, walkMins } from "../app/location";
 import { showPhone, tick } from "../app/native";
 import { nearStations, rail, stationBy } from "../app/rail";
 import { EDGES, sheet, sheetAt } from "../app/sheet";
-import { back, go, here, route, seg } from "../app/state";
+import { back, go, here, now, route, seg } from "../app/state";
 import { spotPath, type Spot } from "../app/types";
 import { towns, townsNear } from "../guide/data";
 import { map, mapReady, moved, panned, type LatLon } from "../map/map";
 import type { Network } from "../core/network";
 import type { Mode } from "../route/graph";
-import { shortName, townShort } from "../trains/parts";
+import { isOld } from "../trains/change";
+import { clock, shortName, townShort, weekMinute } from "../trains/parts";
+import { board, DAY } from "../trains/plan";
 import { PickStation } from "../trains/pick";
 import { Btn, Chips, Empty, Icon, Row, Sect, Wait } from "../ui/kit";
 import { paintOf } from "../ui/sign";
@@ -45,7 +47,7 @@ function about(s: Spot) {
 }
 const DRINK = new Set(["toddy", "bar", "liquor"]);
 function Card({ s, facts, on }: { s: Spot; facts: ComponentChildren; on: boolean }) {
-  return <button type="button" class={`pcard${on ? " on" : ""}`} data-k={spotPath(s)} onClick={() => { tick("select"); go(spotPath(s)); }}><Pic s={s} small={DRINK.has(s.cat) && s.phone ? showPhone(s.phone) : undefined} /><span class="pc-t"><b>{s.name}<i class="vh">. </i></b><span class="pc-x">{about(s)}<i class="vh"> </i></span>{s.doubt && <span class="pc-d">Not confirmed, phone first</span>}<span class="pc-f"><i />{facts}</span></span></button>;
+  return <button type="button" class={`pcard${on ? " on" : ""}`} data-k={spotPath(s)} aria-current={on ? "true" : undefined} onClick={() => { tick("select"); go(spotPath(s)); }}><Pic s={s} small={DRINK.has(s.cat) && s.phone ? showPhone(s.phone) : undefined} /><span class="pc-t"><b>{s.name}<i class="vh">. </i></b><span class="pc-x">{about(s)}<i class="vh"> </i></span>{s.doubt && <span class="pc-d">Not confirmed, phone first</span>}<span class="pc-f">{facts}</span></span></button>;
 }
 const CHIPS = 57, STICK = 122; // what stays at the top of the list: the filters, and the board where a line is followed
 const scroller = () => document.querySelector<HTMLElement>(".scroller")!;
@@ -61,17 +63,26 @@ function useTop(sig: string, stick = STICK): { cur: string; hand: boolean; jump:
   }, [sig]);
   return { cur, hand, jump: (k) => { const box = scroller(), el = box?.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`); if (el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - stick + 2, behavior: calm() }); else go(k); } };
 }
-/** Marks the places on the map: painted boards for drinks, quiet dots for the rest, the chosen one in red. */
-function useMarks(list: Spot[], cur: string, jump: (k: string) => void) {
-  const sig = list.map((s) => spotPath(s)).join(), drinks = list.length > 0 && list.every((s) => DRINK.has(s.cat));
-  useEffect(() => {
-    if (!drinks) { map.pins("dp", null); map.dots("dd", list.map((s) => ({ lat: s.lat, lon: s.lon, kind: list.length > 24 ? "small" : "stop", color: "--ink", key: spotPath(s) })), jump); return; }
-    let on = true; map.dots("dd", null);
-    void Promise.all([document.fonts.load('800 14px "Anek Latin Variable"'), document.fonts.load('600 14px "Anek Malayalam"', "കള്ള്")]).catch(() => {}).then(() => { if (on) map.pins("dp", list.map((s, i) => ({ lat: s.lat, lon: s.lon, icon: catOf(s.cat).icon, color: catOf(s.cat).color, key: spotPath(s), sign: paintOf(s), rank: 500 - i })), jump, cur); });
-    return () => { on = false; };
-  }, [sig, drinks, drinks && cur]);
-  useEffect(() => () => { map.dots("dd", null); map.pins("dp", null); map.dots("dsel", null); map.line("dleg", null); }, []);
+/** Marks the places on the map with their painted boards; where boards would cover each other a dot stays. The one the list is at has a red frame and its name. */
+function useMarks(list: Spot[], cur: Spot | undefined, jump: (k: string) => void) {
+  const sig = list.map((s) => spotPath(s)).join(), key = cur ? spotPath(cur) : "", [ready, set] = useState(false), pin = (s: Spot, i: number) => ({ lat: s.lat, lon: s.lon, icon: catOf(s.cat).icon, color: catOf(s.cat).color, key: spotPath(s), sign: paintOf(s), rank: 500 - i });
+  useEffect(() => { let on = true; void Promise.all([document.fonts.load('800 14px "Anek Latin Variable"'), document.fonts.load('600 14px "Anek Malayalam"', "കള്ള്")]).catch(() => {}).then(() => on && set(true)); return () => { on = false; }; }, []);
+  useEffect(() => { map.dots("dd", list.map((s) => ({ lat: s.lat, lon: s.lon, kind: "small", color: "--ink", key: spotPath(s) })), jump); }, [sig]);
+  useEffect(() => { if (ready) map.pins("dp", list.filter((s) => spotPath(s) !== key).map(pin), jump); }, [sig, key, ready]);
+  useEffect(() => { if (ready) map.pins("dsel", cur ? [{ ...pin(cur, 0), label: cur.name }] : null, (k) => go(k), key, true); }, [sig, key, ready]);
+  useEffect(() => () => { map.dots("dd", null); map.pins("dp", null); map.pins("dsel", null); map.line("dleg", null); }, []);
 }
+/** The next unreserved train from one station to each stop it reaches without a change, within a day. */
+function nextTo(net: Network, from: string, at: number) {
+  const i = net.stations.findIndex((s) => s.code === from), out = new Map<string, { dep: number; arr: number; old: boolean }>();
+  if (i >= 0) for (const l of board(net, i, at, true)) for (let k = l.j + 1; k < l.train.st.length; k++) {
+    if (l.train.arr[k] < 0) continue; const c = net.stations[l.train.st[k]].code, arr = l.dep + l.train.arr[k] - l.train.dep[l.j], had = out.get(c);
+    if (!had || arr < had.arr) out.set(c, { dep: l.dep, arr, old: isOld(net, [l.train], Math.floor(l.dep / DAY)) });
+  }
+  return out;
+}
+/** Further from the stop than this one goes by bus or auto, not on foot. */
+const HOP = 5;
 const Filters = ({ show, path }: { show: Show; path: string }) => <div class="d-top"><Chips label="Show" value={show.id} options={SHOW.map((s) => ({ v: s.id, t: s.t }))} onChange={(id) => { go(link(path, id), true); sheet.y = 0; }} /></div>;
 const link = (path: string, show: string) => { const [p, q = ""] = path.split("?"), x = new URLSearchParams(q); if (show) x.set("show", show); else x.delete("show"); return `${p}${x.size ? `?${x}` : ""}`; };
 
@@ -106,20 +117,21 @@ function Along({ show }: { show: Show }) {
   const r = route.value, line = useLine(), kind = r.parts[1] as Kind, ok = line && typeof line !== "string" ? line : null, id = `${r.path.split("?")[0]}|${r.q.get("by")}|${r.q.get("from")}|${show.id}`, [, redraw] = useState(0), [bad, setBad] = useState(0), [again, setAgain] = useState(0), all = kept.stops.get(id) ?? null, open = kept.open.get(id) ?? NONE;
   const setOpen = (o: ReadonlySet<number>) => { keep(kept.open, id, o); redraw((n) => n + 1); };
   useEffect(() => { if (!ok || kept.stops.has(id)) return; let on = true; setBad(0); alongLine(ok.f, show.cats).then((x) => { if (on) { keep(kept.stops, id, x); redraw((n) => n + 1); } }, () => on && setBad((n) => n + 1)); return () => { on = false; }; }, [ok, id, again]);
-  const groups = useMemo(() => (ok && all ? byStop(all, ok.f.nodes, 3, open) : []), [all, open, ok]), rows = groups.flatMap((g) => g.best), sig = rows.map((x) => spotPath(x.spot)).join();
+  const groups = useMemo(() => (ok && all ? byStop(all, ok.f.nodes, 3, open).map((g) => (kind === "road" ? { ...g, off: [] as Stop[] } : { ...g, best: g.best.filter((x) => x.from <= HOP), off: g.best.filter((x) => x.from > HOP) })) : []), [all, open, ok]), rows = groups.flatMap((g) => [...g.best, ...g.off]), sig = rows.map((x) => spotPath(x.spot)).join();
   const top = useTop(sig), len = ok ? Math.round(ok.f.way.len) : 0, turn = () => go(link(`discover/${kind}/${r.parts[3]}/${r.parts[2]}`, show.id), true);
   useTitle(<Crest title={ok ? `${ok.from} to ${ok.to}` : typeof line === "string" ? "Follow a line" : "Finding the line"} sub={!ok ? "" : `${kind === "rail" ? "Railway" : kind === "coast" ? "Along the shore" : BYROAD[(r.q.get("by") as Mode) ?? "cycle"]}, ${len} km`} onBack onTurn={ok && kind !== "road" ? turn : undefined} />, `${ok?.from}${ok?.to}${len}${line}${show.id}`);
-  useMarks(rows.map((x) => x.spot), top.cur, top.jump);
+  const net = rail.value, wk = weekMinute(now.value), mine = here.value ? nearStations(here.value, 1, 3)[0]?.station : undefined, start = !ok || kind !== "rail" ? undefined : (ok.f.nodes.find((n) => n.code === mine?.code) ?? ok.f.nodes[0]), next = useMemo(() => (net?.ready && start?.code ? nextTo(net, start.code, wk) : null), [net, start?.code, wk]);
   // the line, and the boards of the stops that have something
-  useEffect(() => { if (!ok || !mapReady.value) return; const pts = ok.f.way.pts.map((p): LatLon => [p.lat, p.lon]); map.line("dl", pts, { color: "--ink", width: 5, far: kind === "rail" }); const t = setTimeout(() => map.fit(pts, 13, show.id === "drink" ? 34 : 0), 160); return () => { clearTimeout(t); map.line("dl", null); }; }, [ok, mapReady.value]);
+  useEffect(() => { if (!ok || !mapReady.value) return; const pts = ok.f.way.pts.map((p): LatLon => [p.lat, p.lon]); map.line("dl", pts, { color: "--ink", width: 5, far: kind === "rail" }); const t = setTimeout(() => map.fit(pts, 13, 34), 160); return () => { clearTimeout(t); map.line("dl", null); }; }, [ok, mapReady.value]);
   const stops = groups.map((g) => g.node), cur = rows.find((x) => spotPath(x.spot) === top.cur) ?? rows[0], node = cur && ok ? ok.f.nodes[cur.node] : null;
-  useEffect(() => { if (kind === "road") return; map.boards("db", stops.length ? stops.map((n) => ({ lat: n.lat, lon: n.lon, name: shortName(n), key: n.code ?? n.town ?? n.name, on: n === node })) : null, (k) => { const g = groups.find((g) => (g.node.code ?? g.node.town ?? g.node.name) === k); if (g) top.jump(spotPath(g.best[0].spot)); }); }, [sig, node]);
+  useMarks(rows.map((x) => x.spot), cur?.spot, top.jump);
+  useEffect(() => { if (kind === "road") return; map.boards("db", stops.length ? stops.map((n) => ({ lat: n.lat, lon: n.lon, name: shortName(n), key: n.code ?? n.town ?? n.name, on: n === node })) : null, (k) => { const g = groups.find((g) => (g.node.code ?? g.node.town ?? g.node.name) === k); if (g) top.jump(spotPath((g.best[0] ?? g.off[0]).spot)); }); }, [sig, node]);
   useEffect(() => () => map.boards("db", null), []);
   // the chosen place, tied to its stop; the map moves only when the list was moved
   useEffect(() => {
-    if (!cur || !node) { map.dots("dsel", null); map.line("dleg", null); return; }
+    if (!cur || !node) { map.line("dleg", null); return; }
     const p: LatLon = [cur.spot.lat, cur.spot.lon], n: LatLon = kind === "road" ? (({ lat, lon }): LatLon => [lat, lon])(ok!.f.way.point(cur.at)) : [node.lat, node.lon];
-    const t = setTimeout(() => { map.line("dleg", cur.from > 0.3 ? [n, p] : null, { color: "--mark", width: 3.5, dash: true }); map.dots("dsel", show.id === "drink" ? null : [{ lat: p[0], lon: p[1], kind: "end", color: "--mark", label: cur.spot.name, key: spotPath(cur.spot) }], (k) => go(k)); if (top.hand && sheetAt.peek() !== "peek") map.fit([n, p], kind === "road" ? 14.5 : 12.6, show.id === "drink" ? 34 : 0); }, 170);
+    const t = setTimeout(() => { map.line("dleg", cur.from > 0.3 ? [n, p] : null, { color: "--mark", width: 3.5, dash: true }); if (top.hand && sheetAt.peek() !== "peek") map.fit([n, p], kind === "road" ? 14.5 : 12.6, 34); }, 170);
     return () => clearTimeout(t);
   }, [top.cur, sig, top.hand]);
   if (typeof line === "string") return <><h1 class="vh">Discover</h1><Empty title={line} act="Choose another line" onTap={() => go("discover/pick", true)} /></>;
@@ -128,22 +140,27 @@ function Along({ show }: { show: Show }) {
     <Filters show={show} path={r.path} />
     {!ok || (!all && !bad) ? <Wait text={ok ? "Looking along the line" : "Finding the line"} /> : bad && !all ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => { setBad(0); setAgain(again + 1); }} /> : !groups.length ? <Empty title={`${show.none} beside this line`} text="Other kinds may be: choose one above." act={show.id ? "Show what is worth a stop" : undefined} onTap={() => go(link(r.path, ""), true)} /> : <>
       {show.id === "drink" && <DryNote at={rows[0].spot} />}
-      {groups.map((g) => <section key={g.i}><Stn n={g.node} kind={kind} ask={show.ask} start={ok.f.nodes[0].code} />
-        {g.best.map((x) => <Card key={spotPath(x.spot)} s={x.spot} on={spotPath(x.spot) === spotPath(cur!.spot)} facts={far(x, ok)} />)}
+      {groups.map((g) => <section key={g.i}><Stn n={g.node} kind={kind} ask={show.ask} start={start?.code} />
+        {next && start && g.node.code && g.node.code !== start.code && <NextRow n={next.get(g.node.code)} from={start} to={g.node.code} at={wk} />}
+        {[g.best, g.off].map((l, i) => <Fragment key={i}>{i === 1 && l.length > 0 && <h3 class="d-off">Further off, by road from {shortName(g.node)}</h3>}{l.map((x) => <Card key={spotPath(x.spot)} s={x.spot} on={spotPath(x.spot) === spotPath(cur!.spot)} facts={far(x, ok)} />)}</Fragment>)}
         {g.more > 0 && <button type="button" class="d-more" onClick={() => setOpen(new Set([...open, g.i]))}>{g.more} more {kind === "road" ? "on this stretch" : `near ${shortName(g.node)}`}<Icon n="caret-down" size={18} /></button>}</section>)}
       <p class="note d-end">Up to {ok.f.way.reach} km off the line. Nobody has phoned these places for this app: call before you go far. <button type="button" onClick={() => go("about")}>Where this comes from</button></p></>}
   </>;
 }
-/** How far along the line, how far off it, and on which side: the sea or the land. */
+/** The next train to this stop, on its way to all of them. */
+function NextRow({ n, from, to, at }: { n?: { dep: number; arr: number; old: boolean }; from: Pick<Node, "name" | "code">; to: string; at: number }) {
+  return <button type="button" class="d-next" onClick={() => { tick("select"); go(`trains/go/${from.code}/${to}`); }}><Icon n="train" fill size={18} /><span>{n ? <>Next train <b>{clock(n.dep, at)}</b> from {shortName(from)}, there <b>{clock(n.arr, at)}</b>{n.old ? ", by December’s times" : ""}</> : `No unreserved train without a change from ${shortName(from)} in the next 24 hours`}</span><Icon n="caret-right" size={18} /></button>;
+}
+/** How far from the stop; along a road how far along, how far off, and on which side: the sea or the land. */
 function far(x: Stop, l: Line) {
+  if (l.kind !== "road") return x.spot.rough ? <>exact spot not known</> : <><b>{sayKm(x.from)}</b> from {l.kind === "rail" ? "the station" : "the town"}{x.from < 4 ? `, ${sayMins(walkMins(x.from))} on foot` : ""}</>;
   const p = l.f.way.point(x.at), west = x.spot.lon < p.lon, coast = p.lon < 77.6 && p.lat < 15;
-  if ((x.out || x.at < 0.5) && l.kind !== "road" && !x.spot.rough) return <><b>{sayKm(x.from)}</b> from {l.kind === "rail" ? "the station" : "the town"}</>;
   return <><b>{sayKm(x.at)}</b> along, {x.spot.rough ? "exact spot not known" : x.out ? <><b>{sayKm(x.off)}</b> past the end</> : x.off < 0.15 ? "right beside it" : <><b>{sayKm(x.off)}</b> {coast ? (west ? "to the sea" : "inland") : west ? "to the west" : "to the east"}</>}</>;
 }
 /** A stop on its board: yellow for a station, sea green for a town on the shore, dark for a stretch of road. */
 export function Stn({ n, kind, ask, start, still }: { /** not one of a list */ still?: boolean; n: Pick<Node, "name" | "code" | "town" | "at">; kind: Kind; ask: string; /** where the line begins */ start?: string }) {
   const name = kind === "road" ? n.name : shortName(n), st = kind === "rail" && n.code ? stationBy(n.code) : null, to = kind === "rail" ? (n.code === start ? `trains/from/${n.code}` : `trains/go/${start}/${n.code}`) : n.town ? `town/${n.town}` : "";
-  const inner = <><small><span>{kind === "rail" ? `${ask}, get off at` : kind === "coast" ? "Near" : "On the way"}</span>{st?.local && st.local.length < 24 && <span lang={/[\u0d00-\u0d7f]/.test(st.local) ? "ml" : undefined}>{st.local.split(" ")[0]}</span>}</small><b style={{ "--n": String(Math.max(9, name.length)) }}>{name.toUpperCase()}</b></>;
+  const inner = <><small><span>{kind === "rail" ? (n.code === start && !still ? "Before you leave" : `${ask}, get off at`) : kind === "coast" ? "Near" : "On the way"}</span>{st?.local && st.local.length < 24 && <span lang={/[\u0d00-\u0d7f]/.test(st.local) ? "ml" : undefined}>{st.local.split(" ")[0]}</span>}</small><b style={{ "--n": String(Math.max(9, name.length)) }}>{name.toUpperCase()}</b></>;
   return <h2 class={`stn ${kind}${still ? " still" : ""}`}>{to ? <button type="button" aria-label={kind === "rail" ? `${name}: trains there` : `${name}: town guide`} onClick={() => { tick("select"); go(to); }}>{inner}</button> : <span>{inner}</span>}</h2>;
 }
 /** The name of what is followed, on a white board over the map. */
@@ -162,11 +179,10 @@ function Around({ show }: { show: Show }) {
     setN(20); setBad(false); const good = (s: Spot) => (s.score ?? 0) + (s.id ? 0.2 : 0) + (photoOf(s.id) ? 0.25 : 0) + (s.phone ? 0.05 : 0) - (km(s, mid) / size) * 0.5 - (s.rough ? 0.5 : 0) - (s.single ? 0.3 : 0);
     Promise.all([collect(show.cats, b, () => true), loadPhotos().catch(() => {})]).then(([l]) => { if (on) areaKept.value = { show: show.id, box, list: l.map((s) => [good(s), s] as const).sort((p, q) => q[0] - p[0]).slice(0, 80).map((x) => x[1]) }; }, () => on && setBad(true)); return () => { on = false; }; }, [box, show.id]);
   const still = useRef(kept ? -1 : panned.peek()); // the first time, the map goes to where the best of the list can be seen
-  useEffect(() => { if (still.current !== panned.peek() || !kept?.list.length) return; still.current = -1; const l = kept.list.slice(0, 5); map.fit([...l.map((s): LatLon => [s.lat, s.lon]), ...(me && km(me, l[0]) < 15 ? [[me.lat, me.lon] as LatLon] : [])], 14.5, show.id === "drink" ? 34 : 0); }, [kept]);
+  useEffect(() => { if (still.current !== panned.peek() || !kept?.list.length) return; still.current = -1; const l = kept.list.slice(0, 5); map.fit([...l.map((s): LatLon => [s.lat, s.lon]), ...(me && km(me, l[0]) < 15 ? [[me.lat, me.lon] as LatLon] : [])], 14.5, 34); }, [kept]);
   const list = (kept?.list ?? []).slice(0, n), sig = list.map(spotPath).join(), top = useTop(sig, CHIPS), cur = list.find((s) => spotPath(s) === top.cur) ?? list[0], c = (void moved.value, map.center), near = c && c.zoom > 9 ? townsNear(c, 14)[0]?.t : undefined, name = near ? townShort(near) : c && c.zoom > 9 ? nearStations(c, 1, 14).map((s) => shortName(s.station))[0] : undefined;
   useTitle(<Crest title={name ? `Around ${name}` : "This part of the map"} sub="Or follow a line" />, `${name}`);
-  useMarks(list, top.cur, top.jump);
-  useEffect(() => { if (cur && show.id !== "drink") map.dots("dsel", [{ lat: cur.lat, lon: cur.lon, kind: "end", color: "--mark", label: cur.name, key: spotPath(cur) }], (k) => go(k)); else map.dots("dsel", null); }, [cur && spotPath(cur)]);
+  useMarks(list, cur, top.jump);
   return <>
     <h1 class="vh">Discover</h1>
     <Filters show={show} path={r.path} />

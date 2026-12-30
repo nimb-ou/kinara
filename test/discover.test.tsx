@@ -16,8 +16,11 @@ const cards = (r: El) => r.all("pcard");
 describe("following a line", () => {
   it("heads each group with the station to get off at, in the order of the ride", async () => {
     const r = await draw("discover/rail/ALLP/QLN", (r) => cards(r).length > 8), at = r.all("stn").map((x) => x.text);
-    expect(at[0]).toMatch(/^For any of these, get off at .*ALLAPPUZHA|ALAPPUZHA$/); const i = (n: string) => at.findIndex((x) => x.includes(n)); expect(i("AMBALAPPUZHA")).toBeGreaterThan(0); expect(i("KAYAMKULAM")).toBeGreaterThan(i("AMBALAPPUZHA")); expect(i("KOLLAM")).toBeGreaterThan(i("KAYAMKULAM"));
-    expect(cards(r)[0].text).toMatch(/km from the station|m from the station/); expect(r.text).toMatch(/km along, .* (to the sea|inland)/);
+    expect(at[0]).toMatch(/ALAPPUZHA$/); const i = (n: string) => at.findIndex((x) => x.includes(n)); expect(i("AMBALAPPUZHA")).toBeGreaterThan(0); expect(i("KAYAMKULAM")).toBeGreaterThan(i("AMBALAPPUZHA")); expect(i("KOLLAM")).toBeGreaterThan(i("KAYAMKULAM"));
+    expect(at[0]).toContain("Before you leave"); // where one gets on
+    for (const c of cards(r)) expect(c.text).toMatch(/\d (k?m) from the station|exact spot not known/); // how far from the board above it, not from the start of the line
+    expect(r.text).toContain("Further off, by road from"); const next = r.all("d-next"); expect(next.length).toBe(at.length - 1); expect(next.some((x) => /Next train\s+\d\d:\d\d.*from\s+Alappuzha\s*,\s*there\s+\d\d:\d\d/.test(x.text))).toBe(true);
+    expect(cards(r).filter((c) => /Aravuk/.test(c.text)).length).toBe(1); // one temple under two spellings
   });
   it("shows only what is asked for, and says so when there is nothing", async () => {
     const r = await draw("discover/rail/ALLP/QLN?show=drink", (r) => cards(r).length > 3); expect(r.text).toContain("For a drink, get off at"); expect(cards(r).every((c) => /BAR|BEVCO|WINES|BEER|CONSUMER|കള്ള്/.test(c.text))).toBe(true);

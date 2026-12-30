@@ -107,7 +107,7 @@ export function TownView() {
 function TownPage({ t }: { t: Town }) {
   const top = useRef<HTMLDivElement>(null), [sec, setSec] = useState<Sec>("about"), [only, setOnly] = useState<Key | null>(null), busy = useRef(false);
   const self: Spot = { name: t.name, cat: "town", lat: t.lat, lon: t.lon, town: t.id, area: t.state, text: t.tagline }, sv = isSaved(self);
-  const secs = ([["about", "What it is like", 1], ["arrive", "Getting here", t.arrive.length], ["stay", "Stay", 1], ["eat", "Food", t.eat.length], ["drink", "Drinks", t.drink?.length], ["do", "Do", t.do.length], ["beaches", "Beaches", t.beaches?.length], ["around", "Getting around", t.around.length], ["trains", "Trains", t.stations.length], ["tips", "Tips", t.tips.length], ["src", "Sources", t.src.length]] as [Sec, string, number | undefined][]).filter((s) => s[2]);
+  const secs = ([["about", "About", 1], ["arrive", "Getting here", t.arrive.length], ["stay", "Stay", 1], ["eat", "Food", t.eat.length], ["drink", "Drinks", t.drink?.length], ["do", "Do", t.do.length], ["beaches", "Beaches", t.beaches?.length], ["around", "Getting around", t.around.length], ["trains", "Trains", t.stations.length], ["tips", "Tips", t.tips.length], ["src", "Sources", t.src.length]] as [Sec, string, number | undefined][]).filter((s) => s[2]);
   const scroller = () => top.current?.closest<HTMLElement>(".scroller");
   const place = (s: Sec) => top.current?.parentElement?.querySelector<HTMLElement>(`[data-sec="${s}"]`);
   // which section is under the chips

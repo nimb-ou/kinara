@@ -31,6 +31,8 @@ for c, o in json.load(open(HERE/'content/stations.json')).items():
     st[c] = dict(code=c, name=NAMES.get(c, clean), state='Kerala' if c in KERALA else o['state'], lat=o['lat'], lon=o['lon'], coord='osm', hi=o['hi'], local=o['local'])
 # Nemom, near Kovalam, became Thiruvananthapuram South (TVCS)
 st['TVCS'] = dict(st['NEM'], code='TVCS', name='Thiruvananthapuram South', hi='', local='തിരുവനന്തപുരം സൗത്ത്')
+# The first halt south of Alappuzha: an older list had it 3 km too far north and as Punnapura. OpenStreetMap maps it (code PUPR there), and the times fit that place.
+st['PNPR'] = dict(st['PNPR'], name='Punnapra', lat=9.4234, lon=76.34194, coord='osm', local='പുന്നപ്ര')
 wr('stations.csv', st.values(), ['code','name','state','lat','lon','coord','hi','local'])
 wr('renames.csv', rd('renames.csv') + [dict(old='NEM', new='TVCS', old_name='Nemom', since='index2026')], ['old','new','old_name','since'])
 for o in rd('station_overrides.csv'):  # corrected names and positions, as build_network.py applies them
