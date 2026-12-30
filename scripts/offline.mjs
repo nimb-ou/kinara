@@ -1,5 +1,4 @@
 // Proves that the published site works with no network at all: downloads it once, then starts the browser again with every address blocked.
-// A test never loads photographs from Wikimedia: they are for readers.
 // node scripts/offline.mjs [https://nimb-ou.github.io/kinara/] [folder for pictures]
 import { mkdtempSync, rmSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path"; import puppeteer from "puppeteer-core";
 const base = process.argv[2] ?? "https://nimb-ou.github.io/kinara/", pics = process.argv[3] ?? "", dir = mkdtempSync(join(tmpdir(), "kinara-off-")), wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -14,6 +13,7 @@ try {
   const see = async (n, path, want, ms = 4500) => { await o.p.goto("about:blank"); await o.p.goto(`${base}#/${path}`, { waitUntil: "load", timeout: 20000 }).catch((e) => errs.push(`${path}: ${e.message}`)); await wait(ms); const t = await o.p.evaluate(() => document.body.innerText.replace(/\s+/g, " ")); const here = await o.p.evaluate(() => location.hash), home = path !== "" && /Near .*Sunset/.test(t) && !/Homestay/.test(t); const ok = want.test(t) && !home; if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", path, home ? `showed the home page (${here})` : ok ? "" : t.slice(0, 200)); if (pics) await o.p.screenshot({ path: join(pics, `off${n}.png`) }); };
   await see(1, "", /Trains/); await see(2, "trains/from/ALLP", /Leaving next/); await see(3, "find/stay", /Homestay/); await see(4, "town/marari", /Mararikulam|Marari/); await see(5, "train/16377", /Runs/); await see(6, "to/9.4847,76.3222/Alappuzha?by=drive", /Alappuzha.*\d+ min.*(Go |Turn )/, 9000); await see(8, "find/stay?q=1", /Homestay/); await see(9, "record", /Start/); await see(10, "help", /112/); await see(7, "words", /Malayalam/);
   await see(11, "discover/rail/ALLP/QLN", /get off at[\s\S]*from the station/i); await see(12, "discover/rail/ALLP/QLN?show=drink", /For a drink/); await see(13, "discover/road/9.6010,76.2985/Marari%20Beach?by=cycle&from=9.4981,76.3388,Alappuzha", /along/, 9000); await see(14, "drinks", /toddy/i); await see(15, "ride", /hire|bike/i); await see(16, "festivals", /January/);
+  await see(17, "discover?at=9.4981,76.3388,Alappuzha", /Alappuzha/); const seen = await o.p.evaluate(() => [...document.querySelectorAll(".pic img, .hero img")].filter((i) => i.complete && i.naturalWidth > 200).length); if (!seen) bad++; console.log(seen ? "ok  " : "FAIL", "photographs without a network:", seen);
   await o.b.close(); console.log("broken off by moving on:", cut); console.log("problems:", errs.length ? [...new Set(errs)].slice(0, 12) : "none"); bad += errs.length;
 } finally { rmSync(dir, { recursive: true, force: true }); }
 process.exit(bad ? 1 : 0);

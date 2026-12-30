@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>NSLocationWhenInUseUsageDescription</key><string>Kinara shows where you are on the offline map, records your walks and rides, and wakes you before your station. Your location stays on this phone.</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Safar shows where you are on the offline map, records your walks and rides, and wakes you before your station. Your location stays on this phone.</string>
 <key>NSLocationTemporaryUsageDescriptionDictionary</key><dict><key>trip</key><string>The map, your walks and the station alarm need your exact place. It stays on this phone.</string></dict>
-<key>NSAlarmKitUsageDescription</key><string>Kinara rings an alarm before your station, even when the phone is on silent.</string>
-<key>NSCameraUsageDescription</key><string>Only used when you choose to take a photo for Kinara.</string>
-<key>NSPhotoLibraryAddUsageDescription</key><string>Only used when you choose to save a picture from Kinara.</string>
+<key>NSAlarmKitUsageDescription</key><string>Safar rings an alarm before your station, even when the phone is on silent.</string>
+<key>NSCameraUsageDescription</key><string>Only used when you choose to take a photo for Safar.</string>
+<key>NSPhotoLibraryAddUsageDescription</key><string>Only used when you choose to save a picture from Safar.</string>
 <key>UIBackgroundModes</key><array><string>location</string><string>audio</string></array>
 <key>LSApplicationQueriesSchemes</key><array><string>comgooglemaps</string><string>whatsapp</string><string>maps</string><string>tel</string><string>sms</string><string>uber</string><string>olacabs</string></array>
 <key>UIFileSharingEnabled</key><true/>

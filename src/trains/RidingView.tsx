@@ -84,7 +84,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
 function Gps({ s, gps }: { s: Now; gps: string }) {
   if (away.value !== null) return <div class="warnbox"><Icon n="warning" /><span>You are about {sayKm(away.value)} from this train’s line, so this shows {s.from === "timetable" ? "the timetable" : "the last position that fitted"}.</span></div>;
   if (s.from === "gps") return null;
-  if (gps === "denied") return <div class="rly-nogps"><p class="note">Location is off for Kinara. This shows where the timetable would have the train.</p><Btn icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn></div>;
+  if (gps === "denied") return <div class="rly-nogps"><p class="note">Location is off for Safar. This shows where the timetable would have the train.</p><Btn icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn></div>;
   if (s.from === "carried") return <p class="note">No GPS just now. The train is carried on at its usual pace. Near a window it comes back sooner.</p>;
   if (gps === "asking") return <Wait text="Looking for GPS. Until then, this is the timetable." />;
   return <div class="rly-nogps"><p class="note">{gps === "on" && here.value && now.value - here.value.t < 180_000 ? "The GPS position is too rough to use yet." : "No GPS."} This shows where the timetable would have the train.</p>{gps !== "on" && <Btn icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn>}</div>;
@@ -97,7 +97,7 @@ function AlarmBox({ net, t, r, s }: { net: Network; t: Train; r: Riding; s: Now 
   const opts = METERS.includes(a.meters) ? METERS : [a.meters, ...METERS].sort((x, y) => x - y);
   return <section class="rly-alarm"><h2><Icon n="alarm" size={22} />Alarm before {a.name}</h2>
     <Chips label="How far before" options={opts.map((m) => ({ v: m, t: `${m / 1000} km` }))} value={a.meters} onChange={(m) => void setAlarm(a.j, m)} />
-    <p class={native && a.sound === "none" ? "bad" : "note"}>{native ? a.sound === "alarm" ? "Rings with the phone locked and on silent." : a.sound === "notification" ? "Rings as a notification. Keep the phone off silent, or allow alarms for Kinara in Settings." : a.sound === "none" ? "The phone will not let Kinara ring. Allow notifications and alarms for it in Settings, then set this again." : "Setting the alarm."
-      : `${toCome.value ? "When you are on the train, open Kinara again and keep this page open with the screen on." : "Keep this page open and the screen on."} A web page cannot ring when the phone is locked.`}{alarmKm.value === null && !toCome.value && " Without GPS it goes by the expected time."}{!native && !soundReady.value && <b> Sound is off since the app was opened again. Tap “Try the sound” once to turn it on.</b>}</p>
+    <p class={native && a.sound === "none" ? "bad" : "note"}>{native ? a.sound === "alarm" ? "Rings with the phone locked and on silent." : a.sound === "notification" ? "Rings as a notification. Keep the phone off silent, or allow alarms for Safar in Settings." : a.sound === "none" ? "The phone will not let Safar ring. Allow notifications and alarms for it in Settings, then set this again." : "Setting the alarm."
+      : `${toCome.value ? "When you are on the train, open Safar again and keep this page open with the screen on." : "Keep this page open and the screen on."} A web page cannot ring when the phone is locked.`}{alarmKm.value === null && !toCome.value && " Without GPS it goes by the expected time."}{!native && !soundReady.value && <b> Sound is off since the app was opened again. Tap “Try the sound” once to turn it on.</b>}</p>
     <div class="acts">{!native && <Btn icon="bell-ringing" onTap={trySound}>Try the sound</Btn>}<Btn onTap={() => setChoose(true)}>Other stop</Btn><Btn onTap={clearAlarm}>Turn off</Btn></div></section>;
 }

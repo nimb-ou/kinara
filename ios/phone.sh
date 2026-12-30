@@ -1,7 +1,7 @@
 #!/bin/sh
-# Builds Kinara, signs it with the Apple account in Xcode, installs it on the iPhone and starts it.
-# It never removes an app, and what Kinara saved on the phone stays.
-# A free Apple account's signature lasts 7 days, so run this the evening before a trip: after that Kinara does not open.
+# Builds Safar, signs it with the Apple account in Xcode, installs it on the iPhone and starts it.
+# It never removes an app, and what Safar saved on the phone stays.
+# A free Apple account's signature lasts 7 days, so run this the evening before a trip: after that Safar does not open.
 # Usage: ios/phone.sh [web folder]     The web folder is dist unless you name another one.
 set -e
 stop() { echo "$1"; exit 1; }
@@ -63,9 +63,9 @@ if ! xcrun devicectl device install app --device "$PHONE" "$APP" >"$LOG" 2>&1; t
     stop "The iPhone already holds the 3 apps that a free Apple account allows. Delete one of those on the phone, then run this again."
   fi
   grep -iE 'error|reason' "$LOG" | head -5
-  stop "Kinara could not be installed. Unlock the iPhone and run this again."
+  stop "Safar could not be installed. Unlock the iPhone and run this again."
 fi
 END=$(security cms -D -i "$APP/embedded.mobileprovision" 2>/dev/null | plutil -extract ExpirationDate raw -)
-echo "Kinara is on the iPhone. It opens until $(date -r "$(date -j -u -f %Y-%m-%dT%H:%M:%SZ "$END" +%s)" '+%A %e %B %Y, %H:%M')."
+echo "Safar is on the iPhone. It opens until $(date -r "$(date -j -u -f %Y-%m-%dT%H:%M:%SZ "$END" +%s)" '+%A %e %B %Y, %H:%M')."
 xcrun devicectl device process launch --device "$PHONE" app.kinara.trip >"$LOG" 2>&1 ||
-  echo "It could not be started from here. Unlock the iPhone and tap Kinara."
+  echo "It could not be started from here. Unlock the iPhone and tap Safar."

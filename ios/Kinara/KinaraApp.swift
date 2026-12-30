@@ -1,4 +1,4 @@
-// Kinara for iPhone: one full-screen web page, plus the few things a web page cannot do by itself (docs/native.md).
+// Safar for iPhone: one full-screen web page, plus the few things a web page cannot do by itself (docs/native.md).
 import SwiftUI
 import UserNotifications
 
@@ -44,7 +44,7 @@ final class Life: NSObject, UIApplicationDelegate, UNUserNotificationCenterDeleg
     Place.shared.tune()
   }
 
-  /// At the start and on coming back. It also runs after a system alert, when Kinara never left the front.
+  /// At the start and on coming back. It also runs after a system alert, when Safar never left the front.
   @objc private func back() {
     guard !Life.inFront else { return }
     Life.inFront = true

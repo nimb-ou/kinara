@@ -96,6 +96,12 @@ describe("offline files", () => {
     expect(compare(b, a, kept(a, "d/map/coast.00", "d/map/parts.json"))).toMatchObject({ state: "old", use: a, missing: ["d/map/coast.00"], have: 1 });
     expect(compare(b, a, kept(a, "d/map/parts.json"))).toMatchObject({ state: "part", use: b });
   });
+  it("a missing photograph never takes the map away", () => {
+    const p1 = l("1", { "d/map/coast.00": ["aa", 10], "p/x.avif": ["xx", 3] }), p2 = l("2", { "d/map/coast.00": ["cc", 12], "p/x.avif": ["xx", 3] });
+    expect(compare(p1, a, kept(p1, "d/map/coast.00"))).toMatchObject({ state: "pics", use: p1, missing: ["p/x.avif"] });
+    expect(compare(p2, p1, kept(p1, "d/map/coast.00"))).toMatchObject({ state: "old", use: p1 });
+    expect(compare(p2, p1, kept(p1, "p/x.avif"))).toMatchObject({ state: "part", use: p2 });
+  });
   it("cuts large files and picks the big ones", () => {
     expect(cuts(5)).toEqual([[0, 5]]);
     expect(cuts(PIECE)).toHaveLength(1);

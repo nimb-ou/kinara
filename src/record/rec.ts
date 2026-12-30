@@ -31,7 +31,7 @@ export const paused = () => { const p = now.peek()?.pauses; return !!p?.length &
 const show = () => { const n = now.peek(); recording.value = n && { id: n.id, kind: n.kind, km: meter.km, secs: meter.secs, paused: paused() }; beat.value = beat.peek() + 1; };
 function keep(from: number) {
   const id = now.peek()?.id; if (!id) return;
-  for (let n = Math.floor(from / PART); n * PART < points.length; n++) saving = big.put(partKey(id, n), points.slice(n * PART, (n + 1) * PART)).catch(() => { if (!warned) { warned = true; toast("The phone has no room to save this track. Keep Kinara open until you finish."); } });
+  for (let n = Math.floor(from / PART); n * PART < points.length; n++) saving = big.put(partKey(id, n), points.slice(n * PART, (n + 1) * PART)).catch(() => { if (!warned) { warned = true; toast("The phone has no room to save this track. Keep Safar open until you finish."); } });
 }
 function take(list: P[]) {
   const n = now.peek(); if (!n) return; if (waiting) { waiting.push(...list); return; } const from = points.length;
@@ -74,7 +74,7 @@ export async function start(kind: Kind) {
   points = []; meter = new Meter(kind); warned = false; shift = 0; stoppedAt.value = null;
   const n: Now = { id: newId(), kind, started: Date.now(), pauses: [], by: native ? "phone" : "page", seen: 0 };
   now.value = n; show(); void locate(true);
-  if (native) { const r = await ask("track.start", { id: n.id, kind }); if (!r?.ok && now.peek()?.id === n.id) { now.value = { ...now.peek()!, by: "page" }; toast("The phone could not record by itself, so keep Kinara open and the screen on."); } }
+  if (native) { const r = await ask("track.start", { id: n.id, kind }); if (!r?.ok && now.peek()?.id === n.id) { now.value = { ...now.peek()!, by: "page" }; toast("The phone could not record by itself, so keep Safar open and the screen on."); } }
   if (now.peek()?.by === "page") { keepAwake("rec", true); const f = here.peek(); if (f && Date.now() - f.t < 5000) take([[f.t, f.lat, f.lon, f.acc, f.alt, f.speed]]); }
 }
 export async function pause() {
@@ -90,7 +90,7 @@ export async function resume() {
   now.value = { ...n, pauses: [...n.pauses.slice(0, -1), [from, Date.now()]] }; meter.cut(); show(); void locate(true);
   if (n.by === "phone") {
     const a = await ask<{ id: string }>("track.active"), r = a?.id === n.id ? await ask("track.resume", { id: n.id }) : await ask("track.start", { id: n.id, kind: n.kind });
-    if (!r?.ok && now.peek()?.id === n.id) { now.value = { ...now.peek()!, by: "page" }; toast("The phone could not go on by itself, so keep Kinara open and the screen on."); }
+    if (!r?.ok && now.peek()?.id === n.id) { now.value = { ...now.peek()!, by: "page" }; toast("The phone could not go on by itself, so keep Safar open and the screen on."); }
   }
   if (now.peek()?.by === "page") keepAwake("rec", true);
 }
@@ -117,7 +117,7 @@ export async function finish(): Promise<string | null> {
   catch (e) { // no room: the whole track stays here as long as the app is open, and what was written on the way stays in its parts
     console.warn("track not saved", e);
     if (!shift) unsaved.set(n.id, full);
-    toast(n.by === "phone" ? "The phone is full. The track is only in the phone's own file for now. Free some space." : "The phone is full, so the end of this track is not saved. Free some space, or share the track now, before you close Kinara.");
+    toast(n.by === "phone" ? "The phone is full. The track is only in the phone's own file for now. Free some space." : "The phone is full, so the end of this track is not saved. Free some space, or share the track now, before you close Safar.");
   }
   return n.id;
 }

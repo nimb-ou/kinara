@@ -80,6 +80,11 @@ describe("the pages", () => {
     const trip = draw("trip", T.TripView).text; expect(trip).toContain("Tomorrow"); expect(trip).toContain("seat D1 45"); expect(trip).toContain("Next: tomorrow 15:00");
   });
   it("the plan shows the way, the missing bed and the ticket", async () => { L.putOn("2026-12-31", { id: "t1", name: "Train to Mararikulam", ride: ride("66313", "ERS", "MAKM", "2026-12-31") }); await vi.advanceTimersByTimeAsync(1000); expect(draw("plan", T.PlanView).text).toContain("No bed for this night yet"); L.putOn("2026-12-31", home); await vi.advanceTimersByTimeAsync(1000); const x = draw("plan", T.PlanView).text; expect(x).not.toContain("No bed"); expect(x).toMatch(/km ?, \d+ min on foot/); expect(x).toContain("66313 from Ernakulam Junction , arrives 16:53"); });
+  it("a time of the old timetable says so on a day of the new one, on the page and in the reminder", async () => {
+    L.putOn("2027-01-02", { id: "n1", name: "Train to Mararikulam", ride: ride("66313", "ERS", "MAKM", "2027-01-02") }); await clock("2026-12-30T21:01"); expect(M.unsure(ride("66313", "ERS", "MAKM", "2027-01-02"))).toBe(true); expect(M.unsure(ride("66313", "ERS", "MAKM", "2026-12-31"))).toBe(false);
+    expect(draw("trip", T.TripView).text).toMatch(/December’s time.*139/); expect(draw("plan", T.PlanView).text).toMatch(/December’s time, it may have moved/); expect([...told.bells.values()].filter((b) => /December’s time/.test(b.body)).length).toBe(2);
+    const sure = net.trains.find((t) => t.told?.[0] === 1 && t.days === 127 && t.dep[0] < 1200)!; expect(M.unsure(ride(sure.no, net.stations[sure.st[0]].code, net.stations[sure.st[1]].code, "2027-01-02")), sure.no).toBe(false);
+  });
   it("an empty trip says what to do", () => expect(draw("trip", T.TripView).text).toContain("Put a train, a ticket or your stay in here"));
   it("reminders are listed as they will ring", async () => { L.putOn("2027-01-02", { id: "t9", name: "Train", ride: ride("66313", "ERS", "MAKM", "2027-01-02") }); await vi.advanceTimersByTimeAsync(1000); const x = draw("reminders", T.RemindersView).text; expect(x).toContain("20:00"); expect(x).toContain("Tomorrow 16:00: train to Mararikulam"); });
   it("a copy brings all of it back, and drops what is broken", () => {

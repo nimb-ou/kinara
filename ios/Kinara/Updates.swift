@@ -219,7 +219,7 @@ final class Updates {
   private func download(_ found: Found, cheap: Bool) {
     guard getting == nil else { return }
     let version = found.list.version
-    // A little time to finish if Kinara is left meanwhile. What is there already is kept for the next try.
+    // A little time to finish if Safar is left meanwhile. What is there already is kept for the next try.
     time = UIApplication.shared.beginBackgroundTask { self.endTime() }
     getting = Task {
       do {

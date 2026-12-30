@@ -82,18 +82,18 @@ export function readTicket(text: string, isCode: (c: string) => boolean): Ticket
 export interface Way { mins: number; by: "walk" | "drive"; km: number }
 export interface Bell { id: string; at: number; title: string; body: string }
 /** Everything the phone should say, in order. `armed`: the ride whose station alarm is already set. */
-export function bells(p: Plan, now: number, way: (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => Way | null, armed = ""): Bell[] {
+export function bells(p: Plan, now: number, way: (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => Way | null, armed = "", /** its time may have moved with a new timetable */ unsure: (r: Ride) => boolean = () => false): Bell[] {
   const out: Bell[] = [], rows = lay(p); let came: Stop | null = null;
   for (const { stop: s, day, was } of rows) {
     const d = p.days[day], from = came; came = s; if (s.done || s.remind === false) continue;
     const t = begins(s, d), to = goTo(s), w = was && to ? way(was, to) : null, note = s.note ? ` ${s.note}` : "", walk = w && w.mins >= 2 ? `${Math.round(w.mins)} min ${w.by === "walk" ? "on foot" : "by road"}` : "";
     if (s.ride) {
-      const r = s.ride, leave = r.dep - (w ? Math.round(w.mins) + 20 : 60) * MIN, eve = dayMs(dayNo(r.dep) - 1) + 20 * 60 * MIN, seat = [r.coach, r.seat].filter(Boolean).join(" ");
-      if (r.dep - eve > 3 * 60 * MIN) out.push({ id: `${s.id}-eve`, at: eve, title: `${(istNow(new Date(r.dep)) % DAY) < 300 ? "Tonight" : "Tomorrow"} ${hm(r.dep)}: train to ${r.toName}`, body: `${r.no} from ${r.fromName}.${seat ? ` Seat ${seat}.` : ""} ${walk ? `Set off by ${hm(leave)}, ${walk}.` : "Be there 20 minutes before."}${note}` });
-      out.push({ id: `${s.id}-go`, at: leave, title: walk ? `Time to set off: ${r.fromName}, ${walk}` : `${hm(r.dep)}: train to ${r.toName}`, body: `${r.no} leaves ${r.fromName} at ${hm(r.dep)}.${seat ? ` Seat ${seat}.` : ""}${note}` });
+      const r = s.ride, leave = r.dep - (w ? Math.round(w.mins) + 20 : 60) * MIN, eve = dayMs(dayNo(r.dep) - 1) + 20 * 60 * MIN, seat = [r.coach, r.seat].filter(Boolean).join(" "), old = unsure(r) ? " This is December’s time and may have moved: check on 139." : "";
+      if (r.dep - eve > 3 * 60 * MIN) out.push({ id: `${s.id}-eve`, at: eve, title: `${(istNow(new Date(r.dep)) % DAY) < 300 ? "Tonight" : "Tomorrow"} ${hm(r.dep)}: train to ${r.toName}`, body: `${r.no} from ${r.fromName}.${seat ? ` Seat ${seat}.` : ""} ${walk ? `Set off by ${hm(leave)}, ${walk}.` : "Be there 20 minutes before."}${old}${note}` });
+      out.push({ id: `${s.id}-go`, at: leave, title: walk ? `Time to set off: ${r.fromName}, ${walk}` : `${hm(r.dep)}: train to ${r.toName}`, body: `${r.no} leaves ${r.fromName} at ${hm(r.dep)}.${seat ? ` Seat ${seat}.` : ""}${old}${note}` });
       if (r.wake !== false && armed !== s.id) out.push({ id: `${s.id}-soon`, at: r.arr - 10 * MIN, title: `${r.toName} at ${hm(r.arr)}`, body: "Get your things together. This goes by the timetable: the train may be late." });
     } else if (t !== null) out.push({ id: `${s.id}-go`, at: t - (w ? Math.round(w.mins) + 10 : 30) * MIN, title: `${s.name} at ${hm(t)}`, body: `${walk ? `It is ${walk}.` : "Soon."}${note}` });
-    if (!s.ride && t === null && from?.ride && walk && after(from)) out.push({ id: `${s.id}-way`, at: from.ride.arr + 3 * MIN, title: `Next: ${s.name}`, body: `${walk} from ${from.ride.toName}. Open Kinara for the way.${note}` });
+    if (!s.ride && t === null && from?.ride && walk && after(from)) out.push({ id: `${s.id}-way`, at: from.ride.arr + 3 * MIN, title: `Next: ${s.name}`, body: `${walk} from ${from.ride.toName}. Open Safar for the way.${note}` });
   }
   return out.filter((b) => b.at > now + MIN / 2).sort((a, b) => a.at - b.at).slice(0, 40);
 }

@@ -103,7 +103,7 @@ describe("a list of places", () => {
     for (const n of ["Dream Shore Beach Resort", "Cliff House", "Sun Rise Beach Resort"]) { const k = p.rows.findIndex((r) => r[0] === n && Math.abs(r[2] / 1e5 - 8.738) < 0.002); expect(k, n).toBeGreaterThan(0); expect(rough.has(k), n).toBe(true); }
   });
   it("puts the stays with your price first, and says of the others that one has to ask", async () => {
-    at({ lat: 8.7379, lon: 76.7163 }); const r = see("find/stay"); await until(() => r.all("row").length > 8, r); const s = r.all("select")[0]; (s.on.change ?? s.on.Change).call(s, { currentTarget: { value: "low" } }); await until(() => r.text.includes("Price not known: call and ask"), r);
+    at({ lat: 8.7379, lon: 76.7163 }); const r = see("find/stay"); await until(() => r.all("row").length > 8, r); const s = r.all("select").at(-1)!; (s.on.change ?? s.on.Change).call(s, { currentTarget: { value: "low" } }); await until(() => r.text.includes("Price not known: call and ask"), r);
     expect(r.all("row")[0].text).toMatch(/Hostel|₹/); expect(r.text).toMatch(/\d at this price, \d+ to ask/); expect(r.all("h2").map((h) => h.text).slice(0, 2)).toEqual(["Under ₹1,200", "Price not known: call and ask"]); (s.on.change ?? s.on.Change).call(s, { currentTarget: { value: "" } }); await until(() => !r.text.includes("to ask"), r); render(null, r as unknown as Element);
   });
 });

@@ -131,5 +131,5 @@ export function profile(line: V[], n = 60): { d: number; kmh: number; alt: numbe
 export function gpx(name: string, kind: string, points: P[], pieces: P[][] = [points]) {
   const x = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
   const seg = (ps: P[]) => `<trkseg>\n${ps.map((p) => `<trkpt lat="${p[1].toFixed(6)}" lon="${p[2].toFixed(6)}">${p[4] === null ? "" : `<ele>${p[4].toFixed(1)}</ele>`}<time>${new Date(p[0]).toISOString()}</time></trkpt>`).join("\n")}\n</trkseg>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Kinara" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>${x(name)}</name><type>${x(kind)}</type>\n${pieces.filter((p) => p.length).map(seg).join("\n")}\n</trk>\n</gpx>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Safar" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>${x(name)}</name><type>${x(kind)}</type>\n${pieces.filter((p) => p.length).map(seg).join("\n")}\n</trk>\n</gpx>\n`;
 }

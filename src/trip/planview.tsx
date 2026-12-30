@@ -24,7 +24,7 @@ import { rings } from "./addto";
 import { onDay as spentOn, rupees } from "./money";
 import { spent } from "./moneyview";
 import { notes } from "./notes";
-import { patchStop, wake, wayOrGuess } from "./remind";
+import { patchStop, wake, wayOrGuess, unsure } from "./remind";
 import { clash, hm, isoOf, keepDates, nightTrain, rideNow, slot } from "./ride";
 import { plural } from "../core/format";
 import { noAt } from "../trains/renum";
@@ -36,17 +36,20 @@ const adding = signal<string | null>(null), naming = signal(false);
 const setTrue = (p: Plan) => { const k = keepDates(p, newId); setPlan(k); if (k !== p) toast("A train stays on its date. Change the date in its ticket."); };
 const undoable = (p: Plan, next: Plan, text: string) => { setPlan(next); toast(text, "Undo", () => { if (plans.value.some((x) => x.id === p.id)) setPlan(p); else plans.value = [...plans.value, p]; }); };
 
+/** The stations a train of the trip passes between getting on and off; straight for a ticket typed by hand. */
+const run = (r: NonNullable<Stop["ride"]>): LatLon[] => { const net = rail.value, f = net?.ready ? rideNow(net, r) : null, k = f ? f.t.st.findIndex((x, i) => i > f.j && net!.stations[x].code === r.to) : -1; return f && k > 0 ? [...f.t.st.slice(f.j, k + 1)].flatMap((x): LatLon[] => { const { lat, lon } = net!.stations[x]; return lat && lon ? [[lat, lon]] : []; }) : [r.a, r.b].flatMap((x): LatLon[] => (x ? [[x.lat, x.lon]] : [])); };
 export function PlanView() {
   const p = thePlan(), rows = p ? lay(p) : [], pts = rows.filter((r) => placed(r.stop)), sig = rows.map((r) => `${r.n}${r.stop.name}${r.stop.lat}${r.stop.lon}${r.stop.ride?.no}`).join();
   useEffect(() => {
     if (!mapReady.value) return;
     const at = rows.flatMap((r): LatLon[] => (r.stop.ride ? [r.stop.ride.a, r.stop.ride.b] : [goTo(r.stop)]).filter((x) => !!x).map((x) => [x!.lat, x!.lon]));
-    if (!at.length) { map.dots("plan", null); map.line("plan", null); return; }
-    map.line("plan", at.length > 1 ? at : null, { width: 3, dash: true });
+    if (!at.length) { map.dots("plan", null); map.line("plan", null); map.line("plan-rail", null); return; }
+    const own = rows.flatMap((r): LatLon[][] => { const to = goTo(r.stop); return r.was && to && r.km! > 0.08 ? [[[r.was.lat, r.was.lon], [to.lat, to.lon]]] : []; }), trains = rows.flatMap((r): LatLon[][] => (r.stop.ride ? [run(r.stop.ride)] : [])).filter((l) => l.length > 1);
+    map.line("plan", own.length ? own : null, { width: 3, dash: true }); map.line("plan-rail", trains.length ? trains : null, { width: 4, color: "--ink" });
     map.dots("plan", rows.flatMap((r): Dot[] => { const { ride: k, id } = r.stop; return k ? [{ p: k.a, t: k.fromName }, { p: k.b, t: k.toName }].flatMap((x) => (x.p ? [{ ...x.p, label: x.t, kind: "end" as const, key: id }] : [])) : placed(r.stop) ? [{ lat: r.stop.lat, lon: r.stop.lon, label: `${r.n} ${r.stop.name}`, kind: "town" as const, key: id }] : []; }).filter((x, i, l) => x.kind !== "end" || l.findIndex((y) => y.label === x.label) === i), (id) => { open.value = id; sheet.open("half"); requestAnimationFrame(() => document.querySelector(`[data-stop="${id}"]`)?.scrollIntoView({ block: "center" })); });
     const t = setTimeout(() => map.fit(at, 14), 120); return () => clearTimeout(t);
-  }, [sig, mapReady.value]);
-  useEffect(() => () => { map.dots("plan", null); map.line("plan", null); adding.value = null; naming.value = false; }, []);
+  }, [sig, mapReady.value, rail.value?.ready]);
+  useEffect(() => () => { map.dots("plan", null); map.line("plan", null); map.line("plan-rail", null); adding.value = null; naming.value = false; }, []);
   if (!p) return <><Head title="Plan" home="trip" /><Empty icon="flag" title="No plan yet" text="Put towns, places and anything else in order, by day if you like. Nothing has to have a date." act="Start a plan" onTap={() => { dayOn.value = newPlan().days[0].id; adding.value = dayOn.value; sheet.to("full"); }} /></>;
   if (adding.value) return <Add p={p} />;
   const stops = rows.length, put = (days: Plan["days"]) => setPlan({ ...p, days });
@@ -113,11 +116,12 @@ function Days({ p, rows }: { p: Plan; rows: ReturnType<typeof lay> }) {
       {d.date && <DaySum iso={d.date} />}
       {mine.map((r) => { const s = r.stop, on = open.value === s.id, me = drag?.id === s.id, slotAt = me ? -1 : k++, first = i === 0 && r.at === 0, last = i === p.days.length - 1 && r.at === d.stops.length - 1, to = goTo(s), w = r.was && to && r.km! > 0.08 ? wayOrGuess(r.was, to) : null;
         const lost = s.ride && !s.ride.own && !s.done && net?.ready && s.ride.arr > now.value && !rideNow(net, s.ride), f = s.ride && net?.ready ? rideNow(net, s.ride) : null, edit = (o: Partial<Stop>) => patchStop(s.id, (x) => ({ ...x, ...o }));
-        return <div key={s.id} data-stop={s.id} class={`tp-stop${me ? " held" : ""}${drag && drag.day === i && drag.at === slotAt ? " drop" : ""}${s.done ? " done" : ""}${on ? " on" : ""}`} style={me ? { transform: `translateY(${drag!.dy}px)` } : undefined}>
+        return <div key={s.id} data-stop={s.id} class={`tp-stop${me ? " held" : ""}${r === mine[0] && !(r.km !== null && r.km > 0.08) ? " starts" : ""}${r === mine[mine.length - 1] ? " ends" : ""}${drag && drag.day === i && drag.at === slotAt ? " drop" : ""}${s.done ? " done" : ""}${on ? " on" : ""}`} style={me ? { transform: `translateY(${drag!.dy}px)` } : undefined}>
           {r.km !== null && r.km > 0.08 && !me && (w ? <button type="button" class="tp-leg" onClick={() => go(wayPath(s, r.was, w.by))}>{w.guess ? "About " : ""}{sayKm(w.km)}, {sayMins(w.mins)} {w.by === "walk" ? "on foot" : "by road"}<Icon n="caret-right" size={14} /></button> : <p class="tp-leg">{sayKm(r.km)} in a straight line</p>)}
           {!me && r.km !== null && r.km > 8 && to && <ByTrain a={r.was!} b={to} date={d.date} />}
           <div class="tp-line"><button type="button" class="tp-main" aria-expanded={on} onClick={() => { tick("select"); open.value = on ? "" : s.id; }}><span class={`tp-num${s.id === next ? " next" : ""}${s.ride ? " rail" : ""}`}>{s.done ? <Icon n="check" size={17} /> : s.ride ? <Icon n="train" fill size={17} /> : s.bed ? <Icon n="bed" fill size={17} /> : r.n}</span><span class="tp-mid"><b>{s.ride ? <><span class="num">{hm(s.ride.dep)}</span> {s.name}</> : <>{s.at && <span class="num">{s.at} </span>}{s.name}</>}</b>
               {s.ride ? <span>{f ? noAt(net!, f.t, f.start) : s.ride.no} from {s.ride.fromName}, arrives {hm(s.ride.arr)}{s.ride.coach || s.ride.seat ? `, seat ${[s.ride.coach, s.ride.seat].filter(Boolean).join(" ")}` : ""}</span> : (s.cat || s.bed) && <span>{[s.cat && catOf(s.cat).t, s.bed && plural(s.bed.nights, "night")].filter(Boolean).join(", ")}</span>}
+              {s.ride && !s.done && !lost && unsure(s.ride) && <span class="tk-bad"><Icon n="warning" size={16} />December’s time, it may have moved. Check on 139.</span>}
               {s.note && !on && <span class="tk-note">{s.note}</span>}
               {(lost || (!s.done && bad[s.id])) && <span class="tk-bad"><Icon n="warning" size={16} />{lost ? "The timetable no longer has this train like that on this day. Check it." : bad[s.id]}</span>}</span></button>
             <button type="button" class="tp-grip" aria-label={`Drag to move ${s.name}`} tabIndex={-1} onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={(e) => up(e, true)} onPointerCancel={(e) => up(e, false)}><Icon n="list" size={22} /></button></div>

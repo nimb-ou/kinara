@@ -227,7 +227,7 @@ function Around({ show, at }: { show: Show; /** "lat,lon,name" of a town or stat
         {list.map((s) => { const d = from && km(from, s); return <Card key={spotPath(s)} s={s} on={s === cur} facts={d === null ? (s.area ?? kindOf(s)) : s.rough ? "exact spot not known" : from === spot ? <><b>{sayKm(d)}</b> from {label || "there"}</> : <><b>{sayKm(d)}</b> away{d < 4 ? `, ${sayMins(walkMins(d))} on foot` : ""}</>} />; })}
         {kept.list.length > n && <button type="button" class="d-more" onClick={(e) => grow(e.currentTarget.parentElement!, () => setN(n + 20))}>Show more<Icon n="caret-down" size={18} /></button>}</>}</>}
     <Sect><Row lead={<Icon n="map-pin" />} title="Towns along the coast" sub={`${towns.value.length || 36} guides: stay, food, trains, tips`} end={<Icon n="caret-right" size={18} />} onTap={() => go("guide")} /><Row lead={<Icon n="confetti" />} title="Festivals" sub="What is on, and the crowds that come with it" end={<Icon n="caret-right" size={18} />} onTap={() => go("festivals")} /></Sect>
-    <p class="note d-end">Move the map and the list follows. Photographs come from Wikimedia Commons while there is a network; those you have seen stay on the phone.</p>
+    <p class="note d-end">Move the map and the list follows. Photographs are from Wikimedia Commons; each names who took it.</p>
   </>;
 }
 /** The files the lists are joined from. When one fails, the list is short, and says so. */

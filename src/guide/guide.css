@@ -1,14 +1,14 @@
 .g-wants { margin-top: 8px; }
-.g-count { display: flex; align-items: center; justify-content: space-between; min-height: 44px; } .g-count button { color: var(--sea); font-weight: 600; padding: 10px 0 10px 16px; }
+.g-count { display: flex; align-items: center; justify-content: space-between; min-height: 44px; } .g-count button { color: var(--main); font-weight: 600; padding: 10px 0 10px 16px; }
 /* the coast as a route strip: distances, the line, the names */
 .strip { list-style: none; margin: 10px -16px 0; } .g-area { font-size: 21px; font-weight: 750; font-stretch: 88%; margin-top: 22px; }
 .g-stop, .g-gap, .g-state, .g-you { width: 100%; display: grid; grid-template-columns: 58px 24px 1fr auto; column-gap: 10px; align-items: stretch; padding-right: 16px; }
 .g-stop { min-height: 58px; } .g-stop:active { background: var(--press); }
 .g-km { align-self: center; text-align: right; font-size: 13.5px; line-height: 1.15; color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.g-line { position: relative; } .g-line::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 6px; background: var(--sea); }
-.g-line i { position: absolute; left: 2px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--card); border: 5px solid var(--sea); }
+.g-line { position: relative; } .g-line::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 6px; background: var(--main); }
+.g-line i { position: absolute; left: 2px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--card); border: 5px solid var(--main); }
 .first .g-line::before { top: 50%; } .g-state.first .g-line::before { display: none; } .last .g-line::before { bottom: 50%; }
-.aside .g-line::before { width: 6px; } .aside .g-line::after { content: ""; position: absolute; left: 12px; right: -14px; top: 50%; height: 4px; margin-top: -2px; background: var(--sea); } .aside .g-line i { left: 26px; width: 14px; height: 14px; margin-top: -7px; border-width: 4px; z-index: 1; } .aside .g-t { padding-left: 14px; }
+.aside .g-line::before { width: 6px; } .aside .g-line::after { content: ""; position: absolute; left: 12px; right: -14px; top: 50%; height: 4px; margin-top: -2px; background: var(--main); } .aside .g-line i { left: 26px; width: 14px; height: 14px; margin-top: -7px; border-width: 4px; z-index: 1; } .aside .g-t { padding-left: 14px; }
 .g-t { align-self: center; padding: 8px 0; min-width: 0; } .g-t b { display: block; font-size: 19px; line-height: 1.15; font-weight: 700; font-stretch: 90%; overflow-wrap: anywhere; } .g-t small { display: block; font-size: 15px; line-height: 1.28; color: var(--ink2); }
 .g-away { align-self: center; font-size: 15px; color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .g-state { min-height: 30px; align-items: center; } .g-state .g-line { align-self: stretch; } .g-state > span:last-child { font-size: 15px; color: var(--ink2); font-weight: 600; }

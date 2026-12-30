@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect width="1024" height="1024" fill="#f3f5ee"/>
-  <path d="M0 0H452C356 178 566 300 512 496C468 656 604 804 690 1024H0Z" fill="#f8dc8f"/>
-  <path d="M0 0H372C276 190 482 306 430 500C388 664 520 812 598 1024H0Z" fill="#0a6a75"/>
-  <path d="M640 -40C556 196 752 312 694 512C650 672 776 806 862 1064" fill="none" stroke="#0f2629" stroke-width="104"/>
-  <path d="M640 -40C556 196 752 312 694 512C650 672 776 806 862 1064" fill="none" stroke="#ffc81f" stroke-width="64"/>
-  <circle cx="701" cy="488" r="104" fill="#ffffff" stroke="#0f2629" stroke-width="40"/>
+  <!-- the side of an unreserved coach: blue, a pale band along the windows, white stripes at the end, and the coast through the barred window -->
+  <rect width="1024" height="1024" fill="#1d3f8f"/>
+  <path d="M0 322H1024V866H0Z" fill="#a9cdf0"/>
+  <path d="M430 242L520 102H608L518 242ZM602 242L692 102H780L690 242ZM774 242L864 102H952L862 242Z" fill="#fff"/>
+  <rect x="150" y="322" width="724" height="544" fill="#fbf0cf"/>
+  <circle cx="512" cy="640" r="176" fill="#ffc81f"/>
+  <path d="M150 640H874V866H150Z" fill="#1fa7ad"/>
+  <path d="M150 468H874M150 604H874M150 740H874" stroke="#131c33" stroke-width="32"/>
+  <rect x="150" y="322" width="724" height="544" fill="none" stroke="#131c33" stroke-width="60"/>
 </svg>

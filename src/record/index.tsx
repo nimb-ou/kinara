@@ -36,7 +36,7 @@ function Hold({ children, holding, onDone, cls }: { children: ComponentChildren;
 }
 const gpsLine = () => {
   const f = here.value, s = locState.value;
-  if (s === "denied") return { bad: true, t: "Location is off for Kinara. Without it nothing can be recorded." };
+  if (s === "denied") return { bad: true, t: "Location is off for Safar. Without it nothing can be recorded." };
   if (f && now.value - f.t < 40_000) return f.acc <= 40 ? { bad: false, t: `GPS is good, within ${Math.round(f.acc)} m` } : { bad: true, t: `GPS is rough, within ${sayKm(f.acc / 1000)}. It gets better under open sky.` };
   if (s === "error") return { bad: true, t: "No GPS yet. It gets better under open sky." };
   return s === "off" ? { bad: false, t: "The phone will ask for your location when you start." } : { bad: false, t: "Looking for GPS" };
@@ -83,14 +83,14 @@ function Live() {
     <p class="what"><i class={r.paused ? "" : "live"} /><b>{r.paused ? "Paused" : KINDS[kind].ing}</b><span class={gps.bad ? "bad" : ""}>{here.value && !gps.bad ? `GPS within ${Math.round(here.value.acc)} m` : gps.bad ? (locState.value === "denied" ? "Location is off" : "GPS is weak") : gps.t}</span></p>
     <div class="far"><b class="num">{dist(r.km)}</b><span>km</span></div>
     <div class="figs3r"><Fig v={dur(secs)} u="moving" /><Fig v={v.v} u={`${v.u} now`} /><Fig v={avg.v} u={`${KINDS[kind].pace ? "" : "km/h "}on average`} />{kind !== "travel" && kind !== "paddle" && meter.hasAlt && meter.climb >= 8 && <Fig v={`~${Math.round(meter.climb / 5) * 5}`} u="m climbed" />}</div>
-    {locState.value === "denied" && !r.paused && <><p class="warnbox"><Icon n="warning" /><span>Location is off for Kinara, so nothing is being recorded now. What you have so far is safe.</span></p><Btn kind="main" icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn></>}
-    {stoppedAt.value !== null && <p class="warnbox"><Icon n="warning" /><span>Recording stopped at {clock(stoppedAt.value)} when Kinara was closed. Nothing before that is lost. Go on, or finish it here.</span></p>}
+    {locState.value === "denied" && !r.paused && <><p class="warnbox"><Icon n="warning" /><span>Location is off for Safar, so nothing is being recorded now. What you have so far is safe.</span></p><Btn kind="main" icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn></>}
+    {stoppedAt.value !== null && <p class="warnbox"><Icon n="warning" /><span>Recording stopped at {clock(stoppedAt.value)} when Safar was closed. Nothing before that is lost. Go on, or finish it here.</span></p>}
     {ending ? <Wait text="Saving" /> : <div class="acts">
       {r.paused ? <Btn kind="main" icon="play" onTap={() => void resume()}>Go on</Btn> : <Btn icon="pause" onTap={() => void pause()}>Pause</Btn>}
       <Hold cls="danger" holding="Keep holding" onDone={() => void done()}>Hold to finish</Hold>
     </div>}
     <Btn kind="plain" icon="moon" onTap={openBlack}>Black screen with large figures</Btn>
-    {byPage() && <p class={`note${awake.value === "no" ? " warnnote" : ""}`}>{awake.value === "no" ? "This browser does not let Kinara keep the screen on. In Settings, Display and Brightness, set Auto-Lock to Never until you finish." : "Keep this page open and the screen on. A browser stops recording when the phone is locked."}</p>}
+    {byPage() && <p class={`note${awake.value === "no" ? " warnnote" : ""}`}>{awake.value === "no" ? "This browser does not let Safar keep the screen on. In Settings, Display and Brightness, set Auto-Lock to Never until you finish." : "Keep this page open and the screen on. A browser stops recording when the phone is locked."}</p>}
     {native && !byPage() && <p class="note">You can lock the phone. It goes on recording.</p>}
   </div>;
 }

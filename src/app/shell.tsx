@@ -60,7 +60,7 @@ export function Shell() {
   // a screen reader hears where it is after each step, and the title is that of the page
   const said = useRef(false);
   useEffect(() => {
-    const name = () => { const h = box.current?.querySelector("h1"); document.title = r.parts[0] && h?.textContent ? `${h.textContent}, Kinara` : "Kinara"; return h; };
+    const name = () => { const h = box.current?.querySelector("h1"); document.title = r.parts[0] && h?.textContent ? `${h.textContent}, Safar` : "Safar"; return h; };
     const h = name(); if (said.current && h && !document.activeElement?.closest("input, textarea, dialog")) { h.tabIndex = -1; h.focus({ preventScroll: true }); } said.current = true;
     const t = setTimeout(name, 700); return () => clearTimeout(t); // names that come with the data
   }, [key]);

@@ -36,7 +36,8 @@ function offLine(): string {
   switch (o.step) {
     case "checking": return "Checking what is on the phone";
     case "done": return "Everything is on the phone";
-    case "old": return `New map files, ${sayMB(o.total - o.have)}`;
+    case "old": return `New files, ${sayMB(o.total - o.have)}`;
+    case "pics": return `Photographs, ${sayMB(o.total - o.have)} to download`;
     case "loading": return `Downloading, ${sayMB(o.have)} of ${sayMB(o.total)}`;
     case "waiting": return online.value ? "Trying again" : "Waiting for a network";
     case "part": return `${sayMB(o.total - o.have)} still to download`;
@@ -53,7 +54,7 @@ export function TripView() {
   const bell = nextBell(), need = !native && ["none", "part", "error"].includes(off.value.step);
   return <>
     <Head title="Trip" noBack />
-    {newVersion.value && <div class="tp-new"><span>A new version of Kinara is ready.</span><Btn onTap={() => void useNew()}>Use it</Btn></div>}
+    {newVersion.value && <div class="tp-new"><span>A new version of Safar is ready.</span><Btn onTap={() => void useNew()}>Use it</Btn></div>}
     <Ahead p={p} />
     <div class="tk-put" role="group" aria-label="Put into your trip">{([["ticket", "ticket", "Ticket"], ["trains", "train", "Find a train"], ["mystay", "bed", "My stay"]] as const).map(([to, icon, t]) => <button type="button" key={to} onClick={() => go(to)}><Icon n={icon} size={24} />{t}</button>)}</div>
     <div class="tp-tools">

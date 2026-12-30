@@ -2,7 +2,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { sayKm } from "../app/location";
 import { tick } from "../app/native";
-import { go, online } from "../app/state";
+import { go } from "../app/state";
 import { spotPath, type Spot } from "../app/types";
 import { towns } from "../guide/data";
 import { Sect } from "../ui/kit";
@@ -12,18 +12,18 @@ import { near, type Found } from "./data";
 import { web } from "./parts";
 import { loadPhotos, photoOf } from "./photos";
 import { sights } from "./sights";
-/** The photograph of a place, or its board where there is none or no network. */
+/** The photograph of a place, or its board where there is none. */
 export function Pic({ s, small }: { s: Spot; small?: string }) {
   useEffect(() => { void loadPhotos().catch(() => {}); }, []);
   const p = photoOf(s.id), [seen, set] = useState("");
-  return <span class="pic"><Sign s={s} small={small} />{p && <img key={p.list} src={p.list} alt="" loading="lazy" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer" class={seen === p.list ? "on" : ""} onLoad={() => set(p.list)} />}</span>;
+  return <span class="pic"><Sign s={s} small={small} />{p && <img key={p.src} src={p.src} alt="" loading="lazy" decoding="async" class={seen === p.src ? "on" : ""} onLoad={() => set(p.src)} />}</span>;
 }
 /** The large photograph on a place's own page, with who took it. A toddy shop shows its board instead: that is what to look for. */
 export function Hero({ s }: { s: Spot }) {
   useEffect(() => { void loadPhotos().catch(() => {}); }, []);
-  const p = photoOf(s.id), [state, set] = useState<{ of: string; ok: boolean } | null>(null), st = state?.of === p?.large ? state : null;
+  const p = photoOf(s.id), [state, set] = useState<{ of: string; ok: boolean } | null>(null), st = state?.of === p?.src ? state : null;
   const [whole, setWhole] = useState(false);
-  if (p && st?.ok !== false && (online.value || st)) return <figure class={`hero${whole ? " whole" : ""}`} style={{ "--r": String(p.shape) }}><button type="button" aria-label={whole ? "Show less of the photo" : "Show the whole photo"} onClick={() => { tick("select"); setWhole(!whole); }}><img src={p.large} alt={s.name} crossorigin="anonymous" referrerpolicy="no-referrer" class={st ? "on" : ""} onLoad={() => set({ of: p.large, ok: true })} onError={() => set({ of: p.large, ok: false })} /></button><figcaption><button type="button" onClick={() => web(p.page)}>Photo: {p.by || "unknown"}, {p.lic}</button></figcaption></figure>;
+  if (p && st?.ok !== false) return <figure class={`hero${whole ? " whole" : ""}`} style={{ "--r": String(p.shape) }}><button type="button" aria-label={whole ? "Show less of the photo" : "Show the whole photo"} onClick={() => { tick("select"); setWhole(!whole); }}><img src={p.src} alt={s.name} class={st ? "on" : ""} onLoad={() => set({ of: p.src, ok: true })} onError={() => set({ of: p.src, ok: false })} /></button><figcaption><button type="button" onClick={() => web(p.page)}>Photo: {p.by || "unknown"}, {p.lic}</button></figcaption></figure>;
   return s.cat === "toddy" ? <div class="lookfor"><span class="pic"><Sign s={s} /></span><p>Look for this word on its board. It says toddy.</p></div> : null;
 }
 /** The best near a point in pictures, in a row that scrolls sideways. */

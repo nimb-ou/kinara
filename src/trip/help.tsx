@@ -33,7 +33,7 @@ export function HelpView() {
         <p class="note">{`Within ${Math.round(f.acc)} m, at ${clock(f.t)}`}{old > 3 ? `. That is ${Math.round(old)} min old: move under open sky for a new one.` : ""}</p>
         <div class="acts"><Btn icon="chat-circle-text" onTap={() => openUrl(`sms:?&body=${encodeURIComponent(msg)}`)}>SMS</Btn><Btn icon="whatsapp-logo" onTap={() => openUrl(`https://wa.me/?text=${encodeURIComponent(msg)}`)}>WhatsApp</Btn><Btn icon="copy" label="Copy the position" onTap={() => void copy(`${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}`, "Position copied")} /></div>
         <p class="note">SMS works without mobile data. You choose who gets it.</p>
-      </> : locState.value === "denied" ? <Empty title="Location is off for Kinara" text="Until it is on, tell them the nearest station, shop or signboard." act="Use GPS" onTap={wantGps} />
+      </> : locState.value === "denied" ? <Empty title="Location is off for Safar" text="Until it is on, tell them the nearest station, shop or signboard." act="Use GPS" onTap={wantGps} />
         : locState.value === "asking" ? <Wait text="Looking for GPS. Under open sky it takes a few seconds." />
         : <><p class="note">{locState.value === "error" ? "GPS did not answer. Go near a window or outside and try again." : "Turn on GPS to read out or send your position."}</p><div class="acts"><Btn icon="crosshair-simple" onTap={() => void locate(true)}>Show my position</Btn></div></>}
     </Sect>

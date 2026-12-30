@@ -20,7 +20,7 @@
 .tr .rly-reset { flex: none; width: 40px; height: 44px; display: grid; place-items: center; color: var(--ink2); }
 .rly-switch { flex: none; min-height: 44px; margin: -6px 0; display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15.5px; }
 .rly-switch i { position: relative; width: 51px; height: 31px; border-radius: 16px; background: var(--line); transition: background .15s; } .rly-switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(8 34 38 / .3); transition: transform .15s; }
-.rly-switch[aria-checked="true"] i { background: var(--sea); } .rly-switch[aria-checked="true"] i::after { transform: translateX(20px); }
+.rly-switch[aria-checked="true"] i { background: var(--main); } .rly-switch[aria-checked="true"] i::after { transform: translateX(20px); }
 .rly-two { display: flex; gap: 22px; margin: 6px -16px 0; padding: 0 16px; border-bottom: 1px solid var(--line); } .rly-two button { min-height: 46px; font-weight: 650; font-size: 18px; color: var(--ink2); box-shadow: none; } .rly-two button[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
 .rly-two + .chips { margin-top: 8px; }
 
@@ -46,7 +46,7 @@
 
 /* one train */
 .rly-facts { margin: 2px 0 14px; } .rly-facts > div { display: flex; gap: 12px; padding: 5px 0; } .rly-facts dt { flex: none; width: 82px; color: var(--ink2); } .rly-facts dd { flex: 1; min-width: 0; }
-.rly-lh { font-size: 19px; font-weight: 700; font-stretch: 90%; margin: 18px 0 4px; } .rly-earlier { min-height: 46px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--sea); }
+.rly-lh { font-size: 19px; font-weight: 700; font-stretch: 90%; margin: 18px 0 4px; } .rly-earlier { min-height: 46px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--main); }
 .rly-tl { list-style: none; margin: 0 -16px; } .rly-tl li { position: relative; }
 .rly-tl .rly-stop { width: 100%; padding: 8px 16px; min-height: 48px; display: grid; grid-template-columns: 50px 24px 1fr 16px; gap: 0 8px; align-items: start; text-align: left; } .rly-tl .rly-stop > .ic { color: var(--ink2); margin-top: 6px; }
 .rly-tl .rly-tm { padding-top: 3px; font-weight: 650; line-height: 1.2; } .rly-tl .rly-nm { min-width: 0; padding-top: 1px; } .rly-tl .rly-nm > * { display: block; } .rly-tl .rly-n { font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; } .rly-tl .rly-lo { font-size: 14px; color: var(--ink2); line-height: 1.3; }
@@ -73,7 +73,7 @@
 .rly-nextt .rly-nb1 { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } .rly-nextt .rly-nb1 .board { min-width: 0; } .rly-nextt .rly-nb1 > .num { flex: none; color: var(--ink2); font-size: 15px; } .rly-nextt .note { padding: 6px 0; } .rly-nextt .rly-leave { padding-block: 9px; }
 .rly-els { font-size: 15.5px; font-weight: 700; } .rly-wh .rly-els { grid-column: 1 / -1; }
 .tr .rly-new { font-size: 15px; font-weight: 600; margin-top: 2px; } .tr .warnbox .btn { margin-top: 8px; }
-.rly-more { display: block; color: var(--sea); font-weight: 650; min-height: 44px; text-align: left; padding: 0; } .tr .rly-soon { margin: 12px 0 0; }
+.rly-more { display: block; color: var(--main); font-weight: 650; min-height: 44px; text-align: left; padding: 0; } .tr .rly-soon { margin: 12px 0 0; }
 .rly-leave .rly-when1 small { white-space: nowrap; }
 /* times that may have moved: one line, the rest on a tap */
 .rly-dec { margin: 12px 0 4px; border-radius: 4px; background: var(--bad2); font-size: 15.5px; line-height: 1.35; } .rly-dec summary { min-height: 48px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; list-style: none; } .rly-dec summary::-webkit-details-marker { display: none; } .rly-dec summary span { flex: 1; } .rly-dec .ic { flex: none; color: var(--bad); } .rly-dec summary .ic:last-child { color: var(--ink2); transition: transform .18s ease-out; } .rly-dec[open] summary .ic:last-child { transform: rotate(180deg); } .rly-dec p { padding: 0 14px 12px 42px; }
@@ -83,4 +83,5 @@
 .rly-acts .btn { padding-inline: 8px; font-size: 16px; gap: 6px; white-space: nowrap; } .btn.wide + .rly-acts { margin-top: 8px; } .rly-more.in { display: inline; min-height: 0; padding: 12px 0; margin: -12px 0; }
 .rly-lasts { display: grid; grid-template-columns: 1fr 1fr; margin: 12px 0 6px; border-block: 1px solid var(--line); } .rly-lasts button { padding: 9px 0 10px; } .rly-lasts button + button { padding-left: 16px; border-left: 1px solid var(--line); } .rly-lasts button:active { background: var(--press); } .rly-lasts span, .rly-lasts small { display: block; font-size: 15px; color: var(--ink2); } .rly-lasts b { display: block; font-size: 23px; line-height: 1.15; font-weight: 720; font-stretch: 88%; }
 /* what lies near a station */
-.rly-near { width: calc(100% + 32px); margin: 10px -16px 4px; min-height: 48px; padding: 9px 16px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 15.5px; line-height: 1.35; } .rly-near > span:not(.ic) { flex: 1; min-width: 0; color: var(--ink2); } .rly-near b { display: block; font-size: 16.5px; color: var(--ink); } .rly-near i { display: block; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rly-near > .ic { flex: none; } .rly-near > .ic:first-child { color: var(--sea); } .rly-near:active { background: var(--press); }
+.rly-near { width: calc(100% + 32px); margin: 10px -16px 4px; min-height: 48px; padding: 9px 16px; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 15.5px; line-height: 1.35; } .rly-near > span:not(.ic) { flex: 1; min-width: 0; color: var(--ink2); } .rly-near b { display: block; font-size: 16.5px; color: var(--ink); } .rly-near i { display: block; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rly-near > .ic { flex: none; } .rly-near > .ic:first-child { color: var(--main); } .rly-near:active { background: var(--press); }
+.rly-gen { width: 34px; height: 18px; border-radius: 2px; vertical-align: -3px; margin-right: 8px; }

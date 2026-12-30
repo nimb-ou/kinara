@@ -41,7 +41,7 @@ const buttons = {
   'alarm.set': () => native('alarm.set', { id: 'station', ...here, meters: 2000, title: 'Wake up: New Delhi', body: 'About 2 km left.', eta: Date.now() + 36e5 }),
   'alarm.clear': () => native('alarm.clear', { id: 'station' }), 'alarm.list': () => native('alarm.list'),
   'remind.set': () => native('remind.set', { id: 'r1', title: 'Reminder', body: 'Set 10 seconds ago', at: Date.now() + 1e4 }), 'remind.clear': () => native('remind.clear', { id: 'r1' }),
-  'share text': () => native('share', { name: 'note.txt', mime: 'text/plain', text: 'From Kinara' }),
+  'share text': () => native('share', { name: 'note.txt', mime: 'text/plain', text: 'From Safar' }),
   'share png': () => native('share', { name: 'dot.png', mime: 'image/png', base64: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' }),
   'open https': () => native('open', { url: 'https://www.example.com/' }), 'open maps': () => native('open', { url: 'maps://?q=New+Delhi' }),
   'open settings': () => native('open', { url: 'app-settings:' }), 'can whatsapp': () => native('can', { url: 'whatsapp://send' }), 'can maps': () => native('can', { url: 'maps://' }),

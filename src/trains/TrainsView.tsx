@@ -74,7 +74,7 @@ function Ends({ a }: { a: Asked }) {
 function When({ a }: { a: Asked }) {
   const days = Array.from({ length: 7 }, (_, i) => ({ v: a.today + i, t: i === 0 ? "Today" : i === 1 ? "Tomorrow" : dayNum(a.today + i) }));
   return <>
-    <div class="rly-when"><label class="rly-time"><Icon n="clock" size={18} /><span>{a.isToday && !a.timed ? "Now" : fmtTime(a.at)}</span><input type="time" aria-label="Leaving at or after" value={fmtTime(a.at)} onClick={(e) => { try { e.currentTarget.showPicker?.(); } catch { /* opens by itself */ } }} onChange={(e) => { const v = e.currentTarget.value, over = a.isToday && v && Number(v.slice(0, 2)) * 60 + Number(v.slice(3)) < a.wk % DAY; a.open({ at: v || null, ...(over && { day: String((a.today + 1) % 7) }) }); }} /></label>
+    <div class="rly-when"><label class="rly-time"><Icon n="clock" size={18} /><span>{a.isToday && !a.timed ? "Now" : fmtTime(a.at)}</span><Icon n="caret-down" size={16} /><input type="time" aria-label="Leaving at or after" value={fmtTime(a.at)} onClick={(e) => { try { e.currentTarget.showPicker?.(); } catch { /* opens by itself */ } }} onChange={(e) => { const v = e.currentTarget.value, over = a.isToday && v && Number(v.slice(0, 2)) * 60 + Number(v.slice(3)) < a.wk % DAY; a.open({ at: v || null, ...(over && { day: String((a.today + 1) % 7) }) }); }} /></label>
       {a.timed && <button type="button" class="rly-reset" aria-label={a.isToday ? "Back to now" : "Back to 05:00"} onClick={() => a.open({ at: null })}><Icon n="x" size={16} /></button>}
       <Chips label="Day" options={days} value={a.chosen} onChange={(d) => a.open({ day: d === a.today ? null : String(d % 7) })} /></div>
   </>;

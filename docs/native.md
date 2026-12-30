@@ -17,7 +17,7 @@ Missing file → 404. A request that WebKit stopped must not be answered (that c
 |---|---|---|
 | `hello` | | `{app, build, ios, web, from: "bundle" or "update"}` |
 | `ready` | | `{}`: the page has started; ends the start-up watch below |
-| `loc` | `on, precise` | `{state: "on","off","asking","denied"}`; fixes then arrive as `loc` events, at most one a second. GPS is at its best while Kinara is in front; `precise` also asks for "Precise Location" when that is off |
+| `loc` | `on, precise` | `{state: "on","off","asking","denied"}`; fixes then arrive as `loc` events, at most one a second. GPS is at its best while Safar is in front; `precise` also asks for "Precise Location" when that is off |
 | `heading` | `on` | `{}` |
 | `track.start` | `id, kind` | `{ok}` |
 | `track.pause` `track.resume` `track.stop` | `id` | `{ok}` |

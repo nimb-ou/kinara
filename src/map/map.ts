@@ -8,7 +8,7 @@ import { rail } from "../app/rail";
 import { edge, sheetTop, wide } from "../app/sheet";
 import { dark, go, heading, here, route } from "../app/state";
 import { SOLID } from "../ui/icons";
-import type { Paint } from "../ui/sign";
+import { RED, type Paint } from "../ui/sign";
 import { style } from "./style";
 import { outline, tile } from "./tiles";
 setWorkerUrl(workerUrl);
@@ -29,8 +29,8 @@ type Draw = () => void;
 const keepers = new Map<string, Draw>(); // redrawn after a day/night change
 const taps = new Map<string, (key: string) => void>([["stations", (code) => go(`trains/from/${code}`)]]);
 let holdFn: ((p: { lat: number; lon: number }) => void) | null = null, tapFn: ((p: { lat: number; lon: number }) => void) | null = null;
-const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#0a6a75";
-const color = (c?: string) => (!c ? css("--sea") : c.startsWith("--") ? css(c) : c);
+const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#1d3f8f";
+const color = (c?: string) => (!c ? css("--main") : c.startsWith("--") ? css(c) : c);
 const pad = () => ({ top: edge.value === null ? 70 : 96 + (parseFloat(css("--top")) || 0), bottom: (wide.value ? 40 : Math.max(40, sheetTop.value + 24)) + (edge.value === null ? 0 : 26), left: edge.value === null ? 34 : 76, right: edge.value === null ? 64 : 90 });
 
 /** With the phone held sideways the boards above and the panel below leave no map between them, and nothing would move: then the points may lie under the boards, and last under the panel. */
@@ -74,18 +74,19 @@ function badge(icon: string, col: string, big: boolean) {
   const s = big ? 40 : 28, r = 3, c = document.createElement("canvas"); c.width = c.height = s * r;
   const x = c.getContext("2d")!; x.scale(r, r);
   const isDark = dark.peek();
-  x.beginPath(); x.arc(s / 2, s / 2, s / 2 - 1.5, 0, 7); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = isDark ? "#0c1b1e" : "#ffffff"; x.stroke();
+  x.beginPath(); x.arc(s / 2, s / 2, s / 2 - 1.5, 0, 7); x.fillStyle = col; x.fill(); x.lineWidth = 2; x.strokeStyle = isDark ? "#0b1122" : "#ffffff"; x.stroke();
   const d = SOLID[icon]?.match(/ d="([^"]+)"/)?.[1];
-  if (d) { const k = (s * 0.56) / 256; x.translate(s / 2 - 128 * k, s / 2 - 128 * k); x.scale(k, k); x.fillStyle = isDark ? "#0c1b1e" : "#ffffff"; x.fill(new Path2D(d)); }
+  if (d) { const k = (s * 0.56) / 256; x.translate(s / 2 - 128 * k, s / 2 - 128 * k); x.scale(k, k); x.fillStyle = isDark ? "#0b1122" : "#ffffff"; x.fill(new Path2D(d)); }
   gl!.addImage(id, x.getImageData(0, 0, c.width, c.height), { pixelRatio: r });
   return id;
 }
 /** A board on a post, as it stands at the roadside. */
-function post(p: Paint, on: boolean) {
-  const id = `s:${p.w}:${p.bg}:${on ? 1 : 0}`; if (gl!.hasImage(id)) return id;
+function post(q: Paint, on: boolean) {
+  // red around a board means "this one", so a board that is red itself stands on the map as white with red letters
+  const p = q.bg === RED ? { ...q, bg: "#ffffff", fg: RED } : q, mark = css("--mark"), id = `s:${p.w}:${p.bg}:${on ? mark : 0}`; if (gl!.hasImage(id)) return id;
   const r = 3, k = on ? 1.3 : 1, h = 21 * k, leg = 9 * k, c = document.createElement("canvas"), x = c.getContext("2d")!, font = `${p.ml ? 600 : 800} ${(p.ml ? 13 : 12.5) * k}px "${p.ml ? "Anek Malayalam" : "Anek Latin Variable"}", sans-serif`, word = p.ml ? p.w : p.w.toUpperCase();
   x.font = font; const w = Math.ceil(x.measureText(word).width + 12 * k); c.width = (w + 2) * r; c.height = Math.ceil((h + leg + 1) * r); x.scale(r, r); x.font = font;
-  x.fillStyle = "#11262a"; x.fillRect(w / 2, h, 2 * k, leg); x.fillStyle = p.bg; x.fillRect(1, 1, w, h - 1); x.strokeStyle = on ? "#d5331f" : "#11262a"; x.lineWidth = on ? 2.4 : 1.2; x.strokeRect(1, 1, w, h - 1);
+  x.fillStyle = "#131c33"; x.fillRect(w / 2, h, 2 * k, leg); x.fillStyle = p.bg; x.fillRect(1, 1, w, h - 1); x.strokeStyle = on ? mark : "#131c33"; x.lineWidth = on ? 2.4 : 1.2; x.strokeRect(1, 1, w, h - 1);
   x.fillStyle = p.fg; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(word, 1 + w / 2, h / 2 + 1.2); gl!.addImage(id, x.getImageData(0, 0, c.width, c.height), { pixelRatio: r }); return id;
 }
 function me() {
@@ -128,13 +129,13 @@ export const map = {
   fly(lat: number, lon: number, zoom?: number) { follow.value = "off"; if (!gl) { wanted = () => map.fly(lat, lon, zoom); return; } touched = true; gl.easeTo({ center: [lon, lat], zoom: zoom ?? Math.max(gl.getZoom(), 14), padding: pad(), duration: 600 }); },
   fit(points: LatLon[], max = 15, /** room for boards that stand above the points */ head = 0) { if (!points.length) return; if (!gl) { wanted = () => map.fit(points, max, head); return; } follow.value = "off"; touched = true; const b = new LngLatBounds(); for (const [a, o] of points) b.extend([o, a]); const p = pad(); p.top += head; gl.fitBounds(b, { padding: room(p, gl.getContainer().clientHeight), absolutePadding: true, maxZoom: max, duration: 600 }); },
   /** A line on the map, or null to remove it. */
-  line(id: string, points: LatLon[] | null, o: { color?: string; width?: number; dash?: boolean; opacity?: number; /** only from afar: closer in, the tracks themselves show */ far?: boolean } = {}) {
+  line(id: string, points: LatLon[] | LatLon[][] | null, o: { color?: string; width?: number; dash?: boolean; opacity?: number; /** only from afar: closer in, the tracks themselves show */ far?: boolean } = {}) {
     if (!points) { whenStyled(`l:${id}`, null); drop([`${id}-line`, `${id}-case`], `l:${id}`); return; }
     whenStyled(`l:${id}`, () => {
-      geo(`l:${id}`, { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: points.map(([a, b]) => [b, a]) } });
+      geo(`l:${id}`, { type: "Feature", properties: {}, geometry: Array.isArray(points[0]?.[0]) ? { type: "MultiLineString", coordinates: (points as LatLon[][]).map((l) => l.map(([a, b]) => [b, a])) } : { type: "LineString", coordinates: (points as LatLon[]).map(([a, b]) => [b, a]) } });
       const w = o.width ?? 5, layout = { "line-cap": "round" as const, "line-join": "round" as const };
       if (!gl!.getLayer(`${id}-line`)) { const at = low(); gl!.addLayer({ id: `${id}-case`, type: "line", source: `l:${id}`, layout, paint: {} }, at); gl!.addLayer({ id: `${id}-line`, type: "line", source: `l:${id}`, layout, paint: {} }, at); }
-      gl!.setPaintProperty(`${id}-case`, "line-color", dark.peek() ? "#0c1b1e" : "#ffffff"); gl!.setPaintProperty(`${id}-case`, "line-width", w + 4); gl!.setPaintProperty(`${id}-case`, "line-opacity", (o.opacity ?? 1) * 0.9);
+      gl!.setPaintProperty(`${id}-case`, "line-color", dark.peek() ? "#0b1122" : "#ffffff"); gl!.setPaintProperty(`${id}-case`, "line-width", w + 4); gl!.setPaintProperty(`${id}-case`, "line-opacity", (o.opacity ?? 1) * 0.9);
       gl!.setPaintProperty(`${id}-line`, "line-color", color(o.color)); gl!.setPaintProperty(`${id}-line`, "line-width", w); gl!.setPaintProperty(`${id}-line`, "line-opacity", o.opacity ?? 1); if (o.far) for (const [l, m] of [["case", 0.9], ["line", 1]] as const) gl!.setPaintProperty(`${id}-${l}`, "line-opacity", ["interpolate", ["linear"], ["zoom"], 10.2, m, 11.4, 0]);
       gl!.setPaintProperty(`${id}-line`, "line-dasharray", o.dash ? [0.2, 1.8] : undefined);
     });
@@ -148,8 +149,8 @@ export const map = {
       geo(`d:${id}`, fc(dots.map((d) => pt(d, { key: d.key ?? "", label: d.label ?? "", r: R[d.kind ?? "stop"], c: color(d.color), big: d.kind === "town" || d.kind === "end" ? 1 : 0 }))));
       if (gl!.getLayer(`${id}-dot`)) return;
       const isDark = dark.peek();
-      gl!.addLayer({ id: `${id}-dot`, type: "circle", source: `d:${id}`, paint: { "circle-radius": ["get", "r"], "circle-color": isDark ? "#0c1b1e" : "#ffffff", "circle-stroke-width": ["case", ["<", ["get", "r"], 4], 2, 3], "circle-stroke-color": ["get", "c"] } }, under());
-      gl!.addLayer({ id: `${id}-name`, type: "symbol", source: `d:${id}`, filter: ["!=", ["get", "label"], ""], layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Medium"], "text-size": ["case", ["==", ["get", "big"], 1], 14.5, 12.5], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.8, "text-justify": "auto", "text-max-width": 9, "symbol-sort-key": ["-", 1, ["get", "big"]] }, paint: { "text-color": isDark ? "#e9f2f1" : "#0f2629", "text-halo-color": isDark ? "#0c1b1e" : "#ffffff", "text-halo-width": 1.8 } }, under());
+      gl!.addLayer({ id: `${id}-dot`, type: "circle", source: `d:${id}`, paint: { "circle-radius": ["get", "r"], "circle-color": isDark ? "#0b1122" : "#ffffff", "circle-stroke-width": ["case", ["<", ["get", "r"], 4], 2, 3], "circle-stroke-color": ["get", "c"] } }, under());
+      gl!.addLayer({ id: `${id}-name`, type: "symbol", source: `d:${id}`, filter: ["!=", ["get", "label"], ""], layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Medium"], "text-size": ["case", ["==", ["get", "big"], 1], 14.5, 12.5], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.8, "text-justify": "auto", "text-max-width": 9, "symbol-sort-key": ["-", 1, ["get", "big"]] }, paint: { "text-color": isDark ? "#e9f2f1" : "#0f2629", "text-halo-color": isDark ? "#0b1122" : "#ffffff", "text-halo-width": 1.8 } }, under());
     });
   },
   /** Yellow station boards at every scale: where to get off. Null removes them. */
@@ -169,7 +170,7 @@ export const map = {
       geo(`p:${id}`, fc(pins.map((p) => pt(p, { key: p.key, label: p.sign && p.key !== on ? "" : (p.label ?? ""), post: !!p.sign, img: p.sign ? post(p.sign, p.key === on) : badge(p.icon, color(p.color), p.key === on), sort: p.key === on ? -1e6 : -(p.rank ?? 0) }))));
       if (gl!.getLayer(`${id}-pin`)) return;
       const isDark = dark.peek();
-      gl!.addLayer({ id: `${id}-pin`, type: "symbol", source: `p:${id}`, layout: { "icon-image": ["get", "img"], "icon-anchor": ["case", ["get", "post"], "bottom", "center"], "icon-padding": 0, "icon-allow-overlap": always || (["step", ["zoom"], false, 16.8, true] as any), "symbol-sort-key": ["get", "sort"], "text-field": always ? ["get", "label"] : ["step", ["zoom"], "", 13.5, ["get", "label"]], "text-font": ["Noto Sans Medium"], "text-size": always ? 13.5 : 12.5, "text-variable-anchor": always ? ["top", "left", "right"] : ["left", "right", "bottom"], "text-radial-offset": always ? 0.7 : 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 8 }, paint: { "text-color": isDark ? "#e9f2f1" : "#0f2629", "text-halo-color": isDark ? "#0c1b1e" : "#ffffff", "text-halo-width": 1.8 } }, under()); stack();
+      gl!.addLayer({ id: `${id}-pin`, type: "symbol", source: `p:${id}`, layout: { "icon-image": ["get", "img"], "icon-anchor": ["case", ["get", "post"], "bottom", "center"], "icon-padding": 0, "icon-allow-overlap": always || (["step", ["zoom"], false, 16.8, true] as any), "symbol-sort-key": ["get", "sort"], "text-field": always ? ["get", "label"] : ["step", ["zoom"], "", 13.5, ["get", "label"]], "text-font": ["Noto Sans Medium"], "text-size": always ? 13.5 : 12.5, "text-variable-anchor": always ? ["top", "left", "right"] : ["left", "right", "bottom"], "text-radial-offset": always ? 0.7 : 1.35, "text-justify": "auto", "text-optional": true, "text-max-width": 8 }, paint: { "text-color": isDark ? "#e9f2f1" : "#0f2629", "text-halo-color": isDark ? "#0b1122" : "#ffffff", "text-halo-width": 1.8 } }, under()); stack();
     });
   },
   /** A finger held on the map, and a plain tap that hit nothing. */

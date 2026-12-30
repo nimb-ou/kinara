@@ -1,4 +1,4 @@
-// Where you sleep, also when Kinara does not know the house: its name, where it is, and for how many nights.
+// Where you sleep, also when Safar does not know the house: its name, where it is, and for how many nights.
 import { useEffect, useState } from "preact/hooks";
 import { km, sayKm } from "../app/location";
 import { tick } from "../app/native";

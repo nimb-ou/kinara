@@ -1,8 +1,8 @@
 """One free picture for each sight: its file on Wikimedia Commons, who took it and under which licence.
-The app shows it straight from Wikimedia (allowed, with credit: https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia/technical)
-in a standard width (https://www.mediawiki.org/wiki/Common_thumbnail_sizes) and keeps it once seen.
-Run after sights.py: .venv/bin/python pipeline/photos.py      raw/sights/files.json -> public/d/photos.json.gz"""
-import collections, gzip, hashlib, json, re, sys
+The app carries a small copy, with the credit and the licence (https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia).
+Run after sights.py. New pictures: `photos.py all` lists every one, then photos_get.py and photos_small.py, then this again without `all`: it keeps those whose copy is here.
+.venv/bin/python pipeline/photos.py      raw/sights/files.json -> public/d/photos.json.gz"""
+import collections, gzip, hashlib, json, os, re, sys
 sys.path.insert(0, 'pipeline')
 from sights_kind import sights
 FREE = re.compile(r'CC BY|CC0|Public domain'); NOT = re.compile(r'\b(map|logo|diagram|plan|coat of arms|stamp|portrait|selfie|signature)\b', re.I)
@@ -27,8 +27,11 @@ for q in sorted(have):
         if 'personality' in i['res'] or NOT.search(f): n['shows people or is a drawing'] += 1; continue
         who = credit(i['by'])
         if not who and i['lic'].startswith('CC BY'): n['nobody to credit'] += 1; continue
-        name = f.replace(' ', '_'); rows[q] = [hashlib.md5(name.encode()).hexdigest()[:2], name, no(by, who), no(lic, [i['lic'], i['licu'] or '']), round(100 * i['w'] / i['h']), 1 if i['w'] > 960 else 0]; break
+        name = f.replace(' ', '_'); key = hashlib.md5(name.encode()).hexdigest()[:12]
+        if 'all' not in sys.argv and not os.path.exists(f'public/p/{key}.avif'): n['no copy here'] += 1; continue
+        rows[q] = [key, name, no(by, who), no(lic, [i['lic'], i['licu'] or '']), round(100 * i['w'] / i['h']), i['w'] > 960]; break
 assert all(r[2] < len(by) for r in rows.values())
+if 'all' not in sys.argv: rows = {q: r[:5] for q, r in rows.items()}  # the width is only for fetching
 with open('public/d/photos.json.gz', 'wb') as o:
     with gzip.GzipFile(fileobj=o, mode='wb', mtime=0, filename='') as z: z.write(json.dumps({'by': by, 'lic': lic, 'rows': rows}, ensure_ascii=False, separators=(',', ':')).encode())
 print(len(rows), 'pictures for', len(have), 'sights;', len(by), 'photographers;', dict(n))

@@ -1,5 +1,5 @@
 // Where each kind of information comes from, how old it is, and what is not known.
-import { openUrl } from "../app/native";
+import { native, openUrl } from "../app/native";
 import { change, rail } from "../app/rail";
 import { towns } from "../guide/data";
 import { Head, Icon, Sect } from "../ui/kit";
@@ -8,6 +8,7 @@ export function AboutView() {
   const net = rail.value, all = towns.value, stays = all.reduce((n, t) => n + t.stay.length, 0), ok = all.reduce((n, t) => n + t.stay.filter((s) => s.ok).length, 0);
   return <div class="tp-about">
     <Head title="About the information" home="trip" />
+    <p class="note">Safar (सफ़र) is the journey.</p>
     <Sect title="Trains">
       <p>{net?.ready ? `${net.stations.length.toLocaleString("en-IN")} stations and ${net.trains.filter((t) => t.of === undefined).length.toLocaleString("en-IN")} trains. ` : ""}Times are from a copy of the railway’s enquiry data made in December 2026 by RailGrid India, which is not official. Mail and express trains are there for all of India, local trains only where they stop in Kerala, Tamil Nadu, Karnataka, Goa or Puducherry. Specials that run for one season are left out.</p>
       <p>How good is it? South Western Railway printed 1,918 of the same times on 23 December. 1,804 are equal to the minute, 54 are within 2 minutes and 60 are further apart. There the app uses the railway’s time, unless it is more than an hour off.</p>
@@ -16,7 +17,7 @@ export function AboutView() {
       <p>“Has general coaches” means that a page about that very train says so, most often Wikipedia. The train’s page gives the month, where it is known. “Usually has” only goes by the kind of train, so ask at the counter.</p>
       <p><b>Before a train you must not miss, check it</b> on NTES, call 139 or ask at the station.</p>
       <Src t="NTES, live running" url="https://enquiry.indianrail.gov.in/mntes/" /><Src t="South Western Railway" url="https://swr.indianrailways.gov.in/" /><Src t="Southern Railway" url="https://sr.indianrailways.gov.in/" /><Src t="RailGrid India" url="https://github.com/134shubhamyadav/railgrid-india" />
-      <p class="note">Kinara does not know if a train is late, cancelled or full, or its platform.</p>
+      <p class="note">Safar does not know if a train is late, cancelled or full, or its platform.</p>
     </Sect>
     <Sect title="Map and directions">
       <p>Roads, paths, railway lines and names are from OpenStreetMap, © its contributors, under the Open Database Licence (ODbL). The basemap is made with Protomaps. Directions are worked out on the phone from the same roads. They do not know about traffic, closed bridges or night-time gates.</p>
@@ -29,11 +30,11 @@ export function AboutView() {
       <Src t="Overture Maps sources" url="https://docs.overturemaps.org/attribution/" />
     </Sect>
     <Sect title="Guide">
-      <p>{all.length ? `${all.length} towns and ${stays} stays, ` : "Towns and stays, "}written in December 2026 from official tourism pages, travel guides, booking sites and the places' own sites. Every town lists its pages. {ok ? `${ok} of the stays have a phone number from the open listings. No one phoned them for this app.` : ""} Prices are what a page said at that time. Nobody from Kinara has stayed there.</p>
+      <p>{all.length ? `${all.length} towns and ${stays} stays, ` : "Towns and stays, "}written in December 2026 from official tourism pages, travel guides, booking sites and the places' own sites. Every town lists its pages. {ok ? `${ok} of the stays have a phone number from the open listings. No one phoned them for this app.` : ""} Prices are what a page said at that time. Nobody from Safar has stayed there.</p>
     </Sect>
     <Sect title="Sights and photographs">
       <p>Sights are from Wikidata (CC0) and OpenStreetMap, with a sentence from Wikipedia where there is one (CC BY-SA 4.0). What Wikidata calls closed or gone is left out, and so is what we found closed to visitors. A small temple, a dam or a palace can still keep you at the gate, so ask there.</p>
-      <p>Photographs are from Wikimedia Commons, under free licences. Each is of the place itself. Its page names who took it, and one tap there opens the original. They come over the network the first time you see them and then stay on the phone. Without a network, and where no free photograph was found, a painted board says what the place is.</p>
+      <p>Photographs are from Wikimedia Commons, under free licences. Each is of the place itself. Its page names who took it, and one tap there opens the original. They were made smaller. {native ? "They are inside the app and need no network." : "Without a network you see those you have looked at, and all of them once you have downloaded the offline files."} Where no free photograph was found, a painted board says what the place is.</p>
       <Src t="Wikimedia Commons" url="https://commons.wikimedia.org/" /><Src t="Wikidata" url="https://www.wikidata.org/" /><Src t="Wikipedia" url="https://en.wikipedia.org/" />
     </Sect>
     <Sect title="Toddy, bars and shops">
@@ -46,8 +47,8 @@ export function AboutView() {
       <Src t="Kerala Tourism" url="https://www.keralatourism.org/" /><Src t="Karnataka Tourism" url="https://karnatakatourism.org/en/events/" />
     </Sect>
     <Sect title="Emergency numbers"><p>Read in December 2026 on the official pages named beside them.</p></Sect>
-    <Sect title="Not in Kinara"><ul><li>Live bus and ferry times. Local people and the board at the stand know best.</li><li>Whether a room is free, or tonight's price.</li><li>Whether the sea is safe today. Red flags and lifeguards decide.</li><li>Whether a bar or toddy shop is open today.</li></ul></Sect>
-    <Sect title="Yours"><p>Saved places, plans, notes, money and tracks stay on this phone. Kinara has no account and sends them nowhere.</p></Sect>
+    <Sect title="Not in Safar"><ul><li>Live bus and ferry times. Local people and the board at the stand know best.</li><li>Whether a room is free, or tonight's price.</li><li>Whether the sea is safe today. Red flags and lifeguards decide.</li><li>Whether a bar or toddy shop is open today.</li></ul></Sect>
+    <Sect title="Yours"><p>Saved places, plans, notes, money and tracks stay on this phone. Safar has no account and sends them nowhere.</p></Sect>
     <Sect title="Made with"><p>Icons from Phosphor (MIT). Letters in Anek, by Ek Type (SIL Open Font Licence), and Noto Sans on the map (same licence). Map drawing by MapLibre (BSD).</p></Sect>
   </div>;
 }

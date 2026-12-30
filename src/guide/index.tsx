@@ -24,7 +24,7 @@ import { BANDS, loadGuide, numberIs, townById, towns, type Item, type Town } fro
 import "./guide.css";
 import { answers, host, link, onStrip, plain, said, search, strip, wants, type Key, type StripStop } from "./logic";
 
-const LoadState = ({ bad, again }: { bad: boolean; again: () => void }) => (bad ? <Empty icon="warning" title="The guide did not load" text="It is part of the app's files. If this is the first time you open Kinara, it needs a network once." act="Try again" onTap={again} /> : <Wait text="Opening the guide" />);
+const LoadState = ({ bad, again }: { bad: boolean; again: () => void }) => (bad ? <Empty icon="warning" title="The guide did not load" text="It is part of the app's files. If this is the first time you open Safar, it needs a network once." act="Try again" onTap={again} /> : <Wait text="Opening the guide" />);
 function useGuide() {
   const [bad, setBad] = useState(false);
   const again = () => { setBad(false); loadGuide().catch(() => setBad(true)); };
@@ -135,7 +135,7 @@ function TownPage({ t }: { t: Town }) {
     if (!mapReady.value) return;
     const pins: Pin[] = (view ? [view] : KEYS).flatMap((k) => (t[k] ?? []).flatMap((i, n) => { if (!i.lat || !i.lon) return []; const c = catOf(fromGuide(t, k, i).cat); return [{ lat: i.lat, lon: i.lon, icon: c.icon, color: c.color, key: `${k}:${n}`, label: i.name, rank: k === "stay" ? 2 : 1 }]; }));
     map.pins("town", pins, (key) => { const [k, n] = key.split(":"), i = t[k as Key]?.[+n]; if (i) go(spotPath(fromGuide(t, k as Key, i))); });
-    map.dots("town", [{ lat: t.lat, lon: t.lon, label: t.name, kind: "town" }]);
+    map.dots("town", [{ lat: t.lat, lon: t.lon, label: t.name, kind: "town", color: "--mark" }]);
     const close = pins.filter((p) => straight(p, t) < 15).map((p): LatLon => [p.lat, p.lon]);
     const wait = setTimeout(() => map.fit(close.length ? (view ? close : [[t.lat, t.lon], ...close]) : [[t.lat, t.lon]], 14), 120);
     return () => clearTimeout(wait);

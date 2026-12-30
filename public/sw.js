@@ -1,12 +1,12 @@
-// Keeps Kinara on the phone. Two stores:
+// Keeps Safar on the phone. Two stores:
 //   kinara-app-<version>  the app, trains, places, guide and fonts. Filled whole when a version installs, used first after that.
-//   kinara-pics           photographs that were on the screen once.
-//   kinara-data           the big map and road files, put there by src/app/offline.ts. "set.json" in it says which files belong
+//   kinara-pics           photographs that were on the screen once, for who has not fetched the big files.
+//   kinara-data           the big map and road files and the photographs, put there by src/app/offline.ts. "set.json" in it says which files belong
 //                         together, so a half-finished update never mixes old and new pieces.
 // The next line is filled in by scripts/files.mjs; a new version makes the browser install this file again.
 const VERSION = "dev";
 const APP = `kinara-app-${VERSION}`, DATA = "kinara-data", BASE = new URL("./", self.location.href).href;
-const big = (path) => path.startsWith("d/map/") || path === "d/roads.bin.gz";
+const big = (path) => path.startsWith("d/map/") || path.startsWith("p/") || path === "d/roads.bin.gz";
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 self.addEventListener("install", (e) => e.waitUntil((async () => {
@@ -33,6 +33,8 @@ self.addEventListener("install", (e) => e.waitUntil((async () => {
 
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith("kinara-app-") && k !== APP) await caches.delete(k);
+  const pics = await caches.open("kinara-pics"); // until December 2026 they came straight from Wikimedia: nothing asks for those any more
+  for (const r of await pics.keys()) if (!r.url.startsWith(BASE)) await pics.delete(r);
   await self.clients.claim();
 })()));
 
@@ -51,7 +53,7 @@ async function piece(path) {
   let b = blobs.get(key);
   if (!b) {
     b = caches.open(DATA).then((c) => c.match(`${BASE}${key}`)).then((r) => (r ? r.blob() : null));
-    if (path !== "d/roads.bin.gz") { blobs.set(key, b); if (blobs.size > 5) blobs.delete(blobs.keys().next().value); }
+    if (path.startsWith("d/map/")) { blobs.set(key, b); if (blobs.size > 5) blobs.delete(blobs.keys().next().value); }
   } else { blobs.delete(key); blobs.set(key, b); }
   const v = await b.catch(() => null);
   if (!v) blobs.delete(key);
@@ -82,21 +84,23 @@ async function list() {
   try { const r = await fetch(`${BASE}files.json`, { cache: "no-store", signal: AbortSignal.timeout(8000) }); if (r.ok) return r; } catch { /* no network */ }
   return (await mine()) ?? Response.error();
 }
-/** Photographs from Wikimedia Commons: kept once seen, the newest 900. */
-async function picture(req) {
+/** A photograph: from the big files, or kept since it was seen, the newest 900. */
+async function picture(req, path) {
+  const b = await piece(path);
+  if (b) return new Response(b, { headers: { "Content-Type": "image/avif", "Content-Length": String(b.size) } });
   const c = await caches.open("kinara-pics"), had = await c.match(req.url);
   if (had) return had;
-  const r = await fetch(req);
-  if (r.ok && r.type === "cors") try { await c.put(req.url, r.clone()); const k = await c.keys(); for (const old of k.slice(0, Math.max(0, k.length - 900))) void c.delete(old); } catch { /* no room on the phone: it is shown all the same */ }
+  const r = await fetch(req).catch(() => Response.error());
+  if (r.ok) try { await c.put(req.url, r.clone()); const k = await c.keys(); for (const old of k.slice(0, Math.max(0, k.length - 900))) void c.delete(old); } catch { /* no room on the phone: it is shown all the same */ }
   return r;
 }
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method === "GET" && u.host === "upload.wikimedia.org") return e.respondWith(picture(e.request));
   if (e.request.method !== "GET" || !u.href.startsWith(BASE)) return;
   const path = decodeURIComponent(u.href.slice(BASE.length).split(/[?#]/)[0]);
   if (u.searchParams.has("h")) return; // offline.ts fetching a piece: straight to the network
   if (path === "files.json") return e.respondWith(list());
+  if (path.startsWith("p/")) return e.respondWith(picture(e.request, path));
   if (big(path)) return e.respondWith(data(e.request, path));
   e.respondWith((async () => {
     const c = await caches.open(APP);

@@ -41,7 +41,7 @@ final class Place: NSObject, CLLocationManagerDelegate {
     tune()
   }
 
-  /// Kinara is in front again. Only now can a background session be sure to start, so make a new one.
+  /// Safar is in front again. Only now can a background session be sure to start, so make a new one.
   func opened() {
     if session != nil {
       let new = CLBackgroundActivitySession()

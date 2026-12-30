@@ -1,4 +1,4 @@
-"""The area Kinara covers in full detail: the coast from Karwar to Kanyakumari, all of Kerala's lowland,
+"""The area Safar covers in full detail: the coast from Karwar to Kanyakumari, all of Kerala's lowland,
 and a strip along the railway lines that lead there from Bangalore. Writes raw/region.geojson."""
 import csv, json, sys
 from shapely.geometry import LineString, Polygon, box, mapping

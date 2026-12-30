@@ -1,7 +1,7 @@
 // Wakes someone asleep on a train. Four things can ring, so that one of them failing does not mean a missed station:
 // 1. GPS says we are close: an AlarmKit alarm (it also sounds on silent), a notification and a looping sound.
-// 2. A backup alarm for the expected arrival waits with the system. It rings even if Kinara is dead or GPS is lost.
-// 3. The system itself watches for the place and shows a notification, also if Kinara is dead.
+// 2. A backup alarm for the expected arrival waits with the system. It rings even if Safar is dead or GPS is lost.
+// 3. The system itself watches for the place and shows a notification, also if Safar is dead.
 // Reminders, which are plain notifications, live here too.
 import AVFoundation
 import ActivityKit
@@ -47,7 +47,7 @@ final class Alarms {
   func start() {
     let old = Disk.read([Station].self, Self.saved) ?? []
     waiting = old.filter { !isOver($0) }
-    // These rang by the clock while Kinara was not running.
+    // These rang by the clock while Safar was not running.
     for station in old where rang(station) {
       Page.shared.tell("alarm", ["id": station.id], keep: true)
     }
@@ -59,7 +59,7 @@ final class Alarms {
     keepWatch()
   }
 
-  /// Someone opened Kinara, so they are awake.
+  /// Someone opened Safar, so they are awake.
   func opened() {
     ringing = []
     Ringer.shared.stop()
@@ -331,12 +331,12 @@ nonisolated struct Plain: AlarmMetadata {}
 
 /// The "Open" button on the alarm.
 nonisolated struct OpenKinara: LiveActivityIntent {
-  static let title: LocalizedStringResource = "Open Kinara"
+  static let title: LocalizedStringResource = "Open Safar"
   static let supportedModes: IntentModes = .foreground(.immediate)
   func perform() async throws -> some IntentResult { .result() }
 }
 
-/// The sound that goes on until Kinara is opened. It also plays on silent, at the volume for music.
+/// The sound that goes on until Safar is opened. It also plays on silent, at the volume for music.
 private final class Ringer {
   static let shared = Ringer()
   private let log = Logger(subsystem: "app.kinara.trip", category: "ringer")

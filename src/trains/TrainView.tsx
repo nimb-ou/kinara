@@ -17,6 +17,8 @@ import { alsoNo, DAY, nextDep, seatIn, startOf } from "./plan";
 import { byNo, kindAt, noAt, renumOf } from "./renum";
 import { lineFor, ride, riding, setAlarm, toCome } from "./riding";
 import { addRide, Take } from "../trip/addto";
+/** The end of an unreserved coach as it is painted: white stripes on blue, over the pale band along the windows. */
+const General = () => <svg class="rly-gen" viewBox="0 0 34 18" aria-hidden="true"><path fill="var(--coach)" d="M0 0h34v18H0z" /><path fill="var(--band)" d="M0 12h34v6H0z" /><path fill="#fff" d="M5 10L10 2h4.500L9.500 10zM14 10L19 2h4.500L18.500 10zM23 10L28 2h4.500L27.500 10z" /></svg>;
 
 export const LIVE = "https://enquiry.indianrail.gov.in/mntes/";
 export const openLive = () => (online.value ? openUrl(LIVE) : toast("There is no network now. Live running status needs one."));
@@ -75,7 +77,7 @@ function One({ net, all }: { net: Network; all: Train[] }) {
       <p class="rly-ab">{board.name} to {net.stations[t.st[b]].name}</p>
       <p>{next === null ? "Running days not known. Ask at the station." : `${ahead === 0 ? "Today" : ahead === 1 ? "Tomorrow" : ahead === -1 ? "Yesterday" : dateFull(Math.floor(dep / DAY))}${past ? `, was due ${sayMins(wk - dep)} ago` : dep - wk < 720 ? `, in ${sayMins(dep - wk)}` : ""}. Runs ${runs === "Daily" ? "daily" : runs}.`}</p>
       {others && <p>{others}</p>}
-      <p class={seat === "reserved" ? "rly-old" : ""}>{seatShort(t, seat).replace(/^./, (c) => c.toUpperCase())}.</p>
+      <p class={seat === "reserved" ? "rly-old" : ""}>{seat === "open" && <General />}{seatShort(t, seat).replace(/^./, (c) => c.toUpperCase())}.</p>
     </div>
     {soon && <Btn kind="main" icon="train" wide onTap={aboard}>{mine ? "Show where this train is" : "I’m on this train"}</Btn>}
     {next !== null && !past && (from >= 0 || to < 0) && <Take net={net} no={t.no} from={board.code} to={to > a ? net.stations[t.st[to]].code : null} iso={dayQuery(Math.floor(dep / DAY))} kind={soon ? "quiet" : "main"} ask={() => { const p = new URLSearchParams(q); p.set("add", "1"); p.set("on", dayQuery(Math.floor(dep / DAY))); if (from >= 0) p.set("from", board.code); go(`train/${t.no}?${p}`); }} />}

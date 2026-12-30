@@ -31,7 +31,7 @@ export function MoneyView() {
   }, []);
   const saveBudget = () => { budget.value = Math.min(9_999_999, Math.max(0, Math.round(Number((budgetText.value ?? "").replace(/\D/g, ""))) || 0)); budgetText.value = null; };
   return <>
-    <Head title={f.id ? "Change an entry" : "Money"} home="trip" end={all.length && !f.id ? <Btn icon="share-network" label="Share as a table (CSV)" onTap={() => void shareFile(`kinara-money-${t}.csv`, "text/csv", csv(all))} /> : undefined} />
+    <Head title={f.id ? "Change an entry" : "Money"} home="trip" end={all.length && !f.id ? <Btn icon="share-network" label="Share as a table (CSV)" onTap={() => void shareFile(`safar-money-${t}.csv`, "text/csv", csv(all))} /> : undefined} />
     {budgetText.value !== null ? <form class="tp-budget" onSubmit={(e) => { e.preventDefault(); saveBudget(); }}><label class="field"><span>₹</span><input inputMode="numeric" autoFocus aria-label="Budget for a day in rupees" placeholder="A day" value={budgetText.value} onInput={(e) => (budgetText.value = e.currentTarget.value.replace(/\D/g, "").slice(0, 7))} /></label><Btn onTap={saveBudget}>{budgetText.value ? "Set" : "No budget"}</Btn></form>
       : <button type="button" class="tp-today" onClick={() => (budgetText.value = budget.value ? String(budget.value) : "")}><span><b>{rupees(used)}</b> today</span><span class={budget.value && left < 0 ? "over" : ""}>{budget.value ? (left >= 0 ? `${rupees(left)} left of ${rupees(budget.value)}` : `${rupees(-left)} over ${rupees(budget.value)}`) : "Set a daily budget"}<Icon n="pencil-simple" size={16} /></span></button>}
     <div class={`tp-amount${f.rs ? "" : " none"}`} role="status" aria-label="Amount">₹{f.rs ? Number(f.rs).toLocaleString("en-IN") : "0"}</div>

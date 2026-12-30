@@ -6,6 +6,7 @@ import { rail } from "../app/rail";
 import { now } from "../app/state";
 import { kept } from "../app/store";
 import { findWay } from "../route/ways";
+import { mayMove } from "../trains/change";
 import { byNo } from "../trains/renum";
 import { clearAlarm, ride, riding, ridingTrain, setAlarm, toCome as early } from "../trains/riding";
 import { goTo, lay, rough, straight, type Plan, type Stop } from "./plan";
@@ -22,7 +23,7 @@ export const wayOf = (a: Pt, b: Pt): Way | null => ways.value[key(a, b)] ?? null
 export const wayOrGuess = (a: Pt, b: Pt): (Way & { guess?: boolean }) | null => { const w = wayOf(a, b), km = straight(a, b); if (w || km > FAR) return w; return km * 1.3 <= STROLL ? { km: km * 1.3, mins: km * 1.3 * 12.8, by: "walk", guess: true } : { km: km * 1.3, mins: rough(km).mins, by: "drive", guess: true }; };
 const asked = new Set<string>();
 async function work(a: Pt, b: Pt) {
-  if (!native && off.peek().step !== "done") return; // the road map is large: a web page fetches it only when you ask for a way
+  if (!native && !off.peek().map) return; // the road map is large: a web page fetches it only when you ask for a way
   const k = key(a, b), d = straight(a, b); if (ways.peek()[k] || asked.has(k) || d > FAR || d < 0.05) return; asked.add(k);
   for (const by of d < STROLL ? (["walk", "drive"] as const) : (["drive"] as const)) {
     const w = await findWay([a.lat, a.lon], [b.lat, b.lon], by); if (typeof w === "string") { if (w === "missing") asked.delete(k); continue; }
@@ -40,6 +41,8 @@ export const armed = computed(() => { const r = riding.value, t = ridingTrain.va
 const patch = (id: string, f: (s: Stop) => Stop) => { const p = plans.peek().find((x) => x.days.some((d) => d.stops.some((s) => s.id === id))); if (p) setPlan({ ...p, days: p.days.map((d) => (d.stops.some((s) => s.id === id) ? { ...d, stops: d.stops.map((s) => (s.id === id ? f(s) : s)) } : d)) }); };
 export const patchStop = patch;
 
+/** Its time is from December's timetable, and a new one holds on its day. */
+export const unsure = (r: NonNullable<Stop["ride"]>) => { const net = rail.value, f = net?.ready ? rideNow(net, r) : null; return !!f && mayMove(net!, f.t, f.j, f.start); };
 const HOURS = 36;
 /** Sets the alarm of the next train of the trip, unless another ride is on. A web page can only do that from a tap. */
 export function arm(tap = false) {
@@ -63,7 +66,7 @@ async function ring(l: Bell[]) {
   set.value = next;
 }
 /** The reminders to come, as they are shown on the page too. */
-export const toRing = computed(() => plans.value.flatMap((p) => bells(p, now.value, wayOrGuess, armed.value)).sort((a, b) => a.at - b.at).slice(0, 40));
+export const toRing = computed(() => plans.value.flatMap((p) => bells(p, now.value, wayOrGuess, armed.value, unsure)).sort((a, b) => a.at - b.at).slice(0, 40));
 
 let timer = 0, busy: Promise<void> = Promise.resolve();
 /** Hand the phone what it does not have yet: after a change, and again when a permission may have been given meanwhile. */

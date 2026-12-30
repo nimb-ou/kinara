@@ -48,7 +48,7 @@ function Ticket({ net }: { net: Network }) {
     <div class="tk-two"><In label="Train number" value={no} onInput={(v) => { setNo(v.replace(/\D/g, "").slice(0, 5)); }} mode="numeric" hint="66313" /><In label="Date" type="date" value={iso} onInput={setIso} /></div>
     {t && <p class="tk-name"><b>{t.name}</b></p>}
     {t && !typed && <div class="tk-two"><Pick label="Get on" ask="Choose" value={a >= 0 ? from : ""} onPick={(v) => { setFrom(v); const k = codes.findIndex((s) => s.code === v); if (to && codes.findIndex((s, i) => i > k && s.code === to) < 0) setTo(""); }} list={codes.slice(0, -1).map((s) => ({ v: s.code, t: s.name }))} /><Pick label="Get off" ask="Choose" value={b > a ? to : ""} onPick={setTo} list={codes.slice(Math.max(0, a) + 1).map((s) => ({ v: s.code, t: s.name }))} /></div>}
-    {typed && <>{gone && <p class="note">Train {no} is not in Kinara’s timetable. Take the times from your ticket.</p>}{stn("from")}{stn("to")}<div class="tk-two"><In label="Leaves" type="time" value={dep} onInput={setDep} /><In label="Arrives" type="time" value={arr} onInput={setArr} /></div></>}
+    {typed && <>{gone && <p class="note">Train {no} is not in Safar’s timetable. Take the times from your ticket.</p>}{stn("from")}{stn("to")}<div class="tk-two"><In label="Leaves" type="time" value={dep} onInput={setDep} /><In label="Arrives" type="time" value={arr} onInput={setArr} /></div></>}
     {got === "day" && <div class="warnbox"><Icon n="warning" /><span>By the timetable it does not run {/^\w+$/.test(sayDay(iso)) ? onDay(iso) : `on ${sayDay(iso)}`}. It runs {runs === "Daily" ? "daily" : runs}. <button type="button" class="rly-more" onClick={() => setOwn(true)}>My ticket says otherwise</button></span></div>}
     {ride && <div class="rly-run tk-got"><p class="rly-tt num">{hm(ride.dep)}<Icon n="arrow-right" size={22} />{hm(ride.arr)}</p><p>{ride.fromName} to {ride.toName}, {onDay(iso)}{typed ? ". Times as you typed them" : ""}</p></div>}
     <div class="tk-two"><In label="Coach" value={coach} onInput={(v) => setCoach(v.toUpperCase())} max={6} hint="S3" /><In label="Seat" value={seat} onInput={(v) => setSeat(v.toUpperCase())} max={12} hint="45" /></div>
@@ -57,6 +57,6 @@ function Ticket({ net }: { net: Network }) {
     <div class="tk-save"><Btn kind="main" wide icon="check" disabled={!ride} onTap={save}>{old ? "Save" : "Add to my trip"}</Btn>{!ride && <p class="note">{!no && !typed ? "It needs the train number, the date and your two stations." : got === "day" ? "Choose a day on which it runs." : typed ? "It needs both stations and both times." : no.length < 5 ? "A train number has five digits." : "Choose your two stations."}</p>}</div>
     {!old && <Row lead={<Icon n="magnifying-glass" />} title="No ticket yet?" sub="Find a train, then tap Add to my trip on its page" end={<Icon n="caret-right" size={18} />} onTap={() => go("trains")} />}
     {old && <div class="acts"><Btn icon="trash" kind="danger" onTap={() => { remove(old); go("trip", true); }}>Take it out of the trip</Btn></div>}
-    <p class="note">Kept on this phone only. Kinara does not check a PNR: waiting list and changes are on Live status or 139.</p>
+    <p class="note">Kept on this phone only. Safar does not check a PNR: waiting list and changes are on Live status or 139.</p>
   </>;
 }

@@ -5,7 +5,7 @@ import { bytesOf, compare, cuts, isBig, keyOf, PIECE, pickBig, type FileList, ty
 import { ask, hear, native } from "./native";
 import { online, toast } from "./state";
 
-export interface Off { step: "checking" | "none" | "part" | "old" | "loading" | "waiting" | "done" | "error" | "unavailable"; have: number; total: number; why?: string }
+export interface Off { step: "checking" | "none" | "part" | "old" | "pics" | "loading" | "waiting" | "done" | "error" | "unavailable"; have: number; total: number; /** map and roads are whole, whatever is still missing */ map?: boolean; why?: string }
 export const off = signal<Off>({ step: "checking", have: 0, total: 0 });
 /** The app itself (pages, trains, places, guide) is stored and opens without a network. */
 export const appKept = signal(native);
@@ -44,7 +44,7 @@ export async function check(): Promise<void> {
     if (need.use === want && set?.version !== want.version) await writeSet(want);
     const parts = need.missing.reduce((n, p) => n + cuts(want!.files[p].n).filter(([a]) => keys.includes(partKey(p, want!.files[p].h, a))).reduce((m, [a, b]) => m + b - a, 0), 0);
     if (need.state === "done") await tidy();
-    off.value = { step: need.state === "none" && parts ? "part" : need.state, have: need.have + parts, total: need.total };
+    off.value = { step: need.state === "none" && parts ? "part" : need.state, have: need.have + parts, total: need.total, map: ["old", "pics", "done"].includes(need.state) };
   } catch (e) { off.value = { ...off.value, step: "error", why: `The phone's storage could not be read (${(e as Error).message}).` }; }
   void measure();
 }
@@ -100,9 +100,9 @@ export async function download(): Promise<void> {
   let lock: WakeLockSentinel | null = null;
   const hold = async () => { try { if (!document.hidden) lock = await navigator.wakeLock.request("screen"); } catch { /* not allowed: the text says to keep the app open */ } };
   void hold(); document.addEventListener("visibilitychange", hold);
-  let have = off.value.have, shown = 0;
-  const total = need.total, tell = (n: number) => { have += n; const t = performance.now(); if (t - shown > 200) { shown = t; off.value = { step: "loading", have, total }; } };
-  off.value = { step: "loading", have, total };
+  let have = off.value.have, shown = 0; const whole = off.value.map;
+  const total = need.total, tell = (n: number) => { have += n; const t = performance.now(); if (t - shown > 200) { shown = t; off.value = { step: "loading", have, total, map: whole }; } };
+  off.value = { step: "loading", have, total, map: whole };
   const todo = [...need.missing];
   const worker = async () => {
     for (let p: string | undefined; (p = todo.shift()); ) {
@@ -118,7 +118,7 @@ export async function download(): Promise<void> {
       if (body.size !== n || hex(await crypto.subtle.digest("SHA-256", await body.arrayBuffer())) !== h) { for (const [a] of ranges) await c.delete(`${base}${partKey(p, h, a)}`); throw new Error("changed"); }
       await c.put(`${base}${keyOf(p, h)}`, new Response(body, { headers: { "Content-Type": "application/octet-stream" } }));
       for (const [a] of ranges) if (n > PIECE) await c.delete(`${base}${partKey(p, h, a)}`);
-      if (need?.use === list) await tellWorker();
+      if (need?.use === list && !p.startsWith("p/")) await tellWorker(); // it looks for each photograph anew
     }
   };
   let why = "";
@@ -130,11 +130,11 @@ export async function download(): Promise<void> {
   document.removeEventListener("visibilitychange", hold); void (lock as WakeLockSentinel | null)?.release().catch(() => {});
   running = false; await check();
   if (why && off.value.step !== "done") { localStorage.removeItem("k.offline"); off.value = { ...off.value, step: "error", why }; }
-  if (off.value.step === "done") { localStorage.removeItem("k.offline"); toast("Everything is on the phone. Kinara now works without a network."); }
+  if (off.value.step === "done") { localStorage.removeItem("k.offline"); toast("Everything is on the phone. Safar now works without a network."); }
 }
 export function pause() { localStorage.removeItem("k.offline"); stopper?.abort(); }
 /** Take the big files off the phone again. */
-export async function removeFiles() { pause(); await caches.delete(STORE); await tellWorker(); need = null; await check(); }
+export async function removeFiles() { pause(); await caches.delete(STORE); await caches.delete("kinara-pics"); await tellWorker(); need = null; await check(); }
 
 // ---- new versions of the app
 let reload = false;
@@ -157,7 +157,7 @@ export async function lookForNew(): Promise<string> {
   if (!reg) return "Updates work in the published app only.";
   try { await reg.update(); } catch { return "No answer. Try again when there is a better network."; }
   await check();
-  return reg.waiting || reg.installing ? "A new version is on its way." : off.value.step === "old" ? "There are newer map files." : "This is the newest version.";
+  return reg.waiting || reg.installing ? "A new version is on its way." : ["old", "pics"].includes(off.value.step) ? "There are new files to download." : "This is the newest version.";
 }
 export const getNew = async () => { upd.value = { ...upd.value, state: "downloading", done: 0 }; await ask("update.get"); };
 const tell = () => toast("New version ready", "Use it", () => void useNew());
@@ -187,7 +187,7 @@ async function watch() {
     else if (online.value && Date.now() - last > 1800_000) { last = Date.now(); void reg.update().catch(() => {}); }
   });
   await check();
-  if (localStorage.getItem("k.offline") && ["none", "part", "old"].includes(off.value.step)) void download(); // it was under way when the app closed
+  if (localStorage.getItem("k.offline") && ["none", "part", "old", "pics"].includes(off.value.step)) void download(); // it was under way when the app closed
 }
 if (native) {
   off.value = { step: "done", have: 0, total: 0 };

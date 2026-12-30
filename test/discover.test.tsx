@@ -1,5 +1,5 @@
 import { gunzipSync } from "node:zlib";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { render } from "preact";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { El, page } from "./dom";
@@ -47,11 +47,11 @@ describe("boards", () => {
   });
 });
 describe("photographs", () => {
-  it("come from Wikimedia in a width it serves, each with a name and a licence", () => {
-    const l = I.sights.value.map((s) => P.photoOf(s.id)).filter((p) => p !== null); expect(l.length).toBeGreaterThan(1300);
-    for (const p of l) { expect(p.list).toMatch(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/([0-9a-f])\/\1[0-9a-f]\/[^/ ]+\/500px-[^/ ]+$/); expect(p.large).toMatch(/\/(500|960)px-/); expect(p.lic).toMatch(/^(CC BY|CC0|Public domain)/); expect(p.by.length, p.page).toBeGreaterThan(1); expect(p.by).not.toMatch(/uploader was|machine-readable|If you would/); }
+  it("are in the app itself, each with a name and a licence", () => {
+    const l = I.sights.value.map((s) => P.photoOf(s.id)).filter((p) => p !== null), files = new Set(readdirSync("public/p")); expect(l.length).toBeGreaterThan(1300);
+    for (const p of l) { expect(files.has(p.src.replace("./p/", "")), p.src).toBe(true); expect(p.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:./); expect(p.lic).toMatch(/^(CC BY|CC0|Public domain)/); expect(p.by.length, p.page).toBeGreaterThan(1); expect(p.by).not.toMatch(/uploader was|machine-readable|If you would/); }
   });
-  it("shorten very long names as Commons does", () => { const l = I.sights.value.map((s) => P.photoOf(s.id)!).filter((p) => p?.list.includes("px-thumbnail.")); expect(l.length).toBe(1); expect(l[0].list).toMatch(/\/500px-thumbnail\.jpg$/); });
+  it("are all used: no picture is carried along for nothing", () => { const used = new Set(I.sights.value.map((s) => P.photoOf(s.id)?.src.replace("./p/", ""))); expect(readdirSync("public/p").filter((f) => !used.has(f))).toEqual([]); });
 });
 describe("one place is one place", () => {
   const list = (n: RegExp) => D.told.value.list.filter((s) => n.test(s.name));

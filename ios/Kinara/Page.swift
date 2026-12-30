@@ -262,7 +262,7 @@ final class Page: UIViewController {
     ["http", "https"].contains(url.scheme?.lowercased())
   }
 
-  /// Web pages open in a sheet over Kinara, everything else (calls, messages, maps) in its own app.
+  /// Web pages open in a sheet over Safar, everything else (calls, messages, maps) in its own app.
   private func open(_ text: String) async -> Bool {
     guard let url = URL(string: text), let scheme = url.scheme?.lowercased() else { return false }
     if Self.isWeb(url) {

@@ -9,7 +9,7 @@ function got(f: Fix) { here.value = f; locState.value = "on"; try { localStorage
 export const muted = signal(false);
 let tell = false; // the tap that led here wants an answer
 /** Where location is turned on again, in the phone's own words. After two refusals only this Safari setting helps (tried on iOS 27). */
-export const HOW = `Turn it on in ${native ? "Settings, Privacy & Security, Location Services, Kinara." : /iPhone|iPad|iPod/.test(navigator.userAgent) ? "Settings, Apps, Safari, Location: choose Allow." : "your browser's settings for this page."}`;
+export const HOW = `Turn it on in ${native ? "Settings, Privacy & Security, Location Services, Safar." : /iPhone|iPad|iPod/.test(navigator.userAgent) ? "Settings, Apps, Safari, Location: choose Allow." : "your browser's settings for this page."}`;
 /** Turn GPS on. Safe to call again. `precise` for recording and directions. */
 export async function locate(precise = false) {
   if (native) {

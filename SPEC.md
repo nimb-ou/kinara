@@ -1,4 +1,4 @@
-# Kinara
+# Safar
 
 An offline travel map for going without a plan. For one person with a backpack and an iPhone 16 who takes whatever ordinary
 (unreserved) train is leaving, gets off where it looks good, and wants everything in one place: map, trains, stays, food, bars,
@@ -32,8 +32,9 @@ How it looks and why: [DESIGN.md](DESIGN.md).
 - **Train times that change on a date** are in the data twice (`until`, `since`); every page picks by the day of travel, and a night train's weekday turns at midnight.
 
 - **The wake-up alarm** belongs to the train and the day it was set on. It stays quiet until that train has left, also when another run of the same train is on its way.
-- **Pictures** (`src/places/photos.ts`) come from Wikimedia Commons while there is a network, with the photographer and licence on them, and stay on the phone
-  once seen. Without one a painted board stands in its place, never an empty box. No script here loads them in bulk: that waits for a yes on what contact address to give.
+- **Pictures** (`src/places/photos.ts`) are from Wikimedia Commons, with the photographer and licence on them. Small copies (`public/p`, 800 wide, AVIF, about 76 MB)
+  are part of the iPhone app and of the big offline files of the web app; the app itself never asks Wikimedia for anything. Where there is no free picture a painted board
+  stands in its place, never an empty box. `pipeline/photos_get.py` fetches new ones slowly and gives this repository's address as contact (the owner agreed on 30 December 2026).
 
 ## Discover
 Follow a railway, the shore or a road, or look around a part of the map; the places come in the order you would meet them. `src/places/discover.tsx`.
@@ -78,14 +79,14 @@ Pages: `` home · `find/<group>` · `place/<lat>,<lon>/<name>` · `to/<lat>,<lon
 `tickets` · `words` · `boats?show=stands|metro` · `copy` · `drinks` · `ride` · `festivals` · `discover` · `discover/rail/<CODE>/<CODE>` · `discover/coast/<town>/<town>` ·
 `discover/road/<lat>,<lon>/<name>?by=cycle&from=<lat>,<lon>,<name>` · `discover/pick`; `?show=beach|see|do|drink|eat|stay|ride` keeps one kind.
 
-Look at a page: `node scripts/look.mjs out.png "trains/from/ALLP" --at=9.4981,76.3388 [--dark] [--wide] [--tap="Text"]` with the dev server on port 5190. It never loads photographs from Wikimedia.
+Look at a page: `node scripts/look.mjs out.png "trains/from/ALLP" --at=9.4981,76.3388 [--dark] [--wide] [--tap="Text"]` with the dev server on port 5190.
 
 ## Your trip (30 December 2026)
 
 One trip holds trains, tickets, stays, places, notes and what a day has cost, and puts itself in order.
 
 - **Add to my trip** on a train saves the run of that day. A ticket can also be typed or read from its booking message (`ticket`). Nothing is looked up with a PNR, and it never leaves the phone except in your own copy file.
-- **My stay** (`mystay`) is a house Kinara may not know: name, position (Google Maps link, two numbers, a plus code, a tap on the map, or "I'm there now"), nights, phone, note. Google's short links hold no position; the page says so.
+- **My stay** (`mystay`) is a house Safar may not know: name, position (Google Maps link, two numbers, a plus code, a tap on the map, or "I'm there now"), nights, phone, note. Google's short links hold no position; the page says so.
 - **Order** (`src/trip/ride.ts`): days by date, things by time. A train without a later thing stands before the place it leads to. A day begins at the bed of the night before. A train keeps its date when its day is moved.
 - **The way** between two things is worked out on the offline road map: on foot up to 3 km, else by road. "About" marks a guess from the straight distance.
 - **Reminders** (`bells`): 20:00 the evening before, time to set off (way + 20 minutes, or an hour before when no starting place is known), and ten minutes before arrival by the timetable when no station alarm is set. They ring only in the iPhone app; a browser says so.

@@ -46,5 +46,7 @@ export function TrainChange({ net, t, day, from }: { net: Network; t: Train; day
 }
 /** The same for a row in a list, where nothing else says it. `day`: in a list without a notice, to mark December's times. */
 export const timeWord = (net: Network, t: Train, j: number, day?: number) => (t.approx[j] ? "estimated time" : toldWord(t, j) || (day !== undefined && old(net, t, day) ? "December’s time" : ""));
+/** The time at this stop is December's, on a day when a new timetable holds: it may have moved. */
+export const mayMove = (net: Network, t: Train, j: number, day: number) => !!change.value && day >= changeDay() && !toldWord(t, j) && (!!t.told || south(net, t));
 /** Beside a stop. */
 export const toldWord = (t: Train, j: number) => (["", "new time", "new time, from a newspaper", "", "new time"] as const)[t.told?.[j] ?? 0];

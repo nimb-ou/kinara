@@ -1,6 +1,7 @@
 // Boards as they are painted along the coast road. They stand where there is no photograph, and always for drinks: a toddy shop is found by its board.
 export interface Paint { /** what is painted */ w: string; bg: string; fg: string; art?: "arrow" | "bands" | "edge"; /** Malayalam letters */ ml?: true }
-const INK = "#11262a", PAPER = "#ffffff", SEA = "#4cc2be", BLUE = "#1d55b3", RED = "#c62f1d", CREAM = "#fbf0cf", BRICK = "#8c2c17", LEAF = "#2c6e46", PLUM = "#6d3163", COAL = "#161616", DEEP = "#0b5c66";
+export const RED = "#c62f1d";
+const INK = "#131c33", PAPER = "#ffffff", SEA = "#4cc2be", BLUE = "#1d55b3", CREAM = "#fbf0cf", BRICK = "#8c2c17", LEAF = "#2c6e46", PLUM = "#6d3163", COAL = "#161616", DEEP = "#0b5c66";
 const old = (w: string): Paint => ({ w, bg: CREAM, fg: BRICK, art: "edge" }), water = (w: string): Paint => ({ w, bg: DEEP, fg: PAPER }), green = (w: string): Paint => ({ w, bg: LEAF, fg: PAPER }), hire = (w: string): Paint => ({ w, bg: PAPER, fg: BLUE, art: "edge" }), rooms = (w: string): Paint => ({ w, bg: PLUM, fg: PAPER }), food = (w: string): Paint => ({ w, bg: RED, fg: PAPER });
 const PAINT: Record<string, Paint> = {
   beach: { w: "Beach", bg: SEA, fg: INK, art: "arrow" }, lighthouse: { w: "Light house", bg: RED, fg: PAPER, art: "bands" }, fort: old("Fort"), museum: old("Museum"), temple: old("Temple"), church: old("Church"), mosque: old("Mosque"), sight: old("Sight"), viewpoint: green("View point"), waterfall: green("Water falls"), park: green("Park"),
