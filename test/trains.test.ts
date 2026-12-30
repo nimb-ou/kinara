@@ -147,6 +147,20 @@ describe("finding a station", () => {
   });
 });
 
+describe("the line of a train", () => {
+  const far = (a: number, b: number) => { const A = net.stations[a], B = net.stations[b]; return Math.hypot(A.lat! - B.lat!, (A.lon! - B.lon!) * Math.cos((A.lat! * Math.PI) / 180)) * 111.2; };
+  it("never turns round at a station it only passes", () => {
+    const bad: string[] = [];
+    for (const t of net.trains) { const g = [...t.geom.st], stop = new Set([...t.st]); for (let i = 1; i + 1 < g.length; i++) { if (stop.has(g[i])) continue; const x = far(g[i - 1], g[i]), y = far(g[i], g[i + 1]), z = far(g[i - 1], g[i + 1]); if (x + y - z > 3.2 && (x * x + y * y - z * z) / (2 * x * y) > 0.62) bad.push(`${t.no} ${net.stations[g[i]].code}`); } }
+    expect(bad).toEqual([]);
+  });
+  it("passes Tripunittura before Ernakulam, and Kazhakuttam before Kochuveli", () => {
+    const order = (no: string, ...c: string[]) => { const t = tr(no), g = [...t.geom.st].map((x) => net.stations[x].code), i = c.map((x) => g.indexOf(x)); return i.every((x) => x >= 0) && (i.every((x, k) => !k || x > i[k - 1]) || i.every((x, k) => !k || x < i[k - 1])); };
+    expect(order("66328", "MNTT", "TRTR", "ERS")).toBe(true); expect(order("56705", "MQU", "KZK", "TVP")).toBe(true);
+    const t = tr("66328"), j = [...t.st].indexOf(s("TRTR")); expect(t.km[j] - t.km[j - 1]).toBeLessThan(9); // Mulanturutti to Tripunittura
+  });
+});
+
 describe("on the train", () => {
   const t: Train = tr("56301"), l = lineOf(net, t), start = midnight(Date.parse("2026-12-30T06:00:00Z")); // Alappuzha 13:15 to Kollam 15:20
   const ms = (m: number) => start + m * 60_000, st = (c: string) => net.stations[s(c)], j = (c: string) => t.st.indexOf(s(c));

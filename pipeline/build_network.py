@@ -8,6 +8,7 @@ in CI and gives the same bytes every time.
 Binary layouts are documented in ARCHITECTURE.md.
 """
 import json
+import math
 import re
 import struct
 import sys
@@ -77,6 +78,35 @@ for r in read_table("halts"):
     r["station"] = same.get(r["station"], r["station"])
     halts[r["number"]].append(r)
 via = {(r["number"], int(r["after"])): [same.get(c, c) for c in r["via"].split()] for r in read_table("paths")}
+
+
+def calm(a, passed, b):
+    """A train does not turn round at a station it only passes. Where the line would, that station is filed in the wrong order or in the
+    wrong spot (Ernakulam D Cabin before Tripunittura), so it leaves the line: else distances, delays and the next stop come out wrong."""
+    def km(p, q):
+        p, q = stations[p], stations[q]
+        return math.hypot(p["lat"] - q["lat"], (p["lon"] - q["lon"]) * math.cos(math.radians(p["lat"]))) * 111.2
+    out = []
+    line = [c for c in [a, *passed, b] if c in stations and stations[c]["lat"] is not None]
+    while len(line) > 2 and line[0] == a and line[-1] == b:
+        worst, k = 0, None
+        for i in range(1, len(line) - 1):
+            x, y, z = km(line[i - 1], line[i]), km(line[i], line[i + 1]), km(line[i - 1], line[i + 1])
+            if not x or not y:
+                worst, k = 9e9, i
+            elif x + y - z > max(3, worst) and (x * x + y * y - z * z) / (2 * x * y) > 0.6:
+                worst, k = x + y - z, i
+        if k is None:
+            break
+        out.append(line.pop(k))
+    turned.update(out)
+    keep = list(passed)
+    for c in out:
+        keep.remove(c)
+    return keep
+
+
+turned = Counter()
 
 KEEP_CAPS = {"MEMU", "DEMU", "CSMT", "SMVT", "SMVB", "LOKMANYA"} - {"LOKMANYA"}
 
@@ -208,7 +238,7 @@ for no in sorted(train_rows):
         km = float(r["km"]) if r["km"] else None
         stops.append([r["station"], a, d, km, 1 if r.get("approx") == "1" else 0])
         if i < len(rows) - 1:
-            stops += [[c, None, None, None, 0] for c in via.get((no, int(r["seq"])), []) if c in stations]
+            stops += [[c, None, None, None, 0] for c in calm(r["station"], via.get((no, int(r["seq"])), []), rows[i + 1]["station"]) if c in stations]
     # the checks the app relies on: first halt only departs, last only arrives, time runs forward
     times = [v for s in stops for v in s[1:3] if v is not None]
     if len(rows) < 2 or stops[0][1] is not None or stops[0][2] is None or stops[-1][2] is not None or stops[-1][1] is None:
@@ -247,6 +277,7 @@ SOURCES = {
     "index2026": "A copy of the railway’s enquiry data from December 2026, put right where South Western Railway’s own list differs.",
 }
 source_keys = sorted({t["src"] for t in trains})
+print(f"left out of the lines, a train would turn round there: {sum(turned.values())} times at {len(turned)} stations")
 print(f"toy trains on the hill railways: {sum(1 for t in trains if t['type'] == 'Toy')}")
 print(f"left out: {len(skipped)} seasonal specials and retired trains from the 2017 timetable; "
       f"{len(renamed_local)} local trains named after their own ends")
