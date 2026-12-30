@@ -41,6 +41,8 @@ const buttons = {
   'alarm.set': () => native('alarm.set', { id: 'station', ...here, meters: 2000, title: 'Wake up: New Delhi', body: 'About 2 km left.', eta: Date.now() + 36e5 }),
   'alarm.clear': () => native('alarm.clear', { id: 'station' }), 'alarm.list': () => native('alarm.list'),
   'remind.set': () => native('remind.set', { id: 'r1', title: 'Reminder', body: 'Set 10 seconds ago', at: Date.now() + 1e4 }), 'remind.clear': () => native('remind.clear', { id: 'r1' }),
+  'live.ride': () => native('live.ride', { no: '00001', name: 'Test train', start: 0, to: 2, stops: ['Here', 'Halfway', 'Far end'].map((name, i) => ({ name, lat: here.lat + i / 10, lon: here.lon, km: i * 11, arr: Date.now() + 12e4 + i * 6e5, dep: Date.now() + 18e4 + i * 6e5 })) }),
+  'live.end': () => native('live.end'),
   'share text': () => native('share', { name: 'note.txt', mime: 'text/plain', text: 'From Safar' }),
   'share png': () => native('share', { name: 'dot.png', mime: 'image/png', base64: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' }),
   'open https': () => native('open', { url: 'https://www.example.com/' }), 'open maps': () => native('open', { url: 'maps://?q=New+Delhi' }),

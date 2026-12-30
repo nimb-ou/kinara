@@ -42,3 +42,10 @@ export async function shareText(text: string) {
   if (native) return void ask("share", { name: "", mime: "text/plain", text });
   if (navigator.share) { try { await navigator.share({ text }); } catch { /* closed */ } } else await navigator.clipboard?.writeText(text);
 }
+/** Hand over a picture. In a browser that shares no files it is downloaded: "saved". */
+export async function shareImage(name: string, blob: Blob): Promise<"shared" | "saved" | "closed" | "failed"> {
+  if (native) { const url = await new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => no(r.error); r.readAsDataURL(blob); }); return (await ask("share", { name, mime: blob.type, base64: url.slice(url.indexOf(",") + 1) }))?.ok ? "shared" : "failed"; }
+  const file = new File([blob], name, { type: blob.type });
+  if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return "shared"; } catch { return "closed"; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000); return "saved";
+}

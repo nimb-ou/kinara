@@ -1,7 +1,7 @@
 // On the train: where you are on its line, what is next, how late it is, and the alarm before your stop.
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { km, locate, sayKm, sayMins, wantGps } from "../app/location";
-import { native } from "../app/native";
+import { native, shareText, tick } from "../app/native";
 import { rail } from "../app/rail";
 import { go, here, locState, now, route } from "../app/state";
 import { dayNo } from "../core/days";
@@ -17,6 +17,7 @@ import { DAY } from "./plan";
 import { alarmKm, away, clearAlarm, leave, leavesAt, METERS, offAt, otherRun, ride, riding, ridingTrain, ringing, setAlarm, soundReady, status, stillOn, stopRinging, toCome, trySound, type Riding } from "./riding";
 import { kindAt, noAt } from "./renum";
 import { openLive } from "./TrainView";
+import { tellNow } from "../trip/tell";
 
 export function RidingView() {
   const r = riding.value;
@@ -76,6 +77,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
     <h2 class="rly-lh">Stops ahead</h2>
     {!past && (n?.j ?? last) > 1 && <button type="button" class="rly-earlier" onClick={() => setPast(true)}><Icon n="caret-up" size={16} />{later ? "Stops before yours" : "Stops already passed"}</button>}
     <Line label="Stops of this train" stops={rows} you={you} onTap={(j) => setOpen(open === j ? -1 : j)} />
+    {!later && !s.over && !odd && <div class="acts"><Btn icon="paper-plane-tilt" wide onTap={() => { tick("select"); const x = ahead.get(end); void shareText(tellNow({ no: noAt(net, t, dayNo(r.start)), to: net.stations[t.st[end]].name, eta: r.start + (x?.eta ?? t.arr[end]) * 60_000, late: s.late, next: nx?.name ?? null, seen: s.from !== "timetable" }, here.value, now.value)); }}>Tell someone when I arrive</Btn></div>}
     <div class="acts"><Btn icon="arrow-up-right" onTap={openLive}>Live running status</Btn><Btn kind="danger" onTap={() => { leave(); go("trains", true); }}>Leave this train</Btn></div>
     <p class="note rly-foot">{later ? "Planned times. Once it has left, today’s delay is added." : "Expected times add today’s delay to the planned ones."} The line follows stations, so distances are close, not exact.</p>
   </>;

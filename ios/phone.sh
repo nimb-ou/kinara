@@ -29,9 +29,10 @@ AWAY="The iPhone does not answer. Unlock it and connect it by cable, or put it o
 [ -n "$KINARA_WAIT" ] || answers || stop "$AWAY"
 
 # Xcode would use its last signature again, with the old end date. Without that file it gets a new one, for 7 full days.
+# There are two: one for Safar and one for its part on the locked screen (app.kinara.trip.live).
 PROFILES="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
 for f in "$PROFILES"/*.mobileprovision; do
-  if [ -f "$f" ] && security cms -D -i "$f" 2>/dev/null | grep -q '\.app\.kinara\.trip</string>'; then
+  if [ -f "$f" ] && security cms -D -i "$f" 2>/dev/null | grep -qE '\.app\.kinara\.trip(\.live)?</string>'; then
     mv "$f" build-phone/old/
   fi
 done
@@ -54,7 +55,9 @@ if ! build; then
 fi
 APP=build-phone/Build/Products/Release-iphoneos/Kinara.app
 
-[ -d "$APP" ] && security cms -D -i "$APP/embedded.mobileprovision" 2>/dev/null | grep -q "$PHONE" || for_phone "id=$PHONE" || stop "$AWAY"
+PARTS="$APP $APP/PlugIns/KinaraLive.appex"
+named() { for p in $PARTS; do security cms -D -i "$p/embedded.mobileprovision" 2>/dev/null | grep -q "$PHONE" || return 1; done; }
+named || for_phone "id=$PHONE" || stop "$AWAY"
 LEFT=$((${KINARA_WAIT:-0} * 4))
 until answers; do [ "$LEFT" -gt 0 ] || stop "$AWAY"; LEFT=$((LEFT - 1)); sleep 15; done
 echo "Installing…"
@@ -65,7 +68,8 @@ if ! xcrun devicectl device install app --device "$PHONE" "$APP" >"$LOG" 2>&1; t
   grep -iE 'error|reason' "$LOG" | head -5
   stop "Safar could not be installed. Unlock the iPhone and run this again."
 fi
-END=$(security cms -D -i "$APP/embedded.mobileprovision" 2>/dev/null | plutil -extract ExpirationDate raw -)
+# The one that ends first counts.
+END=$(for p in $PARTS; do security cms -D -i "$p/embedded.mobileprovision" 2>/dev/null | plutil -extract ExpirationDate raw -; done | sort | head -1)
 echo "Safar is on the iPhone. It opens until $(date -r "$(date -j -u -f %Y-%m-%dT%H:%M:%SZ "$END" +%s)" '+%A %e %B %Y, %H:%M')."
 xcrun devicectl device process launch --device "$PHONE" app.kinara.trip >"$LOG" 2>&1 ||
   echo "It could not be started from here. Unlock the iPhone and tap Safar."

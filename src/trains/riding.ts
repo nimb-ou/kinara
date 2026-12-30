@@ -10,6 +10,7 @@ import { sheet } from "../app/sheet";
 import { go, here, now, toast, type Fix } from "../app/state";
 import { kept } from "../app/store";
 import { keepAwake } from "../record/awake";
+import { onLocked, rideOf } from "./live";
 import { gotOffAt, lineOf, nowOn, onLine, runOf, stillAt, track, underWay, type Line, type Now, type Still, type Track } from "./onboard";
 
 export interface Alarm { j: number; name: string; lat: number; lon: number; meters: number; /** set before the train left, close to the stop: it waits until you have been away from there */ inside?: boolean; /** when it rang, ms */ rang?: number; /** what the iPhone app said it can do */ sound?: "alarm" | "notification" | "none" }
@@ -79,6 +80,8 @@ export function settle(r: Riding, t: Train, stations: { code: string; lat: numbe
   return from === r.from && to === r.to && alarm === r.alarm ? r : { ...r, from, to, alarm };
 }
 effect(() => { const r = riding.value, t = ridingTrain.value; if (!r || !t) return; const s = settle(r, t, rail.peek()!.stations); if (s !== r) riding.value = s; });
+// the train on the locked screen; while the timetable loads it stays as it is
+effect(() => { const r = riding.value, t = ridingTrain.value; if (!r) onLocked(null); else if (t) onLocked(rideOf(rail.peek()!, t, r)); });
 const fresh = (f: Fix | null) => (f && Date.now() - f.t < 180_000 ? f : null);
 
 let stood = false; // you were seen at the stop where you get on

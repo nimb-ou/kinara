@@ -77,7 +77,7 @@ Chrome hides all of these, so any change to the panel, the map, fields, gestures
 Pages: `` home · `find/<group>` · `place/<lat>,<lon>/<name>` · `to/<lat>,<lon>/<name>?by=walk` · `trains` · `trains/from/<CODE>` · `trains/go/<CODE>/<CODE>` ·
 `train/<number>?from=<CODE>&to=<CODE>` · `riding` · `guide` · `town/<id>` · `record` · `track/<id>` · `trip` · `saved` · `plan` · `money` · `notes` · `help` · `offline` · `about` ·
 `tickets` · `words` · `boats?show=stands|metro` · `copy` · `drinks` · `ride` · `festivals` · `discover` · `discover/rail/<CODE>/<CODE>` · `discover/coast/<town>/<town>` ·
-`discover/road/<lat>,<lon>/<name>?by=cycle&from=<lat>,<lon>,<name>` · `discover/pick`; `?show=beach|see|do|drink|eat|stay|ride` keeps one kind.
+`discover/road/<lat>,<lon>/<name>?by=cycle&from=<lat>,<lon>,<name>` · `discover/pick` · `go` · `story`; `?show=beach|see|do|drink|eat|stay|ride` keeps one kind.
 
 Look at a page: `node scripts/look.mjs out.png "trains/from/ALLP" --at=9.4981,76.3388 [--dark] [--wide] [--tap="Text"]` with the dev server on port 5190.
 
@@ -96,6 +96,21 @@ One trip holds trains, tickets, stays, places, notes and what a day has cost, an
 - On the plan's map a train is a solid line through its stops; dots join places as the crow flies.
 - Two permission questions at once and iOS refuses one without a word: `alarm.set` and `remind.set` wait for each other (`src/app/native.ts`).
 - The iOS 27.2 simulator cannot show AlarmKit's question (it always answers no). The alarm permission can only be checked on a real iPhone.
+
+## Take me somewhere (30 December 2026)
+For "I have this afternoon, where could I go?" Page `go?for=few|day|night&day=0-6&from=<CODE>`, engine `src/trains/outing.ts`, page `src/trains/outings.tsx`.
+- An outing is an unreserved train without a change, a place somebody wrote about or photographed within 6 km of the station, and an unreserved train back the same day. "One night" has no train back.
+- It starts from the nearest station, or a larger one of the same town, after the way there and ten minutes at the counter. The leave time keeps five minutes on the platform. A beach is left a quarter of an hour after sunset when that fits.
+- Order: how good the place is, how much of the day is spent in the train, sunset at a beach. Beaches, forts and boats count more than the many temples. Each one differs from those before it in kind and place.
+- When little is left of today it shows tomorrow and says so. December's times are marked as everywhere else.
+- One tap puts train, place and train into the trip. Undo takes all three out.
+
+**First screen:** the next thing of the trip stands there from 30 hours before, with the time to set off. The search also finds Safar's own pages by what one wants to do ("expenses", "pnr", "sos").
+**Tell someone** (`src/trip/tell.ts`): a ready message about your train, before and during the ride. Safar only opens the share sheet; it sends nothing.
+
+## The locked screen and the journey (30 December 2026)
+**Train on the locked screen** (iPhone app only; `src/trains/live.ts`, `ios/Kinara/{Ride,Meter,Live}.swift`, `ios/Live/`, contract in `docs/native.md`): next stop, stops left, time at your stop, lateness. Without a position for two minutes it says "By the timetable". It appears 90 minutes before the train at the earliest and goes 3 minutes after arrival. A recording has its own card. Checked in the simulator, not yet on a real ride.
+**My journey** (page `story`, `src/trip/story.tsx`, `src/trip/tale.ts`): a picture of what has happened so far, with the numbers and the days. Money and notes are never on the picture; the place where you still sleep is named only by its town.
 
 ## Big files in the web app
 Map, roads and photographs are fetched together (`src/app/offline.ts`), but the map does not depend on the photographs: `compare` in `src/trip/files.ts` calls a set usable when its map and

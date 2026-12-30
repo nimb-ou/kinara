@@ -1,12 +1,15 @@
 // The top of the Trip page: what comes next, what follows, and the reminders.
 import { km, sayKm, sayMins } from "../app/location";
-import { ask, call, native, showPhone } from "../app/native";
+import { ask, call, native, shareText, showPhone, tick } from "../app/native";
 import { go, here, now, toast } from "../app/state";
 import { Btn, Empty, Head, Icon, Sect } from "../ui/kit";
 import { rings } from "./addto";
 import { bedFor, goTo, isoNo, lay, type Plan, type Stop } from "./plan";
+import { riding } from "../trains/riding";
+import { thePlan } from "./plans";
 import { armed, mayRemind, ringAgain, toRing, unsure, wayOrGuess } from "./remind";
 import { begins, ends, hm, isoOf } from "./ride";
+import { tellPlan } from "./tell";
 import { sayDay, today } from "./util";
 
 export const wayPath = (s: Stop, was: { lat: number; lon: number; name: string } | null, by: string) => { const t = goTo(s)!; return `to/${t.lat.toFixed(5)},${t.lon.toFixed(5)}/${encodeURIComponent(s.ride ? s.ride.fromName : s.name)}?by=${by}${was ? `&from=${was.lat.toFixed(5)},${was.lon.toFixed(5)},${encodeURIComponent(was.name)}` : ""}`; };
@@ -29,10 +32,18 @@ export function Ahead({ p }: { p: Plan | undefined }) {
       {at < r.dep ? w && <p>Set off by <b>{hm(r.dep - (Math.round(w.mins) + 20) * 60_000)}</b>: {wayText}, and 20 min for the ticket.</p> : <p>{at < r.arr ? "By the timetable you are on it now." : "By the timetable it has arrived."}</p>}
       {s.note && <p class="tk-note">{s.note}</p>}
       {!s.done && <p class="note tk-ring">{rings(s)}</p>}
-      <div class="acts">{armed.value === s.id && at > r.dep - 20 * 60_000 ? <Btn kind="main" icon="train" onTap={() => go("riding")}>Follow the train</Btn> : null}<Btn icon="train" onTap={() => (r.own ? go(`ticket?id=${s.id}`) : go(trainPath(s)))}>{r.own ? "Your ticket" : "The train"}</Btn>{at < r.dep && go1}</div></>
+      <div class="acts">{armed.value === s.id && at > r.dep - 20 * 60_000 ? <Btn kind="main" icon="train" onTap={() => go("riding")}>Follow the train</Btn> : null}<Btn icon="train" onTap={() => (r.own ? go(`ticket?id=${s.id}`) : go(trainPath(s)))}>{r.own ? "Your ticket" : "The train"}</Btn>{at < r.dep && go1}{at < r.dep && <Btn icon="paper-plane-tilt" label="Tell someone about this train" onTap={() => { tick("select"); void shareText(tellPlan(r, unsure(r))); }} />}</div></>
       : <><p class="tk-what">{b !== null && <span class="num">{hm(b)}</span>}{s.name}</p>{w && <p>{sayKm(w.km)}, {wayText}</p>}{s.note && <p class="tk-note">{s.note}</p>}<div class="acts">{go1}{s.bed?.phone && <Btn icon="phone" onTap={() => call(s.bed!.phone!)}>Call {showPhone(s.bed.phone)}</Btn>}</div></>}
     {l.length > 1 && <Then p={p} l={l.slice(1, 6)} day={day} />}
   </section>;
+}
+/** On the first screen: the next thing of the trip, from the evening before on. */
+export function UpNext() {
+  const at = now.value, n = ahead(thePlan(), at)[0]; if (!n) return null;
+  const s = n.stop, d = thePlan()!.days[n.day], r = s.ride, b = begins(s, d); if (b === null || b - at > 30 * 3_600_000 || (r && riding.value?.no === r.no)) return null;
+  const me = here.value && at - here.value.t < 600_000 && b - at < 5 * 3_600_000 ? here.value : null, to = goTo(s), was = me ?? n.was, w = was && to && km(was, to) > 0.08 ? wayOrGuess(was, to) : null;
+  const off = w ? b - (Math.round(w.mins) + (r ? 20 : 10)) * 60_000 : null, word = sayDay(isoOf(b));
+  return <button type="button" class="up-next" onClick={() => { tick("select"); go("trip"); }}><b class="num">{hm(b)}</b><span><strong>{s.name}</strong><small>{`${word}${off && off > at ? `. Set off by ${hm(off)}` : off && at < b ? ". Time to set off" : ""}`}</small></span><Icon n="caret-right" size={18} /></button>;
 }
 /** What follows, under the day it is on. */
 function Then({ p, l, day }: { p: Plan; l: ReturnType<typeof ahead>; day?: string }) {

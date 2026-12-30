@@ -6,7 +6,14 @@ import UserNotifications
   @UIApplicationDelegateAdaptor(Life.self) private var life
 
   var body: some Scene {
-    WindowGroup { Shell().ignoresSafeArea() }
+    WindowGroup {
+      // A tap on the train or the recording on the locked screen: kinara://open/riding, kinara://open/record.
+      Shell().ignoresSafeArea().onOpenURL { url in
+        if ["/riding", "/record"].contains(url.path()) {
+          Page.shared.tell("go", ["path": String(url.path().dropFirst())], keep: true)
+        }
+      }
+    }
   }
 }
 
@@ -28,6 +35,7 @@ final class Life: NSObject, UIApplicationDelegate, UNUserNotificationCenterDeleg
     // Straight away, also when iOS starts the app in the background: a location session that was running before the app
     // died can only be picked up at once.
     Alarms.shared.start()
+    Live.shared.start()
     Place.shared.start()
     let center = NotificationCenter.default
     center.addObserver(
@@ -49,6 +57,7 @@ final class Life: NSObject, UIApplicationDelegate, UNUserNotificationCenterDeleg
     guard !Life.inFront else { return }
     Life.inFront = true
     Alarms.shared.opened()
+    Live.shared.opened()
     Place.shared.opened()
     Page.shared.back()
   }

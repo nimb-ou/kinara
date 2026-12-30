@@ -8,6 +8,7 @@ nonisolated struct Track: Codable, Sendable {
   let kind: String
   let started: Double
   var paused = false
+  var cuts: [Double]?  // ms: each time it was paused
 }
 
 final class Place: NSObject, CLLocationManagerDelegate {
@@ -37,7 +38,10 @@ final class Place: NSObject, CLLocationManagerDelegate {
     manager.activityType = .otherNavigation
     manager.headingFilter = 2
     track = Disk.read(Track.self, Self.saved)
-    if let track { log.notice("carrying on with track \(track.id, privacy: .public)") }
+    if let track {
+      log.notice("carrying on with track \(track.id, privacy: .public)")
+      Live.shared.record(track)
+    }
     tune()
   }
 
@@ -132,7 +136,12 @@ final class Place: NSObject, CLLocationManagerDelegate {
     return true
   }
 
-  func pauseTrack(_ id: String) -> Bool { change(id) { $0.paused = true } }
+  func pauseTrack(_ id: String) -> Bool {
+    change(id) {
+      $0.paused = true
+      $0.cuts = ($0.cuts ?? []) + [Date.now.ms]
+    }
+  }
   func resumeTrack(_ id: String) -> Bool { change(id) { $0.paused = false } }
 
   func stopTrack(_ id: String) -> Bool {
@@ -152,6 +161,7 @@ final class Place: NSObject, CLLocationManagerDelegate {
     track = new
     kept = .now
     if let new { Disk.write(new, Self.saved) } else { Disk.remove(Self.saved) }
+    Live.shared.record(new)
     tune()
   }
 
@@ -161,7 +171,7 @@ final class Place: NSObject, CLLocationManagerDelegate {
   func tune() {
     guard allowed else { return manager.stopUpdatingLocation() }
     let recording = track.map { !$0.paused } ?? false
-    let working = recording || !Alarms.shared.waiting.isEmpty
+    let working = recording || !Alarms.shared.waiting.isEmpty || Live.shared.following
     let looking = follow && Life.inFront
 
     // Without this session iOS 26 and later may stop giving fixes about a minute after the screen locks.
@@ -197,6 +207,7 @@ final class Place: NSObject, CLLocationManagerDelegate {
     guard let fix = good.last else { return }
     last = fix
     Alarms.shared.saw(fix)
+    Live.shared.saw(fix)
     show(fix)
   }
 
@@ -221,6 +232,7 @@ final class Place: NSObject, CLLocationManagerDelegate {
         format: "[%.0f,%.6f,%.6f,%.1f,%@,%@]\n", fix.timestamp.ms, fix.coordinate.latitude,
         fix.coordinate.longitude,
         fix.horizontalAccuracy, alt, speed)
+      Live.shared.recorded(fix)
     }
     if !lines.isEmpty { TrackFile.append(lines, to: track.id) }
   }

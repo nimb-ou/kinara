@@ -21,6 +21,7 @@ import { calledTo, ring } from "../trip/calls";
 import { sayMB } from "../trip/files";
 import { isSaved, toggleSaved } from "../trip/saved";
 import { AddPlace } from "../trip/addto";
+import { UpNext } from "../trip/ahead";
 import { Btn, Chips, Empty, Field, Head, Icon, Row, Sect, Wait } from "../ui/kit";
 import { CallNote, saidLine } from "./callnote";
 import { catOf, GROUPS, kindOf, kindsFor } from "./cats";
@@ -54,15 +55,22 @@ function Unready() {
 /** What the app holds and where, said where nothing is listed. */
 export const AREA = "Streets and places are here for the coast from Gokarna to Kanyakumari and for Bengaluru. Trains are here for all of India.";
 const query = signal("");
+/** The app's own pages, for someone who types what they want to do. */
+const OWN: [path: string, icon: string, title: string, words: string][] = [
+  ["go", "signpost", "Take me somewhere", "outing outings day trip ideas suggest where to go somewhere bored plan"], ["ticket", "ticket", "Put in a ticket", "ticket pnr booking irctc seat"], ["tickets", "ticket", "Unreserved tickets", "ticket unreserved uts general fare platform"], ["mystay", "bed", "My stay", "my stay hotel booking room address checkin"],
+  ["plan", "flag", "Day by day", "plan itinerary schedule days"], ["reminders", "bell", "Reminders", "reminder reminders alarm notification"], ["money", "wallet", "Money", "money expense expenses spend budget cost rupees"], ["notes", "note-pencil", "Notes", "note notes diary journal"], ["story", "camera", "My journey", "story journey summary share picture memories recap"],
+  ["words", "chat-circle-text", "Useful words", "words phrases malayalam kannada tamil language translate speak"], ["boats", "boat", "Boats, metro and buses", "boat ferry metro bus buses water"], ["help", "lifebuoy", "Emergency", "emergency help police ambulance sos 112 doctor lost"], ["offline", "download-simple", "Offline files", "offline download update version map files"], ["festivals", "calendar-blank", "Festivals", "festival festivals theyyam pooram event events"], ["drinks", "info", "Where drinks are sold", "alcohol liquor dry day bevco toddy bar beer rules"], ["record", "path", "Record a walk or ride", "record walk run ride track gps strava"], ["copy", "copy", "Your things in one file", "backup copy export import move phone"],
+];
+export const ownFor = (typed: string) => { const ws = plain(typed).split(" ").filter(Boolean); return !ws.length || ws.join("").length < 3 ? [] : OWN.filter(([, , t, w]) => { const has = `${plain(t)} ${w}`.split(" "); return ws.every((x) => has.some((h) => h.startsWith(x))); }).slice(0, 3); };
 function Results({ q }: { q: string }) {
   const [r, set] = useState<Found[] | null>(null);
   useEffect(() => { let on = true; const t = setTimeout(() => void find(q, origin()).then((x) => on && set(x)), 90); return () => { on = false; clearTimeout(t); }; }, [q, rail.value?.stations.length, towns.value.length]);
   const k = plain(q), net = rail.value, trains = !net?.ready ? [] : /^\d{3,5}$/.test(k) ? likeNo(net, k).slice(0, 5) : k.length > 3 ? net.trains.filter((t) => t.of === undefined && plain(t.name).includes(k)).slice(0, 3) : [];
   if (!r) return <Wait text="Looking" />;
-  const kinds = kindsFor(q), first = /^\d/.test(k) ? 0 : r.findIndex((f) => f.spot.cat !== "town" && f.spot.cat !== "rail"), at = first < 0 ? r.length : first; // the town "Kannur" before the train "Kannur Express"
-  if (!r.length && !trains.length && !kinds.length) return <Empty title={`Nothing called "${q}"`} text="Try part of the name, a town, a station code or a train number. You can also paste a position such as 9.6012, 76.2990." />;
+  const kinds = kindsFor(q), own = ownFor(q), first = /^\d/.test(k) ? 0 : r.findIndex((f) => f.spot.cat !== "town" && f.spot.cat !== "rail"), at = first < 0 ? r.length : first; // the town "Kannur" before the train "Kannur Express"
+  if (!r.length && !trains.length && !kinds.length && !own.length) return <Empty title={`Nothing called "${q}"`} text="Try part of the name, a town, a station code or a train number. You can also paste a position such as 9.6012, 76.2990." />;
   const rows = (l: Found[]) => l.map((f) => <SpotRow key={spotPath(f.spot) + f.spot.cat} f={f} />);
-  return <div>{kinds.map(({ cat, group }) => <Row key={cat} lead={<Dotc cat={cat} />} title={`${catOf(cat).many} nearby`} sub={here.value ? "All around you, the nearest first" : "Around the middle of the map, the nearest first"} end={<Icon n="caret-right" size={18} />} onTap={() => { kindNow.value = { ...kindNow.value, [group]: cat }; go(`find/${group}`); }} />)}{rows(r.slice(0, at))}{trains.map((t) => <Row key={t.no} lead={<span class="dotc" style={{ background: "var(--rail)", color: "var(--railink)" }}><Icon n="train" fill size={18} /></span>} title={t.name} sub={`Train ${noAt(net!, t, dayNo(now.value))}`} onTap={() => go(`train/${t.no}`)} />)}{rows(r.slice(at))}</div>;
+  return <div>{own.map(([path, icon, t]) => <Row key={path} lead={<span class="tp-ic"><Icon n={icon} size={24} /></span>} title={t} sub="In Safar" end={<Icon n="caret-right" size={18} />} onTap={() => go(path)} />)}{kinds.map(({ cat, group }) => <Row key={cat} lead={<Dotc cat={cat} />} title={`${catOf(cat).many} nearby`} sub={here.value ? "All around you, the nearest first" : "Around the middle of the map, the nearest first"} end={<Icon n="caret-right" size={18} />} onTap={() => { kindNow.value = { ...kindNow.value, [group]: cat }; go(`find/${group}`); }} />)}{rows(r.slice(0, at))}{trains.map((t) => <Row key={t.no} lead={<span class="dotc" style={{ background: "var(--rail)", color: "var(--railink)" }}><Icon n="train" fill size={18} /></span>} title={t.name} sub={`Train ${noAt(net!, t, dayNo(now.value))}`} onTap={() => go(`train/${t.no}`)} />)}{rows(r.slice(at))}</div>;
 }
 export function HomeView() {
   const q = query.value, at = origin(), known = !!here.value, t = at ? townsNear(at, 45) : [], st = at ? nearStations(at, 1)[0] : undefined, [good, setGood] = useState<Found[] | null>(null), cell = at ? `${at.lat.toFixed(2)},${at.lon.toFixed(2)}` : "";
@@ -77,6 +85,8 @@ export function HomeView() {
       <div class="herenow"><span><h1>{name ? `${known ? "Near" : "Map at"} ${name}` : "Safar"}</h1><small>{s && `Sunset ${clock(s.set)}`}{wOk && ` · ${Math.round(w.temp)}°, ${SKY(w.code).toLowerCase()}`}{wOk && w.wave && ` · waves ${w.wave.h.toFixed(1)} m`}</small></span>{!known && <Btn kind="main" icon="crosshair-simple" onTap={wantGps}>{locState.value === "asking" ? "Looking" : "Use GPS"}</Btn>}</div>
       {locState.value === "denied" && <p class="note">Location is off for Safar. {!native && !muted.value ? "Tap Use GPS and allow it." : native || !iPhone ? HOW : `Safari does not ask again. ${HOW} That holds for every website. If Allow is chosen there already, look in Settings, Privacy & Security, Location Services, ${inTab ? "Safari Websites" : "Web"}.`} Until then the middle of the map counts as here.</p>}
       <Unready />
+      <UpNext />
+      {at && <button type="button" class="go-out" onClick={() => { tick("select"); go("go"); }}><Icon n="signpost" size={28} /><span><b>Take me somewhere</b><small>Outings by train, there and back</small></span><Icon n="caret-right" size={18} /></button>}
       {at && <NextTrains at={at} n={3} />}
       {at && <OnNow at={at} />}
       {t.length > 0 && <Sect title="Towns around here" end={<button type="button" onClick={() => go("guide")}>All towns</button>}>{t.slice(0, 3).map(({ t, km }) => <Row key={t.id} title={t.name} sub={t.tagline} end={sayKm(km)} onTap={() => go(`town/${t.id}`)} />)}</Sect>}

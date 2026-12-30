@@ -6,6 +6,7 @@
 <key>NSAlarmKitUsageDescription</key><string>Safar rings an alarm before your station, even when the phone is on silent.</string>
 <key>NSCameraUsageDescription</key><string>Only used when you choose to take a photo for Safar.</string>
 <key>NSPhotoLibraryAddUsageDescription</key><string>Only used when you choose to save a picture from Safar.</string>
+<key>NSSupportsLiveActivities</key><true/>
 <key>UIBackgroundModes</key><array><string>location</string><string>audio</string></array>
 <key>LSApplicationQueriesSchemes</key><array><string>comgooglemaps</string><string>whatsapp</string><string>maps</string><string>tel</string><string>sms</string><string>uber</string><string>olacabs</string></array>
 <key>UIFileSharingEnabled</key><true/>

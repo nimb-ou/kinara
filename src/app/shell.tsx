@@ -12,7 +12,9 @@ import { RideRulesView } from "../places/ride";
 import { RecordView, TrackView, recording } from "../record";
 import { DirectionsView } from "../route";
 import { RidingView, TrainView, TrainsView } from "../trains";
+import { OutingsView } from "../trains/outings";
 import { AboutView, CopyView, HelpView, MoneyView, MyStayView, NotesView, OfflineView, PlanView, RemindersView, SavedView, TicketView, TripView } from "../trip";
+import { StoryView } from "../trip/story";
 import { Icon } from "../ui/kit";
 import { compass, locate, sayKm, wantGps } from "./location";
 import { tick } from "./native";
@@ -22,10 +24,10 @@ import { go, here, locState, route, toast, toastMsg } from "./state";
 const TABS = [["", "Map", "map-trifold"], ["trains", "Trains", "train"], ["discover", "Discover", "compass"], ["record", "Record", "path"], ["trip", "Trip", "backpack"]] as const;
 const PAGES: Record<string, { tab: string; view: ComponentType; /** split: the map above, the page's own list below it */ at: At | "split" }> = {
   "": { tab: "", view: HomeView, at: "low" }, find: { tab: "", view: FindView, at: "half" }, place: { tab: "", view: PlaceView, at: "half" }, drinks: { tab: "", view: DrinksView, at: "full" }, ride: { tab: "", view: RideRulesView, at: "full" }, festivals: { tab: "discover", view: FestivalsView, at: "full" }, to: { tab: "", view: DirectionsView, at: "half" },
-  trains: { tab: "trains", view: TrainsView, at: "full" }, train: { tab: "trains", view: TrainView, at: "half" }, riding: { tab: "trains", view: RidingView, at: "half" }, tickets: { tab: "trains", view: TicketsView, at: "full" },
+  trains: { tab: "trains", view: TrainsView, at: "full" }, train: { tab: "trains", view: TrainView, at: "half" }, riding: { tab: "trains", view: RidingView, at: "half" }, tickets: { tab: "trains", view: TicketsView, at: "full" }, go: { tab: "", view: OutingsView, at: "full" },
   discover: { tab: "discover", view: DiscoverView, at: "split" }, guide: { tab: "discover", view: GuideView, at: "half" }, town: { tab: "discover", view: TownView, at: "half" },
   record: { tab: "record", view: RecordView, at: "half" }, track: { tab: "record", view: TrackView, at: "half" },
-  trip: { tab: "trip", view: TripView, at: "full" }, saved: { tab: "trip", view: SavedView, at: "half" }, plan: { tab: "trip", view: PlanView, at: "half" }, ticket: { tab: "trip", view: TicketView, at: "full" }, mystay: { tab: "trip", view: MyStayView, at: "half" }, reminders: { tab: "trip", view: RemindersView, at: "full" }, money: { tab: "trip", view: MoneyView, at: "full" }, notes: { tab: "trip", view: NotesView, at: "full" }, help: { tab: "trip", view: HelpView, at: "full" }, offline: { tab: "trip", view: OfflineView, at: "full" }, about: { tab: "trip", view: AboutView, at: "full" }, copy: { tab: "trip", view: CopyView, at: "full" }, words: { tab: "trip", view: WordsView, at: "full" }, boats: { tab: "trip", view: MovesView, at: "full" },
+  trip: { tab: "trip", view: TripView, at: "full" }, saved: { tab: "trip", view: SavedView, at: "half" }, plan: { tab: "trip", view: PlanView, at: "half" }, ticket: { tab: "trip", view: TicketView, at: "full" }, mystay: { tab: "trip", view: MyStayView, at: "half" }, reminders: { tab: "trip", view: RemindersView, at: "full" }, money: { tab: "trip", view: MoneyView, at: "full" }, story: { tab: "trip", view: StoryView, at: "full" }, notes: { tab: "trip", view: NotesView, at: "full" }, help: { tab: "trip", view: HelpView, at: "full" }, offline: { tab: "trip", view: OfflineView, at: "full" }, about: { tab: "trip", view: AboutView, at: "full" }, copy: { tab: "trip", view: CopyView, at: "full" }, words: { tab: "trip", view: WordsView, at: "full" }, boats: { tab: "trip", view: MovesView, at: "full" },
 };
 /** The edge between map and list: pull it, or tap it for a larger list. */
 function Grip() {
@@ -39,7 +41,7 @@ function Grip() {
 const place = new Map<string, number>(); // where each page was scrolled to, for going back
 const lastIn: Record<string, string> = {}; // the page each tab was left on
 let was: string | null = null; // the page before this one
-const LOOSE = new Set(["place", "to", "find", "drinks", "ride"]); // pages that belong to the tab they were opened from
+const LOOSE = new Set(["place", "to", "find", "drinks", "ride", "go"]); // pages that belong to the tab they were opened from
 const tabOf = new Map<string, string>(); let under = "";
 export function Shell() {
   const mapRef = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null);

@@ -40,8 +40,33 @@ final class Page: UIViewController {
     web.underPageBackgroundColor = UIColor(named: "Launch")
     view.addSubview(web)
     self.web = web
+    size()
+    registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (page: Page, _) in
+      page.size()
+    }
     try? FileManager.default.removeItem(at: Self.shareFolder)
     load()
+  }
+
+  /// The page follows the phone's text size, at most 1.2 times: it then has 327 points, and it needs 320. It is done with the
+  /// page's own viewport. WKWebView.pageZoom makes this page larger too, but not narrower: its right side is off the screen.
+  private func size() {
+    let zoom =
+      switch traitCollection.preferredContentSizeCategory {
+      case .extraLarge: "1.05"
+      case .extraExtraLarge: "1.1"
+      case .extraExtraExtraLarge: "1.15"
+      case let step where step.isAccessibilityCategory: "1.2"
+      default: "1"
+      }
+    let view = "initial-scale=\(zoom), maximum-scale=\(zoom), viewport-fit=cover"
+    let js = "document.querySelector('meta[name=viewport]')?.setAttribute('content', '\(view)')"
+    guard let web else { return }
+    let scripts = web.configuration.userContentController
+    scripts.removeAllUserScripts()
+    scripts.addUserScript(
+      WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+    web.evaluateJavaScript("void \(js)")
   }
 
   func load() {
@@ -169,6 +194,15 @@ final class Page: UIViewController {
           ] as [String: Any]
         }
       ]
+    case "live.ride":
+      // Everything but the command itself is the ride (Ride.Plan).
+      let data = try JSONSerialization.data(withJSONObject: ask.body)
+      let plan = try JSONDecoder().decode(Ride.Plan.self, from: data)
+      guard plan.good else { throw Trouble(text: "the stops are not in order") }
+      return ["ok": Live.shared.ride(plan)]
+    case "live.end":
+      Live.shared.end()
+      return ["ok": true]
     case "remind.set":
       return [
         "ok": await alarms.remind(
