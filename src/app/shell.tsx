@@ -10,7 +10,7 @@ import { DirectionsView } from "../route";
 import { RidingView, TrainView, TrainsView } from "../trains";
 import { AboutView, HelpView, MoneyView, NotesView, OfflineView, PlanView, SavedView, TripView } from "../trip";
 import { Icon } from "../ui/kit";
-import { compass, locate, sayKm } from "./location";
+import { compass, locate, sayKm, wantGps } from "./location";
 import { tick } from "./native";
 import { sheet, sheetAt, stops, wide, type At } from "./sheet";
 import { go, here, locState, route, toast, toastMsg } from "./state";
@@ -50,8 +50,8 @@ export function Shell() {
   const s = stops(), on = follow.value;
   const locateTap = () => {
     tick("select");
-    if (locState.value === "denied") return toast("Location is off for Kinara. Turn it on in the phone's Settings.");
-    void locate(); if (on === "off") void compass();
+    if (locState.value === "denied") return wantGps();
+    void locate(); if (on === "follow") void compass(); // the next step turns the map with the phone
     if (!here.value) toast("Looking for GPS. Under open sky it takes a few seconds.");
     follow.value = on === "off" ? "follow" : on === "follow" ? "turn" : "follow";
     if (here.value && on === "off") map.fly(here.value.lat, here.value.lon, Math.max(map.center?.zoom ?? 14, 14)), (follow.value = "follow");

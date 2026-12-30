@@ -1,6 +1,6 @@
 // "From where?", "To where?": finding a station. Nearest and recent ones first; a town of the guide means its station.
 import { useMemo, useState } from "preact/hooks";
-import { km, locate, sayKm } from "../app/location";
+import { km, sayKm, wantGps } from "../app/location";
 import { nearStations, rail } from "../app/rail";
 import { here, locState } from "../app/state";
 import { kept } from "../app/store";
@@ -30,7 +30,7 @@ function Body({ to, onPick, onNone }: { to: boolean; onPick: (code: string) => v
     {q.trim() ? hits.length ? <div class="rly-list">{hits.map((h) => line(h.st, { title: h.town, via: h.via }))}</div> : <Empty title={`No station called “${q.trim()}”`} text="Try the first letters, an older name, or the station code on the yellow board." /> : <>
       {to && <Row title="Anywhere" sub="See what leaves next and how far you can get" onTap={onNone} />}
       {!to && at && <Row title="The nearest station" sub="Changes as you move" onTap={onNone} />}
-      {!at && <div class="note rly-nogps">{locState.value === "denied" ? "Location is off for Kinara, so the nearest stations are not shown. Turn it on in the phone's Settings." : locState.value === "asking" ? "Looking for GPS." : <Btn icon="crosshair-simple" onTap={() => void locate()}>Show the nearest stations</Btn>}</div>}
+      {!at && <div class="note rly-nogps">{locState.value === "asking" ? "Looking for GPS." : <Btn icon="crosshair-simple" onTap={wantGps}>Show the nearest stations</Btn>}</div>}
       {near.length > 0 && <Sect title="Near you">{near.map((n) => line(n.station))}</Sect>}
       {pick.length > 0 && <Sect title="Used lately">{pick.map((s) => line(s))}</Sect>}
       {towns.value.length > 0 && <Sect title="Towns in the guide">{towns.value.map((t) => { const s = t.stations.map((c) => by.get(c)).find(Boolean); return s ? line(s, { title: townShort(t) }) : null; })}</Sect>}

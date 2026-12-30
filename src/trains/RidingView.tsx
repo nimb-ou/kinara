@@ -1,6 +1,6 @@
 // On the train: where you are on its line, what is next, how late it is, and the alarm before your stop.
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { locate, sayKm, sayMins } from "../app/location";
+import { locate, sayKm, sayMins, wantGps } from "../app/location";
 import { ask, native } from "../app/native";
 import { rail } from "../app/rail";
 import { go, here, locState, now } from "../app/state";
@@ -70,10 +70,10 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
 function Gps({ s, gps }: { s: Now; gps: string }) {
   if (away.value !== null) return <div class="warnbox"><Icon n="warning" /><span>You are about {sayKm(away.value)} from this train’s line. If you are on another train, leave this one and choose yours. Until then this shows {s.from === "timetable" ? "the timetable" : "the last position that fitted"}.</span></div>;
   if (s.from === "gps") return null;
-  if (gps === "denied") return <div class="warnbox"><Icon n="warning" /><span>Location is off for Kinara, so this shows where the timetable would have the train. Turn location on in the phone’s Settings to see where you really are.</span></div>;
+  if (gps === "denied") return <div class="rly-nogps"><p class="note">Location is off for Kinara. This shows where the timetable would have the train.</p><Btn icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn></div>;
   if (s.from === "carried") return <p class="note">No GPS just now. The train is carried on at its usual pace. Near a window it comes back sooner.</p>;
   if (gps === "asking") return <Wait text="Looking for GPS. Until then, this is the timetable." />;
-  return <div class="rly-nogps"><p class="note">{gps === "on" && here.value && now.value - here.value.t < 180_000 ? "The GPS position is too rough to use yet." : "No GPS."} This shows where the timetable would have the train.</p>{gps !== "on" && <Btn icon="crosshair-simple" onTap={() => void locate()}>Use GPS</Btn>}</div>;
+  return <div class="rly-nogps"><p class="note">{gps === "on" && here.value && now.value - here.value.t < 180_000 ? "The GPS position is too rough to use yet." : "No GPS."} This shows where the timetable would have the train.</p>{gps !== "on" && <Btn icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn>}</div>;
 }
 function AlarmBox({ net, t, r, s }: { net: Network; t: Train; r: Riding; s: Now }) {
   const [choose, setChoose] = useState(false), a = r.alarm;

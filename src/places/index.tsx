@@ -3,10 +3,10 @@ import { signal } from "@preact/signals";
 import { Fragment } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { failed } from "../app/data";
-import { compass, km, locate, sayKm, sayMins, walkMins } from "../app/location";
+import { asksAnew, HOW, km, muted, sayKm, sayMins, walkMins, wantGps } from "../app/location";
 import { isMobile, native, openUrl, shareText, showPhone, tick, whatsapp } from "../app/native";
 import { nearStations, rail } from "../app/rail";
-import { off } from "../app/offline";
+import { inTab, iPhone, off } from "../app/offline";
 import { sheet } from "../app/sheet";
 import { go, here, locState, now, online, route, toast } from "../app/state";
 import { clock, sun } from "../app/sun";
@@ -66,14 +66,15 @@ export function HomeView() {
   return <>
     <div class="home-top"><Field value={q} onInput={(v) => (query.value = v)} hint="Place, town, station or train" />{!q && <Chips label="Kinds of places" value={null} options={GROUPS.map((g) => ({ v: g.id, t: g.t, icon: g.icon }))} onChange={(v) => go(`find/${v}`)} />}</div>
     {q ? <Results q={q} /> : <>
-      <div class="herenow"><span><h1>{name ? `${known ? "Near" : "Map at"} ${name}` : "Kinara"}</h1><small>{s && `Sunset ${clock(s.set)}`}{wOk && ` · ${Math.round(w.temp)}°, ${SKY(w.code).toLowerCase()}`}{wOk && w.wave && ` · waves ${w.wave.h.toFixed(1)} m`}</small></span>{!known && <Btn kind="main" icon="crosshair-simple" onTap={() => { void locate(); void compass(); }}>{locState.value === "asking" ? "Looking" : "Use GPS"}</Btn>}</div>
-      {locState.value === "denied" && <p class="note">Location is off for Kinara. Turn it on in Settings, Privacy, Location Services. Until then the middle of the map counts as here.</p>}
+      <div class="herenow"><span><h1>{name ? `${known ? "Near" : "Map at"} ${name}` : "Kinara"}</h1><small>{s && `Sunset ${clock(s.set)}`}{wOk && ` · ${Math.round(w.temp)}°, ${SKY(w.code).toLowerCase()}`}{wOk && w.wave && ` · waves ${w.wave.h.toFixed(1)} m`}</small></span>{!known && <Btn kind="main" icon="crosshair-simple" onTap={wantGps}>{locState.value === "asking" ? "Looking" : "Use GPS"}</Btn>}</div>
+      {locState.value === "denied" && <p class="note">Location is off for Kinara. {!native && !muted.value ? "Tap Use GPS and allow it." : native || !iPhone ? HOW : `Safari does not ask again. ${HOW} That holds for every website. If Allow is chosen there already, look in Settings, Privacy & Security, Location Services, ${inTab ? "Safari Websites" : "Web"}.`} Until then the middle of the map counts as here.</p>}
       <Unready />
       {at && <NextTrains at={at} n={3} />}
       {t.length > 0 && <Sect title="Towns around here" end={<button type="button" onClick={() => go("guide")}>All towns</button>}>{t.slice(0, 3).map(({ t, km }) => <Row key={t.id} title={t.name} sub={t.tagline} end={sayKm(km)} onTap={() => go(`town/${t.id}`)} />)}</Sect>}
       {good.length > 0 && <Sect title="Worth a look nearby">{good.map((f) => <SpotRow key={spotPath(f.spot)} f={f} />)}</Sect>}
       {wOk && <Sect title="Next hours"><div class="wx">{w.hours.filter((h) => h.t > now.value - 3600_000).slice(0, 14).map((h) => <div key={h.t}>{clock(new Date(h.t))}<b>{Math.round(h.temp)}°</b>{h.rain >= 10 ? `${h.rain}% rain` : "dry"}</div>)}</div><p class="note">Open-Meteo, fetched {clock(new Date(w.at))}. {w.wave ? `Highest waves today about ${w.wave.max.toFixed(1)} m. ` : ""}Ask people on the beach about currents before swimming.</p></Sect>}
       <p class="note" style="margin-top:22px">Hold a finger on the map to pin any spot.</p>
+      {known && asksAnew.value && iPhone && !native && <p class="note" style="margin-top:10px">Does the iPhone ask for your location each time you open Kinara? Settings, Apps, Safari, Location, Allow stops that, for every website in Safari.</p>}
     </>}
   </>;
 }

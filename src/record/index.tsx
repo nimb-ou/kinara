@@ -2,7 +2,7 @@
 import type { ComponentChildren } from "preact";
 import { render } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { sayKm, sayMins } from "../app/location";
+import { sayKm, sayMins, wantGps } from "../app/location";
 import { native, shareFile, tick } from "../app/native";
 import { rail } from "../app/rail";
 import { go, here, locState, now, route, toast } from "../app/state";
@@ -36,7 +36,7 @@ function Hold({ children, holding, onDone, cls }: { children: ComponentChildren;
 }
 const gpsLine = () => {
   const f = here.value, s = locState.value;
-  if (s === "denied") return { bad: true, t: "Location is off for Kinara. Turn it on in the phone's Settings to record." };
+  if (s === "denied") return { bad: true, t: "Location is off for Kinara. Without it nothing can be recorded." };
   if (f && now.value - f.t < 40_000) return f.acc <= 40 ? { bad: false, t: `GPS is good, within ${Math.round(f.acc)} m` } : { bad: true, t: `GPS is rough, within ${sayKm(f.acc / 1000)}. It gets better under open sky.` };
   if (s === "error") return { bad: true, t: "No GPS yet. It gets better under open sky." };
   return s === "off" ? { bad: false, t: "The phone will ask for your location when you start." } : { bad: false, t: "Looking for GPS" };
@@ -61,7 +61,7 @@ function Ready() {
     <Head title="Record" noBack />
     <div class="kinds" role="group" aria-label="What to record">{(Object.keys(KINDS) as Kind[]).map((k) => <button type="button" key={k} aria-pressed={k === kind} onClick={() => { tick("select"); kindPick.value = k; }}><Icon n={KINDS[k].icon} size={26} />{KINDS[k].t}</button>)}</div>
     {kind === "travel" && <p class="note kindnote">For a bus, a train, a boat or a taxi.</p>}
-    <button type="button" class="btn main wide recstart" disabled={locState.value === "denied"} onClick={() => { tick("tap"); follow.value = "off"; void start(kind); }}>Start {KINDS[kind].t.toLowerCase()}</button>
+    {locState.value === "denied" ? <button type="button" class="btn main wide recstart" onClick={wantGps}>Use GPS</button> : <button type="button" class="btn main wide recstart" onClick={() => { tick("tap"); follow.value = "off"; void start(kind); }}>Start {KINDS[kind].t.toLowerCase()}</button>}
     <p class={`gps${gps.bad ? " bad" : ""}`} role="status">{gps.t}</p>
     {!native && <p class="note">In a browser the screen must stay on while you record. It stops when the phone is locked or you open another app.</p>}
     {sums.length > 0 && <Sect title="Totals"><table class="sums"><thead><tr><th><span class="sr">Kind</span></th><th>This week</th><th>In all</th></tr></thead><tbody>{sums.map((s) => <tr key={s.kind}><th>{KINDS[s.kind].t}</th>{[s.week, s.all].map((x, i) => <td key={i}>{x.n ? <><b>{sayKm(x.km)}</b><span>{sayMins(x.secs / 60)}</span></> : <span>none</span>}</td>)}</tr>)}</tbody></table></Sect>}
@@ -80,9 +80,10 @@ function Live() {
   useEffect(() => { const f = here.peek(); if (!f || !ready || follow.peek() !== "off") return; map.fly(f.lat, f.lon, 16.5); const t = setTimeout(() => (follow.value = "follow"), 680); return () => clearTimeout(t); }, [got, ready]);
   const done = async () => { setEnding(true); const id = await finish(); if (id) go(`track/${id}`, true); else { setEnding(false); toast("No GPS points came in, so there was nothing to save."); } };
   return <div class="live">
-    <p class="what"><i class={r.paused ? "" : "live"} /><b>{r.paused ? "Paused" : KINDS[kind].ing}</b><span class={gps.bad ? "bad" : ""}>{here.value && !gps.bad ? `GPS within ${Math.round(here.value.acc)} m` : gps.bad ? "GPS is weak" : gps.t}</span></p>
+    <p class="what"><i class={r.paused ? "" : "live"} /><b>{r.paused ? "Paused" : KINDS[kind].ing}</b><span class={gps.bad ? "bad" : ""}>{here.value && !gps.bad ? `GPS within ${Math.round(here.value.acc)} m` : gps.bad ? (locState.value === "denied" ? "Location is off" : "GPS is weak") : gps.t}</span></p>
     <div class="far"><b class="num">{dist(r.km)}</b><span>km</span></div>
     <div class="figs3r"><Fig v={dur(secs)} u="moving" /><Fig v={v.v} u={`${v.u} now`} /><Fig v={avg.v} u={`${KINDS[kind].pace ? "" : "km/h "}on average`} />{kind !== "travel" && kind !== "paddle" && meter.hasAlt && meter.climb >= 8 && <Fig v={`~${Math.round(meter.climb / 5) * 5}`} u="m climbed" />}</div>
+    {locState.value === "denied" && !r.paused && <><p class="warnbox"><Icon n="warning" /><span>Location is off for Kinara, so nothing is being recorded now. What you have so far is safe.</span></p><Btn kind="main" icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn></>}
     {stoppedAt.value !== null && <p class="warnbox"><Icon n="warning" /><span>Recording stopped at {clock(stoppedAt.value)} when Kinara was closed. Nothing before that is lost. Go on, or finish it here.</span></p>}
     {ending ? <Wait text="Saving" /> : <div class="acts">
       {r.paused ? <Btn kind="main" icon="play" onTap={() => void resume()}>Go on</Btn> : <Btn icon="pause" onTap={() => void pause()}>Pause</Btn>}

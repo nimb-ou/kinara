@@ -1,7 +1,7 @@
 // Directions: how to get there on foot, by cycle or by scooter or auto, without a network.
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { bearing, compass, km, locate, sayKm, sayMins } from "../app/location";
+import { bearing, compass, km, locate, sayKm, sayMins, wantGps } from "../app/location";
 import { ask, native, openUrl, tick } from "../app/native";
 import { nearStations, rail } from "../app/rail";
 import { sheetTop } from "../app/sheet";
@@ -139,9 +139,8 @@ function Starts({ to, denied, chosen, onPick }: { to: { lat: number; lon: number
   const st = nearStations(to, 4, 1, 40).map((s) => ({ lat: s.station.lat!, lon: s.station.lon!, name: `${s.station.name} station`, d: s.km, icon: "train" }));
   const tw = townsNear(to, 60).slice(0, 4).map((x) => ({ lat: x.t.lat, lon: x.t.lon, name: x.t.name, d: x.km, icon: "map-pin" }));
   return <Sect title="Where to start from">
-    {denied && <p class="note">Location is off for Kinara. Turn it on in the phone's Settings, or choose a place here.</p>}
     <p class="note">Touch the map, or choose one of these near the place you are going to.</p>
-    {chosen && !denied && <Row lead={<Icon n="crosshair-simple" />} title="Where you are" onTap={() => onPick(null)} />}
+    {denied ? <Row lead={<Icon n="crosshair-simple" />} title="Where you are" sub="Location is off now. Tap to allow it." onTap={wantGps} /> : chosen && <Row lead={<Icon n="crosshair-simple" />} title="Where you are" onTap={() => onPick(null)} />}
     {[...st, ...tw].map((s) => <Row key={s.name} lead={<Icon n={s.icon} fill />} title={s.name} end={`${sayKm(s.d)} from it`} onTap={() => onPick(`${s.lat.toFixed(5)},${s.lon.toFixed(5)},${s.name}`)} />)}
   </Sect>;
 }

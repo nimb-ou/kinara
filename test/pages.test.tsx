@@ -1,5 +1,5 @@
 import { render } from "preact";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { El, page } from "./dom";
 // the train pages as they are drawn, on a set day and time
 page();
@@ -93,5 +93,15 @@ describe("a ride through an update", () => {
     const a = G.settle(old, t, net.stations); expect(a.alarm!.j).toBe(j("KYJ")); expect(a.to).toBe(j("KYJ")); expect(a.from).toBe(-1); expect(G.settle(a, t, net.stations)).toBe(a);
     const b = G.settle({ ...old, at: ["ERS", "KYJ"] }, t, net.stations); expect([b.from, b.to]).toEqual([j("ERS"), j("KYJ")]);
     expect(G.settle({ ...old, alarm: null, at: ["XXX", ""], to: -1 }, t, net.stations).from).toBe(-1);
+  });
+});
+describe("a recording without location", () => {
+  it("ends again before the first point and says why, instead of counting nothing", async () => {
+    let no = (_: object) => {}; vi.stubGlobal("navigator", { userAgent: "iPhone", geolocation: { watchPosition: (_: unknown, b: typeof no) => ((no = b), 5), clearWatch() {} } });
+    const rec = await import("../src/record/rec"), { RecordView } = await import("../src/record"), soon = () => new Promise((r) => setTimeout(r, 20));
+    S.here.value = null; void rec.start("walk"); await soon(); expect(rec.recording.value?.kind).toBe("walk");
+    no({ code: 1 }); await soon(); expect(rec.recording.value).toBeNull();
+    const root = new El("div"); render(<RecordView />, root as unknown as Element);
+    expect(root.text).toContain("Without it nothing can be recorded"); expect(root.all("recstart")[0].text).toBe("Use GPS");
   });
 });

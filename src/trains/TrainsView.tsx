@@ -1,6 +1,6 @@
 // Trains: from a station, on any day at any time, either to one place or to wherever they go.
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { lastFix, locate, sayKm, sayMins } from "../app/location";
+import { lastFix, sayKm, sayMins, wantGps } from "../app/location";
 import { tick } from "../app/native";
 import { nearStations, rail } from "../app/rail";
 import { go, here, locState, now, route, seg } from "../app/state";
@@ -75,7 +75,7 @@ function When({ a }: { a: Asked }) {
 function NoStart({ a }: { a: Asked }) {
   const s = locState.value;
   if (here.value) return <Empty title="No station within 60 km" text="Choose where you want to start." act="Choose a station" onTap={() => a.open({ pick: "from" }, false)} />;
-  return <><Empty title={s === "asking" ? "Looking for GPS" : s === "denied" ? "Location is off" : "Where are you starting?"} text={s === "denied" ? "Choose a station, or turn location on for Kinara in the phone's Settings." : "Choose a station, or let the app find the nearest one."} act="Choose a station" onTap={() => a.open({ pick: "from" }, false)} />{s !== "denied" && s !== "asking" && <Btn icon="crosshair-simple" onTap={() => void locate()}>Use where I am</Btn>}</>;
+  return <><Empty title={s === "asking" ? "Looking for GPS" : s === "denied" ? "Location is off" : "Where are you starting?"} text={s === "denied" ? "Choose a station, or allow location." : "Choose a station, or let the app find the nearest one."} act="Choose a station" onTap={() => a.open({ pick: "from" }, false)} />{s !== "asking" && <Btn icon="crosshair-simple" onTap={wantGps}>Use where I am</Btn>}</>;
 }
 
 // ---------------------------------------------------------------- no destination

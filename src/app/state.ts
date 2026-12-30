@@ -47,7 +47,7 @@ let toastTimer = 0;
 export function toast(text: string, act?: string, run?: () => void) {
   toastMsg.value = { text, act, run, id: Date.now() };
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => (toastMsg.value = null), act ? 7000 : 3500);
+  toastTimer = window.setTimeout(() => (toastMsg.value = null), act ? 10_000 : Math.max(3500, text.length * 70));
 }
 
 export const dark = signal(matchMedia("(prefers-color-scheme: dark)").matches);

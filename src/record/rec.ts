@@ -4,7 +4,7 @@ import { effect, signal } from "@preact/signals";
 import { locate } from "../app/location";
 import { ask, hear, native } from "../app/native";
 import { nearStations } from "../app/rail";
-import { here, toast } from "../app/state";
+import { here, locState, toast } from "../app/state";
 import { big, kept, newId } from "../app/store";
 import { townsNear } from "../guide/data";
 import { keepAwake } from "./awake";
@@ -61,6 +61,8 @@ hear("loc", () => { if (now.peek()?.by === "phone" && Date.now() - pulled > 1500
 hear("resume", () => void pull());
 // ---- the page records
 effect(() => { const f = here.value, n = now.peek(); if (f && n?.by === "page" && !paused() && f.t > n.started - 5000) take([[f.t, f.lat, f.lon, f.acc, f.alt, f.speed]]); });
+// Location refused before the first point: there is nothing to record, so it ends again and the page says why.
+effect(() => { if (locState.value === "denied" && now.value && !waiting && !points.length) void finish(); });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return; if (now.peek()?.by === "phone") return void pull();
   const last = points[points.length - 1]; if (now.peek() && !paused() && last && Date.now() - last[0] > 45_000) toast(`Nothing was recorded for ${Math.round((Date.now() - last[0]) / 60e3) || 1} min, while the screen was off.`);

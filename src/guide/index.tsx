@@ -2,7 +2,7 @@
 import { signal } from "@preact/signals";
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { locate, sayKm, sayMins, walkMins } from "../app/location";
+import { sayKm, sayMins, walkMins, wantGps } from "../app/location";
 import { call, isMobile, openUrl, showPhone, tick, whatsapp } from "../app/native";
 import { CallNote } from "../places/callnote";
 import { ring } from "../trip/calls";
@@ -55,8 +55,7 @@ export function GuideView() {
       {w ? <p class="note g-count" role="status">{list.length === 1 ? "1 town" : `${list.length} towns`}<button type="button" onClick={() => (want.value = "")}>Show all</button></p>
         : spot && f ? <Sect title="Nearest to you">{[...all].sort((a, b) => straight(f, a) - straight(f, b)).slice(0, 3).map((t) => <Row key={t.id} title={t.name} sub={t.tagline} end={straight(f, t) < 2 ? "You are here" : kmHere(t)} onTap={() => go(`town/${t.id}`)} />)}</Sect>
         : f ? <p class="note g-count">You are not near these towns now. The nearest is {sayKm(Math.min(...all.map((t) => straight(f, t))))} away.</p>
-        : locState.value === "denied" ? <p class="note g-count">Location is off, so your place on the line is not shown.</p>
-        : <Row lead={<Icon n="crosshair-simple" />} title={locState.value === "asking" ? "Looking for GPS" : "Show where I am on the line"} onTap={() => void locate()} />}
+        : <Row lead={<Icon n="crosshair-simple" />} title={locState.value === "asking" ? "Looking for GPS" : "Show where I am on the line"} sub={locState.value === "denied" ? "Location is off now. Tap to allow it." : undefined} onTap={wantGps} />}
       {areas.map((a) => <Strip key={a} name={areas.length > 1 ? a || "Karwar to Kanyakumari" : spot && !w ? "All towns, north to south" : ""} towns={list.filter((t) => (t.area ?? "") === a)} want={w} />)}
     </>}
   </>;
