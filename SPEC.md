@@ -39,8 +39,11 @@ How it looks and why: [DESIGN.md](DESIGN.md).
 Follow a railway, the shore or a road, or look around a part of the map; the places come in the order you would meet them. `src/places/discover.tsx`.
 - `src/core/along.ts` measures along a line, `src/places/follow.ts` makes the line, `src/places/along.ts` collects what lies beside it (railway 15 km, shore 9, road 1.2 to 5)
   and gives each place to the stop nearest to it. At a stop the best comes first (`worth`: written about, known, close to the stop); on a road the order is the way itself.
+- **"Worth a stop" is a promise** (`worthIt`): only what somebody wrote about or photographed, or a beach, fort, lighthouse, museum or waterfall. The many small
+  temples, churches and parks of the map are under Sights. The first three of a stop are not all of one kind.
 - Over 5 km from the stop it goes under "Further off, by road from X". Under each board: the next unreserved train there without a change.
 - The list leads and the map follows: the card at the top is the one with the red frame. A tap on a mark brings its card, a tap on a station board brings the stop.
+- At the top of the list, and after another kind was chosen, the map shows the whole line; further down it shows the place at the top of the list and its stop.
 - **One place, one entry.** Guides, sights, the map's places and the official lists name the same place differently. `isSame` in `src/places/data.ts` joins them; shops, stays and
   bars are joined only when the name agrees, because two of them do stand at one spot.
 - **Doubt is shown.** What was found in one source only says "Not confirmed, phone first". What is closed, demolished, private or not open to visitors is taken out
