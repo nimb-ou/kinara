@@ -160,7 +160,16 @@ export async function lookForNew(): Promise<string> {
   return reg.waiting || reg.installing ? "A new version is on its way." : off.value.step === "old" ? "There are newer map files." : "This is the newest version.";
 }
 export const getNew = async () => { upd.value = { ...upd.value, state: "downloading", done: 0 }; await ask("update.get"); };
-const found = () => { if (newVersion.value) return; newVersion.value = true; toast("New version ready", "Use it", () => void useNew()); };
+const tell = () => toast("New version ready", "Use it", () => void useNew());
+const found = () => { if (newVersion.value) return; newVersion.value = true; tell(); };
+/** Says when a newer version is on the phone: one that waits already, one being fetched at this moment (iPhone Safari begins that
+ *  before the page's own code runs, so nobody would hear of it), and every later one. */
+export function newer(reg: ServiceWorkerRegistration, say: () => void) {
+  const heed = (w: ServiceWorker | null) => w?.addEventListener("statechange", () => { if (w.state === "installed" && reg.active) say(); });
+  if (reg.waiting) say();
+  heed(reg.installing);
+  reg.addEventListener("updatefound", () => heed(reg.installing));
+}
 async function watch() {
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (reload) location.reload(); });
   // the first copy of the app may break off on a bad network: try again until it is whole (what arrived is kept)
@@ -168,10 +177,13 @@ async function watch() {
   const reg = await navigator.serviceWorker.ready;
   clearInterval(again);
   appKept.value = true;
-  if (reg.waiting) found();
-  reg.addEventListener("updatefound", () => { const w = reg.installing; w?.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) found(); }); });
+  newer(reg, found);
   let last = Date.now();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && online.value && Date.now() - last > 3600_000) { last = Date.now(); void reg.update().catch(() => {}); } });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (newVersion.value) tell(); // it was missed the last time
+    else if (online.value && Date.now() - last > 1800_000) { last = Date.now(); void reg.update().catch(() => {}); }
+  });
   await check();
   if (localStorage.getItem("k.offline") && ["none", "part", "old"].includes(off.value.step)) void download(); // it was under way when the app closed
 }
