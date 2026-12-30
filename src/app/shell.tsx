@@ -6,6 +6,8 @@ import { follow, map, startMap } from "../map/map";
 import { MovesView, TicketsView, WordsView } from "../more";
 import { FindView, HomeView, PlaceView } from "../places";
 import { DrinksView } from "../places/drinks";
+import { FestivalsView } from "../places/festivals";
+import { RideRulesView } from "../places/ride";
 import { RecordView, TrackView, recording } from "../record";
 import { DirectionsView } from "../route";
 import { RidingView, TrainView, TrainsView } from "../trains";
@@ -18,7 +20,7 @@ import { go, here, locState, route, toast, toastMsg } from "./state";
 
 const TABS = [["", "Map", "map-trifold"], ["trains", "Trains", "train"], ["guide", "Guide", "compass"], ["record", "Record", "path"], ["trip", "Trip", "backpack"]] as const;
 const PAGES: Record<string, { tab: string; view: ComponentType; at: At }> = {
-  "": { tab: "", view: HomeView, at: "low" }, find: { tab: "", view: FindView, at: "half" }, place: { tab: "", view: PlaceView, at: "half" }, drinks: { tab: "", view: DrinksView, at: "full" }, to: { tab: "", view: DirectionsView, at: "half" },
+  "": { tab: "", view: HomeView, at: "low" }, find: { tab: "", view: FindView, at: "half" }, place: { tab: "", view: PlaceView, at: "half" }, drinks: { tab: "", view: DrinksView, at: "full" }, ride: { tab: "", view: RideRulesView, at: "full" }, festivals: { tab: "guide", view: FestivalsView, at: "full" }, to: { tab: "", view: DirectionsView, at: "half" },
   trains: { tab: "trains", view: TrainsView, at: "full" }, train: { tab: "trains", view: TrainView, at: "half" }, riding: { tab: "trains", view: RidingView, at: "half" }, tickets: { tab: "trains", view: TicketsView, at: "full" },
   guide: { tab: "guide", view: GuideView, at: "half" }, town: { tab: "guide", view: TownView, at: "half" },
   record: { tab: "record", view: RecordView, at: "half" }, track: { tab: "record", view: TrackView, at: "half" },

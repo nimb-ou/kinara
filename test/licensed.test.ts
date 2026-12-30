@@ -5,7 +5,7 @@ const read = (f: string) => JSON.parse(gunzipSync(readFileSync(`public/d/${f}`))
 const d = read("places.json.gz"), t = read("toddy.json.gz"), cat = (r: any[]) => d.cats[r[1]], at = (r: any[]) => [r[2] / 1e5, r[3] / 1e5];
 describe("government shops and licensed toddy shops", () => {
   const rows = Object.entries(d.lic as Record<string, [number, string, string]>).map(([i, l]) => ({ r: d.rows[+i], l, i: +i }));
-  it("each entry belongs to a shop of its kind", () => { for (const { r, l } of rows) { const list = d.lists[l[0]].id; expect(cat(r), r[0]).toBe(list.startsWith("toddy") ? "toddy" : list === "ktdc" ? "bar" : "liquor"); } expect(rows.length).toBeGreaterThan(1200); });
+  it("each entry belongs to a shop of its kind", () => { for (const { r, l } of rows) { const list = d.lists[l[0]].id; if (list === "mahe") { expect(["liquor", "bar"], r[0]).toContain(cat(r)); expect(at(r)[0]).toBeCloseTo(11.7, 1); } else expect(cat(r), r[0]).toBe(list.startsWith("toddy") ? "toddy" : list === "ktdc" ? "bar" : "liquor"); } expect(rows.length).toBeGreaterThan(1200); });
   it("in Kerala no liquor shop is left that is on no list", () => {
     // the coast of Kerala between Kasaragod and Thiruvananthapuram, away from Mahe and the borders
     const stray = d.rows.filter((r: any[], i: number) => cat(r) === "liquor" && !d.lic[i] && at(r)[0] > 8.6 && at(r)[0] < 11.6 && at(r)[1] < 76.45 && at(r)[1] > 75.3); expect(stray.map((r: any[]) => r[0])).toEqual([]);

@@ -10,6 +10,7 @@ import { loadGuide, towns, type Item, type Town } from "../guide/data";
 import { findStations } from "../trains/search";
 import { GROUPS } from "./cats";
 import { loadSights, sights } from "./sights";
+import { loadThings, things } from "./things";
 type Raw = { cats: string[]; areas: string[]; rows: [name: string, cat: number, lat: number, lon: number, phone: string, web: string, area: number, score: number, hours: string][]; /** rows whose position is only the middle of a town */ rough: number[]; ok: Record<string, [string, string, string]>; okSeen: string; /** numbers of booking centres, each shared by many houses */ central: string[]; /** official lists of government liquor shops and toddy shops (pipeline/licensed.py), by row */ lic?: Record<string, [list: number, no: string, address: string]>; lists?: Licence[]; licSeen?: string };
 export interface Licence { id: string; title: string; publisher: string; url: string; date: string }
 interface Index { raw: Raw; low: string[]; cell: Map<number, number[]>; rough: Set<number>; central: Set<string> }
@@ -35,6 +36,8 @@ const alike = (a: string, b: string) => { const p = bones(a), q = bones(b); retu
 const same = (a: Spot, b: Spot) => { const p = plain(a.name), q = plain(b.name); return km(a, b) < 0.35 && (p === q || p.startsWith(q) || q.startsWith(p) || (km(a, b) < 0.15 && alike(p, q)) || (!!a.phone && a.phone === b.phone && !a.central && !b.central)); };
 /** Beaches and sights: two maps may put them a little apart, and there are not two of one name side by side. */
 const ONE = new Set(["beach", ...GROUPS.find((g) => g.id === "see")!.cats]);
+/** Things to do that are about being at a place: where a sight stands, the sight says what it is. */
+const SEEN = new Set(["walk", "village", "nature", "show", "swim"]);
 const alikeSight = (a: Spot, b: Spot) => ONE.has(a.cat) && ONE.has(b.cat) && km(a, b) < 1.5 && (plain(a.name) === plain(b.name) || (km(a, b) < 0.7 && alike(a.name, b.name)));
 const isSame = (a: Spot, b: Spot) => same(a, b) || alikeSight(a, b);
 /** Places by small squares of the map, to find the one that is meant without comparing them all. */
@@ -46,13 +49,15 @@ class Near { private m = new Map<number, number[]>(); constructor(readonly list:
 export const told = computed<Near>(() => {
   const out = new Near();
   for (const t of towns.value) for (const k of ["stay", "eat", "drink", "do", "beaches"] as const) for (const i of t[k] ?? []) if (i.lat && i.lon) { const s = fromGuide(t, k, i), j = out.find(s), had = out.list[j]; if (!had || !(ONE.has(s.cat) || (had.cat === s.cat && km(had, s) < 0.1) || (had.name === s.name && km(had, s) < 0.05))) out.add(s); } // one beach in two guides is one beach
-  for (const s of sights.value) { const j = out.find(s); if (j < 0) out.add(s); else { const g = out.list[j]; out.list[j] = { ...g, cat: ONE.has(g.cat) ? s.cat : g.cat, word: s.word, local: s.local, fame: s.fame, wiki: g.text ? undefined : s.wiki, text: g.text ?? s.text, id: s.id, big: s.big, score: Math.max(g.score ?? 0, s.score ?? 0) + 0.3 }; } }
+  for (const s of things.value) { const j = out.find(s), g = out.list[j]; if (!g || g.cat === "town") out.add(s); else out.list[j] = { ...s, ...Object.fromEntries(Object.entries(g).filter(([, v]) => v !== undefined)), cat: g.cat === "sight" ? s.cat : g.cat, price: s.price ?? g.price, phone: s.phone ?? g.phone, rents: s.rents, score: 2.4 } as Spot; }
+  for (const s of sights.value) { const j = out.find(s); if (j < 0) out.add(s); else { const g = out.list[j]; out.list[j] = { ...g, cat: ONE.has(g.cat) || SEEN.has(g.cat) ? s.cat : g.cat, word: s.word, local: s.local, fame: s.fame, wiki: g.text ? undefined : s.wiki, text: g.text ?? s.text, id: s.id, big: s.big, score: Math.max(g.score ?? 0, s.score ?? 0) + 0.3 }; } }
   return out;
 });
+const written = () => Promise.all([loadGuide(), loadSights(), loadThings()].map((p) => p.catch(() => {})));
 export type Box = [south: number, west: number, north: number, east: number];
 /** Places of some kinds inside a box, each once: a written entry takes the phone and the rest from its bare listing. */
 export async function collect(cats: Iterable<string>, box: Box, inside: (s: { lat: number; lon: number }) => boolean, /** only those on the official list */ ok = false): Promise<Spot[]> {
-  const [x] = await Promise.all([loadPlaces(), loadGuide().catch(() => {}), loadSights().catch(() => {})]), names = new Set(cats), want = new Set([...names].map((c) => x.raw.cats.indexOf(c)).filter((c) => c >= 0)), [s, w, n, e] = box;
+  const [x] = await Promise.all([loadPlaces(), written()]), names = new Set(cats), want = new Set([...names].map((c) => x.raw.cats.indexOf(c)).filter((c) => c >= 0)), [s, w, n, e] = box;
   const t = new Near(told.value.list.filter((p) => names.has(p.cat) && p.lat >= s && p.lat <= n && p.lon >= w && p.lon <= e && inside(p))), out = [...t.list], seen = new Set<number>();
   for (let a = Math.floor(s * G); a <= Math.floor(n * G); a++) for (let b = Math.floor(w * G); b <= Math.floor(e * G); b++) for (const i of x.cell.get(a * 100_000 + b) ?? []) {
     const r = x.raw.rows[i]; if (!want.has(r[1]) || (ok && !x.raw.ok[i])) continue; const p = { lat: r[2] / 1e5, lon: r[3] / 1e5 }; if (p.lat < s || p.lat > n || p.lon < w || p.lon > e || !inside(p)) continue;
@@ -95,7 +100,7 @@ export async function find(q: string, at: { lat: number; lon: number } | null, l
 }
 /** The full record behind a page address (position and name). */
 export async function lookup(lat: number, lon: number, name: string): Promise<Spot | null> {
-  await Promise.all([loadGuide().catch(() => {}), loadSights().catch(() => {})]); const at = { lat, lon, name, cat: "" };
+  await written(); const at = { lat, lon, name, cat: "" };
   const g = told.value.list.find((s) => s.name === name && km(s, at) < 0.05);
   const t = towns.value.flatMap((t) => (["stay", "eat", "drink", "do", "beaches"] as const).flatMap((k) => (t[k] ?? []).filter((i) => i.name === name && km(at, { lat: i.lat ?? t.lat, lon: i.lon ?? t.lon }) < 0.05).map((i) => fromGuide(t, k, i))))[0];
   const x = await loadPlaces().catch(() => null); let l: Spot | null = null;

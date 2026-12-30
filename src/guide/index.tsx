@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { sayKm, sayMins, walkMins, wantGps } from "../app/location";
 import { call, isMobile, openUrl, showPhone, tick, whatsapp } from "../app/native";
 import { CallNote } from "../places/callnote";
+import { TownFestivals } from "../places/festivals";
 import { ring } from "../trip/calls";
 import { rail, stationBy } from "../app/rail";
 import { sheet, wide } from "../app/sheet";
@@ -50,6 +51,7 @@ export function GuideView() {
   return <>
     <Head title="Guide" sub={`${all.length} towns, north to south`} noBack />
     <Field value={query.value} onInput={(v) => (query.value = v)} hint="Town, beach, stay or food" />
+    {!q && !w && <Row lead={<span class="dotc" style={{ background: "var(--do)" }}><Icon n="confetti" fill size={18} /></span>} title="Festivals" sub="What is on, and the crowds that come with it" end={<Icon n="caret-right" size={18} />} onTap={() => go("festivals")} />}
     {!q && opts.length > 0 && <div class="g-wants"><Chips label="Only towns with" value={w || null} options={opts.map((o) => ({ v: o.id, t: o.t, icon: o.icon }))} onChange={(v) => (want.value = v === w ? "" : v)} /></div>}
     {q ? <Hits q={q} hits={hits} /> : <>
       {w ? <p class="note g-count" role="status">{list.length === 1 ? "1 town" : `${list.length} towns`}<button type="button" onClick={() => (want.value = "")}>Show all</button></p>
@@ -154,6 +156,7 @@ function TownPage({ t }: { t: Town }) {
     {!!t.drink?.length && S({ s: "drink", title: "Drinks", end: bring("drink"), children: t.drink.map((i, n) => <Entry key={n} t={t} k="drink" i={i} />) })}
     {t.do.length > 0 && S({ s: "do", title: "Things to do", end: bring("do"), children: t.do.map((i, n) => <Entry key={n} t={t} k="do" i={i} />) })}
     {!!t.beaches?.length && S({ s: "beaches", title: "Beaches", end: bring("beaches"), children: <>{t.beaches.map((i, n) => <Entry key={n} t={t} k="beaches" i={i} />)}<p class="note">The sea changes by the day. Red flags, lifeguards and local fishermen know more than this page.</p></> })}
+    <TownFestivals id={t.id} />
     {t.around.length > 0 && S({ s: "around", title: "Getting around", children: <Lines list={t.around} /> })}
     {t.stations.length > 0 && S({ s: "trains", title: "Next trains from here", children: <>{st && net?.ready && <NextTrains at={{ lat: st.lat!, lon: st.lon! }} n={5} />}{t.stations.map((c) => <Row key={c} lead={<Icon n="train" fill />} title={`All trains from ${stationBy(c)?.name ?? c}`} end={<Icon n="caret-right" size={18} />} onTap={() => go(`trains/from/${c}`)} />)}</> })}
     {t.tips.length > 0 && S({ s: "tips", title: "Good to know", children: <Lines list={t.tips} /> })}

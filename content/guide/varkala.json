@@ -24,15 +24,6 @@
  ],
  "do": [
   {
-   "name": "Soul and Surf",
-   "kind": "surf",
-   "text": "Surf school and retreat in Varkala. Kerala Tourism lists surfing here from October to April and marks June to September as high risk.",
-   "phone": "9961711099",
-   "lat": 8.73077,
-   "lon": 76.70802,
-   "src": "https://www.keralatourism.org/adventure-tourism/surfing/varkala"
-  },
-  {
    "name": "Sharanagati Yogahaus",
    "kind": "yoga",
    "text": "Yoga classes near the North Cliff. Phone for class times.",

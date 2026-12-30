@@ -1,0 +1,4161 @@
+{
+ "seen": "2026-12-30",
+ "rows": [
+  {
+   "name": "Cocopelli Surf School",
+   "kind": "surf",
+   "town": "gokarna",
+   "text": "Surf lessons on Gokarna Main Beach, from a single 1.5 hour taster to 3 and 6 day courses. The school says it takes people one to one or in very small groups and teaches non-swimmers.",
+   "book": "online",
+   "phone": [
+    "+918105764969"
+   ],
+   "web": "https://cocopelli.org",
+   "price": "",
+   "priceDate": "",
+   "length": "1.5 hours for a taster",
+   "best": "",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 14.55215,
+   "lon": 74.31127,
+   "posKind": "place",
+   "placeRow": 134200,
+   "inGuide": true,
+   "src": [
+    "https://cocopelli.org/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Paddle Tribes Surf Club",
+   "kind": "surf",
+   "town": "gokarna",
+   "text": "Surfing and stand-up paddle boarding from Nirvana Beach at Kagal, between Gokarna and Kumta. Phone first to ask what runs that day.",
+   "book": "call",
+   "phone": [
+    "+916361819093"
+   ],
+   "web": "https://paddletribesurfclub.com",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 14.50019,
+   "lon": 74.3595,
+   "posKind": "place",
+   "placeRow": 134167,
+   "inGuide": true,
+   "src": [
+    "https://paddletribesurfclub.com/contact"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Beach trek: Kudle, Om, Half Moon and Paradise",
+   "kind": "walk",
+   "town": "gokarna",
+   "text": "A walk over the headlands from beach to beach, half a day to a full day. Om Beach also has water sports and dolphin boat rides. Walk in daylight and carry water.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "half to full day",
+   "best": "daylight; October to March is the recommended season",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lat": 14.52604,
+   "lon": 74.31528,
+   "posKind": "place",
+   "placeRow": 133964,
+   "inGuide": true,
+   "src": [
+    "https://karnatakatourism.org/en/destinations/gokarna/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Netrani Adventures (Netrani Island diving)",
+   "kind": "dive",
+   "town": "murudeshwar",
+   "text": "Boat trips from Murdeshwar for scuba diving and snorkelling at Netrani Island, about 19 km out. The ride takes about an hour and a half; landing on the island is banned. Karnataka Tourism says non-swimmers can take part; the minimum age for diving is 10.",
+   "book": "call",
+   "phone": [
+    "+919900431111",
+    "+919916554422"
+   ],
+   "web": "https://netraniadventures.com",
+   "price": "the operator says packages start from Rs 1,499; ask what that covers. Karnataka Tourism gives a general range: diving about Rs 3,500-4,500, snorkelling about Rs 1,500-2,000 per person",
+   "priceDate": "2026-12-30",
+   "length": "full-day trip; 30-40 minutes under water for divers",
+   "best": "",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 14.09508,
+   "lon": 74.49252,
+   "posKind": "place",
+   "placeRow": 133625,
+   "inGuide": true,
+   "src": [
+    "https://netraniadventures.com",
+    "https://karnatakatourism.org/en/experiences/scuba-diving-at-netrani-island/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "St Mary's Island ferry from Malpe",
+   "kind": "boat",
+   "town": "udupi",
+   "text": "A 30 minute boat ride to the island of basalt columns, open only in daylight. Sold per person, so easy to do alone. Ferries stop in the monsoon and whenever the sea is rough.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "about Rs 400-600 per person, return",
+   "priceDate": "2026-12-30",
+   "length": "30 minutes each way",
+   "best": "daylight",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 13.3486,
+   "lon": 74.70792,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://karnatakatourism.org/en/attractions/malpe-beach/",
+    "https://karnatakatourism.org/en/attractions/st-marys-island/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Malpe Beach water sports and sea walk",
+   "kind": "fun",
+   "town": "udupi",
+   "text": "Operators on the beach run water sports, and a sea walk promenade leads out by the jetty. No booking needed for the beach itself.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Karnataka Tourism gives approximate rates: floating bridge Rs 150, kayak Rs 300-500, banana boat Rs 200-400, jet ski Rs 500-800, parasailing Rs 1,000-1,500; the beach is free",
+   "priceDate": "2026-12-14",
+   "length": "",
+   "best": "water activities 9 am to 6 pm; beach 6 am to 7 pm",
+   "months": [],
+   "lat": 13.35074,
+   "lon": 74.70369,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://karnatakatourism.org/en/attractions/malpe-beach/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "The Shaka Surf Club",
+   "kind": "surf",
+   "town": "udupi",
+   "text": "Drop-in surf lessons of about 1.5 hours at Kodi Bengre, up the coast from Malpe. A 2 hour mangrove kayak tour can be added. Closed June to September.",
+   "book": "online",
+   "phone": [
+    "+919731755501"
+   ],
+   "web": "https://theshakasurfclub.com",
+   "price": "",
+   "priceDate": "",
+   "length": "1.5 hour lesson",
+   "best": "",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 13.43524,
+   "lon": 74.69478,
+   "posKind": "place",
+   "placeRow": 133111,
+   "inGuide": true,
+   "src": [
+    "https://www.theshakasurfclub.com/lessons",
+    "https://www.theshakasurfclub.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Padubidri Blue Flag beach",
+   "kind": "swim",
+   "town": "udupi",
+   "text": "A certified Blue Flag beach where the Shambhavi river meets the sea, described by Karnataka Tourism as clean and suited to safe swimming. Follow the flags and signs.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "October to May",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 13.14122,
+   "lon": 74.77079,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://karnatakatourism.org/en/attractions/padubidri-beach-udupi-district/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Kaup (Kapu) beach and lighthouse walk",
+   "kind": "walk",
+   "town": "udupi",
+   "text": "A quiet beach walk to the old lighthouse, with a lagoon that draws migratory birds. Good for a sunset on your own.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "sunset",
+   "months": [],
+   "lat": 13.23068,
+   "lon": 74.7484,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://karnatakatourism.org/en/attractions/kapu-beach/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Mantra Surf Club, Mulki",
+   "kind": "surf",
+   "town": "mangaluru",
+   "text": "Surf lessons at Mulki, and guided kayaking of 60-90 minutes on the Shambhavi river. Both are priced per person.",
+   "book": "call",
+   "phone": [
+    "+918310384842"
+   ],
+   "web": "https://surfingindia.net",
+   "price": "1 surf lesson from Rs 2,500; 3 days from Rs 7,000; guided kayaking Rs 600 per person",
+   "priceDate": "2026-12-30",
+   "length": "kayaking 60-90 minutes",
+   "best": "",
+   "months": [],
+   "lat": 13.08294,
+   "lon": 74.78065,
+   "posKind": "place",
+   "placeRow": 129492,
+   "inGuide": true,
+   "src": [
+    "https://surfingindia.net/learn-surfing/",
+    "https://surfingindia.net/guided-kayaking-tours/",
+    "https://surfingindia.net/contact/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mangalore Surf Club",
+   "kind": "surf",
+   "town": "mangaluru",
+   "text": "Surf classes at Tannirbhavi beach, opposite Raftaar Terminals, with board, stand-up paddle and kayak hire. Open all days if the weather allows; phone ahead to fix a time.",
+   "book": "call",
+   "phone": [
+    "+919845085180",
+    "+916366316633"
+   ],
+   "web": "https://surfmangalore.com",
+   "price": "1 class Rs 1,770; 3 classes Rs 4,720; 5 classes Rs 7,080; board Rs 500 an hour; SUP or kayak Rs 1,000 an hour",
+   "priceDate": "2026-12-30",
+   "length": "1 hour class",
+   "best": "classes 6.30-10.30 am and 4-6 pm",
+   "months": [],
+   "lat": 12.88666,
+   "lon": 74.81507,
+   "posKind": "place",
+   "placeRow": 96887,
+   "inGuide": true,
+   "src": [
+    "https://www.surfmangalore.com/learn-to-surf"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Pilikula Nisargadhama",
+   "kind": "fun",
+   "town": "mangaluru",
+   "text": "A large park with a lake for boating, a biological park, an artisan village (pottery, handloom, blacksmith) and a science centre. The parts keep separate hours and tickets, and published figures differ, so check before you go; Monday is the closing day.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "artisan village Rs 50 per adult (Karnataka Tourism figure)",
+   "priceDate": "2026-12-14",
+   "length": "",
+   "best": "artisan village 10 am to 5 pm, closed Monday",
+   "months": [],
+   "lat": 12.92823,
+   "lon": 74.89346,
+   "posKind": "place",
+   "placeRow": 100060,
+   "inGuide": false,
+   "src": [
+    "https://karnatakatourism.org/en/attractions/pilikula-village-nisargadham"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Bekal Fort walk",
+   "kind": "walk",
+   "town": "bekal",
+   "text": "Walk the laterite ramparts above the sea. A plain, safe half morning on your own.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Rs 20 per person (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "open 8 am to 6 pm",
+   "months": [],
+   "lat": 12.39316,
+   "lon": 75.03355,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpckasaragod.com/destination/bekal-fort"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Bekal Beach Park adventure corner",
+   "kind": "fun",
+   "town": "bekal",
+   "text": "Climbing wall and high rope course at Bekal Beach Park, run by an operator on Kerala Tourism's accredited list. Ask what is open before going.",
+   "book": "call",
+   "phone": [
+    "+919946412444"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 12.38799,
+   "lon": 75.04086,
+   "posKind": "place",
+   "placeRow": 93291,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "A day with village artisans, Bekal",
+   "kind": "village",
+   "town": "bekal",
+   "text": "A Responsible Tourism Mission day: net fishing, screwpine and leaf weaving, a sadya meal, toddy tapping, pottery and the fort, with theyyam in season. Request it online and confirm by phone; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/a-day-with-artisans/12",
+   "price": "",
+   "priceDate": "",
+   "length": "one day",
+   "best": "",
+   "months": [],
+   "lat": 12.39573,
+   "lon": 75.03719,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/a-day-with-artisans/12",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Thalangara backwater boat rides",
+   "kind": "boat",
+   "town": "bekal",
+   "text": "Short fun boat and water sport rides on the Thalangara backwater at Kasaragod. Kerala Tourism gives 9 am to 5 pm and October to May.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 300-1,200",
+   "priceDate": "2026-12-30",
+   "length": "10-30 minutes",
+   "best": "9 am to 5 pm",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 12.4778,
+   "lon": 74.99318,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tourism/watersports/thalangara"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kottappuram backwater cruise",
+   "kind": "boat",
+   "town": "nileshwar",
+   "text": "Cruises on the Valiyaparamba backwaters from the Kottappuram terminal, among river islands. Ask at the terminal whether there is a shared or short trip; alone you may have to take a whole boat.",
+   "book": "walk in",
+   "phone": [],
+   "web": "https://www.keralatourism.org/destination/kottappuram-neeleswaram-backwaters-kasaragod/688/",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 12.1764,
+   "lon": 75.14577,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/kottappuram-neeleswaram-backwaters-kasaragod/688/",
+    "https://www.dtpckasaragod.com/destination/valiyaparamba-backwaters"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kerala Bekal Houseboat (Nileshwar)",
+   "kind": "boat",
+   "town": "nileshwar",
+   "text": "Houseboat cruises on the Valiyaparamba backwaters. Prices are for the whole boat, so alone this is costly.",
+   "book": "call",
+   "phone": [
+    "+919846957999",
+    "+919995902369"
+   ],
+   "web": "https://keralabekalhouseboat.com",
+   "price": "sunset cruise 4.30-6.30 pm Rs 7,000 for up to 5 people, plus 5% GST",
+   "priceDate": "2026-12-30",
+   "length": "2 hours (sunset cruise)",
+   "best": "",
+   "months": [],
+   "lat": 12.23145,
+   "lon": 75.12664,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://keralabekalhouseboat.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Valiyaparamba village trail",
+   "kind": "village",
+   "town": "nileshwar",
+   "text": "A hosted day in two parts. It starts at 9.30 am at Parappa Banam, inland on the mainland, to see a suranga water tunnel, then moves to the island for village life, a Malabar lunch and boat time towards Kavvayi. Ask how you get to the first meeting point. Request 5 to 60 days ahead; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/valiyaparamba",
+   "price": "",
+   "priceDate": "",
+   "length": "9.30 am to about 6.30 pm",
+   "best": "",
+   "months": [],
+   "lat": 12.14431,
+   "lon": 75.14479,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/valiyaparamba",
+    "https://www.keralatourism.org/responsible-tourism/packages/details/valiyaparamba-package/2"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Thaikadappuram turtle beach",
+   "kind": "nature",
+   "town": "nileshwar",
+   "text": "A quiet beach where a local group, Neythal, runs an olive ridley hatching centre. Visiting hours are not published; do not disturb nests or hatchlings.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "September to January, the nesting season",
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1
+   ],
+   "lat": 12.24025,
+   "lon": 75.10614,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/destination/thaikadappuram-beach-nileshwaram/550/",
+    "https://www.dtpckasaragod.com/destination/thaikadappuram-beach"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Veeramala hills viewpoint walk",
+   "kind": "walk",
+   "town": "nileshwar",
+   "text": "A hill at Cheruvathur with a view over the river and backwaters. Free, and fine to do alone in daylight.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "free",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "open 6 am to 7 pm",
+   "months": [],
+   "lat": 12.23333,
+   "lon": 75.15675,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpckasaragod.com/destination/veeramala-hills-cheruvathur"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mangrove Vibes Kayaking",
+   "kind": "kayak",
+   "town": "payyanur",
+   "text": "Kayaking among the mangroves at Udumbunthala near Trikaripur, by Madakkal bund. On Kerala Tourism's accredited operator list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+917994580619"
+   ],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 600-1,400 per person",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "",
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "lat": 12.10111,
+   "lon": 75.17403,
+   "posKind": "place",
+   "placeRow": 91167,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/kayaking-canoeing/udumbunthala-trikaripur"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kavvayi backwater boat ride",
+   "kind": "boat",
+   "town": "payyanur",
+   "text": "Kerala Tourism recommends a boat ride past the islands of the Kavvayi backwaters. It names no operator, so ask at the jetty.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 12.10593,
+   "lon": 75.20589,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/kavvayi-backwater-payyanur/376/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kunhimangalam craft village day",
+   "kind": "village",
+   "town": "payyanur",
+   "text": "A Responsible Tourism Mission visit to bell metal casters, a goldsmith and weavers, with half-day and one-day versions that add fishing and boating. Request online; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/kunhimangalam-half-day-package-1/4",
+   "price": "",
+   "priceDate": "",
+   "length": "half day (9 am to about 1 pm) or one day",
+   "best": "",
+   "months": [],
+   "lat": 12.07236,
+   "lon": 75.23655,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/kunhimangalam-half-day-package-1/4",
+    "https://www.keralatourism.org/responsible-tourism/packages/details/kunhimangalam-one-day-package/3",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Parassinikadavu Muthappan temple theyyam",
+   "kind": "show",
+   "town": "kannur",
+   "text": "Unlike most shrines, theyyam is performed here every day, by the riverside, about 10 km from Thaliparamba. It is worship, not a show: anyone may visit, so dress modestly and ask the hour locally, as no official timing was found.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lat": 11.98247,
+   "lon": 75.39992,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/parassinikadavu-muthappan-temple/196",
+    "https://www.keralatourism.org/temples/kannur/parassinikadavu-muthappan"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kite SurfIndia, Payyambalam",
+   "kind": "surf",
+   "town": "kannur",
+   "text": "A kite surfing school on the Kannur shore. Lessons depend on wind, so phone to ask whether they are running.",
+   "book": "call",
+   "phone": [
+    "+919895789098",
+    "+919947711004"
+   ],
+   "web": "https://kitesurfindia.in",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.86885,
+   "lon": 75.35553,
+   "posKind": "place",
+   "placeRow": 88184,
+   "inGuide": true,
+   "src": [
+    "https://kitesurfindia.in"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Chal Beach (Blue Flag)",
+   "kind": "swim",
+   "town": "kannur",
+   "text": "Kerala Tourism describes a Blue Flag beach with a 300 m swimming zone watched by lifeguards and a long sandy stroll. Swim only inside the zone while guards are on duty.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.92334,
+   "lon": 75.31255,
+   "posKind": "place",
+   "placeRow": 89021,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/destination/chal-beach-kannur-serenity-by-the-sea/704"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Muzhappilangad drive-in beach",
+   "kind": "fun",
+   "town": "thalassery",
+   "text": "Kerala's drive-in beach: 4 km of firm sand you can ride along, best at low tide, with water sports offered at times. Driving may be restricted on the day; follow local signs.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "low tide",
+   "months": [],
+   "lat": 11.79421,
+   "lon": 75.44249,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/muzhapilangad-beach/85"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Dharmadam beach and island view",
+   "kind": "walk",
+   "town": "thalassery",
+   "text": "A beach walk facing the small island where river and sea meet. Kerala Tourism says the island is reached at low tide or by boat from the south end of Moidu Bridge, but it is privately owned and entry needs prior permission.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "low tide",
+   "months": [],
+   "lat": 11.77475,
+   "lon": 75.45475,
+   "posKind": "place",
+   "placeRow": 86846,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/dharmadam-island-kannur/89"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sargaalaya Arts and Crafts Village, Iringal",
+   "kind": "village",
+   "town": "vadakara",
+   "text": "Watch craftspeople at work in open studios and buy from them, an easy stop alone. The village says it is being revamped but its gates are open. Phone for the hours and the fee, which it does not print.",
+   "book": "walk in",
+   "phone": [
+    "+919496998672"
+   ],
+   "web": "https://sargaalaya.in",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.55953,
+   "lon": 75.60728,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://sargaalaya.in"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kolavipalam turtle beach",
+   "kind": "nature",
+   "town": "vadakara",
+   "text": "A beach near Payyoli where fishing families guard olive ridley turtle nests. Kerala Tourism gives November and December as egg-laying time; sightings are never certain.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [
+    11,
+    12
+   ],
+   "lat": 11.54584,
+   "lon": 75.5973,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/kolavi-beach-payyoli/401/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Jellyfish Watersports, Chaliyar river",
+   "kind": "kayak",
+   "town": "kozhikode",
+   "text": "Kayaking and stand-up paddling on the Chaliyar at Cheruvannur, south of the city. Call to ask the rate and the tide times.",
+   "book": "call",
+   "phone": [
+    "+919400893112"
+   ],
+   "web": "https://www.jellyfishwatersports.com",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.19636,
+   "lon": 75.83269,
+   "posKind": "place",
+   "placeRow": 74102,
+   "inGuide": true,
+   "src": [
+    "https://www.jellyfishwatersports.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "River World Adventure, Olavanna",
+   "kind": "kayak",
+   "town": "kozhikode",
+   "text": "Kayaking, zip line and climbing wall at Olavanna, from Kerala Tourism's accredited operator list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+919605860001"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.22655,
+   "lon": 75.83455,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Beypore-side surfing school, Feroke",
+   "kind": "surf",
+   "town": "kozhikode",
+   "text": "The Youth Empowerment and Welfare Society at Kallampara, Feroke, is on Kerala Tourism's accredited list for surfing. Phone to ask the beach, the hours and the price.",
+   "book": "call",
+   "phone": [
+    "+918281262412"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "Kerala Tourism gives 6 am to 6 pm for surfing at Beypore, mornings cleaner",
+   "months": [],
+   "lat": 11.18254,
+   "lon": 75.83754,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/surfing/beypore"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "CVN Kalari, Nadakkavu",
+   "kind": "show",
+   "town": "kozhikode",
+   "text": "A working kalaripayattu school that gives demonstrations and short courses. Kerala Tourism gives no hours or phone, so ask at the kalari in Nadakkavu before going.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.27376,
+   "lon": 75.7768,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/destination/cvn-kalari-nadakav/711/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kozhikode heritage trail: clay studio and S.M. Street",
+   "kind": "walk",
+   "town": "kozhikode",
+   "text": "A hosted Responsible Tourism Mission day: a clay studio at Elathur, a heritage walk down S.M. Street, street food and Tali temple. Request 5 to 60 days ahead; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kozhikode",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.2588,
+   "lon": 75.7804,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kozhikode",
+    "https://www.keralatourism.org/responsible-tourism/packages/details/experience-kozhikode-one/15"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Beypore uru boat yards",
+   "kind": "village",
+   "town": "kozhikode",
+   "text": "See large wooden uru boats being built by hand at the river mouth, a free wander for one. Yards are workplaces, so ask before entering.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 11.17907,
+   "lon": 75.81018,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/beypore/318"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kadalundi bird sanctuary",
+   "kind": "nature",
+   "town": "kozhikode",
+   "text": "River-mouth islands with gulls, terns, waders and herons, at the Kozhikode-Malappuram border. District tourism gives December to April as the best time.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Rs 25 per person, offline only (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "open 7 am to 5 pm",
+   "months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lat": 11.13097,
+   "lon": 75.82915,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcmalappuram.com/destination/kadalundi-bird-sanctuary"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Ponnani village life day",
+   "kind": "village",
+   "town": "ponnani",
+   "text": "A Responsible Tourism Mission day of pottery, food, kalaripayattu, coir, fishing and Sufi songs. Request online; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/ponnani-rt-packages/19",
+   "price": "",
+   "priceDate": "",
+   "length": "one day",
+   "best": "",
+   "months": [],
+   "lat": 10.78007,
+   "lon": 75.91893,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/ponnani-rt-packages/19",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Chavakkad Beach boat and water sport rides",
+   "kind": "fun",
+   "town": "chavakkad",
+   "text": "Short rides off the beach, 5 to 20 minutes each. Kerala Tourism gives 9 am to 5 pm, October to May.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 300-1,500",
+   "priceDate": "2026-12-30",
+   "length": "5-20 minutes a ride",
+   "best": "9 am to 5 pm",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 10.58105,
+   "lon": 76.0233,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tourism/watersports/chavakkad-beach"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Chettuva backwater boating",
+   "kind": "boat",
+   "town": "chavakkad",
+   "text": "Shikaras and boats on the Chettuva backwater by the mangroves, from Vettakkorumakan landing. Ask the fare for one before boarding.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.53127,
+   "lon": 76.04811,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcthrissur.com/destination/chettuva-backwaters"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kerala Kalamandalam, A Day With the Masters",
+   "kind": "show",
+   "town": "thrissur",
+   "text": "Watch students and teachers of Kathakali, Mohiniyattam and other arts in their morning classes at Cheruthuruthy. Priced per person, with at most 30 visitors a day, so one person fits well.",
+   "book": "call",
+   "phone": [
+    "+914884262418"
+   ],
+   "web": "https://kalamandalam.ac.in/tourism/",
+   "price": "Rs 2,000 per person; Indian campus entry Rs 30; photography Rs 100",
+   "priceDate": "2026-12-30",
+   "length": "9.30 am to 1 pm, working days; arrive by 9.15",
+   "best": "morning",
+   "months": [],
+   "lat": 10.73663,
+   "lon": 76.27904,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://kalamandalam.ac.in/tourism/",
+    "https://kalamandalam.ac.in/guided-tour/",
+    "https://kalamandalam.ac.in/contact-us/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Nila Boat Club, Cheruthuruthy",
+   "kind": "kayak",
+   "town": "thrissur",
+   "text": "Kayaking on the Bharathapuzha near the old Kalamandalam, from Kerala Tourism's accredited operator list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+919866493434"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.74696,
+   "lon": 76.27512,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Vilangankunnu hill walk",
+   "kind": "walk",
+   "town": "thrissur",
+   "text": "A small hill park just outside the town with wide views, an easy evening alone.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Rs 10 per person (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "open 9 am to 5 pm",
+   "months": [],
+   "lat": 10.5574,
+   "lon": 76.16861,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcthrissur.com/destination/vilangankunnu-hills"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Muziris hop-on hop-off heritage boat",
+   "kind": "boat",
+   "town": "kodungallur",
+   "text": "Boats of the Muziris Heritage Project link museums and old sites on the Periyar backwaters from Kottappuram and North Paravur. Phone to reserve and to ask whether it is running that day.",
+   "book": "call",
+   "phone": [
+    "+919020864649",
+    "+914802807717"
+   ],
+   "web": "https://www.keralatourism.org/muziris",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.20059,
+   "lon": 76.20518,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/muziris/contact-us",
+    "https://www.keralatourism.org/muziris/how-to-reach"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kottappuram Fort",
+   "kind": "walk",
+   "town": "kodungallur",
+   "text": "Remains of a Portuguese fort of 1523 where the Periyar meets the backwaters. A short, quiet walk.",
+   "book": "walk in",
+   "phone": [
+    "+918592988287"
+   ],
+   "web": "",
+   "price": "Rs 10 per person (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "10 am to 6 pm, closed Monday",
+   "months": [],
+   "lat": 10.19628,
+   "lon": 76.2119,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcthrissur.com/destination/kottappuram-muziris-fort"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Bond Safari Paddle Sports, Kottappuram",
+   "kind": "kayak",
+   "town": "kodungallur",
+   "text": "Kayak, canoe and stand-up paddle sessions on the Kottappuram backwater; the company says it opened here on 4 October 2026. Its booking pages are unfinished, so phone to confirm the price and the meeting point.",
+   "book": "call",
+   "phone": [
+    "+918448448846"
+   ],
+   "web": "https://bondpaddlesports.com/locations/muziris-kottapuram",
+   "price": "from Rs 1,200 per person, on its own site; confirm by phone",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.20059,
+   "lon": 76.20518,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://bondpaddlesports.com/locations/muziris-kottapuram",
+    "https://www.bondsafarikovalam.com/contact"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Cherai Beach",
+   "kind": "swim",
+   "town": "cherai",
+   "text": "A long sandy beach where Kerala Tourism says dolphins are often seen. Walk it early or late, and swim only where it is allowed and the sea is calm.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.13905,
+   "lon": 76.17908,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/cherai-beach-kochi/179/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Indriya Sands adventure and kayaking, Kuzhupilly",
+   "kind": "fun",
+   "town": "cherai",
+   "text": "Kayak, bamboo raft, zip line, rope course and abseiling, on Kerala Tourism's accredited list. Phone to ask whether one visitor can come without a room.",
+   "book": "call",
+   "phone": [
+    "+919526228899"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.10839,
+   "lon": 76.18836,
+   "posKind": "place",
+   "placeRow": 47966,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Bond Safari Paddle Sports, Thattukadavu jetty",
+   "kind": "kayak",
+   "town": "cherai",
+   "text": "Backwater kayaking, canoeing and stand-up paddling from Thattukadavu boat jetty, North Paravur; the company says it opened here on 17 October 2026. Its booking pages are unfinished, so phone to confirm the price.",
+   "book": "call",
+   "phone": [
+    "+918448448846"
+   ],
+   "web": "https://bondpaddlesports.com/locations/muziris-north-paravur",
+   "price": "from Rs 1,200 per person, on its own site; confirm by phone",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.15308,
+   "lon": 76.22107,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://bondpaddlesports.com/locations/muziris-north-paravur",
+    "https://www.bondsafarikovalam.com/contact"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Paliam Nalukettu, Chendamangalam",
+   "kind": "walk",
+   "town": "cherai",
+   "text": "The old house of the Paliyam family in a heritage village, a good hour on foot by yourself.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Rs 55 per person (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "10 am to 5 pm, closed Monday",
+   "months": [],
+   "lat": 10.17369,
+   "lon": 76.23213,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcernakulam.com/destination/paliam-nalukettu-and-kovilakam"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Great K V Kathakali Centre",
+   "kind": "show",
+   "town": "fort-kochi",
+   "text": "Watch the make-up being put on, then an hour of Kathakali; kalaripayattu and music follow, with classical dance on Saturdays. Seats are sold singly and can be booked on its site or by phone.",
+   "book": "online",
+   "phone": [
+    "+919495815827",
+    "+919895534939"
+   ],
+   "web": "https://www.keralakathakali.com",
+   "price": "Kathakali Rs 600; kalaripayattu Rs 400; music Rs 500; Saturday dance Rs 500",
+   "priceDate": "2026-12-30",
+   "length": "make-up 5-6 pm, Kathakali 6-7 pm, kalaripayattu 7.15-8 pm, music 8-9 pm",
+   "best": "evening",
+   "months": [],
+   "lat": 9.9658,
+   "lon": 76.2421,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralakathakali.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Cooking class at Nathan's Holiday Home",
+   "kind": "cook",
+   "town": "fort-kochi",
+   "text": "Home cooking classes with the host, Shalini, with a menu that can be changed. Message or phone for the charge and whether one person is enough.",
+   "book": "call",
+   "phone": [
+    "+919447050743"
+   ],
+   "web": "https://www.nathansholidayhome.com/cooking-classes-in-fort-kochi/",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.95954,
+   "lon": 76.23972,
+   "posKind": "place",
+   "placeRow": 37776,
+   "inGuide": false,
+   "src": [
+    "https://www.nathansholidayhome.com/cooking-classes-in-fort-kochi/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kochi Water Metro from Fort Kochi",
+   "kind": "boat",
+   "town": "fort-kochi",
+   "text": "Public water metro boats linking Fort Kochi with other terminals, an easy way to see the harbour alone. Check the route and boat schedule for the day.",
+   "book": "walk in",
+   "phone": [
+    "+917511165656"
+   ],
+   "web": "https://watermetro.co.in",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.9689,
+   "lon": 76.25182,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://watermetro.co.in/terminal/Fort-Kochi",
+    "https://watermetro.co.in/boat-schedule"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Scuba Cochin",
+   "kind": "dive",
+   "town": "ernakulam",
+   "text": "A dive school in Kadavanthara that runs sea dives at Kovalam and training in a freshwater quarry near Kochi. Phone to ask what runs from the city.",
+   "book": "call",
+   "phone": [
+    "+918943651111",
+    "+919847849999"
+   ],
+   "web": "https://www.scubacochin.com",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.97089,
+   "lon": 76.29767,
+   "posKind": "place",
+   "placeRow": 38525,
+   "inGuide": true,
+   "src": [
+    "https://www.scubacochin.com",
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kadamakkudy islands trail",
+   "kind": "village",
+   "town": "ernakulam",
+   "text": "Islands of paddy and water just north of the city: free to wander, and a hosted Responsible Tourism Mission day adds a boat, fishing, a pokkali rice meal, mangrove kayaking and kalaripayattu. Request the day 5 to 60 days ahead.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kadamakudy",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.05863,
+   "lon": 76.24777,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kadamakudy",
+    "https://www.dtpcernakulam.com/destination/kadamakkudi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kumbalangi village day",
+   "kind": "village",
+   "town": "kumbalangi",
+   "text": "Country boat through the backwater, fishing nets, coir work, toddy tapping, crafts and a home-cooked lunch. You can walk the shores any day; the hosted trail must be requested 5 to 60 days ahead.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.87406,
+   "lon": 76.28944,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi",
+    "https://www.keralatourism.org/kochi/kumbalangi-village-life.php"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kakkathuruthu island trail",
+   "kind": "village",
+   "town": "cherthala",
+   "text": "A hosted day on a small Vembanad island: morning bird watching, fishing, a boat across, village walk, meals and a sunset cruise. Request 5 to 60 days ahead; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kakkathuruthu",
+   "price": "",
+   "priceDate": "",
+   "length": "one day",
+   "best": "",
+   "months": [],
+   "lat": 9.82106,
+   "lon": 76.29863,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kakkathuruthu"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Perumbalam island trail",
+   "kind": "village",
+   "town": "cherthala",
+   "text": "A hosted island day starting by public boat at 8 am: an organic farm, fishing, a seafood lunch and a heritage walk. Request 5 to 60 days ahead.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/perumbalam",
+   "price": "",
+   "priceDate": "",
+   "length": "from 8 am, most of a day",
+   "best": "",
+   "months": [],
+   "lat": 9.84619,
+   "lon": 76.35904,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/perumbalam"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Vaikom canoe and pottery day",
+   "kind": "village",
+   "town": "cherthala",
+   "text": "A Responsible Tourism Mission day at Vaikom by Vembanad lake: a canoe cruise, pottery, traditional fishing and a feast. Request online; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/experience-vaikom/14",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.74978,
+   "lon": 76.3926,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/experience-vaikom/14",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Marari Yoga Shala and Kalarippayattu Centre",
+   "kind": "wellness",
+   "town": "marari",
+   "text": "A family-run shala at Kattoor that offers drop-in yoga and kalaripayattu classes. Message ahead for class times and the fee.",
+   "book": "call",
+   "phone": [
+    "+919447786931",
+    "+917034993232"
+   ],
+   "web": "https://marariyogashala.com",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.56834,
+   "lon": 76.31757,
+   "posKind": "place",
+   "placeRow": 25530,
+   "inGuide": true,
+   "src": [
+    "https://marariyogashala.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Alleppey Shikara Ride",
+   "kind": "boat",
+   "town": "alappuzha",
+   "text": "Shikara trips through the Kuttanad waterways, including a 6-9 am sunrise and a 3-6 pm sunset run and a narrow-canal trip. Ask the price for one person and agree it first.",
+   "book": "call",
+   "phone": [
+    "+919495571873",
+    "+918848373199"
+   ],
+   "web": "https://aleppyshikaraboatride.com",
+   "price": "",
+   "priceDate": "",
+   "length": "3 to 5 hours",
+   "best": "sunrise or sunset",
+   "months": [],
+   "lat": 9.50014,
+   "lon": 76.35013,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://aleppyshikaraboatride.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "International Coir Museum, Kalavoor",
+   "kind": "village",
+   "town": "alappuzha",
+   "text": "See how coconut husk becomes coir, on the highway north of town.",
+   "book": "walk in",
+   "phone": [
+    "+914772258067"
+   ],
+   "web": "",
+   "price": "Rs 50 per person (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "9.30 am to 5 pm",
+   "months": [],
+   "lat": 9.56336,
+   "lon": 76.32799,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcalappuzha.com/destination/international-coir-museum"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Alappuzha Lighthouse climb",
+   "kind": "walk",
+   "town": "alappuzha",
+   "text": "Climb the lighthouse near the beach for the view; a quick stop alone.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Rs 10 per adult (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "9-11.45 am or 2-5.30 pm",
+   "months": [],
+   "lat": 9.49404,
+   "lon": 76.32098,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcalappuzha.com/destination/alappuzha-lighthouse"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Pathiramanal island birds",
+   "kind": "nature",
+   "town": "alappuzha",
+   "text": "A bird island in Vembanad lake reached only by boat, open in daylight. Ask at the jetty for a boat, and the fare for one.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "6 am to 6 pm",
+   "months": [],
+   "lat": 9.61888,
+   "lon": 76.3844,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcalappuzha.com/destination/pathiramanal-island"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kuttanad Kayak Club, Pulincunnoo",
+   "kind": "kayak",
+   "town": "kuttanad",
+   "text": "Sunrise and sunset kayaking in village canals near Pulincunnoo. The club is a family homestay and offers its kayaking to its guests, so ask whether you can paddle without staying.",
+   "book": "call",
+   "phone": [
+    "+918921363971"
+   ],
+   "web": "https://kuttanadkayakclub.com",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "sunrise or sunset",
+   "months": [],
+   "lat": 9.44972,
+   "lon": 76.44884,
+   "posKind": "place",
+   "placeRow": 21807,
+   "inGuide": true,
+   "src": [
+    "https://kuttanadkayakclub.com/kayaking/",
+    "https://kuttanadkayakclub.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kumarakom Bird Sanctuary",
+   "kind": "nature",
+   "town": "kumarakom",
+   "text": "A walk among water birds by Vembanad lake. District tourism gives November to February for migrants and June to August for nesting; go early.",
+   "book": "walk in",
+   "phone": [
+    "+914812525864"
+   ],
+   "web": "",
+   "price": "Rs 100 per adult, offline only (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "early morning; open 6.30 am to 5 pm",
+   "months": [],
+   "lat": 9.62747,
+   "lon": 76.42859,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpckottayam.com/destination/kumarakom-bird-sanctuary"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "A day with a farmer, Kumarakom",
+   "kind": "village",
+   "town": "kumarakom",
+   "text": "A Responsible Tourism Mission day: country boat, toddy tapping, coir making and net fishing. Request online; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/a-day-with-farmer/9",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.59605,
+   "lon": 76.43054,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/a-day-with-farmer/9",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Aymanam village experience",
+   "kind": "village",
+   "town": "kumarakom",
+   "text": "A cruise with Kathakali and kalamezhuthu floor art in Aymanam village. Request online; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/aymanam/20",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.61215,
+   "lon": 76.49979,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/aymanam/20",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Azheekal beach and mangrove islets",
+   "kind": "walk",
+   "town": "kayamkulam",
+   "text": "A sea wall walk and beach by mangrove-covered islets, popular for kite flying. Good at the end of the day.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 9.1324,
+   "lon": 76.46392,
+   "posKind": "place",
+   "placeRow": 16337,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpckollam.com/destination/azheekal-beach-azheekal-mangrove-forest"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sambranikodi island boat",
+   "kind": "boat",
+   "town": "kollam",
+   "text": "A short boat ride to a mangrove island in Ashtamudi lake, from Prakulam (about 5 minutes), Kureepuzha or Manalil jetty. District tourism has a ticket booking page for it.",
+   "book": "walk in",
+   "phone": [],
+   "web": "https://www.dtpckollam.com/destination/sambranikodi-island-kollam",
+   "price": "",
+   "priceDate": "",
+   "length": "5 to 20 minutes each way",
+   "best": "",
+   "months": [],
+   "lat": 8.92958,
+   "lon": 76.57096,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpckollam.com/destination/sambranikodi-island-kollam"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Ashramam boat club and adventure park",
+   "kind": "fun",
+   "town": "kollam",
+   "text": "Boat rides, kayaking, jet ski and banana boat rides by the lake, about 1 km from Kollam station. Ask which rides run for one person.",
+   "book": "walk in",
+   "phone": [
+    "+919188952625"
+   ],
+   "web": "",
+   "price": "entry Rs 24 per adult, rides extra (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "10 am to 6 pm",
+   "months": [],
+   "lat": 8.8965,
+   "lon": 76.58633,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpckollam.com/destination/ashramam-picnic-village-boat-club-childrens-park-paaramparya-museum-government-guest-house"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Thangassery Lighthouse",
+   "kind": "walk",
+   "town": "kollam",
+   "text": "Climb for a view over the harbour and the Arabian Sea.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Rs 20 per adult (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "10 am-1 pm or 2-6 pm, closed Monday",
+   "months": [],
+   "lat": 8.88089,
+   "lon": 76.56594,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpckollam.com/destination/thangassery-lighthouse-kollam"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Scenic Mundro canoe trips",
+   "kind": "canoe",
+   "town": "munroe",
+   "text": "Country canoes through the narrow canals of Munroe Island, with sunrise tours. The price is per boat, so alone you pay all of it.",
+   "book": "call",
+   "phone": [
+    "+919633484349"
+   ],
+   "web": "https://munroeislandboatingmasters.com",
+   "price": "2 hours Rs 1,200 a boat; 2.5 hour sunrise Rs 1,500; 3 hour sunrise Rs 1,800",
+   "priceDate": "2026-12-30",
+   "length": "2 to 3 hours",
+   "best": "sunrise (5.45 am) or between 6 am and 6.30 pm",
+   "months": [],
+   "lat": 8.99115,
+   "lon": 76.62366,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://munroeislandboatingmasters.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Munroe Island village trail",
+   "kind": "village",
+   "town": "munroe",
+   "text": "A hosted day with farm visit, canoe through the canals, mangroves, fishing, a home-cooked meal and a craft unit. Request 5 to 60 days ahead; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/munroe-island",
+   "price": "",
+   "priceDate": "",
+   "length": "one day",
+   "best": "",
+   "months": [],
+   "lat": 8.99462,
+   "lon": 76.61358,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/munroe-island"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mangrove Aquaventures",
+   "kind": "kayak",
+   "town": "paravur",
+   "text": "Kayaking, stand-up paddling and country and speed boats through mangroves at Vadakkemukku. Phone to ask what is running and the price for one.",
+   "book": "call",
+   "phone": [
+    "+918089052220",
+    "+918089042220"
+   ],
+   "web": "https://mangroveaquaventures.com",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.83828,
+   "lon": 76.67937,
+   "posKind": "place",
+   "placeRow": 10878,
+   "inGuide": true,
+   "src": [
+    "https://mangroveaquaventures.com/contact/",
+    "https://mangroveaquaventures.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mangrove Village Adventure, Nedungolam",
+   "kind": "kayak",
+   "town": "paravur",
+   "text": "Kayaks, boats and cycling around Nedungolam, from Kerala Tourism's accredited operator list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+918921621874"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "morning",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lat": 8.83923,
+   "lon": 76.68634,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/kayaking-canoeing/nedungolam"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Surf N Sea Surf School",
+   "kind": "surf",
+   "town": "varkala",
+   "text": "Surf lessons at Black Beach near Varkala Aquarium, on Kerala Tourism's accredited list. Surf season here is October to April.",
+   "book": "call",
+   "phone": [
+    "+919846555593"
+   ],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 1,500-3,000 for a lesson at Varkala",
+   "priceDate": "2026-12-30",
+   "length": "lessons 60-90 minutes",
+   "best": "6-11 am or 3.30-6 pm",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lat": 8.7432,
+   "lon": 76.69873,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/surfing/varkala"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Point Break Surf Club",
+   "kind": "surf",
+   "town": "varkala",
+   "text": "Surf lessons at Black Beach, on Kerala Tourism's accredited list.",
+   "book": "call",
+   "phone": [
+    "+918590489329"
+   ],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 1,500-3,000 for a lesson at Varkala",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "6-11 am or 3.30-6 pm",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lat": 8.7432,
+   "lon": 76.69873,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/surfing/varkala"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mahalo Surf Varkala",
+   "kind": "surf",
+   "town": "varkala",
+   "text": "Surf lessons at Janardanapuram, on Kerala Tourism's accredited list.",
+   "book": "call",
+   "phone": [
+    "+917559026853"
+   ],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 1,500-3,000 for a lesson at Varkala",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "6-11 am or 3.30-6 pm",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lat": 8.73202,
+   "lon": 76.70999,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/surfing/varkala"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Varkala Water Sports, Papanasam",
+   "kind": "dive",
+   "town": "varkala",
+   "text": "Scuba, kayaking, jet ski and dinghy sailing from near Papanasam beach, on Kerala Tourism's accredited list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+917902223933"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.73619,
+   "lon": 76.70284,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Bluforce Adventures, Edava",
+   "kind": "dive",
+   "town": "varkala",
+   "text": "Scuba diving from Edava, north of Varkala, on Kerala Tourism's accredited list. Phone to ask the price and the season.",
+   "book": "call",
+   "phone": [
+    "+917299599589"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "usually 8 am to 3 pm, sea permitting",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lat": 8.76373,
+   "lon": 76.69817,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/scuba-diving/edava",
+    "https://www.keralatourism.org/adventure-tourism/scuba-diving"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Joy Water Sports parasailing, Kurakkani",
+   "kind": "sail",
+   "town": "varkala",
+   "text": "Parasailing at Kurakkani, on Kerala Tourism's accredited list. Phone to ask whether the sea allows it that day.",
+   "book": "call",
+   "phone": [
+    "+919840206102"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.7439,
+   "lon": 76.70632,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "CanFly Adventure paragliding",
+   "kind": "fun",
+   "town": "varkala",
+   "text": "Paragliding at Varkala, from Kerala Tourism's accredited list. Its office address is near the old court in the town; ask where the flight starts. Flights depend on the wind.",
+   "book": "call",
+   "phone": [
+    "+919048795781"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.7379,
+   "lon": 76.7163,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Pranam Yoga Joseph drop-in classes",
+   "kind": "wellness",
+   "town": "varkala",
+   "text": "Small drop-in Hatha classes, Monday to Saturday, with a beginner class at 8 am. Just come as you are.",
+   "book": "walk in",
+   "phone": [
+    "+919747972706"
+   ],
+   "web": "https://pranamyogajoseph.com/drop-in-yoga-class-varkala-or-kerala/",
+   "price": "Rs 500 per class",
+   "priceDate": "2026-12-30",
+   "length": "8-9.30 am beginner; 9-10.45 am; 4-5.45 pm; no Sunday classes",
+   "best": "morning",
+   "months": [],
+   "lat": 8.74011,
+   "lon": 76.70229,
+   "posKind": "place",
+   "placeRow": 9319,
+   "inGuide": false,
+   "src": [
+    "https://pranamyogajoseph.com/drop-in-yoga-class-varkala-or-kerala/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Varkala Yoga Ayurveda drop-in classes",
+   "kind": "wellness",
+   "town": "varkala",
+   "text": "Hatha and Ashtanga classes, Monday to Saturday, that the centre says you can join without booking. It gives no class hours and only a rough address on Helipad Road, so phone first.",
+   "book": "call",
+   "phone": [
+    "+919778210489"
+   ],
+   "web": "https://www.varkalayogaayurveda.com/drop-in-yoga-lesson-daily",
+   "price": "Rs 350 (US$5) per class",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "morning and evening classes, not Sunday",
+   "months": [],
+   "lat": 8.73427,
+   "lon": 76.70759,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.varkalayogaayurveda.com/drop-in-yoga-lesson-daily"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Anchuthengu village trail",
+   "kind": "village",
+   "town": "anchuthengu",
+   "text": "A hosted day: the old fort, lighthouse and Asan memorial, a fish farm, and a country boat to Ponnumthuruthu island. Request 5 to 60 days ahead. You can also walk the fort and village alone.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/anchuthengu",
+   "price": "",
+   "priceDate": "",
+   "length": "one day",
+   "best": "",
+   "months": [],
+   "lat": 8.666,
+   "lon": 76.765,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/anchuthengu"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Shiva Kayaking, Kaikkara",
+   "kind": "kayak",
+   "town": "anchuthengu",
+   "text": "Kayak and boat rides on the backwaters at Kovilthottam, Kaikkara, on Kerala Tourism's accredited list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+919349460261"
+   ],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 500-1,500 per person",
+   "priceDate": "2026-12-30",
+   "length": "2 to 3 hours",
+   "best": "",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "lat": 8.69048,
+   "lon": 76.74392,
+   "posKind": "place",
+   "placeRow": 8641,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/kayaking-canoeing/chirayankeezhu"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Novas Boat Club, Vakkom",
+   "kind": "kayak",
+   "town": "anchuthengu",
+   "text": "Kayaking at Panayilkadavu, Vakkom, on Kerala Tourism's accredited list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+919744505862"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.70027,
+   "lon": 76.75216,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kayak Adventure, Murukkumpuzha",
+   "kind": "kayak",
+   "town": "anchuthengu",
+   "text": "A water and land adventure operator at Arattumukku, Murukkumpuzha. Phone to ask what runs and the price.",
+   "book": "call",
+   "phone": [
+    "+919745784679"
+   ],
+   "web": "https://kayakadventure.in",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "open all days, 8 am to 6.30 pm",
+   "months": [],
+   "lat": 8.60221,
+   "lon": 76.82865,
+   "posKind": "place",
+   "placeRow": 8152,
+   "inGuide": true,
+   "src": [
+    "https://kayakadventure.in/contact"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "CVN Kalari, East Fort",
+   "kind": "show",
+   "town": "trivandrum",
+   "text": "Watch the morning practice from the visitors gallery of a well-known kalari; its own site gives 7-8.30 am. Phone to confirm, especially for any other hour. Take photos only with permission.",
+   "book": "call",
+   "phone": [
+    "+914712474182"
+   ],
+   "web": "https://cvnkalari.in",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "7-8.30 am on its own site; district tourism gives 6-9 am and 5-7 pm",
+   "months": [],
+   "lat": 8.48106,
+   "lon": 76.94683,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://cvnkalari.in/contactus.html",
+    "https://cvnkalari.in/atthekalari.html",
+    "https://www.keralatourism.org/destination/c-v-n-kalari/126/",
+    "https://www.dtpcthiruvananthapuram.com/destination/cvn-kalari"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Balaramapuram handloom street trail",
+   "kind": "village",
+   "town": "trivandrum",
+   "text": "A hosted walk through a weaving village: yarn winding, warping and looms, with local food. Request 5 to 60 days ahead; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/balaramapuram",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.4248,
+   "lon": 77.04578,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/balaramapuram"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Madavoorpara cave temple and village crafts",
+   "kind": "village",
+   "town": "trivandrum",
+   "text": "A Responsible Tourism Mission visit to the Madavoorpara rock-cut cave temple with leaf weaving, pappad making and root carving. Request online.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/experience-thiruvananthapuram-package-2/18",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.59459,
+   "lon": 76.90592,
+   "posKind": "place",
+   "placeRow": 7690,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/experience-thiruvananthapuram-package-2/18",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Akkulam Tourist Village boating",
+   "kind": "kayak",
+   "town": "trivandrum",
+   "text": "Kayaks, canoes and pedal boats on Akkulam lake in the city. Ask at the counter for single-seat boats and the fare.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "open 8 am to 9.30 pm",
+   "months": [],
+   "lat": 8.52104,
+   "lon": 76.90605,
+   "posKind": "place",
+   "placeRow": 5089,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcthiruvananthapuram.com/destination/akkulam"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Thiruvallam backwater canoeing",
+   "kind": "canoe",
+   "town": "trivandrum",
+   "text": "Canoe rides and kayaking on the Thiruvallam backwater between the city and Kovalam. District tourism names no operator, so ask at the waterside.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.4448,
+   "lon": 76.9533,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcthiruvananthapuram.com/destination/thiruvallam-backwaters"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Veli boating and lakeside park",
+   "kind": "boat",
+   "town": "trivandrum",
+   "text": "Boating on the lagoon beside the sea at Veli tourist village, with a sculpture garden. Go before dusk.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "entry Rs 5 per person, boats extra (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "9 am to 6 pm",
+   "months": [],
+   "lat": 8.51167,
+   "lon": 76.88426,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcthiruvananthapuram.com/destination/veli-beach"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kovalam Surf Club",
+   "kind": "surf",
+   "town": "kovalam",
+   "text": "A community surf school with lessons of about 1.5 hours; you need to be able to swim. A solo lesson costs more than joining a group of 2 to 5.",
+   "book": "call",
+   "phone": [
+    "+919526032402"
+   ],
+   "web": "https://www.kovalamsurfclub.com/surfschool",
+   "price": "individual intro lesson Rs 2,500; Rs 1,500 each in a group of 2-5",
+   "priceDate": "2026-12-30",
+   "length": "about 1.5 hours",
+   "best": "",
+   "months": [],
+   "lat": 8.39374,
+   "lon": 76.97867,
+   "posKind": "place",
+   "placeRow": 1752,
+   "inGuide": true,
+   "src": [
+    "https://www.kovalamsurfclub.com/surfschool"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Bond Safari Kovalam",
+   "kind": "dive",
+   "town": "kovalam",
+   "text": "A dive centre on Beach Road for try-dives, snorkelling, parasailing, kayaking, surfing and paddle boarding, open every day. All are priced per person.",
+   "book": "call",
+   "phone": [
+    "+918448448846"
+   ],
+   "web": "https://www.bondsafarikovalam.com",
+   "price": "Discover Scuba Diving Rs 6,500; intro scuba Rs 5,000; snorkelling Rs 2,500; parasailing Rs 3,000; kayak Rs 2,500; surfing Rs 3,500; SUP Rs 2,500",
+   "priceDate": "2026-12-30",
+   "length": "30 minutes to 4 hours",
+   "best": "8.30 am to 6.30 pm",
+   "months": [],
+   "lat": 8.39347,
+   "lon": 76.97844,
+   "posKind": "place",
+   "placeRow": 1653,
+   "inGuide": true,
+   "src": [
+    "https://www.bondsafarikovalam.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "KE LAK Adventures, scuba",
+   "kind": "dive",
+   "town": "kovalam",
+   "text": "Scuba diving from Beach Road, Palace Junction, on Kerala Tourism's accredited list. Phone for the price.",
+   "book": "call",
+   "phone": [
+    "+916238331016"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.39026,
+   "lon": 76.97852,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sea Line Water Sports and Scuba, Vizhinjam",
+   "kind": "dive",
+   "town": "kovalam",
+   "text": "Scuba and kayaking from Vizhinjam, on Kerala Tourism's accredited list. Phone for the price.",
+   "book": "call",
+   "phone": [
+    "+919747033066"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.38182,
+   "lon": 76.99161,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Blue Sea Marine boat and scuba, Vizhinjam",
+   "kind": "sail",
+   "town": "kovalam",
+   "text": "Power boat rides and scuba from Vizhinjam harbour road, on Kerala Tourism's accredited list. Ask what one person pays.",
+   "book": "call",
+   "phone": [
+    "+919061483753"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.37847,
+   "lon": 76.99119,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tour-operators"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Beyond the Beach village tour, Kovalam",
+   "kind": "village",
+   "town": "kovalam",
+   "text": "A guided Responsible Tourism Mission round: coconut shell and husk craft, weaving, Vellayani lake, Vizhinjam harbour and coir. Request online; no price is published.",
+   "book": "online",
+   "phone": [
+    "+914712334749"
+   ],
+   "web": "https://www.keralatourism.org/responsible-tourism/packages/details/beyond-the-beach/11",
+   "price": "",
+   "priceDate": "",
+   "length": "half or full day",
+   "best": "",
+   "months": [],
+   "lat": 8.39026,
+   "lon": 76.97852,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/responsible-tourism/packages/details/beyond-the-beach/11",
+    "https://www.keralatourism.org/responsible-tourism/life-experience-trails-keralam/trails/kumbalangi"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kerala Arts and Crafts Village, Vellar",
+   "kind": "village",
+   "town": "kovalam",
+   "text": "Craft studios near Kovalam where you can watch coir, coconut husk, metal and mural work and buy from makers. Phone for hours.",
+   "book": "walk in",
+   "phone": [
+    "+914712485050"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.40224,
+   "lon": 76.97153,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/campaigns/kerala365/arts-crafts-village-vellar-kerala"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Poovar Boating Club",
+   "kind": "boat",
+   "town": "poovar",
+   "text": "Boat trips on the Poovar backwater to the river mouth. Prices are by the boat, so alone you pay all of it; agree the length and price first.",
+   "book": "call",
+   "phone": [
+    "+919778500322"
+   ],
+   "web": "https://poovarboatingclub.com",
+   "price": "Rs 999 per boat for the 1 hour boating package",
+   "priceDate": "2026-12-30",
+   "length": "1 hour",
+   "best": "",
+   "months": [],
+   "lat": 8.31665,
+   "lon": 77.0751,
+   "posKind": "place",
+   "placeRow": 1257,
+   "inGuide": true,
+   "src": [
+    "https://poovarboatingclub.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Chowara Beach water sports",
+   "kind": "fun",
+   "town": "poovar",
+   "text": "Short water sport rides on a quieter beach between Kovalam and Poovar. Kerala Tourism gives 9 am to 5 pm, sea permitting.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Kerala Tourism gives a general range: Rs 300-1,500",
+   "priceDate": "2026-12-30",
+   "length": "5-20 minutes a ride",
+   "best": "morning",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lat": 8.35884,
+   "lon": 77.01967,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tourism/watersports/chowara"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Ferry to Vivekananda Rock, Thiruvalluvar Statue and the glass bridge",
+   "kind": "boat",
+   "town": "kanyakumari",
+   "text": "A short public ferry to the two rocks, joined by a 77 m glass bridge over the sea. Tickets are per person and can be booked online through the district site; sailings depend on the sea and there can be long queues.",
+   "book": "online",
+   "phone": [],
+   "web": "https://kanniyakumari.nic.in/tspot_vrm/",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "8 am to 4 pm",
+   "months": [],
+   "lat": 8.08076,
+   "lon": 77.55201,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://kanniyakumari.nic.in/tspot_vrm/",
+    "https://tnmaritime.tn.gov.in/en/ports/government-port/kanyakumari-port/details"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Dhoni Hills trek to the waterfall",
+   "kind": "walk",
+   "town": "palakkad",
+   "text": "A forest walk in the Dhoni reserve with birds and a waterfall. Phone the forest office before going, especially alone, to ask whether you need a guide and when to start.",
+   "book": "call",
+   "phone": [
+    "+918547602073",
+    "+918547602075"
+   ],
+   "web": "",
+   "price": "Rs 125 per person (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "about 3 hours",
+   "best": "9.30 am to 4.30 pm, closed Monday",
+   "months": [],
+   "lat": 10.8602,
+   "lon": 76.62337,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcpalakkad.com/destination/dhoni-waterfall"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Malampuzha dam and aerial ropeway",
+   "kind": "fun",
+   "town": "palakkad",
+   "text": "Ride the ropeway and walk up to the dam. Kerala Tourism says the garden is closed until further notice, while the ropeway and dam are open.",
+   "book": "call",
+   "phone": [
+    "+914912538996"
+   ],
+   "web": "",
+   "price": "ropeway Rs 70 (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "ropeway 10 am-12.40 pm and 2-6.40 pm",
+   "months": [],
+   "lat": 10.83114,
+   "lon": 76.68094,
+   "posKind": "place",
+   "placeRow": 63859,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcpalakkad.com/destination/malampuzha-dam",
+    "https://www.keralatourism.org/destination/malampuzha-dam-garden-palakkad/124"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Palakkad Fort walk",
+   "kind": "walk",
+   "town": "palakkad",
+   "text": "Walk the walls of Tipu's fort in the middle of town.",
+   "book": "walk in",
+   "phone": [
+    "+914912500171"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "8 am to 5.30 pm",
+   "months": [],
+   "lat": 10.76397,
+   "lon": 76.65742,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcpalakkad.com/destination/palakkad-fort"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sharavathi Kandla mangrove boardwalk, Honnavar",
+   "kind": "walk",
+   "town": "murudeshwar",
+   "text": "A boardwalk through mangroves kept by the Forest Department, about 3 km from Honnavar opposite Eco Beach. An easy half hour or so alone; hours and fee are not officially published.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 14.26204,
+   "lon": 74.43196,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://karnatakatourism.org/en/blogs/places-to-visit-in-honnavar"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Apsarakonda falls and beach walk",
+   "kind": "walk",
+   "town": "murudeshwar",
+   "text": "A small waterfall and pool, caves, temples and a quiet beach at Apsarakonda, 7 km from Honnavar. Go in daylight.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 14.2312,
+   "lon": 74.44643,
+   "posKind": "place",
+   "placeRow": 133687,
+   "inGuide": true,
+   "src": [
+    "https://karnatakatourism.org/en/blogs/places-to-visit-in-honnavar"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Panambur Beach boat, jet ski and dolphin rides",
+   "kind": "fun",
+   "town": "mangaluru",
+   "text": "A busy city beach with jet ski rides, boating and dolphin viewing, watched by lifeguards. Easy to do alone; do not enter the sea when it is closed.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "beach open 8 am to 7 pm",
+   "months": [],
+   "lat": 12.93686,
+   "lon": 74.80417,
+   "posKind": "place",
+   "placeRow": 99930,
+   "inGuide": true,
+   "src": [
+    "https://karnatakatourism.org/en/attractions/panambur-beach/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Tannirbhavi beach, tree park and ferry",
+   "kind": "walk",
+   "town": "mangaluru",
+   "text": "Shaded trails in a 15 acre tree park beside the beach, lifeguards by day, and a ferry across the river to Sultan Battery.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "sunset",
+   "months": [],
+   "lat": 12.87173,
+   "lon": 74.81988,
+   "posKind": "place",
+   "placeRow": 97603,
+   "inGuide": false,
+   "src": [
+    "https://karnatakatourism.org/en/attractions/tannirbhavi-beach/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Biyyam Kayal water sports",
+   "kind": "fun",
+   "town": "ponnani",
+   "text": "A backwater near Ponnani where district tourism lists speed boats and water scooter rides. It gives no hours or prices, so ask there.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 10.78466,
+   "lon": 75.96702,
+   "posKind": "place",
+   "placeRow": 61261,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcmalappuram.com/destination/biyyam-kayal"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Padinjarekkara beach bird watching",
+   "kind": "walk",
+   "town": "ponnani",
+   "text": "Walk the beach and estuary across from Ponnani harbour and look for migrant birds. District tourism also lists boat rides and, at weekends, paramotoring.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "early morning; September to March",
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lat": 10.79056,
+   "lon": 75.91061,
+   "posKind": "place",
+   "placeRow": 61245,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcmalappuram.com/destination/padinjarekkara-beach",
+    "https://www.keralatourism.org/kerala-article/2022/padinjarekkara-beach/1214"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Vadakara Sand Banks sunset walk",
+   "kind": "walk",
+   "town": "vadakara",
+   "text": "A calm spit where the Kottakkal river meets the sea, good for a sunset walk by yourself.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "sunset",
+   "months": [],
+   "lat": 11.56932,
+   "lon": 75.58874,
+   "posKind": "place",
+   "placeRow": 83123,
+   "inGuide": true,
+   "src": [
+    "https://www.keralatourism.org/destination/vadakara-beach-kozhikode/141"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Thottappally beach and spillway walk",
+   "kind": "walk",
+   "town": "ambalappuzha",
+   "text": "Walk the fishing beach and see the spillway that keeps the sea out of the backwater, ending with the sunset.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "sunset",
+   "months": [],
+   "lat": 9.3164,
+   "lon": 76.37972,
+   "posKind": "place",
+   "placeRow": 19914,
+   "inGuide": true,
+   "src": [
+    "https://dtpcalappuzha.com/destination/thottapally-beach"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Vattakottai Fort by road, or by boat when it runs",
+   "kind": "walk",
+   "town": "kanyakumari",
+   "text": "A seaside stone fort north-east of town. In January 2026 tourist boats were running between the Kanyakumari jetty and the fort; whether they still sail was not confirmed, so ask at the jetty and plan to go by road.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "",
+   "months": [],
+   "lat": 8.12578,
+   "lon": 77.56489,
+   "posKind": "place",
+   "placeRow": 326,
+   "inGuide": true,
+   "src": [
+    "https://www.onmanorama.com/news/kerala/2026/01/08/tamraparni-boat-relaunched.html"
+   ],
+   "date": "2026-01-08"
+  },
+  {
+   "name": "Happy Houseboat, Nileshwar",
+   "kind": "boat",
+   "town": "nileshwar",
+   "text": "Houseboat cruises on the Valiyaparamba backwaters. Packages are priced for groups of six, so alone you pay the whole boat.",
+   "book": "call",
+   "phone": [
+    "+919526200400"
+   ],
+   "web": "https://happyhouseboat.com",
+   "price": "day cruise Rs 12,000 for up to 6 (10 am-4 pm); sunset cruise Rs 6,000 for up to 6 (4.30-6.30 pm)",
+   "priceDate": "2026-12-30",
+   "length": "2 to 6 hours",
+   "best": "",
+   "months": [],
+   "lat": 12.23127,
+   "lon": 75.11928,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://happyhouseboat.com"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mangrove kayaking at Saligrama",
+   "kind": "kayak",
+   "town": "udupi",
+   "text": "Guided paddling through mangrove channels north of Udupi, in sessions of 30 minutes to an hour and a half, fine for beginners. Karnataka Tourism names operators but gives no phone or price; early morning or evening is best.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "30 minutes to 1.5 hours",
+   "best": "early morning or evening",
+   "months": [],
+   "lat": 13.49065,
+   "lon": 74.69378,
+   "posKind": "place",
+   "placeRow": 133193,
+   "inGuide": false,
+   "src": [
+    "https://karnatakatourism.org/en/experiences/kayaking-in-udupi-backwaters"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Kuzhuppilly floating bridge",
+   "kind": "fun",
+   "town": "cherai",
+   "text": "Walk out over the waves on a floating bridge about 100 m long, with a life jacket on and lifeguards watching. About 4.5 km from Cherai beach. It is taken in for the monsoon and whenever the sea is rough.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "about Rs 120 per person (Kerala Tourism, subject to change)",
+   "priceDate": "2026-12-30",
+   "length": "about 10 minutes",
+   "best": "9 am to 6 pm, sea permitting",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lat": 10.10966,
+   "lon": 76.18732,
+   "posKind": "place",
+   "placeRow": 48046,
+   "inGuide": false,
+   "src": [
+    "https://www.keralatourism.org/adventure-tourism/floating-bridge/kuzhuppilly"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Fly Varkala paramotoring",
+   "kind": "fun",
+   "town": "varkala",
+   "text": "Tandem flight with a pilot in a wheeled powered paraglider over the cliffs. It takes off from Aliyirakkam beach, while the map pin on its site is by Helipad Road, so ask where to meet. On Kerala Tourism's accredited list. Flights depend on the wind, so keep the day loose.",
+   "book": "call",
+   "phone": [
+    "+918592989898"
+   ],
+   "web": "https://www.flyvarkala.com/",
+   "price": "from Rs 4,500 for 4-5 minutes; from Rs 7,500 for 10 minutes",
+   "priceDate": "2026-12-30",
+   "length": "4 to 10 minutes in the air",
+   "best": "early morning or late afternoon",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lat": 8.73868,
+   "lon": 76.70772,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.flyvarkala.com/",
+    "https://www.flyvarkala.com/contacts",
+    "https://www.keralatourism.org/adventure-tour-operators",
+    "https://www.keralatourism.org/adventure-tourism/paramotoring/varkala"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Hill Palace Museum, Thripunithura",
+   "kind": "walk",
+   "town": "ernakulam",
+   "text": "The former seat of the Kochi kings on a wooded hill, now a museum with a crown, ornaments, weapons and murals. Tickets only at the counter.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "Rs 10 per adult (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "9 am-12.30 pm or 2-4.30 pm, closed Monday",
+   "months": [],
+   "lat": 9.95261,
+   "lon": 76.3619,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcernakulam.com/destination/hill-palace-museum-thripunithura"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Napier Museum, zoo and gardens",
+   "kind": "walk",
+   "town": "trivandrum",
+   "text": "A 19th century museum of bronzes and carvings in a garden that also holds the zoo and an art gallery. Easy to fill half a day alone; tickets only at the counter.",
+   "book": "walk in",
+   "phone": [
+    "+914712316275"
+   ],
+   "web": "",
+   "price": "Rs 20 per adult (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "10 am to 4.30 pm, closed Monday",
+   "months": [],
+   "lat": 8.50909,
+   "lon": 76.95508,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcthiruvananthapuram.com/destination/napier-museum-complex"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kuthiramalika palace museum",
+   "kind": "walk",
+   "town": "trivandrum",
+   "text": "A carved wooden palace of the Travancore kings beside Padmanabhaswamy temple, with a music hall used for the Navaratri concerts.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "8.30 am-1 pm or 3-5.30 pm, closed Monday",
+   "months": [],
+   "lat": 8.48269,
+   "lon": 76.9455,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcthiruvananthapuram.com/destination/kuthiramalika-palace-museum-puthenmalika"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Krishnapuram Palace museum",
+   "kind": "walk",
+   "town": "kayamkulam",
+   "text": "An 18th century palace with gabled roofs, bronzes and one of the largest murals in Kerala.",
+   "book": "walk in",
+   "phone": [
+    "+914792441133"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "9 am to 4.30 pm, closed Monday and national holidays",
+   "months": [],
+   "lat": 9.15052,
+   "lon": 76.50852,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcalappuzha.com/destination/krishnapuram-palace"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Karumadikuttan Buddha statue",
+   "kind": "walk",
+   "town": "ambalappuzha",
+   "text": "An old black granite Buddha in a small protected shrine, a quick quiet stop inland from Ambalappuzha.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "free",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "9.30 am to 4.30 pm",
+   "months": [],
+   "lat": 9.38219,
+   "lon": 76.38761,
+   "posKind": "locality",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcalappuzha.com/destination/karumadikuttan-buddha-statue"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Chandragiri Fort sunset",
+   "kind": "walk",
+   "town": "bekal",
+   "text": "A ruined 17th century fort above the river mouth south of Kasaragod, known for its sunset view. Leave by closing time.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "free",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "8 am to 5.30 pm",
+   "months": [],
+   "lat": 12.47002,
+   "lon": 75.00326,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpckasaragod.com/destination/chandragiri-fort"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "8 Point Art Cafe",
+   "kind": "fun",
+   "town": "kollam",
+   "text": "An art gallery, cafe and book-swap shelf in a restored building in the Ashramam grounds, sometimes with performances. Comfortable alone.",
+   "book": "walk in",
+   "phone": [
+    "+914742970256"
+   ],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "11 am to 9 pm",
+   "months": [],
+   "lat": 8.8965,
+   "lon": 76.58632,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpckollam.com/destination/8-point-art-cafe-art-gallery-asramam-picnic-village-campus"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Punnathur Kotta elephant camp",
+   "kind": "nature",
+   "town": "chavakkad",
+   "text": "The camp near Guruvayur where the temple keeps its elephants, in an old palace compound. They are captive animals, so decide whether you want to go. Tickets only at the counter.",
+   "book": "walk in",
+   "phone": [
+    "+914872996044",
+    "+914872556004"
+   ],
+   "web": "",
+   "price": "Rs 20 per adult (district tourism listing)",
+   "priceDate": "2026-12-30",
+   "length": "",
+   "best": "9 am to 5 pm",
+   "months": [],
+   "lat": 10.6145,
+   "lon": 76.02984,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": true,
+   "src": [
+    "https://www.dtpcthrissur.com/destination/punathoorkotta-guruvayur"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Vizhinjam rock-cut cave temple",
+   "kind": "walk",
+   "town": "kovalam",
+   "text": "A small 8th century shrine cut into one granite rock, near the fishing harbour. A short stop, still a place of worship.",
+   "book": "walk in",
+   "phone": [],
+   "web": "",
+   "price": "",
+   "priceDate": "",
+   "length": "",
+   "best": "9 am to 6 pm, closed Monday",
+   "months": [],
+   "lat": 8.38255,
+   "lon": 76.99144,
+   "posKind": "own",
+   "placeRow": null,
+   "inGuide": false,
+   "src": [
+    "https://www.dtpcthiruvananthapuram.com/destination/vizhinjam-rock-cut-cave-temple"
+   ],
+   "date": "2026-12-30"
+  }
+ ],
+ "events": [
+  {
+   "name": "Kerala Literature Festival",
+   "town": "kozhikode",
+   "from": "2027-01-21",
+   "to": "2027-01-24",
+   "rule": "Late January. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "On Kozhikode beach. Expect rooms in the city to be hard to get.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Arthunkal Perunnal, St Andrew's Basilica",
+   "town": "cherthala",
+   "from": "2027-01-20",
+   "to": "2027-01-20",
+   "rule": "Around 20 January. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Large church feast on the coast near Cherthala. Expect crowded buses and roads near Arthunkal.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Sabarimala Makaravilakku (inland, affects all of south Kerala)",
+   "town": "",
+   "from": "2027-01-14",
+   "to": "2027-01-14",
+   "rule": "Mid January, at the end of the Sabarimala pilgrim season. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "The shrine is inland, but pilgrims fill trains, buses and stations across the south for weeks before it. Book ahead and allow extra time.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Andalur Kavu Theyyam",
+   "town": "thalassery",
+   "from": "2027-02-14",
+   "to": "2027-02-20",
+   "rule": "Mid February, at Dharmadam. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "A week of theyyam at a village shrine near Thalassery. Go as a quiet guest; performances run at odd hours.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Chinakkathoor Pooram",
+   "town": "palakkad",
+   "from": "2027-02-21",
+   "to": "2027-02-21",
+   "rule": "February or March. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Large temple festival in Palakkad district. Expect crowds on local buses and trains.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Attukal Pongala",
+   "town": "trivandrum",
+   "from": "2027-02-22",
+   "to": "2027-02-22",
+   "rule": "February or March, by the Malayalam calendar. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "A vast number of women cook offerings in the streets around Attukal temple. Expect closed roads, packed trains and full rooms in the city.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Chettikulangara Bharani",
+   "town": "kayamkulam",
+   "from": "2027-03-13",
+   "to": "2027-03-13",
+   "rule": "February or March, by the Malayalam calendar. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Tall decorated structures are drawn to the temple near Kayamkulam. Expect blocked roads around it.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Arattupuzha Pooram",
+   "town": "thrissur",
+   "from": "2027-03-20",
+   "to": "2027-03-20",
+   "rule": "March or April. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Temple festival with many elephants, near Thrissur.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Lokanarkavu temple festival",
+   "town": "vadakara",
+   "from": "2027-03-21",
+   "to": "2027-03-21",
+   "rule": "March. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Temple festival near Vadakara.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Kottankulangara Chamayavilakku",
+   "town": "kollam",
+   "from": "2027-03-24",
+   "to": "2027-03-24",
+   "rule": "Late March. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Men dress as women to pray at a temple at Chavara near Kollam. Expect night crowds.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Kodungallur Bharani",
+   "town": "kodungallur",
+   "from": "2027-04-08",
+   "to": "2027-04-09",
+   "rule": "March or April (Meenam Bharani). Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Huge, intense pilgrim crowds fill the town. Expect full rooms, crowded buses and a noisy town centre.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Vishu (Malayalam new year)",
+   "town": "",
+   "from": "2027-04-15",
+   "to": "2027-04-15",
+   "rule": "Mid April. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Holiday: expect full trains and many shops shut or on short hours.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Thrissur Pooram",
+   "town": "thrissur",
+   "from": "2027-04-17",
+   "to": "2027-04-17",
+   "rule": "The Pooram star day in the Malayalam month of Medam (April or May). Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Elephants, drums and fireworks on the Thekkinkadu ground. Expect closed roads around the Round, very crowded trains and rooms booked long ahead.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Champakkulam Moolam boat race",
+   "town": "alappuzha",
+   "from": "2027-06-19",
+   "to": "2027-06-19",
+   "rule": "June or July, on the Moolam star day of Mithunam. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "The first big snake boat race of the season, on the Pamba in Kuttanad.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Maaritheyyam, Madayikkavu",
+   "town": "kannur",
+   "from": "2027-08-01",
+   "to": "2027-08-02",
+   "rule": "In the monsoon month of Karkidakam (July-August). Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "A rare monsoon theyyam at Madayi, outside the usual theyyam season.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Thiruvonam (Onam)",
+   "town": "",
+   "from": "2027-09-12",
+   "to": "2027-09-12",
+   "rule": "August or September, by the Malayalam calendar. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Kerala's main holiday. Expect trains booked out around it, many eating places shut on the day itself and Onam events in the cities afterwards.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Athachamayam procession, Thripunithura",
+   "town": "ernakulam",
+   "from": "2027-09-03",
+   "to": "2027-09-03",
+   "rule": "On the Atham day, start of the ten days of Onam. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "A street procession that opens the Onam season. Expect road closures in Thripunithura.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Pulikali (tiger dance)",
+   "town": "thrissur",
+   "from": "2027-09-15",
+   "to": "2027-09-15",
+   "rule": "A few days after Thiruvonam. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Painted tiger dancers parade round the Swaraj Round. Expect closed streets and crowds.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Kumarakom boat race",
+   "town": "kumarakom",
+   "from": "2027-09-15",
+   "to": "2027-09-15",
+   "rule": "Around Onam. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Boat race on the backwater at Kumarakom.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Aranmula boat race",
+   "town": "alappuzha",
+   "from": "2027-09-17",
+   "to": "2027-09-17",
+   "rule": "Shortly after Onam. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Ritual snake boat regatta on the Pamba, inland from Chengannur.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Kallada boat race",
+   "town": "kollam",
+   "from": "2027-10-10",
+   "to": "2027-10-10",
+   "rule": "Around October. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Snake boat race on the Kallada river in Kollam district.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Kalpathy Ratholsavam",
+   "town": "palakkad",
+   "from": "2027-11-14",
+   "to": "2027-11-16",
+   "rule": "November. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Temple chariots are pulled through the old Tamil village of Kalpathy. Expect crowds and closed streets there.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Vettukadu church feast",
+   "town": "trivandrum",
+   "from": "2027-11-12",
+   "to": "2027-11-21",
+   "rule": "November. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Ten-day feast at the seaside church. Expect crowds on the coast road.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Guruvayur Ekadashi",
+   "town": "chavakkad",
+   "from": "2027-12-09",
+   "to": "2027-12-09",
+   "rule": "November or December. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "A great temple day at Guruvayur, next to Chavakkad. Expect full rooms and long queues.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "International Theatre Festival of Kerala (ITFOK)",
+   "town": "thrissur",
+   "from": "2027-02-21",
+   "to": "2027-02-28",
+   "rule": "February in Thrissur; 17th edition 21-28 February 2027.",
+   "text": "A week of theatre, easy to enjoy alone.",
+   "src": [
+    "https://www.theatrefestivalkerala.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Nishagandhi Dance Festival",
+   "town": "trivandrum",
+   "from": "",
+   "to": "",
+   "rule": "January or February at Kanakakkunnu; 2027 dates not printed.",
+   "text": "Evenings of classical dance in the open air.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "International Surfing Festival, Varkala (Edava)",
+   "town": "varkala",
+   "from": "",
+   "to": "",
+   "rule": "Three days in March or April (the 2027 calendar lists it under March); 2027 days not printed.",
+   "text": "Surf contests at Edava beach. Expect busier rooms in Varkala.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Kottiyoor festival",
+   "town": "kannur",
+   "from": "",
+   "to": "",
+   "rule": "May-June, for about four weeks, in the hills of Kannur district; 2027 dates not printed.",
+   "text": "Very large forest-shrine pilgrimage. Expect crowded buses inland.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Nehru Trophy Boat Race",
+   "town": "alappuzha",
+   "from": "",
+   "to": "",
+   "rule": "Officially the second Saturday of August at Punnamada, but it has been moved: the 2026 race was on 22 August. Confirm the 2027 date.",
+   "text": "The biggest snake boat race. Expect full rooms, packed boats and trains and closed roads by the lake; buy a ticket early.",
+   "src": [
+    "https://alappuzha.nic.in/en/nehru-trophy-boat-race/",
+    "https://www.keralatourism.org/event/nehru-trophy-boat-race/433/",
+    "https://alappuzha.nic.in/en/72nd-nehru-trophy-boat-race-in-2026/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Champions Boat League and President's Trophy",
+   "town": "kollam",
+   "from": "",
+   "to": "",
+   "rule": "Races at several venues from August to November; the league ends with the President's Trophy on Ashtamudi lake, usually in November.",
+   "text": "Snake boat races you can watch from the bank.",
+   "src": [
+    "https://www.dtpckollam.com/festival-event/champions-boat-league-kollam",
+    "https://www.dtpcalappuzha.com/festival-event/champions-boat-league-alappuzha"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kochi-Muziris Biennale, seventh edition",
+   "town": "fort-kochi",
+   "from": "2027-12-12",
+   "to": "",
+   "rule": "Opens 12 December 2027 and runs into 2028; closing date not yet announced.",
+   "text": "Months of art shows in Fort Kochi and Mattancherry, very good alone. Expect dearer rooms in Fort Kochi, especially around opening week and New Year.",
+   "src": [
+    "https://kochimuzirisbiennale.org/news/kader-attia-unveils-curatorial-vision-for-seventh-kochi-muziris-biennale-in-mumbai"
+   ],
+   "date": "2026-11-16"
+  },
+  {
+   "name": "Cochin Carnival",
+   "town": "fort-kochi",
+   "from": "",
+   "to": "",
+   "rule": "Every year in the last two weeks of December, from the second Sunday; a giant Pappanji is burnt at midnight on 31 December and a parade follows on 1 January.",
+   "text": "Expect Fort Kochi to be packed, roads closed and boats crowded on New Year's Eve. Sort out a bed and a way back early.",
+   "src": [
+    "https://www.keralatourism.org/event/cochin-carnival/114/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sivagiri pilgrimage, 2027-28",
+   "town": "varkala",
+   "from": "2027-12-30",
+   "to": "2028-01-01",
+   "rule": "Every year from 30 December to 1 January.",
+   "text": "Pilgrims in yellow walk to Sivagiri. Expect very crowded trains to Varkala, full rooms and traffic controls.",
+   "src": [
+    "https://www.keralatourism.org/sreenarayanaguru/sivagiri-pilgrimage/goal"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "International Film Festival of Kerala",
+   "town": "trivandrum",
+   "from": "",
+   "to": "",
+   "rule": "Every December in Trivandrum (the 2026 one was 11-18 December).",
+   "text": "Eight days of films; needs delegate registration. Expect busy rooms near the centre.",
+   "src": [
+    "https://www.iffk.in/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Beypore International Water Festival",
+   "town": "kozhikode",
+   "from": "",
+   "to": "",
+   "rule": "December; 2027 dates not printed.",
+   "text": "Water sports and boat events at the river mouth.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Bekal International Beach Festival",
+   "town": "bekal",
+   "from": "",
+   "to": "",
+   "rule": "December; 2027 dates not printed.",
+   "text": "Beach festival beside Bekal. Expect crowds on the coast road.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Theyyam season",
+   "town": "kannur",
+   "from": "",
+   "to": "",
+   "rule": "About November to May, in Kannur, Kasaragod and around Vadakara; each shrine has its own dates that change by year.",
+   "text": "Free and often overnight, a highlight for a solo traveller. The Kerala Tourism Theyyam calendar and the DTPC Kasaragod list are the places to look, but on 30 December 2026 the first showed no dates, so ask locally or at the district tourism office.",
+   "src": [
+    "https://www.keralatourism.org/faq/kannur-theyyam-calendar",
+    "https://www.keralatourism.org/theyyamcalendar",
+    "https://discover.dtpckasaragod.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kambala buffalo races",
+   "town": "mangaluru",
+   "from": "",
+   "to": "",
+   "rule": "Between November and March in villages around Mangaluru and Udupi.",
+   "text": "All-day racing in flooded tracks. Ask locally which village has one that weekend.",
+   "src": [
+    "https://karnatakatourism.org/en/experiences/kambala/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Mangaluru Dasara",
+   "town": "mangaluru",
+   "from": "",
+   "to": "",
+   "rule": "Navaratri (September or October).",
+   "text": "Processions and tiger dances centred on Kudroli temple. Expect closed roads and full rooms.",
+   "src": [
+    "https://dk.nic.in/en/places-of-interest/",
+    "https://karnatakatourism.org/en/blogs/famous-temples-in-mangalore/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Udupi Paryaya",
+   "town": "udupi",
+   "from": "",
+   "to": "",
+   "rule": "Every other year in January, when the running of the Krishna temple changes hands; the current term began January 2026, so the next is due January 2028.",
+   "text": "An all-night and early-morning procession. Expect full rooms and crowded buses.",
+   "src": [
+    "https://karnatakatourism.org/en/events/udupi-paryaya-festival/",
+    "https://www.deccanchronicle.com/southern-states/karnataka/paryaya-at-udupi-a-sacred-changeover-rooted-in-tradition-1929630"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Maha Shivaratri car festival, Gokarna",
+   "town": "gokarna",
+   "from": "",
+   "to": "",
+   "rule": "February or March, by the Hindu calendar. A public holiday calendar gives Maha Shivaratri as 6 March 2027; the chariot day in Gokarna was not confirmed.",
+   "text": "The year's biggest pilgrim crowd. Expect full rooms and crowded buses and trains.",
+   "src": [
+    "https://karnatakatourism.org/en/destinations/gokarna/",
+    "https://www.officeholidays.com/holidays/india/karnataka/maha-shivratri"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kumari Thiruvizha",
+   "town": "kanyakumari",
+   "from": "",
+   "to": "",
+   "rule": "Every May.",
+   "text": "A district festival with cultural programmes.",
+   "src": [
+    "https://kanniyakumari.nic.in/events-festivals"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Car festival, Bhagavathi Amman temple",
+   "town": "kanyakumari",
+   "from": "",
+   "to": "",
+   "rule": "May or June.",
+   "text": "Temple chariot procession in the town. Expect crowded streets.",
+   "src": [
+    "https://kanniyakumari.nic.in/tourist-place/temples/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Navaratri, Bhagavathi Amman temple",
+   "town": "kanyakumari",
+   "from": "",
+   "to": "",
+   "rule": "Nine or ten days in September or October (the district site says both). Kerala Tourism gives Navaratri as 30 September to 10 October 2027.",
+   "text": "Expect more pilgrims in town.",
+   "src": [
+    "https://kanniyakumari.nic.in/tourist-place/temples/",
+    "https://kanniyakumari.nic.in/events-festivals",
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "St Xavier feast, Kottar (Nagercoil)",
+   "town": "kanyakumari",
+   "from": "",
+   "to": "",
+   "rule": "Ten days in November-December.",
+   "text": "Big church feast on the way to Kanyakumari. Expect crowded buses and trains at Nagercoil.",
+   "src": [
+    "https://kanniyakumari.nic.in/tourist-place/temples/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Sivagiri pilgrimage, 2026-27",
+   "town": "varkala",
+   "from": "2026-12-30",
+   "to": "2027-01-01",
+   "rule": "Every year from 30 December to 1 January.",
+   "text": "Pilgrims in yellow walk to Sivagiri. Expect very crowded trains to Varkala, full rooms and traffic controls.",
+   "src": [
+    "https://www.keralatourism.org/sreenarayanaguru/sivagiri-pilgrimage/goal"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Karavali Utsava",
+   "town": "mangaluru",
+   "from": "2026-12-19",
+   "to": "2027-01-31",
+   "rule": "Held over the turn of the year in and around Mangaluru; Karnataka Tourism lists this edition as 19 December to 31 January.",
+   "text": "Coastal culture, food and beach events over several weeks. Look up the day programme locally.",
+   "src": [
+    "https://karnatakatourism.org/en/events/"
+   ],
+   "date": "2026-12-14"
+  },
+  {
+   "name": "Festopia, Sargaalaya",
+   "town": "vadakara",
+   "from": "2026-12-19",
+   "to": "2027-01-03",
+   "rule": "A year-end festival at the craft village in Iringal; the village gives 19 December to 3 January for this edition.",
+   "text": "Craft and culture programme at Sargaalaya. Expect more people and check the programme on its site.",
+   "src": [
+    "https://sargaalaya.in"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Guruvayur Aanayottam",
+   "town": "chavakkad",
+   "from": "2027-02-18",
+   "to": "2027-02-18",
+   "rule": "February or March, in the month of Kumbham. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Temple elephants run a short course to open the ten-day Guruvayur festival. Expect full rooms and queues.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Good Friday and Easter",
+   "town": "",
+   "from": "2027-03-26",
+   "to": "2027-03-28",
+   "rule": "March or April. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Long holiday weekend. Expect full trains and coast rooms, and some shops shut on Good Friday.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Padmanabhaswamy temple festival and Arattu",
+   "town": "trivandrum",
+   "from": "2027-04-11",
+   "to": "2027-04-20",
+   "rule": "March or April, over ten days; the calendar marks it 11-20 April 2027, the procession closing the festival. It says to confirm locally.",
+   "text": "The idols are taken in procession to Shanghumugham beach for a sea bath. Expect closed roads on that route.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Oachira Kali",
+   "town": "kayamkulam",
+   "from": "2027-06-16",
+   "to": "2027-06-17",
+   "rule": "Mid June. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Mock battle in flooded fields at Oachira temple. Expect mud, crowds and busy buses.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Karkkidaka Vavu",
+   "town": "",
+   "from": "2027-08-02",
+   "to": "2027-08-02",
+   "rule": "New moon day of the monsoon month of Karkkidakam (July-August). Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Families make offerings for the dead at beaches and river banks. Expect crowds there early in the day.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Feast of Vallarpadathamma",
+   "town": "ernakulam",
+   "from": "2027-09-24",
+   "to": "2027-09-24",
+   "rule": "24 September. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Church feast on Vallarpadam island. Expect busy roads to the island.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Navaratri Music Festival",
+   "town": "trivandrum",
+   "from": "2027-09-30",
+   "to": "2027-10-10",
+   "rule": "Navaratri, September or October. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Evenings of Carnatic music in the hall by Padmanabhaswamy temple. Ask about dress and entry rules.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Mannarassala Ayilyam",
+   "town": "ambalappuzha",
+   "from": "2027-10-24",
+   "to": "2027-10-24",
+   "rule": "October or November, on the Ayilyam star day of Thulam. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Great day at the serpent temple near Haripad, south of Ambalappuzha. Expect crowded trains and buses at Haripad.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Diwali",
+   "town": "",
+   "from": "2027-10-28",
+   "to": "2027-10-28",
+   "rule": "October or November. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Holiday travel fills long-distance trains around it, so book ahead.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Alpashi festival, Padmanabhaswamy temple",
+   "town": "trivandrum",
+   "from": "2027-10-28",
+   "to": "2027-11-06",
+   "rule": "October or November, over ten days. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "The second yearly temple festival, ending with the procession to Shanghumugham beach.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Beemapally Uroos",
+   "town": "trivandrum",
+   "from": "2027-11-01",
+   "to": "",
+   "rule": "Ten days from 1 November 2027. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Large feast at the seaside shrine south of the city, open to all faiths. Expect heavy traffic near the coast.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Vaikathashtami",
+   "town": "cherthala",
+   "from": "2027-11-21",
+   "to": "2027-11-21",
+   "rule": "November or December, the main day of a twelve-day festival. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Elephant processions at Vaikom temple across the lake from Cherthala. Expect crowded boats and buses.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Thripunithura temple festival",
+   "town": "ernakulam",
+   "from": "2027-11-26",
+   "to": "2027-12-03",
+   "rule": "November or December. Date from the Kerala Tourism 2027 calendar, which says to confirm locally.",
+   "text": "Processions, drums and night performances at Sree Poornathrayeesha temple, reached by metro or train from the city.",
+   "src": [
+    "https://www.keralatourism.org/ktadmin/img/file_upload/lowres/digital-event-calendar-2027-0e78b75171.pdf"
+   ],
+   "date": "2026-12-24"
+  }
+ ]
+}

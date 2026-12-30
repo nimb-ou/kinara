@@ -53,14 +53,14 @@
    "lon": 74.31127
   },
   {
-   "name": "Paddle Tribe surf club",
-   "text": "Kayak and paddle operator near Kudle. Phone to ask what runs that day.",
-   "src": "https://paddletribesurfclub.com",
-   "kind": "kayak",
+   "name": "Paddle Tribes Surf Club",
+   "text": "Surfing and stand-up paddling from Nirvana Beach at Kagal, between Gokarna and Kumta. Phone to ask what runs that day.",
+   "src": "https://paddletribesurfclub.com/contact",
+   "kind": "surf",
    "phone": "6361819093",
    "web": "paddletribesurfclub.com",
-   "lat": 14.5437,
-   "lon": 74.31405
+   "lat": 14.50019,
+   "lon": 74.3595
   }
  ],
  "eat": [

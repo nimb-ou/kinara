@@ -46,7 +46,7 @@ it("never says 1000 m or 1 h 60 min", async () => {
 });
 it("takes a kind of place for what it is, and a name for a name", () => {
   const kinds = (q: string) => kindsFor(q).map((k) => k.cat);
-  for (const [q, want] of [["atm near me", ["atm"]], ["petrol pump", ["fuel"]], ["beer", ["bar"]], ["bike rental", ["cycle", "scooter"]], ["guest house", ["homestay"]], ["ferry", ["jetty"]], ["fort", ["fort"]]] as const) expect(kinds(q), q).toEqual(want);
+  for (const [q, want] of [["atm near me", ["atm"]], ["petrol pump", ["fuel"]], ["beer", ["bar"]], ["bike rental", ["scooter", "cycle"]], ["guest house", ["homestay"]], ["ferry", ["jetty"]], ["fort", ["fort"]]] as const) expect(kinds(q), q).toEqual(want);
   for (const q of ["fort kochi", "marari beach", "ban", "mar", "kannur", "near me", ""]) expect(kinds(q), q).toEqual([]);
 });
 it("opens the same place again from its address", async () => {

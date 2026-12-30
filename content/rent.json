@@ -1,0 +1,1363 @@
+{
+ "seen": "2026-12-30",
+ "rules": [
+  {
+   "topic": "licence",
+   "text": "You need a driving licence for the right class: gearless scooters and geared motorcycles are separate classes (motor cycle without gear, motor cycle with gear). Carry the licence, or show it in DigiLocker or mParivahan; the rented vehicle should also have its registration, insurance and pollution certificate. Most rental firms do not accept a learner licence and ask foreigners for an International Driving Permit. Since 15 August 2026 an Indian licence stays valid for 30 days after its expiry date.",
+   "src": [
+    "https://www.goa.gov.in/wp-content/uploads/2026/10/Central-Motor-Vehicles-Rules-1989.pdf",
+    "https://ksp.karnataka.gov.in/index.php/page/FAQ/Traffic/en",
+    "https://www.royalbrothers.com/faq",
+    "https://egazette.gov.in/WriteReadData/2026/271642.pdf",
+    "https://simpliance.in/India/EHS/govt_notification/Central/notification-appointing-the-commencement-date-for-specified-provisions-of-the-jan-vishwas-amendment-of-provisions-act-2026-relating-to-the-motor-vehicles-act-1988-9987"
+   ],
+   "date": "2026-05-19"
+  },
+  {
+   "topic": "fine: no licence",
+   "text": "Riding without a driving licence: fine of Rs 5,000 (Motor Vehicles Act section 181). The 2026 changes to the Act left this section as it was.",
+   "src": [
+    "https://egazette.gov.in/WriteReadData/2019/210413.pdf",
+    "https://ksp.karnataka.gov.in/index.php/page/FAQ/Traffic/en",
+    "https://egazette.gov.in/WriteReadData/2026/271642.pdf"
+   ],
+   "date": "2026-05-19"
+  },
+  {
+   "topic": "helmet",
+   "text": "Both rider and pillion (everyone over four years old) must wear a fastened helmet; a turban-wearing Sikh is exempt. Penalty Rs 1,000 and loss of the licence for 3 months (section 194D; the 2026 changes kept the amount).",
+   "src": [
+    "https://egazette.gov.in/WriteReadData/2019/210413.pdf",
+    "https://ksp.karnataka.gov.in/index.php/page/FAQ/Traffic/en",
+    "https://egazette.gov.in/WriteReadData/2026/271642.pdf"
+   ],
+   "date": "2026-05-19"
+  },
+  {
+   "topic": "licensed rentals",
+   "text": "Motorcycles and scooters may be hired out only by an operator licensed under the Rent a Motor Cycle Scheme, 1997. Petrol vehicles also need a permit; battery ones have been exempt from it since August 2021. A private vehicle lent for money is not a legal rental: Kerala officers seized over 100 in a raid reported in April 2026.",
+   "src": [
+    "https://transport.telangana.gov.in/html/pdf/the_rent_a_motor_cycle_scheme_1997.pdf",
+    "https://mvd.kerala.gov.in/sites/default/files/Downloads/SO%203220%28E%29%20-%20Rent%20a%20Motor%20Cycle%20%28Amendment%29%20Scheme%2C%202021.pdf",
+    "https://english.metrovaartha.com/news/kerala/two-wheeler-rental-firm-raided-in-thiruvananthapuram-over-100-vehicles-seized"
+   ],
+   "date": "2026-04-13"
+  },
+  {
+   "topic": "number plate",
+   "text": "Look at the plate before paying. A petrol rental should have a black plate with yellow letters; a private one is white with black letters. Electric rentals are green with black letters, while private electric vehicles are green with white letters, so green alone proves nothing. The official 2020 table names rent-a-cab vehicles; its use for rented motorcycles was seen only in an unofficial copy of the rules.",
+   "src": [
+    "https://cgtransport.gov.in/GadgetPDF_File/14072020_mark-compressed14-07-2020.pdf",
+    "https://kanoonmitra.com/50-177-mv-act-driving-with-a/"
+   ],
+   "date": "2020-07-14"
+  },
+  {
+   "topic": "auto fare: Kerala",
+   "text": "Meter fare Rs 30 for the first 1.5 km, then Rs 15 a km; 50% extra at night (10 pm to 5 am). A rise to Rs 40 and Rs 20 was proposed from 1 January 2027 and had no final order in reports up to 28 December 2026, so ask for the current rate.",
+   "src": [
+    "https://www.onmanorama.com/news/kerala/2026/12/24/auto-rickshaw-taxi-fare-hike-keralam.html",
+    "https://www.goodreturns.in/news/kerala-auto-taxi-fare-hike-from-january-1-minimum-auto-fare-may-rise-to-rs-40-night-charges-to-cha-1556795.html"
+   ],
+   "date": "2026-12-28"
+  },
+  {
+   "topic": "auto fare: Bengaluru",
+   "text": "Meter fare Rs 36 for the first 2 km, then Rs 18 a km; one and a half times from 10 pm to 5 am. In force since 1 August 2025.",
+   "src": [
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fbengaluru-auto-fares-to-increase-from-august-1-3630129"
+   ],
+   "date": "2025-07-14"
+  },
+  {
+   "topic": "auto fare: Mangaluru and Dakshina Kannada",
+   "text": "Since 1 November 2026: Rs 40 for the first 1.5 km, then Rs 23 a km; one and a half times from 10 pm to 5 am. First 10 minutes of waiting free, then Rs 5 for each 15 minutes.",
+   "src": [
+    "https://daijiworld.com/news/newsDisplay?newsID=1328689",
+    "https://www.deccanherald.com/india/karnataka/mangaluru/revised-auto-fares-from-september-1-in-dakshina-kannada-4130092"
+   ],
+   "date": "2026-10-06"
+  },
+  {
+   "topic": "prepaid autos at stations",
+   "text": "Do not count on a prepaid auto counter at a station on this coast: none could be confirmed as running. Kochi kiosks, including Ernakulam Junction and Town, were reported shut in December 2024, and an August 2026 report asks for the removed Alappuzha counter to be brought back.",
+   "src": [
+    "https://urbanacres.in/prepaid-autorickshaw-services-halted-in-kochi-commuters-struggle/",
+    "https://keralaonlinenews.com/kerala/alappuzha-railway-station-kc-venugopal/cid19191558.htm"
+   ],
+   "date": "2026-08-31"
+  },
+  {
+   "topic": "prepaid autos in Bengaluru",
+   "text": "Bengaluru Traffic Police run prepaid auto booths (26 booths in 19 areas in July 2025), including by Majestic, but they were often found unstaffed. Use the meter or an app if the booth is shut.",
+   "src": [
+    "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fare-btp-s-successful-auto-booths-really-working-3628530"
+   ],
+   "date": "2025-07-14"
+  },
+  {
+   "topic": "prepaid taxi: Kochi airport",
+   "text": "Prepaid taxi counters at both terminals of Cochin airport, open 24 hours. Published rate Rs 36 a km for an ordinary taxi, minimum 15 km (Rs 540.42) plus Rs 35.70; this table dates from May 2022, so the counter may charge differently. Phone +91 484 2610115, extension 2242.",
+   "src": [
+    "https://www.cial.aero/Our-Facilities/Transportation/Prepaid-Taxi"
+   ],
+   "date": "2022-05-05"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Gokarna Rentals",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "gokarna",
+   "station": null,
+   "address": "Near Gokarna KSRTC Bus Stand, Main Road, Gokarna 581326",
+   "lat": 14.5479,
+   "lon": 74.3188,
+   "posKind": "own",
+   "placeRow": null,
+   "phone": [
+    "+91 96064 30487"
+   ],
+   "web": "https://www.gokarnarentals.com/",
+   "price": "Scooters from Rs 349 a day; geared bikes and Royal Enfield Rs 700-1,500 a day. No security deposit.",
+   "priceDate": "2026-12-30",
+   "hours": "06:00-23:00 daily",
+   "papers": "Driving licence and original ID (Aadhaar or passport). Two helmets free.",
+   "text": "In Gokarna town by the bus stand, about 6.5 km in a straight line from Gokarna Road station. The firm says delivery to the station can be arranged; ask first.",
+   "src": [
+    "https://www.gokarnarentals.com/"
+   ],
+   "date": "2026-12-26"
+  },
+  {
+   "name": "G.K. WhizWheel, Murdeshwar",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "murudeshwar",
+   "station": "MRDW",
+   "address": "4, Nayak Plaza, Temple Road, opposite KSRTC Bus Stand, Mavalli, Murdeshwar 581350",
+   "lat": 14.09462,
+   "lon": 74.48921,
+   "posKind": "own",
+   "placeRow": null,
+   "phone": [
+    "+91 78920 94155"
+   ],
+   "web": "https://whizwheels.in/murudeshwar.php",
+   "price": "Rs 400-1,500 a day.",
+   "priceDate": "2026-12-30",
+   "hours": "Listed as open 24 hours",
+   "papers": "Valid driving licence and government ID.",
+   "text": "Two helmets come with the vehicle and the firm says it can deliver to Murdeshwar station, about 2 km away. Prices are higher at weekends.",
+   "src": [
+    "https://whizwheels.in/murudeshwar.php",
+    "https://whizwheels.in/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "G.K. WhizWheel, Honnavar",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "murudeshwar",
+   "station": null,
+   "address": "Kelagina Palya Road, near Sharavati Circle, Honnavar 581334",
+   "lat": 14.28108,
+   "lon": 74.44467,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 86609 89586"
+   ],
+   "web": "https://whizwheels.in/",
+   "price": "Rs 300-1,500 a day; higher from Friday to Sunday and on holidays.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Valid driving licence and government ID.",
+   "text": "Honnavar branch of the Murdeshwar firm; it lists Honnavar station as a pick-up point, so ask when booking. The marker is the town, about 4 km from the station, not the shop door.",
+   "src": [
+    "https://whizwheels.in/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Mr Riders",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "murudeshwar",
+   "station": "MRDW",
+   "address": "NH 66, near Murdeshwar Railway Station, opposite RNS Hospital, Murdeshwar 581350",
+   "lat": 14.10082,
+   "lon": 74.50542,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 99725 44847"
+   ],
+   "web": "https://mrriders.vercel.app/",
+   "price": "Per day: Honda Dio or Activa Rs 399, Suzuki Access Rs 600, Yamaha FZS or Hero Xtream Rs 800, Royal Enfield Classic Rs 1,200.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "",
+   "text": "The firm says it is about 100 m from the station and also hands over at Temple Road and Beach Road. It runs a taxi too.",
+   "src": [
+    "https://mrriders.vercel.app/"
+   ],
+   "date": "2026-12-21"
+  },
+  {
+   "name": "RR Bros (EZ Rental), Udupi",
+   "rents": [
+    "scooter"
+   ],
+   "town": "udupi",
+   "station": null,
+   "address": "Karthik Trade Centre, Karavali Junction, opposite the new KSRTC bus stop, Udupi 576102",
+   "lat": 13.34654,
+   "lon": 74.73617,
+   "posKind": "place",
+   "placeRow": 132392,
+   "phone": [
+    "+91 70677 06719"
+   ],
+   "web": "https://ezrental.in/",
+   "price": "",
+   "priceDate": "",
+   "hours": "07:30-19:30",
+   "papers": "Indian two-wheeler licence and government photo ID; students also college ID; refundable deposit. One helmet free, extra Rs 50 a day.",
+   "text": "Gearless scooters. Not at Udupi railway station.",
+   "src": [
+    "https://ezrental.in/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "RR Bros (EZ Rental), Manipal",
+   "rents": [
+    "scooter"
+   ],
+   "town": "udupi",
+   "station": null,
+   "address": "Shambavi Soverign, next to Country Inn, End Point Road, Manipal",
+   "lat": 13.36616,
+   "lon": 74.79595,
+   "posKind": "place",
+   "placeRow": 132964,
+   "phone": [
+    "+91 70677 06719"
+   ],
+   "web": "https://ezrental.in/",
+   "price": "",
+   "priceDate": "",
+   "hours": "09:00-19:30",
+   "papers": "Indian two-wheeler licence and government photo ID; students also college ID; refundable deposit. One helmet free, extra Rs 50 a day.",
+   "text": "Manipal counter of the same firm.",
+   "src": [
+    "https://ezrental.in/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Royal Brothers, Bengaluru",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "bengaluru",
+   "station": "SBC",
+   "address": "Pick-up points are chosen on the booking page",
+   "lat": 12.97817,
+   "lon": 77.56956,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 90195 95595"
+   ],
+   "web": "https://www.royalbrothers.com/bangalore/bike-rentals",
+   "price": "Scooters from Rs 22 an hour plus tax and fuel, with a minimum booking of 10 or 24 hours; higher on peak days.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Age 18 or more. Original Indian licence (no learner licence) and Aadhaar; foreigners need home licence, IDP, visa and passport. Deposit is about Rs 1,000 for motorcycles and Rs 500 for scooters in most cities. In Bengaluru the firm checks the originals but does not keep the licence.",
+   "text": "Book online first; fuel is not included. Return it to the place where you took it. The firm has a page for the Majestic area by KSR Bengaluru station but gives no counter address there.",
+   "src": [
+    "https://www.royalbrothers.com/bangalore/bike-rentals",
+    "https://www.royalbrothers.com/bangalore/bike-rentals/majestic",
+    "https://www.royalbrothers.com/faq",
+    "https://www.royalbrothers.com/bangalore/bike-rentals/tariff"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Royal Brothers, Udupi and Manipal",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "udupi",
+   "station": null,
+   "address": "Pick-up points are chosen on the booking page",
+   "lat": 13.3409,
+   "lon": 74.7421,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 90195 95595"
+   ],
+   "web": "https://www.royalbrothers.com/udupi-manipal/bike-rentals",
+   "price": "Scooters from Rs 22 an hour plus tax and fuel, with a minimum booking of 10 or 24 hours; higher on peak days.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Age 18 or more. Original Indian licence (no learner licence) and Aadhaar; foreigners need home licence, IDP, visa and passport. Deposit is about Rs 1,000 for motorcycles and Rs 500 for scooters in most cities. Outside Bengaluru the firm keeps the original licence during the rental.",
+   "text": "Book online first; fuel is not included. Return it to the place where you took it. The marker is the town centre.",
+   "src": [
+    "https://www.royalbrothers.com/udupi-manipal/bike-rentals",
+    "https://www.royalbrothers.com/faq",
+    "https://www.royalbrothers.com/udupi-manipal/bike-rentals/tariff"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Royal Brothers, Mangaluru",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "mangaluru",
+   "station": null,
+   "address": "Pick-up points are chosen on the booking page",
+   "lat": 12.8698,
+   "lon": 74.843,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 90195 95595"
+   ],
+   "web": "https://www.royalbrothers.com/mangalore/bike-rentals",
+   "price": "Scooters from Rs 22 an hour plus tax and fuel, with a minimum booking of 10 or 24 hours; higher on peak days.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Age 18 or more. Original Indian licence (no learner licence) and Aadhaar; foreigners need home licence, IDP, visa and passport. Deposit is about Rs 1,000 for motorcycles and Rs 500 for scooters in most cities. Outside Bengaluru the firm keeps the original licence during the rental.",
+   "text": "Book online first; fuel is not included. Return it to the place where you took it. The marker is the city centre.",
+   "src": [
+    "https://www.royalbrothers.com/mangalore/bike-rentals",
+    "https://www.royalbrothers.com/faq",
+    "https://www.royalbrothers.com/mangalore/bike-rentals/tariff"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Royal Brothers, Kozhikode",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kozhikode",
+   "station": null,
+   "address": "Pick-up points are chosen on the booking page",
+   "lat": 11.2588,
+   "lon": 75.7804,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 90195 95595"
+   ],
+   "web": "https://www.royalbrothers.com/calicut/bike-rentals",
+   "price": "Scooters from Rs 26 an hour plus tax and fuel, with a minimum booking of 10 or 24 hours; higher on peak days.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Age 18 or more. Original Indian licence (no learner licence) and Aadhaar; foreigners need home licence, IDP, visa and passport. Deposit is about Rs 1,000 for motorcycles and Rs 500 for scooters in most cities. Outside Bengaluru the firm keeps the original licence during the rental.",
+   "text": "Book online first; fuel is not included. Return it to the place where you took it. The marker is the city centre.",
+   "src": [
+    "https://www.royalbrothers.com/calicut/bike-rentals",
+    "https://www.royalbrothers.com/faq",
+    "https://www.royalbrothers.com/calicut/bike-rentals/tariff"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Royal Brothers, Kochi",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "ernakulam",
+   "station": null,
+   "address": "Pick-up points are chosen on the booking page",
+   "lat": 9.9816,
+   "lon": 76.2999,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 90195 95595"
+   ],
+   "web": "https://www.royalbrothers.com/cochin/bike-rentals",
+   "price": "Scooters from Rs 26 an hour plus tax and fuel, with a minimum booking of 10 or 24 hours; higher on peak days.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Age 18 or more. Original Indian licence (no learner licence) and Aadhaar; foreigners need home licence, IDP, visa and passport. Deposit is about Rs 1,000 for motorcycles and Rs 500 for scooters in most cities. Outside Bengaluru the firm keeps the original licence during the rental.",
+   "text": "Book online first; fuel is not included. Return it to the place where you took it. The marker is the city centre.",
+   "src": [
+    "https://www.royalbrothers.com/cochin/bike-rentals",
+    "https://www.royalbrothers.com/faq",
+    "https://www.royalbrothers.com/cochin/bike-rentals/tariff"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Royal Brothers, Thiruvananthapuram",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "trivandrum",
+   "station": null,
+   "address": "Pick-up points are chosen on the booking page",
+   "lat": 8.4875,
+   "lon": 76.9525,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 90195 95595"
+   ],
+   "web": "https://www.royalbrothers.com/trivandrum/bike-rentals",
+   "price": "Scooters from Rs 24 an hour plus tax and fuel, with a minimum booking of 10 or 24 hours; higher on peak days.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Age 18 or more. Original Indian licence (no learner licence) and Aadhaar; foreigners need home licence, IDP, visa and passport. Deposit is about Rs 1,000 for motorcycles and Rs 500 for scooters in most cities. Outside Bengaluru the firm keeps the original licence during the rental.",
+   "text": "Book online first; fuel is not included. Return it to the place where you took it. The marker is the city centre.",
+   "src": [
+    "https://www.royalbrothers.com/trivandrum/bike-rentals",
+    "https://www.royalbrothers.com/faq",
+    "https://www.royalbrothers.com/trivandrum/bike-rentals/tariff"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Yulu (shared electric two-wheeler)",
+   "rents": [
+    "ebike"
+   ],
+   "town": "bengaluru",
+   "station": null,
+   "address": "App zones in Bengaluru, including at metro stations",
+   "lat": 12.97817,
+   "lon": 77.56956,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [],
+   "web": "https://www.yulu.bike/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "No driving licence needed according to the firm; a one-time refundable security deposit is paid in the app.",
+   "text": "Unlock by QR code in the Yulu app and park in a Yulu zone. Check the price in the app, as published figures differ. The marker is only the city, not a zone.",
+   "src": [
+    "https://apps.apple.com/in/app/yulu-top-ebike-sharing-app/id1331504548",
+    "https://www.yulu.bike/"
+   ],
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Jeevika Self Drive Cars and Bike Rentals",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "mangaluru",
+   "station": null,
+   "address": "Srinikethana, 3rd Cross Road, near Bharat Gas Godown, Kavoor, Mangaluru 575015",
+   "lat": 12.92582,
+   "lon": 74.85789,
+   "posKind": "place",
+   "placeRow": 100058,
+   "phone": [
+    "+91 80738 20583"
+   ],
+   "web": "https://jeevikacarrentals.com/two-wheeler/",
+   "price": "Scooters from Rs 500 a day (150 km, Rs 500 deposit). Royal Enfield Rs 1,300-1,500 a day (250 km, Rs 1,000 deposit).",
+   "priceDate": "2026-12-30",
+   "hours": "08:00-21:30",
+   "papers": "Original licence, age 18 or more. One helmet free, second Rs 50 a day.",
+   "text": "Collect and return at the Kavoor office, away from the railway stations.",
+   "src": [
+    "https://jeevikacarrentals.com/two-wheeler/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Scooter rental stall at Kannur railway station",
+   "rents": [
+    "scooter"
+   ],
+   "town": "kannur",
+   "station": "CAN",
+   "address": "At Kannur railway station",
+   "lat": 11.87182,
+   "lon": 75.36761,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [],
+   "web": "",
+   "price": "Rs 50 an hour, Rs 500 for 12 hours, Rs 750 for 24 hours, Rs 3,800 a week; Rs 1,000 refundable deposit.",
+   "priceDate": "2026-05-15",
+   "hours": "08:00-21:00",
+   "papers": "Age 18 or more; copies of Aadhaar and driving licence.",
+   "text": "A private contractor runs it on railway land, with helmet and GPS; it started with 5 scooters, so they can run out. EVM Wheels (+91 7902810000) also says it offers pick-up at this station.",
+   "src": [
+    "https://www.deshabhimani.com/district-news/-91932/--86137",
+    "https://evmwheels.com/blog_detail/north-to-south-the-ultimate-kerala-road-trip-guide-with-evm-wheels"
+   ],
+   "date": "2026-05-15"
+  },
+  {
+   "name": "Safco Bike Rental, Caltex Kannur",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kannur",
+   "station": "CAN",
+   "address": "Alpha Chambers, Caltex, Kannur 670001",
+   "lat": 11.87638,
+   "lon": 75.37532,
+   "posKind": "place",
+   "placeRow": 88571,
+   "phone": [
+    "+91 81119 54096"
+   ],
+   "web": "https://www.safcobikerentalinkerala.in/",
+   "price": "From Rs 699 a day plus GST. Refundable deposit Rs 3,000 under 150 cc, Rs 5,000 above 150 cc, Rs 8,000 above 350 cc.",
+   "priceDate": "2026-12-30",
+   "hours": "06:00-22:00 daily",
+   "papers": "Original driving licence and ID; age 21 or more above 150 cc and 23 or more above 350 cc. One helmet free; both riders must wear one.",
+   "text": "Contact the firm first about the meeting point. About 1 km from Kannur station. 120 km a day included; Friday to Sunday the minimum is 24 hours.",
+   "src": [
+    "https://www.safcobikerentalinkerala.in/locations",
+    "https://www.safcobikerentalinkerala.in/rental-prices",
+    "https://www.safcobikerentalinkerala.in/terms"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Safco Bike Rental, Thalassery",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "thalassery",
+   "station": null,
+   "address": "Pilakool, Thalassery 670101",
+   "lat": 11.7491,
+   "lon": 75.489,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 81119 54096"
+   ],
+   "web": "https://www.safcobikerentalinkerala.in/",
+   "price": "The firm shows no daily price for this branch; ask. Refundable deposit Rs 3,000 under 150 cc, Rs 5,000 above 150 cc, Rs 8,000 above 350 cc.",
+   "priceDate": "2026-12-30",
+   "hours": "06:00-22:00 daily",
+   "papers": "Original driving licence and ID; age 21 or more above 150 cc and 23 or more above 350 cc. One helmet free; both riders must wear one.",
+   "text": "Contact the firm first about the meeting point. The marker is the town, not the shop door. 120 km a day included; Friday to Sunday the minimum is 24 hours.",
+   "src": [
+    "https://www.safcobikerentalinkerala.in/locations",
+    "https://www.safcobikerentalinkerala.in/rental-prices",
+    "https://www.safcobikerentalinkerala.in/terms"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Safco Bike Rental, Vadakara",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "vadakara",
+   "station": "BDJ",
+   "address": "Railway Station Road, Puthiyappu, Vadakara 673101",
+   "lat": 11.59395,
+   "lon": 75.58703,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 81119 54096"
+   ],
+   "web": "https://www.safcobikerentalinkerala.in/",
+   "price": "The firm shows no daily price for this branch; ask. Refundable deposit Rs 3,000 under 150 cc, Rs 5,000 above 150 cc, Rs 8,000 above 350 cc.",
+   "priceDate": "2026-12-30",
+   "hours": "06:00-22:00 daily",
+   "papers": "Original driving licence and ID; age 21 or more above 150 cc and 23 or more above 350 cc. One helmet free; both riders must wear one.",
+   "text": "Contact the firm first about the meeting point. The marker is the station; the shop is on the station road. 120 km a day included; Friday to Sunday the minimum is 24 hours.",
+   "src": [
+    "https://www.safcobikerentalinkerala.in/locations",
+    "https://www.safcobikerentalinkerala.in/rental-prices",
+    "https://www.safcobikerentalinkerala.in/terms"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Safco Bike Rental, Mananchira Kozhikode",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kozhikode",
+   "station": null,
+   "address": "Mananchira, Mittayi Theruvu, Kozhikode 673001",
+   "lat": 11.25509,
+   "lon": 75.78089,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 81119 54096"
+   ],
+   "web": "https://www.safcobikerentalinkerala.in/",
+   "price": "From Rs 799 a day plus GST. Refundable deposit Rs 3,000 under 150 cc, Rs 5,000 above 150 cc, Rs 8,000 above 350 cc.",
+   "priceDate": "2026-12-30",
+   "hours": "06:00-22:00 daily",
+   "papers": "Original driving licence and ID; age 21 or more above 150 cc and 23 or more above 350 cc. One helmet free; both riders must wear one.",
+   "text": "Contact the firm first about the meeting point. The marker is Mananchira square. 120 km a day included; Friday to Sunday the minimum is 24 hours.",
+   "src": [
+    "https://www.safcobikerentalinkerala.in/locations",
+    "https://www.safcobikerentalinkerala.in/rental-prices",
+    "https://www.safcobikerentalinkerala.in/terms"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Safco Bike Rental, Broadway Ernakulam",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "ernakulam",
+   "station": null,
+   "address": "Broadway, Shenoys, Ernakulam 682035",
+   "lat": 9.97887,
+   "lon": 76.27743,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 81119 54096"
+   ],
+   "web": "https://www.safcobikerentalinkerala.in/",
+   "price": "The firm shows no daily price for this branch; ask. Refundable deposit Rs 3,000 under 150 cc, Rs 5,000 above 150 cc, Rs 8,000 above 350 cc.",
+   "priceDate": "2026-12-30",
+   "hours": "06:00-22:00 daily",
+   "papers": "Original driving licence and ID; age 21 or more above 150 cc and 23 or more above 350 cc. One helmet free; both riders must wear one.",
+   "text": "Contact the firm first about the meeting point. The marker is Broadway, not the shop door. 120 km a day included; Friday to Sunday the minimum is 24 hours.",
+   "src": [
+    "https://www.safcobikerentalinkerala.in/locations",
+    "https://www.safcobikerentalinkerala.in/rental-prices",
+    "https://www.safcobikerentalinkerala.in/terms"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "E-scooter rental at Kozhikode railway station",
+   "rents": [
+    "ebike",
+    "scooter"
+   ],
+   "town": "kozhikode",
+   "station": "CLT",
+   "address": "Near Platform 4, Kozhikode railway station",
+   "lat": 11.24591,
+   "lon": 75.78039,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [],
+   "web": "",
+   "price": "Rs 500 for 12 hours, Rs 750 for 24 hours, Rs 50 for an extra hour; Rs 1,000 deposit.",
+   "priceDate": "2025-12-18",
+   "hours": "Started with some scooters available round the clock",
+   "papers": "Original Aadhaar and a driving licence, reported as held for 2 years or more. One helmet.",
+   "text": "Electric scooters, about 100-120 km on a charge; charging on the road is at your cost. Opened December 2025 and no newer confirmation was found, so ask at the station. Reports differ on whether you can hire for a single hour. EVM Wheels (+91 7902810000) also says it has a pick-up point at this station.",
+   "src": [
+    "https://www.onmanorama.com/travel/travel-news/2025/12/18/rent-abike-facility-kozhikode.html",
+    "https://www.kozhikode.news/keralas-first-e-bike-rental-at-kozhikode-railway-station-ride-green-explore-easy/",
+    "https://www.manoramanews.com/nattuvartha/north/2025/12/26/explore-kozhikode-with-rent-a-bike.html",
+    "https://evmwheels.com/kerala/calicut"
+   ],
+   "date": "2025-12-26"
+  },
+  {
+   "name": "ClubRide",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kozhikode",
+   "station": "CLT",
+   "address": "AG Road, near 4th Railway Gate, Vellayil, Kozhikode 673032",
+   "lat": 11.25798,
+   "lon": 75.77289,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 99953 59555"
+   ],
+   "web": "https://www.clubride.in/",
+   "price": "From Rs 520 a day.",
+   "priceDate": "2026-12-30",
+   "hours": "09:00-19:00 daily",
+   "papers": "Original driving licence and Aadhaar. One helmet, extra Rs 50.",
+   "text": "The firm gives about 1.5 km from Kozhikode station; you collect the vehicle there, no delivery. The marker is the Vellayil area.",
+   "src": [
+    "https://www.clubride.in/",
+    "https://www.clubride.in/locations"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "EVM Wheels, Thrissur railway station pick-up",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "thrissur",
+   "station": "TCR",
+   "address": "Thrissur railway station (book first)",
+   "lat": 10.51622,
+   "lon": 76.20761,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 79028 10000"
+   ],
+   "web": "https://evmwheels.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "Original licence (the FAQ asks for 2 years held; the terms say 1 year and age 20 for ordinary models, 2 years and age 23 for premium ones) and Aadhaar or passport; PAN not accepted. No cash payment.",
+   "text": "The firm says it has a two-wheeler hub near Thrissur station. Book first and ask for the exact place; the marker is the station.",
+   "src": [
+    "https://evmwheels.com/blog_detail/north-to-south-the-ultimate-kerala-road-trip-guide-with-evm-wheels",
+    "https://evmwheels.com/kerala/thrissur",
+    "https://www.evmwheels.com/terms",
+    "https://www.evmwheels.com/faq",
+    "https://evmwheels.com/blog_detail/restructuring-the-commute-the-role-of-self-drive-rentals-in-every-journeys-final-stretch"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "EVM Wheels, Ernakulam Junction railway station pick-up",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "ernakulam",
+   "station": "ERS",
+   "address": "Ernakulam Junction railway station (book first)",
+   "lat": 9.969,
+   "lon": 76.29095,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 79028 10000"
+   ],
+   "web": "https://evmwheels.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "Original licence (the FAQ asks for 2 years held; the terms say 1 year and age 20 for ordinary models, 2 years and age 23 for premium ones) and Aadhaar or passport; PAN not accepted. No cash payment.",
+   "text": "The firm says you can collect at Ernakulam Junction, and that it has a hub near Ernakulam Town (North). Book first and ask for the exact place; the marker is the station.",
+   "src": [
+    "https://evmwheels.com/blog_detail/north-to-south-the-ultimate-kerala-road-trip-guide-with-evm-wheels",
+    "https://www.onmanorama.com/travel/travel-news/2021/09/17/railway-stations-kerala-rent-a-bike-facility.html",
+    "https://www.evmwheels.com/terms",
+    "https://www.evmwheels.com/faq",
+    "https://evmwheels.com/blog_detail/restructuring-the-commute-the-role-of-self-drive-rentals-in-every-journeys-final-stretch"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "EVM Wheels, Kottayam railway station pick-up",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kumarakom",
+   "station": "KTYM",
+   "address": "Kottayam railway station (book first)",
+   "lat": 9.59448,
+   "lon": 76.53228,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 79028 10000"
+   ],
+   "web": "https://evmwheels.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "Original licence (the FAQ asks for 2 years held; the terms say 1 year and age 20 for ordinary models, 2 years and age 23 for premium ones) and Aadhaar or passport; PAN not accepted. No cash payment.",
+   "text": "The firm says it has a two-wheeler hub near Kottayam station; a March 2024 report describes its kiosk by the first entrance, where bookings are made online only. Book first and ask for the exact place; the marker is the station.",
+   "src": [
+    "https://evmwheels.com/blog_detail/north-to-south-the-ultimate-kerala-road-trip-guide-with-evm-wheels",
+    "https://www.onmanorama.com/travel/travel-news/2024/03/08/bike-car-rental-facilities-kottayam-railway-staton-how-to-book.html",
+    "https://www.evmwheels.com/terms",
+    "https://www.evmwheels.com/faq",
+    "https://evmwheels.com/blog_detail/restructuring-the-commute-the-role-of-self-drive-rentals-in-every-journeys-final-stretch"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "EVM Wheels, Kollam railway station pick-up",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kollam",
+   "station": "QLN",
+   "address": "Kollam railway station (book first)",
+   "lat": 8.88622,
+   "lon": 76.59548,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 79028 10000"
+   ],
+   "web": "https://evmwheels.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "Original licence (the FAQ asks for 2 years held; the terms say 1 year and age 20 for ordinary models, 2 years and age 23 for premium ones) and Aadhaar or passport; PAN not accepted. No cash payment.",
+   "text": "The firm says it hands over at Kollam station; no other source confirms it. Book first and ask for the exact place; the marker is the station.",
+   "src": [
+    "https://evmwheels.com/blog_detail/north-to-south-the-ultimate-kerala-road-trip-guide-with-evm-wheels",
+    "https://www.evmwheels.com/terms",
+    "https://www.evmwheels.com/faq"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "EVM Wheels, Thiruvananthapuram Central railway station pick-up",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "trivandrum",
+   "station": "TVC",
+   "address": "Thiruvananthapuram Central railway station (book first)",
+   "lat": 8.48702,
+   "lon": 76.95264,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 79028 10000"
+   ],
+   "web": "https://evmwheels.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "Original licence (the FAQ asks for 2 years held; the terms say 1 year and age 20 for ordinary models, 2 years and age 23 for premium ones) and Aadhaar or passport; PAN not accepted. No cash payment.",
+   "text": "The firm says it has a two-wheeler hub near Thiruvananthapuram Central. Book first and ask for the exact place; the marker is the station.",
+   "src": [
+    "https://evmwheels.com/blog_detail/north-to-south-the-ultimate-kerala-road-trip-guide-with-evm-wheels",
+    "https://evmwheels.com/kerala/trivandrum",
+    "https://www.evmwheels.com/terms",
+    "https://www.evmwheels.com/faq",
+    "https://evmwheels.com/blog_detail/restructuring-the-commute-the-role-of-self-drive-rentals-in-every-journeys-final-stretch"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Rent24, Thrissur",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "thrissur",
+   "station": "TCR",
+   "address": "Aranattukara, Thrissur (the firm gives two addresses: Puthool Road at Calvary Junction, and PNA Complex, Calvary Road)",
+   "lat": 10.5096,
+   "lon": 76.2072,
+   "posKind": "own",
+   "placeRow": null,
+   "phone": [
+    "+91 85904 48858"
+   ],
+   "web": "https://www.rent24now.com/thrissurbike",
+   "price": "Scooters Rs 550 a day including GST (Rs 450 a day for 7 days or more), motorcycles Rs 750-1,000 a day; Rs 1,000 deposit and Rs 250 booking charge.",
+   "priceDate": "2026-12-30",
+   "hours": "Listed as open 24 hours",
+   "papers": "Original driving licence, age 18 or more; deposit and booking charge as shown when booking.",
+   "text": "Offers to hand over near Thrissur station if you ask when booking. Confirm the office address by phone.",
+   "src": [
+    "https://www.rent24now.com/thrissurbike",
+    "https://www.rent24now.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Rent24, Kochi (Kacheripady)",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "ernakulam",
+   "station": "ERN",
+   "address": "Bhageeratha Square, Banerji Road, Kacheripady, near Ernakulam North station",
+   "lat": 9.9894,
+   "lon": 76.2842,
+   "posKind": "own",
+   "placeRow": null,
+   "phone": [
+    "+91 79071 39764"
+   ],
+   "web": "https://www.rent24now.com/kochibike",
+   "price": "Scooters Rs 550 a day including GST (Rs 450 a day for 7 days or more), motorcycles Rs 750-1,000 a day; plus a deposit.",
+   "priceDate": "2026-12-30",
+   "hours": "09:00-19:00 daily",
+   "papers": "Original driving licence, age 18 or more; a deposit (the firm states Rs 1,000 in one place and Rs 2,000 in another).",
+   "text": "Close to Ernakulam Town (North) station.",
+   "src": [
+    "https://www.rent24now.com/kochibike",
+    "https://www.rent24now.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Rent24, Cherai branch",
+   "rents": [
+    "scooter"
+   ],
+   "town": "cherai",
+   "station": null,
+   "address": "Thuruthipuram, Madaplathuruth 683516",
+   "lat": 10.17293,
+   "lon": 76.21175,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 99619 33967"
+   ],
+   "web": "https://www.rent24now.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "Original driving licence; deposit as shown when booking.",
+   "text": "Branch listed by the firm north of Cherai; call before going. The marker is the village, not the office.",
+   "src": [
+    "https://www.rent24now.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "MYBYK shared cycles, Kochi",
+   "rents": [
+    "bicycle"
+   ],
+   "town": "ernakulam",
+   "station": "ERS",
+   "address": "App hubs in Kochi, including outside metro stations",
+   "lat": 9.969,
+   "lon": 76.29095,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [],
+   "web": "https://www.mybyk.in/",
+   "price": "In 2024: Rs 20 for up to 10 hours (Rs 500 deposit) or Rs 69 for 24 hours (Rs 100 deposit). Check the app.",
+   "priceDate": "2024-08-08",
+   "hours": "",
+   "papers": "App account and refundable deposit.",
+   "text": "Public bicycle hire by app; Kochi is on the current list of cities in the app listing. Hubs were reported at most metro stations and some Water Metro terminals; hourly hires go back to a hub. The marker is the Ernakulam Junction area, not one particular hub.",
+   "src": [
+    "https://play.google.com/store/apps/details?id=in.greenpedia.mybyk",
+    "https://www.onmanorama.com/travel/travel-news/2024/08/08/mybyk-bicycles-renting-kochi-metro-how-to-hire.html"
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Oceans Pride Tours, cycle and bike rental",
+   "rents": [
+    "bicycle",
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "fort-kochi",
+   "station": null,
+   "address": "1/484, M.I.G 34, Fort Nagar, Fort Kochi 682001",
+   "lat": 9.96643,
+   "lon": 76.2442,
+   "posKind": "place",
+   "placeRow": 38198,
+   "phone": [
+    "+91 97464 92193"
+   ],
+   "web": "https://www.oceanspridetours.com/",
+   "price": "Bicycles Rs 50 an hour or Rs 150 for 4 hours. Ask for scooter and motorcycle prices.",
+   "priceDate": "2026-12-30",
+   "hours": "08:00-21:00 daily",
+   "papers": "",
+   "text": "Hires out ordinary and geared bicycles as well as scooters and motorcycles; also dormitory beds and cabs.",
+   "src": [
+    "https://www.oceanspridetours.com/contact",
+    "https://www.oceanspridetours.com/services/cycle-rentals"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Arafath Rent A Bike",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "fort-kochi",
+   "station": null,
+   "address": "1/356 Princess Street, Fort Kochi",
+   "lat": 9.96592,
+   "lon": 76.24212,
+   "posKind": "place",
+   "placeRow": 38169,
+   "phone": [
+    "+91 99474 78328"
+   ],
+   "web": "https://arafathrentabikecochin.wordpress.com/",
+   "price": "Royal Enfield: Classic 350 Rs 1,200, Hunter 350 Rs 1,300, Meteor or Bullet Rs 1,400, Himalayan from Rs 1,600 a day.",
+   "priceDate": "2026-12-30",
+   "hours": "08:00-23:00 daily",
+   "papers": "Original licence; foreigners need an International Driving Permit with the home licence.",
+   "text": "On Princess Street in Fort Kochi.",
+   "src": [
+    "https://arafathrentabikecochin.wordpress.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "i-One's Two Wheelers",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "fort-kochi",
+   "station": null,
+   "address": "Fort Kochi",
+   "lat": 9.96438,
+   "lon": 76.2436,
+   "posKind": "place",
+   "placeRow": 37882,
+   "phone": [],
+   "web": "https://royalenfield.com/in/en/rentals/rental-partner-details/rew/9849934",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "A refundable deposit may be charged.",
+   "text": "Listed as a rental partner by Royal Enfield; contact goes through the form on that page.",
+   "src": [
+    "https://royalenfield.com/in/en/rentals/rental-partner-details/rew/9849934"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Offbeat Pedals (guided cycle tours)",
+   "rents": [],
+   "town": "fort-kochi",
+   "station": null,
+   "address": "5/2252, Bazar Road, Mattancherry, Kochi 682002",
+   "lat": 9.95891,
+   "lon": 76.25883,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 94460 05227"
+   ],
+   "web": "https://offbeatpedals.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "",
+   "text": "Guided cycling tours from Kochi, including day tours. A tour firm, not a hire shop.",
+   "src": [
+    "https://offbeatpedals.com/",
+    "https://offbeatpedals.com/tours/kerala-cycling-tour/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Green Earth Trails (cycle tours)",
+   "rents": [],
+   "town": "ernakulam",
+   "station": null,
+   "address": "A5, Ground Floor, Mini Mall Cochin, near Airport Junction, Athani 683585",
+   "lat": 10.15635,
+   "lon": 76.35449,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 94009 46800"
+   ],
+   "web": "https://greenearthtrails.com/experiences/cycling/",
+   "price": "",
+   "priceDate": "",
+   "hours": "Office 09:00-22:00, closed Sundays; phone and WhatsApp outside these hours",
+   "papers": "",
+   "text": "Multi-day guided cycling tours in Kerala, booked ahead. Not a hire shop.",
+   "src": [
+    "https://greenearthtrails.com/contact/",
+    "https://greenearthtrails.com/tours/kerala-cycling-tour/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Casabella Rental Scooter",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "alappuzha",
+   "station": null,
+   "address": "Near Alleppey Beach Road, Alappuzha 688012",
+   "lat": 9.4981,
+   "lon": 76.3388,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 85907 08090",
+    "+91 90377 77881"
+   ],
+   "web": "https://www.bikerentalalleppey.com/",
+   "price": "Scooters Rs 450-500 a day (Rs 2,700-3,000 a week); motorcycles Rs 600-1,100 a day.",
+   "priceDate": "2026-12-30",
+   "hours": "Listed as 24 hours",
+   "papers": "Refundable deposit.",
+   "text": "Free helmet and delivery to your stay or the railway station. The marker is the town, so ask where to meet.",
+   "src": [
+    "https://www.bikerentalalleppey.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Kottayam Bikes",
+   "rents": [
+    "scooter"
+   ],
+   "town": "kumarakom",
+   "station": "KTYM",
+   "address": "Chembakasseril Galaxy Centre, Railway Station Road, opposite Private Bus Stand, Nagampadam, Kottayam 686001",
+   "lat": 9.59524,
+   "lon": 76.52725,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 70126 61155",
+    "+91 70126 61199"
+   ],
+   "web": "https://kottayambikes.com/",
+   "price": "90 km a day included, Rs 5.90 a km after; Rs 1,000 refundable deposit.",
+   "priceDate": "2026-12-30",
+   "hours": "Open 24 hours; night fee late at night",
+   "papers": "Age 18 or more; original licence held 1 year or more, and Aadhaar or passport. One helmet free.",
+   "text": "Office near Kottayam station. Minimum 12 hours, not to be taken outside Kerala, and the firm fines riding above 60 km/h (Rs 1,500).",
+   "src": [
+    "https://kottayambikes.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "RideX Rental",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kumarakom",
+   "station": "KTYM",
+   "address": "Pick-up at Kottayam railway station, near CMS College, or Kumarakom",
+   "lat": 9.59448,
+   "lon": 76.53228,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 93033 00200"
+   ],
+   "web": "https://ridexrental.com/",
+   "price": "",
+   "priceDate": "",
+   "hours": "",
+   "papers": "The firm says no security deposit.",
+   "text": "Pick-up points at Kottayam station, the KSRTC stand and near CMS College; also Kumarakom and Thanneermukkom.",
+   "src": [
+    "https://ridexrental.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "TSOD Motorental",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kumarakom",
+   "station": null,
+   "address": "9A, Kallupalam Buildings, Baker Hill, Kottayam 686001",
+   "lat": 9.59282,
+   "lon": 76.52239,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 94974 74672"
+   ],
+   "web": "https://www.tsodmotorental.com/",
+   "price": "Scooters from Rs 600 a day, motorcycles Rs 800-1,750 a day, before tax.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "One helmet free.",
+   "text": "Minimum 24 hours. Also has a Kumarakom branch and serves Kochi. The marker is Baker Junction, not the office door.",
+   "src": [
+    "https://www.tsodmotorental.com/contact",
+    "https://www.tsodmotorental.com/"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "LocoRides, Varkala hospital hub",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "varkala",
+   "station": "VAK",
+   "address": "Near Government Taluk Hospital, Hospital Junction, Varkala 695141",
+   "lat": 8.73237,
+   "lon": 76.71779,
+   "posKind": "own",
+   "placeRow": null,
+   "phone": [
+    "+91 85908 09035"
+   ],
+   "web": "https://locorides.com/",
+   "price": "From Rs 61 an hour plus tax with a 12-hour minimum, 90 km a day included; Rs 1,000 refundable deposit.",
+   "priceDate": "2026-12-30",
+   "hours": "06:00-20:30 daily",
+   "papers": "Original driving licence (a photo is not enough) and photo ID or passport; foreigners need an International Driving Permit. Online prepayment only, no cash. One helmet.",
+   "text": "Book online before you arrive. You collect the vehicle here; no delivery.",
+   "src": [
+    "https://locorides.com/contact-us",
+    "https://locorides.com/faq",
+    "https://locorides.com/vehicles"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "LocoRides, Varkala station hub",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "varkala",
+   "station": "VAK",
+   "address": "Platform 2 side, Varkala railway station road",
+   "lat": 8.74064,
+   "lon": 76.72313,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 73568 09035"
+   ],
+   "web": "https://locorides.com/",
+   "price": "From Rs 61 an hour plus tax with a 12-hour minimum, 90 km a day included; Rs 1,000 refundable deposit.",
+   "priceDate": "2026-12-30",
+   "hours": "",
+   "papers": "Original driving licence (a photo is not enough) and photo ID or passport; foreigners need an International Driving Permit. Online prepayment only, no cash. One helmet.",
+   "text": "The contact page lists this pick-up point, but the FAQ names only the Hospital Junction office, so confirm the place when you book. It is a private firm, not a railway counter.",
+   "src": [
+    "https://locorides.com/contact-us",
+    "https://locorides.com/faq",
+    "https://locorides.com/vehicles"
+   ],
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Wander Wheels",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "varkala",
+   "station": "VAK",
+   "address": "VMC.15/322/3 Vattaplamoodu, Sreenivasapuram PO, Varkala 695141",
+   "lat": 8.73999,
+   "lon": 76.73967,
+   "posKind": "own",
+   "placeRow": null,
+   "phone": [
+    "+91 81295 22024"
+   ],
+   "web": "https://wanderwheelsrentals.in/",
+   "price": "From Rs 600 a day.",
+   "priceDate": "2026-12-30",
+   "hours": "08:00-20:00",
+   "papers": "Licence and government ID (foreigners with International Driving Permit); refundable deposit. Two helmets free.",
+   "text": "A little inland from Varkala Sivagiri station.",
+   "src": [
+    "https://wanderwheelsrentals.in/"
+   ],
+   "date": "2026-06-28"
+  },
+  {
+   "name": "Unnikannan Travel Company",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "varkala",
+   "station": null,
+   "address": "Near Chembakam Super Market, North Cliff, Varkala 695141",
+   "lat": 8.7381,
+   "lon": 76.703,
+   "posKind": "own",
+   "placeRow": null,
+   "phone": [
+    "+91 92075 35648"
+   ],
+   "web": "https://unnikannantravelcompany.com/",
+   "price": "From Rs 600 a day.",
+   "priceDate": "2026-12-30",
+   "hours": "09:00-21:00 daily",
+   "papers": "Valid driving licence and original ID, age 18 or more; deposit confirmed on booking.",
+   "text": "On the North Cliff, about 3-4 km from Varkala station; also arranges autos and taxis.",
+   "src": [
+    "https://unnikannantravelcompany.com/"
+   ],
+   "date": "2026-12-02"
+  },
+  {
+   "name": "ADS Bike",
+   "rents": [
+    "scooter",
+    "motorcycle"
+   ],
+   "town": "kanyakumari",
+   "station": "CAPE",
+   "address": "Cape Road, Madhavapuram, Kanyakumari 629702",
+   "lat": 8.0883,
+   "lon": 77.5385,
+   "posKind": "locality",
+   "placeRow": null,
+   "phone": [
+    "+91 93856 36898"
+   ],
+   "web": "https://adsbike.co.in/",
+   "price": "Scooters from Rs 400 a day, geared from Rs 600, Royal Enfield Classic from Rs 900.",
+   "priceDate": "2026-12-30",
+   "hours": "07:00-22:00",
+   "papers": "Original licence and government ID; helmet provided.",
+   "text": "Delivers to Kanniyakumari station on request. The marker is the town, not the shop door.",
+   "src": [
+    "https://adsbike.co.in/"
+   ],
+   "date": "2026-11-16"
+  }
+ ]
+}

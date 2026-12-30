@@ -24,8 +24,9 @@ import { Btn, Chips, Empty, Field, Head, Icon, Row, Sect, Wait } from "../ui/kit
 import { CallNote, saidLine } from "./callnote";
 import { catOf, GROUPS, kindOf, kindsFor } from "./cats";
 import { find, loadPlaces, lookup, near, plain, type Found } from "./data";
-import { DryNote } from "./drinks";
-import { Dotc } from "./parts";
+import { DryNote, Listed } from "./drinks";
+import { OnNow } from "./festivals";
+import { Dotc, Facts, hires } from "./parts";
 import "./places.css";
 
 /** Where to measure from: you, or the middle of the map while GPS is off. */
@@ -34,7 +35,7 @@ const pinOf = (s: Spot, i: number) => ({ lat: s.lat, lon: s.lon, icon: catOf(s.c
 const openSpot = (s: Spot) => { if (s.cat === "town" && s.town) go(`town/${s.town}`); else if (s.cat === "rail" && s.area) go(`trains/from/${s.area}`); else go(spotPath(s)); };
 /** One place in a list: tap for its page, or straight to a call. */
 export function SpotRow({ f, showKind = true }: { f: Found; showKind?: boolean }) {
-  const s = f.spot, bits = [!origin() ? "" : s.rough ? (f.km < 3 ? "exact spot not known" : `about ${sayKm(f.km)}`) : `${sayKm(f.km)}${f.km < 4 ? `, ${sayMins(walkMins(f.km))} on foot` : ""}`, showKind || s.word || s.lic ? kindOf(s) : "", f.note, s.central ? "booking line, not the house" : "", s.price ?? (f.km > 4 || s.cat === "rail" ? s.area : "")].filter(Boolean);
+  const s = f.spot, bits = [!origin() ? "" : s.rough ? (f.km < 3 ? "exact spot not known" : `about ${sayKm(f.km)}`) : `${sayKm(f.km)}${f.km < 4 ? `, ${sayMins(walkMins(f.km))} on foot` : ""}`, s.rents ? hires(s.rents) : showKind || s.word || s.lic ? kindOf(s) : "", f.note, s.central ? "booking line, not the house" : "", (s.price && s.price.length <= 40 ? s.price : undefined) ?? (f.km > 4 || s.cat === "rail" ? s.area : "")].filter(Boolean);
   return <><div class="pair"><Row lead={<Dotc cat={s.cat} />} title={s.name} sub={<>{bits.join(" · ")}{saidLine(s)}{s.good?.length ? <span class="gd">{s.good.slice(0, 2).join(" · ")}</span> : null}{s.ok && <span class="okt"><Icon n="check" size={15} />Approved by Kerala Tourism</span>}</>} onTap={() => openSpot(s)} />{s.phone && <button type="button" class="side" aria-label={`Call ${s.name}`} onClick={() => { tick(); ring(s); }}><Icon n="phone" size={22} /></button>}</div><CallNote s={s} brief /></>;
 }
 
@@ -73,6 +74,7 @@ export function HomeView() {
       {locState.value === "denied" && <p class="note">Location is off for Kinara. {!native && !muted.value ? "Tap Use GPS and allow it." : native || !iPhone ? HOW : `Safari does not ask again. ${HOW} That holds for every website. If Allow is chosen there already, look in Settings, Privacy & Security, Location Services, ${inTab ? "Safari Websites" : "Web"}.`} Until then the middle of the map counts as here.</p>}
       <Unready />
       {at && <NextTrains at={at} n={3} />}
+      {at && <OnNow at={at} />}
       {t.length > 0 && <Sect title="Towns around here" end={<button type="button" onClick={() => go("guide")}>All towns</button>}>{t.slice(0, 3).map(({ t, km }) => <Row key={t.id} title={t.name} sub={t.tagline} end={sayKm(km)} onTap={() => go(`town/${t.id}`)} />)}</Sect>}
       {good && !good.length && !t.length && <p class="note" style="margin-top:14px">Nothing is listed within 9 km. {AREA}</p>}
       {!!good?.length && <Sect title="Worth a look nearby">{good.map((f) => <SpotRow key={spotPath(f.spot)} f={f} />)}</Sect>}
@@ -83,7 +85,7 @@ export function HomeView() {
   </>;
 }
 
-const PARTS = ["Has a room", "Not asked yet", "Without a number: go and ask", "Full when you asked"];
+const PARTS = ["Has a room", "Not asked yet", "Without a number: go and ask", "Full when you asked"], KNOWN = ["Looked up one by one", "Only listed on open maps: call first", "Only listed, without a number"];
 const kindNow = signal<Record<string, string>>({}), byBest = signal(false), phoneOnly = signal(false), okOnly = signal(false);
 export function FindView() {
   const id = route.value.parts[1] ?? "stay", g = GROUPS.find((x) => x.id === id) ?? GROUPS[0], kind = kindNow.value[g.id] ?? "all";
@@ -92,12 +94,13 @@ export function FindView() {
   useEffect(() => { if (auto && here.value && !centre?.me) setCentre({ lat: here.value.lat, lon: here.value.lon, me: true }); else if (!centre && origin()) setCentre({ lat: origin()!.lat, lon: origin()!.lon, me: false }); }, [here.value, moved.value, auto]);
   useEffect(() => {
     if (!centre) return; let on = true; setErr(false); setN(40);
-    const cats = kind === "all" ? g.cats.filter((c) => c !== "busstop" && c !== "fuel") : [kind];
+    const cats = kind === "all" ? g.cats.filter((c) => !["busstop", "fuel", "ayurveda"].includes(c)) : [kind];
     (async () => { let x: Found[] = []; for (const k of [3, 10, 30]) { x = await near(centre, { cats, km: k, limit: 160, by: byBest.value ? "best" : "near", ok: g.id === "stay" && okOnly.value }); if (x.length >= 12) break; } return x; })().then((x) => on && set(x), () => on && setErr(true));
     return () => { on = false; };
   }, [centre, g.id, kind, byBest.value, okOnly.value, towns.value.length]);
   // those that have a room, then those you can ask, those without a number, and the full ones last
-  const part = (f: Found) => { const c = g.id === "stay" ? calledTo(f.spot, now.value)?.said : undefined; return c === "room" ? 0 : c === "full" ? 3 : (g.id === "stay" || g.id === "do") && !f.spot.phone ? 2 : 1; };
+  const looked = g.id === "do" || g.id === "ride"; // here some were looked up on their own pages; those come first
+  const part = (f: Found) => { if (looked) return f.spot.asof || f.spot.text ? 0 : f.spot.phone ? 1 : 2; const c = g.id === "stay" ? calledTo(f.spot, now.value)?.said : undefined; return c === "room" ? 0 : c === "full" ? 3 : g.id === "stay" && !f.spot.phone ? 2 : 1; };
   const list = (r ?? []).filter((f) => !phoneOnly.value || f.spot.phone).sort((a, b) => part(a) - part(b));
   useEffect(() => { map.pins("find", list.length ? list.slice(0, 60).map((f, i) => pinOf(f.spot, i)) : null, (k) => go(k)); return () => map.pins("find", null); }, [r, phoneOnly.value]);
   useEffect(() => { if (r?.length && centre) map.fit([[centre.lat, centre.lon], ...list.slice(0, 12).map((f) => [f.spot.lat, f.spot.lon] as [number, number])], 16); }, [r]);
@@ -108,7 +111,8 @@ export function FindView() {
     <div class="filters"><button type="button" class="chip" aria-pressed={byBest.value} onClick={() => (byBest.value = !byBest.value)}>{byBest.value ? "Best listed first" : "Nearest first"}</button>{away && <button type="button" class="chip" onClick={() => { setAuto(false); setCentre({ lat: c.lat, lon: c.lon, me: false }); }}>Search here on the map</button>}{centre && !centre.me && here.value && <button type="button" class="chip" onClick={() => setCentre({ lat: here.value!.lat, lon: here.value!.lon, me: true })}>Around me</button>}{["stay", "eat", "drink", "do", "medical"].includes(g.id) && <button type="button" class="chip" aria-pressed={phoneOnly.value} onClick={() => (phoneOnly.value = !phoneOnly.value)}>With a phone</button>}{g.id === "stay" && <button type="button" class="chip" aria-pressed={okOnly.value} onClick={() => (okOnly.value = !okOnly.value)}>Approved by Kerala Tourism</button>}</div>
     {g.id === "move" && <><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="boat" fill size={18} /></span>} title="Public boat times" sub="Kochi Water Metro and backwater boats" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats")} /><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="phone" fill size={18} /></span>} title="Bus stand numbers" sub="Ask for the next bus" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats?show=stands")} /></>}
     {g.id === "drink" && <><DryNote at={centre} /><Row lead={<span class="dotc" style={{ background: "var(--drink)" }}><Icon n="info" fill size={18} /></span>} title="Rules, hours and dry days" sub="Legal age, what you may carry, the government’s lists" end={<Icon n="caret-right" size={18} />} onTap={() => go("drinks")} /></>}
-    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text={`Move the map to another area and search there, or change the kind above. ${AREA}`} /> : <div>{list.slice(0, n).map((f, i) => { const p = part(f), head = i ? p !== part(list[i - 1]) : p !== 1; return <Fragment key={spotPath(f.spot) + f.spot.cat}>{head && <h2 class="nonum">{PARTS[p]}</h2>}<SpotRow f={f} /></Fragment>; })}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
+    {g.id === "ride" && <Row lead={<span class="dotc" style={{ background: "var(--do)" }}><Icon n="info" fill size={18} /></span>} title="Before you hire" sub="Licence, helmet, the right number plate, auto fares" end={<Icon n="caret-right" size={18} />} onTap={() => go("ride")} />}
+    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text={`Move the map to another area and search there, or change the kind above. ${AREA}`} /> : <div>{list.slice(0, n).map((f, i) => { const p = part(f), head = i ? p !== part(list[i - 1]) : looked || p !== 1; return <Fragment key={spotPath(f.spot) + f.spot.cat}>{head && <h2 class="nonum">{(looked ? KNOWN : PARTS)[p]}</h2>}<SpotRow f={f} /></Fragment>; })}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
     <p class="note" style="margin-top:14px">From Overture Maps and OpenStreetMap{g.id === "stay" ? ", and Kerala Tourism’s own list of approved stays" : ""}. Nobody has phoned these places for this app: call before you go.</p>
   </>;
 }
@@ -126,17 +130,24 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
   const web = s.web ? (/^https?:/.test(s.web) ? s.web : `https://${s.web}`) : "", need = (u: string) => (online.value ? openUrl(u) : toast("That needs a network."));
   return <>
     <Head title={s.name} end={<Btn icon="bookmark-simple" kind={sv ? "main" : "quiet"} label={sv ? "Remove from saved" : "Save"} onTap={() => { toggleSaved(s); toast(sv ? "Removed from saved places" : "Saved. It is under Trip."); }} />} />
-    <p class="pl-kind">{[kindOf(s) === s.name ? "" : s.cat ? kindOf(s) : "", s.price ?? (stay && s.text ? "ask the price" : ""), s.area].filter(Boolean).join(" · ")}</p>
+    {s.local && <p class="pl-local" lang={tongue(s.local)}>{s.local}</p>}
+    <p class="pl-kind">{[kindOf(s) === s.name ? "" : s.cat ? kindOf(s) : "", s.price && s.price.length <= 24 && !s.priced ? s.price : stay && s.text ? "ask the price" : "", s.area].filter(Boolean).join(" · ")}</p>
     {s.phone && <div class="acts"><Btn kind="main" icon="phone" onTap={() => ring(s)}>Call {showPhone(s.phone)}</Btn>{isMobile(s.phone) && !s.central && <Btn icon="whatsapp-logo" label="WhatsApp" onTap={() => whatsapp(s.phone!, stay ? "Hello, do you have a room for one person tonight? What is the price?" : "")} />}</div>}
     {stay && <CallNote s={s} />}
     {s.central && <p class="note" style="margin-top:8px">This is the booking line of a chain or agency with many houses, not the house itself. Say which one you mean.</p>}
     <div class="ways">{(["walk", "cycle", "drive"] as const).map((m) => { const k = d === null ? null : d * 1.3, t = k === null ? null : (k * 60) / (m === "walk" ? 4.7 : m === "cycle" ? 13 : 26); return <button type="button" key={m} onClick={() => { tick(); go(toPath(s, m)); }}><b>{t === null ? "Way" : t > 600 ? sayKm(k!) : `~${sayMins(t)}`}</b><span><Icon n={m === "walk" ? "person-simple-walk" : m === "cycle" ? "bicycle" : "motorcycle"} size={16} />{m === "walk" ? "on foot" : m === "cycle" ? "cycle" : "by road"}</span></button>; })}</div>
+    {(s.cat === "liquor" || s.cat === "toddy" || s.cat === "bar") && <DryNote at={s} />}
     {s.rough && <div class="warnbox"><Icon n="warning" /><span>Its exact spot is not known: the pin is only the middle of the area. Ask for directions {s.phone ? "on the phone" : "on the way"}.</span></div>}
+    {s.single && !s.rough && <p class="note" style="margin-top:8px">Only one source gives its position. Ask on the way if you do not see it.</p>}
+    {s.big && <p class="note" style="margin-top:8px">It covers a large area and the pin is its middle, not the entrance.</p>}
     {d !== null && <p class="note" style="margin-top:6px">{sayKm(d)} away in a straight line. Tap for the way, also without a network.</p>}
     {s.ok && <div class="okbox"><Icon n="check" /><span><b>Approved by Kerala Tourism</b>{s.ok[0] === "Approved" ? "Serviced villa" : s.ok[0]}, valid until {new Date(s.ok[1]).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}. The phone number is from their official list.{s.ok[2] && <small>{s.ok[2]}</small>}</span></div>}
+    <Facts s={s} />
+    {s.lic && <Listed s={s} />}
     {s.text && <p class="pl-text">{s.text}</p>}
+    {s.wiki && <p class="note pl-from">From <button type="button" onClick={() => need(`https://en.wikipedia.org/wiki/${encodeURIComponent(s.wiki!.replace(/ /g, "_"))}`)}>Wikipedia</button>, free to share under <button type="button" onClick={() => need("https://creativecommons.org/licenses/by-sa/4.0/")}>CC BY-SA 4.0</button>.</p>}
     {(s.good?.length || s.watch?.length) ? <ul class="pm">{s.good?.map((x) => <li class="g" key={x}><Icon n="check" />{x}</li>)}{s.watch?.map((x) => <li class="w" key={x}><Icon n="warning" />{x}</li>)}</ul> : null}
-    {!s.text && !s.ok && !busy && s.cat && s.cat !== "pin" && <p class="note" style="margin-top:12px">Only its listing is known. {s.phone ? "Call before you go." : "Look it up when you have a network."}</p>}
+    {!s.text && !s.ok && !s.lic && !busy && s.cat && s.cat !== "pin" && <p class="note" style="margin-top:12px">Only its listing is known. {s.phone ? "Call before you go." : "Look it up when you have a network."}</p>}
     <Sect><div class="links">
       {s.hours && <Row lead={<Icon n="clock" />} title={s.hours} sub="Opening hours, as listed" />}
       {web && <Row lead={<Icon n="globe" />} title={s.web!.replace(/^https?:\/\/(www\.)?/, "")} sub="Website" onTap={() => need(web)} />}
@@ -150,4 +161,6 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
     {!native && !online.value && <p class="note">No network. Calls and directions still work.</p>}
   </>;
 }
+/** The language of a name in the local script, for the screen reader and the right letters. */
+const tongue = (x: string) => (/[\u0d00-\u0d7f]/.test(x) ? "ml" : /[\u0c80-\u0cff]/.test(x) ? "kn" : "ta");
 void loadPlaces;
