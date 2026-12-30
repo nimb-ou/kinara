@@ -10,11 +10,17 @@ import { Btn, Head, Icon, Row } from "../ui/kit";
 import { budget, spent } from "./moneyview";
 import { notes } from "./notes";
 import { nextStop } from "./plan";
-import { plans, thePlan } from "./plans";
+import { thePlan } from "./plans";
 import { saved } from "./saved";
 import { sayMB } from "./files";
 import { today } from "./util";
+import { Ahead, nextBell } from "./ahead";
+import { hm, isoOf } from "./ride";
+import { onDay as dayWord } from "./addto";
 import "./trip.css";
+export { RemindersView } from "./ahead";
+export { TicketView } from "./ticket";
+export { MyStayView } from "./mystay";
 export { AboutView } from "./about";
 export { CopyView } from "./copyview";
 export { HelpView } from "./help";
@@ -42,14 +48,17 @@ function offLine(): string {
 export function TripView() {
   void now.value;
   const p = thePlan(), next = nextStop(p, today()), t = onDay(spent.value, today()), n = notes.value.length;
-  const caret = <Icon n="caret-right" size={18} />;
+  const stops = p?.days.reduce((k, d) => k + d.stops.length, 0) ?? 0, caret = <Icon n="caret-right" size={18} />;
   const line = (id: string, icon: string, title: string, sub: string, cls = "") => <Row lead={<span class={`tp-ic ${cls}`}><Icon n={icon} size={24} /></span>} title={title} sub={sub} end={caret} onTap={() => go(id)} />;
-  const need = !native && ["none", "part", "error"].includes(off.value.step);
+  const bell = nextBell(), need = !native && ["none", "part", "error"].includes(off.value.step);
   return <>
     <Head title="Trip" noBack />
     {newVersion.value && <div class="tp-new"><span>A new version of Kinara is ready.</span><Btn onTap={() => void useNew()}>Use it</Btn></div>}
+    <Ahead p={p} />
+    <div class="tk-put" role="group" aria-label="Put into your trip">{([["ticket", "ticket", "Ticket"], ["trains", "train", "Find a train"], ["mystay", "bed", "My stay"]] as const).map(([to, icon, t]) => <button type="button" key={to} onClick={() => go(to)}><Icon n={icon} size={24} />{t}</button>)}</div>
     <div class="tp-tools">
-      {line("plan", "flag", "Plan", next ? `Next: ${next.name}` : p?.days.some((d) => d.stops.length) ? "All stops ticked off" : plans.value.length ? "No stops yet" : "Days and stops, in your order")}
+      {line("plan", "flag", "Day by day", stops ? `${plural(p!.days.length, "day")}, ${plural(stops, "stop")}${next ? "" : ", all ticked off"}` : "All days, in your order")}
+      {line("reminders", "bell", "Reminders", bell ? `Next: ${dayWord(isoOf(bell.at))} ${hm(bell.at)}` : native ? "They come from your trip" : "They ring in the iPhone app")}
       {line("saved", "bookmark-simple", "Saved places", saved.value.length ? plural(saved.value.length, "place") : "Nothing saved yet")}
       {line("money", "wallet", "Money", budget.value ? `${rupees(t)} of ${rupees(budget.value)} today` : t ? `${rupees(t)} today` : spent.value.length ? "Nothing spent today" : "What you spend, by day")}
       {line("notes", "note-pencil", "Notes", n ? `${plural(n, "note")}. Last: ${notes.value[0].text.split("\n")[0]}` : "A diary with time and town")}

@@ -15,7 +15,8 @@ import { clock, dayAt, dotAt, from1, Line, Need, path, shortName, townsAt, townS
 import { underWay } from "./onboard";
 import { alsoNo, DAY, nextDep, seatIn, startOf } from "./plan";
 import { byNo, kindAt, noAt, renumOf } from "./renum";
-import { lineFor, ride, riding, setAlarm } from "./riding";
+import { lineFor, ride, riding, setAlarm, toCome } from "./riding";
+import { addRide, Take } from "../trip/addto";
 
 export const LIVE = "https://enquiry.indianrail.gov.in/mntes/";
 export const openLive = () => (online.value ? openUrl(LIVE) : toast("There is no network now. Live running status needs one."));
@@ -31,7 +32,7 @@ const halt = (net: Network, t: Train, code: string | null, after = -1) => { if (
 
 /** A train by its number. When its times change on a day, the timetable of its next run counts, or of the day in the address. */
 function One({ net, all }: { net: Network; all: Train[] }) {
-  const q = route.value.q, wake = q.get("wake") === "1", wk = weekMinute(now.value), on = Date.parse(`${q.get("on")}T12:00:00+05:30`);
+  const q = route.value.q, wake = q.get("wake") === "1", add = q.get("add") === "1", wk = weekMinute(now.value), on = Date.parse(`${q.get("on")}T12:00:00+05:30`);
   const soonest = (at: number, j: number) => { let b = all[all.length - 1], m = Infinity; for (const x of all) { const d = nextDep(x, j, at); if (d !== null && d < m) { m = d; b = x; } } return b; };
   // the stops are the same in both, so the first one tells which stop is meant; nobody gets on at the last one
   const last = all[0].st.length - 1, said = halt(net, all[0], q.get("from")), asked = said === last ? -1 : said, to = halt(net, all[0], q.get("to"), asked), f = here.value;
@@ -54,16 +55,19 @@ function One({ net, all }: { net: Network; all: Train[] }) {
   useDrawn([...(a > 0 ? [{ pts: path(net, t, 0, a), faint: true }] : []), ...(b < last ? [{ pts: path(net, t, b, last), faint: true }] : []), { pts: path(net, t, a, b) }], dots, `t${t.no}${a}${b}`);
 
   // the big button is for when you are about to board; until then the stops matter more
-  const soon = mine || dep - wk <= 15, aboard = () => (mine ? go("riding") : get(-1));
+  const waits = mine && toCome.value && dep - wk > 15, soon = !waits && (mine || dep - wk <= 15), aboard = () => (mine ? go("riding") : get(-1));
   // an alarm is for the run on this page; "I'm on it" for the one that is about here now
   const get = (j: number) => { if (!mine || riding.value!.start !== dayMs(start)) ride(all, from, to, j >= 0 || past ? dayMs(start) : undefined); if (j >= 0) void setAlarm(j); go("riding"); };
   const rows: Stop[] = [];
-  for (let j = !early && a > 1 && !wake ? a : wake ? a + 1 : 0; j <= last; j++) {
+  for (let j = !early && a > 1 && !wake && !add ? a : wake ? a + 1 : 0; j <= last; j++) {
     const st = net.stations[t.st[j]], arr = j ? t.arr[j] : t.dep[0], stay = j && j < last ? t.dep[j] - t.arr[j] : 0;
     rows.push({ j, st, on: j >= a && j <= b, time: clock(start * DAY + arr, dep), open: open === j && !wake,
       under: [stay >= 5 ? `stops ${sayMins(stay)}, leaves ${fmtTime(t.dep[j])}` : "", t.approx[j] ? "estimated time" : toldWord(t, j)].filter(Boolean).join(". "),
       body: <>{townsAt(st.code).slice(0, 3).map((w) => <Btn key={w.id} icon="compass" onTap={() => go(`town/${w.id}`)}>About {townShort(w)}</Btn>)}<Btn icon="train" onTap={() => go(`trains/from/${st.code}${from1(start * DAY + arr, wk)}`)}>Trains from here</Btn>{j > a && <Btn icon="alarm" onTap={() => get(j)}>Wake me before</Btn>}</> });
   }
+  // into the trip: first where you get on, when that is not known, then where you get off
+  if (add) { const pickOn = from < 0, set = (o: Record<string, string | null>) => { const p = new URLSearchParams(q); for (const [k, v] of Object.entries(o)) v === null ? p.delete(k) : p.set(k, v); go(`train/${t.no}?${p}`, true); };
+    return <><Head title={pickOn ? "Where do you get on?" : "Where do you get off?"} sub={`${kindAt(net, t, start)} ${no}`} home={`train/${t.no}`} />{!pickOn && <p>From {board.name}, {dayAt(dep, wk)}.</p>}<Line label="Choose a stop" stops={rows.filter((r) => (pickOn ? r.j < last : r.j > a)).map((r) => ({ ...r, body: undefined, open: false }))} onTap={(j) => { const code = net.stations[t.st[j]].code; if (pickOn) set({ from: code, to: null }); else if (addRide(net, t.no, board.code, code, dayQuery(Math.floor(dep / DAY)))) set({ to: code, add: null }); }} /></>; }
   if (wake) return <><Head title="Wake me before" sub={`${kindAt(net, t, start)} ${no}`} home={`train/${t.no}`} /><p>For the train that {past ? "was due to leave" : "leaves"} {board.name} {dayAt(dep, wk)}.{others && <> {others}</>}</p><p class="note">Choose where you get off. It rings 6 km before; you can change that next.</p><Line label="Choose a stop" stops={rows} onTap={get} /></>;
   return <><Head title={t.name} sub={`${no}${!ren && also.length ? `, also ${also.join(", ")}` : ""} · ${kindAt(net, t, start)}`} home="trains" />
     <div class="rly-run">
@@ -74,7 +78,8 @@ function One({ net, all }: { net: Network; all: Train[] }) {
       <p class={seat === "reserved" ? "rly-old" : ""}>{seatShort(t, seat).replace(/^./, (c) => c.toUpperCase())}.</p>
     </div>
     {soon && <Btn kind="main" icon="train" wide onTap={aboard}>{mine ? "Show where this train is" : "I’m on this train"}</Btn>}
-    <div class="acts rly-acts">{!soon && <Btn icon="train" onTap={aboard}>I’m on it</Btn>}<Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}${to > a ? `&to=${q.get("to")}` : ""}&on=${dayQuery(Math.floor(dep / DAY))}${q.get("new") ? "&new=1" : ""}&wake=1`)}>Wake me up</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live status</Btn></div>
+    {next !== null && !past && (from >= 0 || to < 0) && <Take net={net} no={t.no} from={board.code} to={to > a ? net.stations[t.st[to]].code : null} iso={dayQuery(Math.floor(dep / DAY))} kind={soon ? "quiet" : "main"} ask={() => { const p = new URLSearchParams(q); p.set("add", "1"); p.set("on", dayQuery(Math.floor(dep / DAY))); if (from >= 0) p.set("from", board.code); go(`train/${t.no}?${p}`); }} />}
+    <div class="acts rly-acts">{!soon && <Btn icon="train" onTap={aboard}>{waits ? "The ride" : "I’m on it"}</Btn>}<Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}${to > a ? `&to=${q.get("to")}` : ""}&on=${dayQuery(Math.floor(dep / DAY))}${q.get("new") ? "&new=1" : ""}&wake=1`)}>Wake me up</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live status</Btn></div>
     <TrainChange net={net} t={t} day={start} from={board.code} />
     <h2 class="rly-lh">Where it stops</h2>
     {!early && a > 1 && <button type="button" class="rly-earlier" onClick={() => setEarly(true)}><Icon n="caret-up" size={16} />{a} stops before {board.name}</button>}

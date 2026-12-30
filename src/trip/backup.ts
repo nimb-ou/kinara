@@ -24,6 +24,13 @@ const list = <T,>(x: unknown, ok: (e: Any) => boolean, fix: (e: any) => T = (e) 
 /** A web address or a number from a file is used only when it is one. */
 const spot = <T extends { web?: string; phone?: string }>(s: T): T => ({ ...s, web: text(s.web) && /^https?:\/\//.test(s.web) ? s.web : undefined, phone: text(s.phone) && /^\+?\d{3,15}$/.test(s.phone) ? s.phone : undefined });
 const stopOk = (s: Any) => id(s.id) && text(s.name);
+const pt = (x: unknown) => { const p = x as Any | null; return p && typeof p === "object" && num(p.lat) && num(p.lon) ? { lat: p.lat, lon: p.lon } : null; };
+/** A train, a bed or a time of a stop only counts when it is whole. */
+const stop = (s: Any): Stop => { const { ride: r, bed: b, at, note, remind, ...rest } = s as any, o = { ...rest } as Stop;
+  if (text(at) && /^\d\d:\d\d$/.test(at)) o.at = at; if (text(note)) o.note = note; if (remind === false) o.remind = false;
+  if (r && typeof r === "object" && [r.no, r.name, r.from, r.to, r.fromName, r.toName].every(text) && num(r.dep) && num(r.arr) && r.arr > r.dep && r.arr - r.dep < 6 * 86_400_000) o.ride = { no: r.no, name: r.name, from: r.from, to: r.to, fromName: r.fromName, toName: r.toName, dep: r.dep, arr: r.arr, a: pt(r.a), b: pt(r.b), ...(text(r.coach) ? { coach: r.coach } : {}), ...(text(r.seat) ? { seat: r.seat } : {}), ...(text(r.pnr) && /^\d{6,12}$/.test(r.pnr) ? { pnr: r.pnr } : {}), ...(r.wake === false ? { wake: false } : {}), ...(r.own === true ? { own: true } : {}) };
+  if (b && typeof b === "object" && num(b.nights) && b.nights >= 1 && b.nights <= 60) o.bed = { nights: Math.floor(b.nights), ...(text(b.phone) && /^\+?\d{3,15}$/.test(b.phone) ? { phone: b.phone } : {}) };
+  return o; };
 
 /** What a file holds, or null when it is not one of ours. */
 export function readCopy(json: string): Copy | null {
@@ -32,7 +39,7 @@ export function readCopy(json: string): Copy | null {
   const t = c.things as Any, pts = (c.points && typeof c.points === "object" ? c.points : {}) as Record<string, Any>, points: Record<string, Points> = {};
   const things: Things = {
     saved: list<Saved>(t.saved, (e) => place(e) && text(e.cat) && num(e.at), spot),
-    plans: list<Plan>(t.plans, (e) => id(e.id) && text(e.name) && num(e.at) && Array.isArray(e.days), (p: Plan) => ({ ...p, days: list(p.days, (d) => id(d.id), (d) => ({ ...d, stops: list<Stop>(d.stops, stopOk) })) })).filter((p) => p.days.length),
+    plans: list<Plan>(t.plans, (e) => id(e.id) && text(e.name) && num(e.at) && Array.isArray(e.days), (p: Plan) => ({ ...p, days: list(p.days, (d) => id(d.id), (d) => ({ ...d, stops: list<Stop>(d.stops, stopOk, stop) })) })).filter((p) => p.days.length),
     notes: list<Note>(t.notes, (e) => id(e.id) && num(e.at) && text(e.text)),
     money: list<Spend>(t.money, (e) => id(e.id) && num(e.at) && text(e.day) && /^\d{4}-\d\d-\d\d$/.test(e.day) && num(e.rs) && e.rs > 0 && KINDS.some((k) => k[0] === e.kind)),
     calls: list<Called>(t.calls, (e) => text(e.key) && text(e.name) && text(e.path) && e.path.startsWith("place/") && num(e.t)),

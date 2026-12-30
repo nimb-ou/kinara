@@ -12,7 +12,7 @@ import { RideRulesView } from "../places/ride";
 import { RecordView, TrackView, recording } from "../record";
 import { DirectionsView } from "../route";
 import { RidingView, TrainView, TrainsView } from "../trains";
-import { AboutView, CopyView, HelpView, MoneyView, NotesView, OfflineView, PlanView, SavedView, TripView } from "../trip";
+import { AboutView, CopyView, HelpView, MoneyView, MyStayView, NotesView, OfflineView, PlanView, RemindersView, SavedView, TicketView, TripView } from "../trip";
 import { Icon } from "../ui/kit";
 import { compass, locate, sayKm, wantGps } from "./location";
 import { tick } from "./native";
@@ -25,7 +25,7 @@ const PAGES: Record<string, { tab: string; view: ComponentType; /** split: the m
   trains: { tab: "trains", view: TrainsView, at: "full" }, train: { tab: "trains", view: TrainView, at: "half" }, riding: { tab: "trains", view: RidingView, at: "half" }, tickets: { tab: "trains", view: TicketsView, at: "full" },
   discover: { tab: "discover", view: DiscoverView, at: "split" }, guide: { tab: "discover", view: GuideView, at: "half" }, town: { tab: "discover", view: TownView, at: "half" },
   record: { tab: "record", view: RecordView, at: "half" }, track: { tab: "record", view: TrackView, at: "half" },
-  trip: { tab: "trip", view: TripView, at: "full" }, saved: { tab: "trip", view: SavedView, at: "half" }, plan: { tab: "trip", view: PlanView, at: "half" }, money: { tab: "trip", view: MoneyView, at: "full" }, notes: { tab: "trip", view: NotesView, at: "full" }, help: { tab: "trip", view: HelpView, at: "full" }, offline: { tab: "trip", view: OfflineView, at: "full" }, about: { tab: "trip", view: AboutView, at: "full" }, copy: { tab: "trip", view: CopyView, at: "full" }, words: { tab: "trip", view: WordsView, at: "full" }, boats: { tab: "trip", view: MovesView, at: "full" },
+  trip: { tab: "trip", view: TripView, at: "full" }, saved: { tab: "trip", view: SavedView, at: "half" }, plan: { tab: "trip", view: PlanView, at: "half" }, ticket: { tab: "trip", view: TicketView, at: "full" }, mystay: { tab: "trip", view: MyStayView, at: "half" }, reminders: { tab: "trip", view: RemindersView, at: "full" }, money: { tab: "trip", view: MoneyView, at: "full" }, notes: { tab: "trip", view: NotesView, at: "full" }, help: { tab: "trip", view: HelpView, at: "full" }, offline: { tab: "trip", view: OfflineView, at: "full" }, about: { tab: "trip", view: AboutView, at: "full" }, copy: { tab: "trip", view: CopyView, at: "full" }, words: { tab: "trip", view: WordsView, at: "full" }, boats: { tab: "trip", view: MovesView, at: "full" },
 };
 /** The edge between map and list: pull it, or tap it for a larger list. */
 function Grip() {

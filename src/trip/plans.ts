@@ -3,6 +3,7 @@ import { signal } from "@preact/signals";
 import { kept, newId } from "../app/store";
 import type { Spot } from "../app/types";
 import type { Plan, Stop } from "./plan";
+import { put } from "./ride";
 export const plans = kept<Plan[]>("plans", []);
 export const planOn = kept<string>("plan.on", "");
 /** The day new stops go into. */
@@ -20,4 +21,6 @@ export function addStop(s: Stop) {
   const p = thePlan() ?? newPlan(), i = Math.max(0, p.days.findIndex((d) => d.id === dayOn.value)), at = p.days.some((d) => d.id === dayOn.value) ? i : p.days.length - 1;
   setPlan({ ...p, days: p.days.map((d, k) => (k === at ? { ...d, stops: [...d.stops, s] } : d)) });
 }
+/** Onto the day with this date, at its time; makes the plan and the day when there is none. */
+export function putOn(iso: string, s: Stop) { const p = thePlan() ?? newPlan("My trip"); setPlan(put(p, iso, s, newId())); }
 export const addToPlan = (s: Spot) => addStop(stopOf(s));

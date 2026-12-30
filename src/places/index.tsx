@@ -20,6 +20,7 @@ import { likeNo, noAt } from "../trains/renum";
 import { calledTo, ring } from "../trip/calls";
 import { sayMB } from "../trip/files";
 import { isSaved, toggleSaved } from "../trip/saved";
+import { AddPlace } from "../trip/addto";
 import { Btn, Chips, Empty, Field, Head, Icon, Row, Sect, Wait } from "../ui/kit";
 import { CallNote, saidLine } from "./callnote";
 import { catOf, GROUPS, kindOf, kindsFor } from "./cats";
@@ -149,6 +150,7 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
     {s.central && <p class="note" style="margin-top:8px">This is the booking line of a chain or agency with many houses, not the house itself. Say which one you mean.</p>}
     <h2 class="nonum pl-h">Directions{d !== null && <span>{sayKm(d)} in a straight line</span>}</h2>
     <div class="ways">{(["walk", "cycle", "drive"] as const).map((m) => { const k = d === null ? null : d * 1.3, t = k === null ? null : (k * 60) / (m === "walk" ? 4.7 : m === "cycle" ? 13 : 26); return <button type="button" key={m} onClick={() => { tick(); go(toPath(s, m)); }}><b>{t === null ? "Way" : t > 600 ? sayKm(k!) : `~${sayMins(t)}`}</b><span><Icon n={m === "walk" ? "person-simple-walk" : m === "cycle" ? "bicycle" : "motorcycle"} size={16} />{m === "walk" ? "on foot" : m === "cycle" ? "cycle" : "by road"}</span></button>; })}</div>
+    {!busy && <AddPlace s={s} stay={stay} />}
     {(s.cat === "liquor" || s.cat === "toddy" || s.cat === "bar") && <DryNote at={s} toddy={s.cat === "toddy"} />}
     {s.doubt && <div class="warnbox"><Icon n="warning" /><span>Not confirmed. In December 2026 no page of its own showed that it still runs. {s.phone ? "Phone before you go." : "Ask in the town first."}</span></div>}
     {s.rough && <div class="warnbox"><Icon n="warning" /><span>Its exact spot is not known: the pin is only the middle of the area. Ask for directions {s.phone ? "on the phone" : "on the way"}.</span></div>}
