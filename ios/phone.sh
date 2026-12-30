@@ -23,8 +23,10 @@ for d in json.load(open(sys.argv[1]))["result"]["devices"]:
     h = d["hardwareProperties"]
     if h.get("reality") == "physical" and h.get("deviceType") == "iPhone": print(h["udid"]); break' "$LIST" 2>/dev/null)}
 rm -f "$LIST"; [ -n "$PHONE" ] || stop "No iPhone is paired with this Mac. Connect it by cable, unlock it and tap Trust."
-xcrun devicectl device info details --device "$PHONE" --timeout 20 >/dev/null 2>&1 ||
-  stop "The iPhone does not answer. Unlock it and connect it by cable, or put it on the same Wi-Fi as this Mac."
+answers() { xcrun devicectl device info details --device "$PHONE" --timeout 20 >/dev/null 2>&1; }
+AWAY="The iPhone does not answer. Unlock it and connect it by cable, or put it on the same Wi-Fi as this Mac."
+# KINARA_WAIT=minutes: build now and wait that long for the phone, instead of giving up at once.
+[ -n "$KINARA_WAIT" ] || answers || stop "$AWAY"
 
 # Xcode would use its last signature again, with the old end date. Without that file it gets a new one, for 7 full days.
 PROFILES="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
@@ -33,8 +35,10 @@ for f in "$PROFILES"/*.mobileprovision; do
     mv "$f" build-phone/old/
   fi
 done
-build() {
-  xcodebuild -project Kinara.xcodeproj -scheme Kinara -configuration Release -destination "id=$PHONE" \
+# The phone itself is named the first time, so that Apple's list of allowed phones gets it. Later it need not be there to build.
+build() { for_phone "generic/platform=iOS" || for_phone "id=$PHONE"; }
+for_phone() {
+  xcodebuild -project Kinara.xcodeproj -scheme Kinara -configuration Release -destination "$1" \
     -derivedDataPath build-phone -allowProvisioningUpdates DEVELOPMENT_TEAM="$TEAM" WEB_DIR="$WEB" build >"$LOG" 2>&1
 }
 echo "Building…"
@@ -50,6 +54,9 @@ if ! build; then
 fi
 APP=build-phone/Build/Products/Release-iphoneos/Kinara.app
 
+[ -d "$APP" ] && security cms -D -i "$APP/embedded.mobileprovision" 2>/dev/null | grep -q "$PHONE" || for_phone "id=$PHONE" || stop "$AWAY"
+LEFT=$((${KINARA_WAIT:-0} * 4))
+until answers; do [ "$LEFT" -gt 0 ] || stop "$AWAY"; LEFT=$((LEFT - 1)); sleep 15; done
 echo "Installing…"
 if ! xcrun devicectl device install app --device "$PHONE" "$APP" >"$LOG" 2>&1; then
   if grep -qi "maximum number of installed apps" "$LOG"; then
