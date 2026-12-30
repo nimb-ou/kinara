@@ -9,10 +9,10 @@ import { rail } from "../app/rail";
 import { sheet } from "../app/sheet";
 import { go, here, now, toast, type Fix } from "../app/state";
 import { kept } from "../app/store";
-import { lineOf, nowOn, onLine, runOf, track, type Line, type Now, type Track } from "./onboard";
+import { gotOffAt, lineOf, nowOn, onLine, runOf, stillAt, track, type Line, type Now, type Still, type Track } from "./onboard";
 
 export interface Alarm { j: number; name: string; lat: number; lon: number; meters: number; /** when it rang, ms */ rang?: number; /** what the iPhone app said it can do */ sound?: "alarm" | "notification" | "none" }
-export interface Riding { no: string; /** 00:00 of the day it left its first station, ms */ start: number; /** halts you got on and mean to get off at, -1 = not said */ from: number; to: number; /** the same two by station code, to find them again after an update */ at?: [string, string]; since: number; alarm: Alarm | null; last: Track | null }
+export interface Riding { no: string; /** 00:00 of the day it left its first station, ms */ start: number; /** halts you got on and mean to get off at, -1 = not said */ from: number; to: number; /** the same two by station code, to find them again after an update */ at?: [string, string]; since: number; alarm: Alarm | null; last: Track | null; still?: Still; /** "No, still aboard": not asked again before, ms */ hush?: number }
 export const riding = kept<Riding | null>("riding", null);
 /** The newest place on the line; saved into `riding` only now and then. */
 const live = signal<Track | null>(null);
@@ -72,8 +72,18 @@ function take(f: Fix) {
   away.value = null;
   if (k === had) return;
   live.value = k;
-  if (!r.last || k.t - r.last.t > 30_000) riding.value = { ...r, last: { ...k, trail: k.trail.slice(-3) } };
+  const still = stillAt(r.still, k);
+  if (still !== r.still || !r.last || k.t - r.last.t > 30_000) riding.value = { ...r, still, last: { ...k, trail: k.trail.slice(-3) } };
 }
+/** You seem to have got off: at this station, or (null) far from the line. It only asks, for the alarm hangs on the ride. */
+export const offAt = computed<{ name: string | null } | null>(() => {
+  const r = riding.value, t = ridingTrain.value, s = status.value;
+  if (!r || !t || !s || now.value < (r.hush ?? 0)) return null;
+  if (away.value !== null) return { name: null };
+  const j = gotOffAt(t, s, r, now.value);
+  return j < 0 ? null : { name: rail.value!.stations[t.st[j]].name };
+});
+export const stillOn = () => { const r = riding.peek(); if (r) riding.value = { ...r, still: undefined, hush: Date.now() + 15 * 60_000 }; };
 effect(() => { const f = here.value; if (f && riding.value && ridingTrain.value) take(f); });
 // long over: a train you forgot to leave does not follow you for days
 effect(() => { const r = riding.value, t = ridingTrain.value; if (r && t && now.value > r.start + (t.arr[t.st.length - 1] + 14 * 60) * 60_000 && now.value - r.since > 14 * 3_600_000) { clearAlarm(); live.value = null; riding.value = null; } });

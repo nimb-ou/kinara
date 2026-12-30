@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "preact/hooks";
 import { locate, sayKm, sayMins, wantGps } from "../app/location";
 import { ask, native } from "../app/native";
 import { rail } from "../app/rail";
-import { go, here, locState, now } from "../app/state";
+import { go, here, locState, now, route } from "../app/state";
 import { dayNo } from "../core/days";
 import { fmtTime } from "../core/format";
 import type { Network, Train } from "../core/network";
@@ -12,7 +12,7 @@ import { Board, Btn, Chips, Empty, Fig, Head, Icon, Wait } from "../ui/kit";
 import { dayAt, dotAt, from1, Line, Need, path, townsAt, useDrawn, townShort, weekMinute, type Stop } from "./parts";
 import type { Now } from "./onboard";
 import { DAY } from "./plan";
-import { alarmKm, away, clearAlarm, leave, METERS, riding, ridingTrain, ringing, setAlarm, soundReady, status, stopRinging, trySound, type Riding } from "./riding";
+import { alarmKm, away, clearAlarm, leave, METERS, offAt, riding, ridingTrain, ringing, setAlarm, soundReady, status, stillOn, stopRinging, trySound, type Riding } from "./riding";
 import { noAt } from "./renum";
 import { openLive } from "./TrainView";
 
@@ -23,6 +23,13 @@ export function RidingView() {
     const t = ridingTrain.value, s = status.value;
     return t && s ? <On net={rail.value!} r={r} t={t} s={s} /> : <><Head title={`Train ${r.no}`} home="trains" /><Empty title="This train is no longer in the timetable" act="Leave this train" onTap={leave} /></>;
   }}</Need></div>;
+}
+/** Asked on the first screen, among the trains and here, when you stand at your stop or have not got further for ten minutes. */
+export function GotOff() {
+  const q = offAt.value, r = riding.value, t = ridingTrain.value;
+  if (!q || !r || !t) return null;
+  return <section class="rly-off" aria-live="polite"><b>Did you get off {noAt(rail.value!, t, dayNo(r.start))}{q.name && ` at ${q.name}`}?</b>{q.name === null && <span>You are {sayKm(away.value!)} from its line.</span>}
+    <div class="acts"><Btn kind="main" onTap={() => { leave(); if (route.peek().parts[0] === "riding") go("", true); }}>Yes</Btn><Btn onTap={stillOn}>No</Btn></div></section>;
 }
 const lateWords = (s: Now) => (Math.abs(s.late) <= 2 ? "On time" : s.late > 0 ? `${sayMins(s.late)} late` : `${sayMins(-s.late)} early`);
 
@@ -49,6 +56,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
 
   return <><Head title={t.name} sub={`${t.typeLabel} ${noAt(net, t, dayNo(r.start))}`} home="trains" />
     {ringing.value && r.alarm && <div class="rly-ring" role="alert"><b>{r.alarm.name} is next</b><span>{alarmKm.value !== null ? `${sayKm(alarmKm.value)} to go.` : "By the time, it is close."} Get your things together.</span><Btn kind="rail" wide onTap={() => { stopRinging(); clearAlarm(); }}>Stop the alarm</Btn></div>}
+    <GotOff />
     <section class="rly-nowon" aria-live="polite">
       {s.over ? <><p class="rly-lab">{s.from === "timetable" ? "By the timetable it has reached" : "It has reached"} its last station</p><Board name={net.stations[t.st[last]].name} local={net.stations[t.st[last]].local} code={net.stations[t.st[last]].code} /></>
         : wait ? <><p class="rly-lab">Leaves here at {fmtTime(t.dep[s.at])}{s.late > 2 ? `, now ${sayMins(s.late)} past that` : ""}</p><Board name={at!.name} local={at!.local} code={at!.code} /></>
@@ -68,7 +76,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
 }
 /** What the position rests on, said only when it is not a good GPS fix. */
 function Gps({ s, gps }: { s: Now; gps: string }) {
-  if (away.value !== null) return <div class="warnbox"><Icon n="warning" /><span>You are about {sayKm(away.value)} from this train’s line. If you are on another train, leave this one and choose yours. Until then this shows {s.from === "timetable" ? "the timetable" : "the last position that fitted"}.</span></div>;
+  if (away.value !== null) return <div class="warnbox"><Icon n="warning" /><span>You are about {sayKm(away.value)} from this train’s line, so this shows {s.from === "timetable" ? "the timetable" : "the last position that fitted"}.</span></div>;
   if (s.from === "gps") return null;
   if (gps === "denied") return <div class="rly-nogps"><p class="note">Location is off for Kinara. This shows where the timetable would have the train.</p><Btn icon="crosshair-simple" onTap={wantGps}>Use GPS</Btn></div>;
   if (s.from === "carried") return <p class="note">No GPS just now. The train is carried on at its usual pace. Near a window it comes back sooner.</p>;

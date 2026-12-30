@@ -15,7 +15,8 @@ import { clock, dateFull, dayNum, dayShort, dotAt, inShort, Need, path, shortNam
 import { PickStation, used } from "./pick";
 import { board, DAY, lastDirect, plan, reach, seatIn, startOf, type Journey, type Leaving, type Reached } from "./plan";
 import { noAt } from "./renum";
-import { riding, ridingTrain, status } from "./riding";
+import { offAt, riding, ridingTrain, status } from "./riding";
+import { GotOff } from "./RidingView";
 
 /** The page's address is its whole state, so back, and coming back later, show the same thing. */
 function useAsk() {
@@ -53,6 +54,7 @@ export function TrainsView() {
 export function OnNow() {
   const r = riding.value, t = ridingTrain.value, s = status.value, net = rail.value;
   if (!r || !t || !s || !net) return null;
+  if (offAt.value) return <GotOff />;
   const n = s.ahead[0];
   return <button type="button" class="rly-onnow" onClick={() => go("riding")}><Icon n="train" fill size={22} /><span><b>On {noAt(net, t, dayNo(r.start))}{r.alarm && !r.alarm.rang ? `, alarm before ${shortName(r.alarm)}` : ""}</b>{n ? `Next ${shortName(net.stations[t.st[n.j]])}, about ${fmtTime(n.eta)}` : "At its last station"}</span><Icon n="caret-right" size={18} /></button>;
 }

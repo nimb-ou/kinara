@@ -120,6 +120,22 @@ export function nowOn(t: Train, start: number, k: Track | null, ms: number, boar
   return { km, at, next, late: Math.round(late), speed: fresh ? k!.speed : null, ahead, from: !k ? "timetable" : fresh ? "gps" : "carried", age, over: at === end || next > end };
 }
 
+/** Where it last got further, and when. Less than 2.5 km since then is standing, or walking. */
+export interface Still { km: number; t: number }
+export const stillAt = (was: Still | undefined, k: Track): Still => (was && Math.abs(k.km - was.km) < 2.5 ? was : { km: k.km, t: k.t });
+/**
+ * The halt where you seem to have got off, or -1. At the stop you named and at the last one at once, elsewhere after ten minutes
+ * without getting further. Where you got on you wait for it to leave: there only an hour past its time.
+ */
+export function gotOffAt(t: Train, s: Now, r: { start: number; from: number; to: number; still?: Still }, ms: number): number {
+  if (s.from !== "gps" || (s.speed ?? 0) > 12) return -1;
+  let j = 0; for (let i = 1; i < t.st.length; i++) if (Math.abs(t.km[i] - s.km) < Math.abs(t.km[j] - s.km)) j = i;
+  const stood = r.still ? ms - r.still.t : 0;
+  if (j === r.from) return stood >= 3_600_000 && ms - r.start - t.dep[j] * 60_000 >= 3_600_000 ? j : -1;
+  if (s.at >= 0 && (s.at === r.to || s.at === t.st.length - 1)) return s.at;
+  return stood >= 600_000 ? j : -1;
+}
+
 /** India is always +05:30. Midnight in India, in ms, of the day `days` after the one holding `ms`. */
 export const midnight = (ms: number, days = 0) => (Math.floor((ms + 19_800_000) / 86_400_000) + days) * 86_400_000 - 19_800_000;
 

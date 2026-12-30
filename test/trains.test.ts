@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { dayMs, dayNo, minuteNo } from "../src/core/days";
 import { applyNext, applyPaths, decodeNetwork, type Network, type Train } from "../src/core/network";
 import { seatOf } from "../src/trains/kinds";
-import { haltAt, kmAt, lateAt, lineOf, midnight, nowOn, onLine, runOf, timeAt, track, type Track } from "../src/trains/onboard";
+import { haltAt, kmAt, lateAt, lineOf, midnight, nowOn, onLine, runOf, timeAt, track, type Track, gotOffAt, stillAt } from "../src/trains/onboard";
 import { alsoNo, board, CHANGE, DAY, nextDep, indexOf, lastDirect, plan, reach, runsOn, seatIn, startOf, type Journey } from "../src/trains/plan";
 import { byNo, likeNo, noAt } from "../src/trains/renum";
 import { findStations } from "../src/trains/search";
@@ -177,6 +177,14 @@ describe("on the train", () => {
   it("carries on through a gap in GPS with the delay it had", () => {
     const k = track(t, l, start, null, fix(st("AMPA") as { lat: number; lon: number }, t.dep[j("AMPA")] + 12))!, n = nowOn(t, start, k, k.t + 25 * 60_000);
     expect(n.from).toBe("carried"); expect(n.late).toBe(12); expect(n.km).toBeGreaterThan(k.km + 5); expect(n.km).toBeCloseTo(kmAt(t, t.dep[j("AMPA")] + 25), 1);
+  });
+  it("asks whether you got off: at your stop at once, elsewhere after ten minutes without getting further, where you wait for it only after an hour", () => {
+    const asks = (c: string, m: number, o: { still?: { km: number; t: number }; to?: number; speed?: number } = {}) => { const k = track(t, l, start, null, fix(st(c) as { lat: number; lon: number }, m, { speed: o.speed ?? 0 }))!; return gotOffAt(t, nowOn(t, start, k, k.t, 0), { start, from: 0, to: o.to ?? -1, still: o.still }, k.t); };
+    const had = j("HAD"), since = (m: number) => ({ still: { km: t.km[had] - 1, t: ms(m) } });
+    expect(asks("HAD", 860)).toBe(-1); expect(asks("HAD", 860, since(855))).toBe(-1); expect(asks("HAD", 860, since(849))).toBe(had); expect(asks("HAD", 860, { ...since(849), speed: 12 })).toBe(-1);
+    expect(asks("HAD", 860, { to: had })).toBe(had); expect(asks("QLN", 925)).toBe(t.st.length - 1);
+    expect(asks("ALLP", 830, { still: { km: 0, t: ms(790) } })).toBe(-1); expect(asks("ALLP", 860, { still: { km: 0, t: ms(790) } })).toBe(0);
+    const k = (km: number, m: number) => ({ km, t: ms(m), late: 0, speed: null, trail: [] }), a = stillAt(undefined, k(10, 800)), b = stillAt(a, k(12, 806)); expect(b).toBe(a); expect(stillAt(b, k(12.6, 808))).toEqual({ km: 12.6, t: ms(808) });
   });
   it("takes no fix from somewhere else, and none that is too rough", () => {
     expect(track(t, l, start, null, fix({ lat: 12.97, lon: 77.59 }, 830))).toBeNull();

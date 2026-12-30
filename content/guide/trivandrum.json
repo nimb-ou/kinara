@@ -39,7 +39,7 @@
    "src": "https://keralamuseumandzoo.org"
   },
   {
-   "name": "Shanghumugham beach",
+   "name": "Shanghumugham Beach",
    "kind": "walk",
    "text": "A long sandy beach on the edge of the city. Sources say it closes on some monsoon days and on days with high tides and rough seas.",
    "src": "https://www.trawell.in/kerala/trivandrum/shanghumugham-beach"
@@ -209,7 +209,7 @@
  ],
  "beaches": [
   {
-   "name": "Shanghumugham beach",
+   "name": "Shanghumugham Beach",
    "text": "A long sandy stretch on the edge of the city. Rough in places; do not swim without local advice.",
    "swim": "no"
   },

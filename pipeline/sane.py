@@ -35,9 +35,9 @@ KIND = {  # what a place of this kind must say, and must not
 }
 TOWNS = {'kovalam': (8.40, 76.98, 12), 'varkala': (8.735, 76.71, 15), 'kollam': (8.89, 76.6), 'alleppey': (9.49, 76.33), 'alappuzha': (9.49, 76.33), 'alappey': (9.49, 76.33), 'marari': (9.60, 76.30, 15), 'kumarakom': (9.6, 76.43, 20), 'munroe': (8.99, 76.61, 15), 'fort kochi': (9.965, 76.24, 12), 'cherai': (10.14, 76.18, 12), 'munnar': (10.09, 77.06), 'thekkady': (9.6, 77.17), 'guruvayur': (10.595, 76.04), 'calicut': (11.25, 75.78), 'kozhikode': (11.25, 75.78), 'kappad': (11.385, 75.72, 10), 'kannur': (11.87, 75.37), 'payyambalam': (11.875, 75.355, 8), 'muzh?app?ilangad': (11.79, 75.44, 10), 'ezhimala': (12.02, 75.21, 10), 'thalassery': (11.75, 75.49), 'bekal': (12.39, 75.03, 15), 'kasaragod': (12.5, 74.99), 'mangalore': (12.87, 74.84), 'mangaluru': (12.87, 74.84), 'tannirbh?avi': (12.89, 74.81, 8), 'panambur': (12.94, 74.80, 8), 'surathkal': (13.0, 74.79, 8), 'udupi': (13.34, 74.75), 'malpe': (13.35, 74.70, 10), 'gokarna': (14.54, 74.32, 20), 'murudeshwar': (14.09, 74.49, 20), 'karwar': (14.81, 74.13), 'kanyakumari': (8.08, 77.55), 'paithal': (12.15, 75.56, 15), 'kappimala': (12.15, 75.56, 15), 'wayanad': (11.65, 76.13), 'coorg': (12.42, 75.74), 'madikeri': (12.42, 75.74, 20), 'ooty': (11.41, 76.70, 25), 'vagamon': (9.69, 76.91, 25), 'athirapp?illy': (10.28, 76.57, 25), 'kanthalloor': (10.21, 77.20, 25), 'thrissur': (10.52, 76.21), 'kottayam': (9.59, 76.52), 'palakkad': (10.77, 76.65), 'trivandrum': (8.49, 76.95), 'thiruvananthapuram': (8.49, 76.95), 'shankumugham': (8.48, 76.91, 8), 'ponnani': (10.77, 75.92), 'mahe': (11.70, 75.53, 20)}  # how far (km) from its town a place of that name may lie, 45 if not said
 km = lambda a, b, c, d: math.hypot((a - c) * 111.2, (b - d) * 111.2 * math.cos(math.radians(a)))
-def sound(s):
+def sound(s): return code(re.sub(r"[^a-z]", '', re.sub(r"\b(the|beach(es)?|beachside|kadappuram|sea ?shore|kerala|india|kochi|alappuzha|trivandrum|mangalore|mangaluru|kannur|drive.?in|gokarna|karwar|calicut|golden)\b", '', s.lower())))
+def code(s):
     """Spellings of one name come out alike: Shankumukam, Shankhumugham."""
-    s = re.sub(r"[^a-z]", '', re.sub(r"\b(the|beach(es)?|beachside|kadappuram|sea ?shore|kerala|india|kochi|alappuzha|trivandrum|mangalore|mangaluru|kannur|drive.?in|gokarna|karwar|calicut|golden)\b", '', s.lower()))
     for a, b in (('gh', 'k'), ('kh', 'k'), ('zh', 'l'), ('th', 't'), ('dh', 't'), ('bh', 'p'), ('ph', 'p'), ('sh', 's'), ('ch', 'c'), ('g', 'k'), ('d', 't'), ('b', 'p'), ('w', 'v'), ('j', 'c')): s = s.replace(a, b)
     return re.sub(r'(.)\1+', r'\1', s[:1] + re.sub(r'[aeiouyh]', '', s[1:]))
 def alike(a, b):
@@ -149,7 +149,39 @@ def keep(rows, coast, guide=(), sure_stays=()):
         elif any(km(r[2], r[3], q[2], q[3]) < .5 or (sound(q[0])[:4] == s[:4] and km(r[2], r[3], q[2], q[3]) < 12) for q in kept): w = 'double'
         if w: gone.append((w, r))
         else: kept.append(r); res.append(r)
-    res, more = doubles([*sure_stays, *res]); return [r for r in res if r[8] != 'approved'], gone + more
+    res, more = doubles([*sure_stays, *res]); sand, less = beaches([r for r in res if r[1] == 'beach'], guide, villages())
+    return [r for r in res if r[8] != 'approved' and r[1] != 'beach'] + sand, gone + more + less
+NOW = {'alleppey': 'alappuzha', 'calicut': 'kozhikode', 'cannanore': 'kannur', 'quilon': 'kollam', 'trivandrum': 'thiruvananthapuram', 'cochin': 'kochi', 'tellicherry': 'thalassery', 'mangalore': 'mangaluru', 'saint': 'st'}
+def villages(pbf='raw/osm/place.osm.pbf'):
+    import osmium; out = collections.defaultdict(list); far = {'neighbourhood': 1.3, 'hamlet': 1.3, 'locality': 1.6}
+    class H(osmium.SimpleHandler):
+        def node(self, n):
+            k = n.tags.get('place'); a = n.tags.get('name:en') or n.tags.get('name') or ''
+            if k in ('city', 'town', 'village', 'suburb', 'hamlet', 'neighbourhood', 'locality') and re.fullmatch(r"[A-Z][A-Za-z .'-]{2,24}", a) and not W(r'beach|junction|\bward\b|colony|nagar|road').search(a): out[(int(n.location.lat * 20), int(n.location.lon * 20))].append((a, n.location.lat, n.location.lon, far.get(k, 1)))
+    H().apply_file(pbf); return out
+def beaches(rows, guide, near):
+    """The beaches as a reader wants them: one entry for one beach, no bakery among them, and a nameless stretch of sand is called after
+    the nearest village. Close to a beach with a name it is left out; the map shows its sand anyway."""
+    words = lambda s: [w for w in (code(NOW.get(w, w)) if w not in ('beach', 'the', 'park', 'fort', 'old', 'drive', 'in') else '' for w in re.findall(r'[a-z]+', s.lower())) if w]
+    letters = lambda s: ''.join(NOW.get(w, w) for w in re.findall(r'[a-z]+', s.lower()) if w not in ('beach', 'the'))
+    def name(n):
+        n = re.sub(r'[^\x00-\u024f]+', ' ', n); m = re.match(r'(.*?beach\b[^,.;]*?)\s*(?: - |[,.;])', n, re.I); n = m[1] if m else n
+        return re.sub(r'\b([a-z])(?=[a-z]{2})', lambda m: m[1].upper(), n).strip(' -')
+    def one(r, q):
+        d = km(r[2], r[3], q[2], q[3]); a, b = words(r[0]), words(q[0])
+        return bool(a and b) and (d < 3 and letters(r[0]) == letters(q[0]) or d < 5 and sorted(a) == sorted(b) and len(''.join(a)) > 3 or d < .8 and min(len(''.join(a)), len(''.join(b))) > 2 and (set(a) <= set(b) or set(b) <= set(a)) or d < 1 and difflib.SequenceMatcher(None, letters(r[0]), letters(q[0])).ratio() > .85)
+    kept, bare, gone = [], [], []
+    for r in sorted(rows, key=lambda r: (r[0] == 'Beach', -r[7])):
+        if EAT.search(r[0]) and not BEACH.search(r[0]): gone.append(('not a beach', r)); continue
+        if r[0] == 'Beach' or re.fullmatch(r'zone \d+', r[0], re.I): bare.append(r); continue
+        r[0] = name(r[0]); q = next((q for q in [*([g[0], '', g[1], g[2]] for g in guide), *kept] if one(r, q)), None)  # the guide's own beaches are in every list already
+        if not q: kept.append(r); continue
+        gone.append(('double', r)); q[0] = r[0] if set(words(r[0])) <= set(words(q[0])) and len(r[0]) < len(q[0]) else q[0]
+    for r in bare:
+        if any(km(r[2], r[3], a, b) < 1.2 for a, b in [(q[2], q[3]) for q in kept] + [(g[1], g[2]) for g in guide]): gone.append(('sand beside a beach with a name', r)); continue
+        x, y = int(r[2] * 20), int(r[3] * 20); v = min(((km(r[2], r[3], p[1], p[2]) * p[3], p[0]) for i in (-1, 0, 1) for j in (-1, 0, 1) for p in near.get((x + i, y + j), ())), default=(9, ''))
+        r[0] = f'Beach near {v[1]}' if v[0] < 5 else 'Beach'; kept.append(r)
+    return kept, gone
 def guide_beaches():
     G = json.load(open('public/d/guide.json')); return [(b['name'], b['lat'], b['lon']) for t in G for b in t.get('beaches', []) if b.get('lat')]
 def clean(F='public/d/places.json.gz', write=True):
@@ -158,7 +190,7 @@ def clean(F='public/d/places.json.gz', write=True):
     if len(A) != n or any(A[i][0] != R[i][0] for i in range(n)): raise SystemExit('raw/places_all.json is not from the same run as ' + F)
     ok = {int(i) for i in d['ok']}; out, gone = keep([[*a[:10], i] for i, a in enumerate(A) if i not in ok], Coast(), guide_beaches(), [[R[i][0], cats[R[i][1]], R[i][2] / 1e5, R[i][3] / 1e5, R[i][4], '', '', 9., 'approved', '', i] for i in ok])
     cats += [k for k in ('clinic',) if k not in cats]
-    for r in out: R[r[10]][1] = cats.index(r[1])
+    for r in out: R[r[10]][1] = cats.index(r[1]); R[r[10]][0] = r[0] if r[1] == 'beach' else R[r[10]][0]
     left = sorted([r[10] for r in out] + [i for i in ok if i < n] + list(range(n, len(R)))); to = {i: j for j, i in enumerate(left)}
     used = sorted({R[i][6] for i in left}); area = {a: j for j, a in enumerate(used)}; was = collections.Counter(a[1] for a in A)
     d['rows'] = [[*R[i][:6], area[R[i][6]], *R[i][7:]] for i in left]; d['areas'] = [d['areas'][a] for a in used]
