@@ -16,7 +16,7 @@ export async function alongLine(f: Follow, cats: Iterable<string>): Promise<Stop
   const { way, nodes } = f, hit = new Map<string, Beside>(), k = (p: P) => `${p.lat},${p.lon}`;
   const all = await collect(cats, boxOf(way.pts, way.reach), (p) => { const b = way.find(p); if (b) hit.set(k(p), b); return !!b; });
   const out: Stop[] = [];
-  for (const spot of all) { const b = hit.get(k(spot)); if (!b) continue; let node = 0, from = Infinity; nodes.forEach((n, i) => { const d = km(n, spot); if (d < from) { from = d; node = i; } }); out.push({ spot, ...b, node, from, good: worth(spot, b.off, way.reach) }); }
+  for (const spot of all) { const b = hit.get(k(spot)); if (!b) continue; let node = 0, from = Infinity; nodes.forEach((n, i) => { const d = km(n, spot); if (d < from) { from = d; node = i; } }); out.push({ spot, ...b, node, from, good: worth(spot, nodes[node]?.code || nodes[node]?.town ? from * 1.4 : b.off, way.reach) }); }
   return out.sort((a, b) => a.at - b.at);
 }
 export interface Group { node: Node; i: number; /** the best of it, in the order you pass it */ best: Stop[]; more: number }

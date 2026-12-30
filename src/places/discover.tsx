@@ -153,7 +153,7 @@ function NextRow({ n, from, to, at }: { n?: { dep: number; arr: number; old: boo
 }
 /** How far from the stop; along a road how far along, how far off, and on which side: the sea or the land. */
 function far(x: Stop, l: Line) {
-  if (l.kind !== "road") return x.spot.rough ? <>exact spot not known</> : <><b>{sayKm(x.from)}</b> from {l.kind === "rail" ? "the station" : "the town"}{x.from < 4 ? `, ${sayMins(walkMins(x.from))} on foot` : ""}</>;
+  if (l.kind !== "road") return x.spot.rough ? <>exact spot not known</> : <><b>{sayKm(x.from)}</b> from {l.kind === "rail" ? "the station" : "the town"}{x.from < 4 ? `, ${sayMins(walkMins(x.from))} on foot` : x.from > HOP ? ", by road" : ""}</>;
   const p = l.f.way.point(x.at), west = x.spot.lon < p.lon, coast = p.lon < 77.6 && p.lat < 15;
   return <><b>{sayKm(x.at)}</b> along, {x.spot.rough ? "exact spot not known" : x.out ? <><b>{sayKm(x.off)}</b> past the end</> : x.off < 0.15 ? "right beside it" : <><b>{sayKm(x.off)}</b> {coast ? (west ? "to the sea" : "inland") : west ? "to the west" : "to the east"}</>}</>;
 }

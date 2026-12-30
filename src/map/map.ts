@@ -46,9 +46,8 @@ export function startMap(node: HTMLElement) {
   if (wanted) { const w = wanted; wanted = null; w(); }
   gl.on("click", (e: MapMouseEvent) => {
     const ids = [...taps.keys()].flatMap((k) => [`${k}-pin`, `${k}-dot`]).filter((l) => gl!.getLayer(l));
-    const b = 14, hit = ids.length ? gl!.queryRenderedFeatures([[e.point.x - b, e.point.y - b], [e.point.x + b, e.point.y + b]], { layers: ids }) : [];
-    hit.sort((p, q) => dist(p, e) - dist(q, e));
-    const f = hit.find((h) => h.properties.key);
+    const by = (r: number, l: string[]) => (l.length ? gl!.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: l }).filter((h) => h.properties.key) : []);
+    const f = by(2, ids.filter((l) => l.endsWith("-pin")))[0] ?? by(14, ids).sort((p, q) => dist(p, e) - dist(q, e))[0]; // the board under the finger, else what is nearest to it
     if (f) taps.get(f.layer.id.replace(/-(pin|dot)$/, ""))?.(f.properties.key); else tapFn?.({ lat: e.lngLat.lat, lon: e.lngLat.lng });
   });
   gl.on("contextmenu", (e) => holdFn?.({ lat: e.lngLat.lat, lon: e.lngLat.lng }));
