@@ -52,7 +52,7 @@ function Card({ s, facts, on }: { s: Spot; facts: ComponentChildren; on: boolean
 const CHIPS = 57, STICK = 122; // what stays at the top of the list: the filters, and the board where a line is followed
 const scroller = () => document.querySelector<HTMLElement>(".scroller")!;
 /** The card at the top of the list, and a way to bring one there. */
-function useTop(sig: string, stick = STICK): { cur: string; hand: boolean; jump: (k: string) => void } {
+function useTop(sig: string, stick = STICK): { cur: string; hand: boolean; jump: (k: string, /** to its stop, with the next train there */ stop?: boolean) => void } {
   const [cur, set] = useState(""), [hand, setHand] = useState(false); // hand: the list was moved, so the map may follow
   useEffect(() => {
     const box = scroller(); let raf = 0; if (!box) return;
@@ -61,7 +61,7 @@ function useTop(sig: string, stick = STICK): { cur: string; hand: boolean; jump:
     const size = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { raf ||= requestAnimationFrame(read); }); if (box.firstElementChild) size?.observe(box.firstElementChild); // something above the cards came later
     return () => { box.removeEventListener("scroll", on); size?.disconnect(); cancelAnimationFrame(raf); };
   }, [sig]);
-  return { cur, hand, jump: (k) => { const box = scroller(), el = box?.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`); if (el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - stick + 2, behavior: calm() }); else go(k); } };
+  return { cur, hand, jump: (k, stop) => { const box = scroller(), card = box?.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`), el = stop ? card?.closest("section") : card; if (el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - (stop ? CHIPS : stick) + 2, behavior: calm() }); else go(k); } };
 }
 /** Marks the places on the map with their painted boards; where boards would cover each other a dot stays. The one the list is at has a red frame and its name. */
 function useMarks(list: Spot[], cur: Spot | undefined, jump: (k: string) => void) {
@@ -124,8 +124,8 @@ function Along({ show }: { show: Show }) {
   // the line, and the boards of the stops that have something
   useEffect(() => { if (!ok || !mapReady.value) return; const pts = ok.f.way.pts.map((p): LatLon => [p.lat, p.lon]); map.line("dl", pts, { color: "--ink", width: 5, far: kind === "rail" }); const t = setTimeout(() => map.fit(pts, 13, 34), 160); return () => { clearTimeout(t); map.line("dl", null); }; }, [ok, mapReady.value]);
   const stops = groups.map((g) => g.node), cur = rows.find((x) => spotPath(x.spot) === top.cur) ?? rows[0], node = cur && ok ? ok.f.nodes[cur.node] : null;
-  useMarks(rows.map((x) => x.spot), cur?.spot, top.jump);
-  useEffect(() => { if (kind === "road") return; map.boards("db", stops.length ? stops.map((n) => ({ lat: n.lat, lon: n.lon, name: shortName(n), key: n.code ?? n.town ?? n.name, on: n === node })) : null, (k) => { const g = groups.find((g) => (g.node.code ?? g.node.town ?? g.node.name) === k); if (g) top.jump(spotPath((g.best[0] ?? g.off[0]).spot)); }); }, [sig, node]);
+  useMarks(rows.map((x) => x.spot), cur?.spot, (k) => top.jump(k));
+  useEffect(() => { if (kind === "road") return; map.boards("db", stops.length ? stops.map((n) => ({ lat: n.lat, lon: n.lon, name: shortName(n), key: n.code ?? n.town ?? n.name, on: n === node })) : null, (k) => { const g = groups.find((g) => (g.node.code ?? g.node.town ?? g.node.name) === k); if (g) top.jump(spotPath((g.best[0] ?? g.off[0]).spot), true); }); }, [sig, node]);
   useEffect(() => () => map.boards("db", null), []);
   // the chosen place, tied to its stop; the map moves only when the list was moved
   useEffect(() => {
@@ -182,7 +182,7 @@ function Around({ show }: { show: Show }) {
   useEffect(() => { if (still.current !== panned.peek() || !kept?.list.length) return; still.current = -1; const l = kept.list.slice(0, 5); map.fit([...l.map((s): LatLon => [s.lat, s.lon]), ...(me && km(me, l[0]) < 15 ? [[me.lat, me.lon] as LatLon] : [])], 14.5, 34); }, [kept]);
   const list = (kept?.list ?? []).slice(0, n), sig = list.map(spotPath).join(), top = useTop(sig, CHIPS), cur = list.find((s) => spotPath(s) === top.cur) ?? list[0], c = (void moved.value, map.center), near = c && c.zoom > 9 ? townsNear(c, 14)[0]?.t : undefined, name = near ? townShort(near) : c && c.zoom > 9 ? nearStations(c, 1, 14).map((s) => shortName(s.station))[0] : undefined;
   useTitle(<Crest title={name ? `Around ${name}` : "This part of the map"} sub="Or follow a line" />, `${name}`);
-  useMarks(list, cur, top.jump);
+  useMarks(list, cur, (k) => top.jump(k));
   return <>
     <h1 class="vh">Discover</h1>
     <Filters show={show} path={r.path} />
