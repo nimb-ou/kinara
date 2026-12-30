@@ -22,18 +22,19 @@ import { sayMB } from "../trip/files";
 import { isSaved, toggleSaved } from "../trip/saved";
 import { Btn, Chips, Empty, Field, Head, Icon, Row, Sect, Wait } from "../ui/kit";
 import { CallNote, saidLine } from "./callnote";
-import { catOf, GROUPS, kindsFor } from "./cats";
+import { catOf, GROUPS, kindOf, kindsFor } from "./cats";
 import { find, loadPlaces, lookup, near, plain, type Found } from "./data";
+import { DryNote } from "./drinks";
+import { Dotc } from "./parts";
 import "./places.css";
 
 /** Where to measure from: you, or the middle of the map while GPS is off. */
 const origin = () => here.value ?? (void moved.value, map.center);
-const Dotc = ({ cat }: { cat: string }) => <span class="dotc" style={{ background: `var(${catOf(cat).color})` }}><Icon n={catOf(cat).icon} fill size={18} /></span>;
 const pinOf = (s: Spot, i: number) => ({ lat: s.lat, lon: s.lon, icon: catOf(s.cat).icon, color: catOf(s.cat).color, key: spotPath(s), label: s.name, rank: 100 - i });
 const openSpot = (s: Spot) => { if (s.cat === "town" && s.town) go(`town/${s.town}`); else if (s.cat === "rail" && s.area) go(`trains/from/${s.area}`); else go(spotPath(s)); };
 /** One place in a list: tap for its page, or straight to a call. */
 export function SpotRow({ f, showKind = true }: { f: Found; showKind?: boolean }) {
-  const s = f.spot, bits = [!origin() ? "" : s.rough ? (f.km < 3 ? "exact spot not known" : `about ${sayKm(f.km)}`) : `${sayKm(f.km)}${f.km < 4 ? `, ${sayMins(walkMins(f.km))} on foot` : ""}`, showKind ? catOf(s.cat).t : "", f.note, s.central ? "booking line, not the house" : "", s.price ?? (f.km > 4 || s.cat === "rail" ? s.area : "")].filter(Boolean);
+  const s = f.spot, bits = [!origin() ? "" : s.rough ? (f.km < 3 ? "exact spot not known" : `about ${sayKm(f.km)}`) : `${sayKm(f.km)}${f.km < 4 ? `, ${sayMins(walkMins(f.km))} on foot` : ""}`, showKind || s.word || s.lic ? kindOf(s) : "", f.note, s.central ? "booking line, not the house" : "", s.price ?? (f.km > 4 || s.cat === "rail" ? s.area : "")].filter(Boolean);
   return <><div class="pair"><Row lead={<Dotc cat={s.cat} />} title={s.name} sub={<>{bits.join(" · ")}{saidLine(s)}{s.good?.length ? <span class="gd">{s.good.slice(0, 2).join(" · ")}</span> : null}{s.ok && <span class="okt"><Icon n="check" size={15} />Approved by Kerala Tourism</span>}</>} onTap={() => openSpot(s)} />{s.phone && <button type="button" class="side" aria-label={`Call ${s.name}`} onClick={() => { tick(); ring(s); }}><Icon n="phone" size={22} /></button>}</div><CallNote s={s} brief /></>;
 }
 
@@ -45,6 +46,8 @@ function Unready() {
   return <Row lead={<Icon n="download-simple" />} title={busy ? `Fetching the map, ${sayMB(have)} of ${sayMB(total)}` : "The map is not on the phone yet"} sub={busy ? "Keep Kinara open until it is done" : `Get it before you lose the network${n > 0 ? `, ${sayMB(n)}` : ""}`} end={<Icon n="caret-right" size={18} />} onTap={() => go("offline")} />;
 }
 
+/** What the app holds and where, said where nothing is listed. */
+export const AREA = "Streets and places are here for the coast from Gokarna to Kanyakumari and for Bengaluru. Trains are here for all of India.";
 const query = signal("");
 function Results({ q }: { q: string }) {
   const [r, set] = useState<Found[] | null>(null);
@@ -57,10 +60,10 @@ function Results({ q }: { q: string }) {
   return <div>{kinds.map(({ cat, group }) => <Row key={cat} lead={<Dotc cat={cat} />} title={`${catOf(cat).many} nearby`} sub={here.value ? "All around you, the nearest first" : "Around the middle of the map, the nearest first"} end={<Icon n="caret-right" size={18} />} onTap={() => { kindNow.value = { ...kindNow.value, [group]: cat }; go(`find/${group}`); }} />)}{rows(r.slice(0, at))}{trains.map((t) => <Row key={t.no} lead={<span class="dotc" style={{ background: "var(--rail)", color: "var(--railink)" }}><Icon n="train" fill size={18} /></span>} title={t.name} sub={`Train ${noAt(net!, t, dayNo(now.value))}`} onTap={() => go(`train/${t.no}`)} />)}{rows(r.slice(at))}</div>;
 }
 export function HomeView() {
-  const q = query.value, at = origin(), known = !!here.value, t = at ? townsNear(at, 45) : [], st = at ? nearStations(at, 1)[0] : undefined, [good, setGood] = useState<Found[]>([]), cell = at ? `${at.lat.toFixed(2)},${at.lon.toFixed(2)}` : "";
+  const q = query.value, at = origin(), known = !!here.value, t = at ? townsNear(at, 45) : [], st = at ? nearStations(at, 1)[0] : undefined, [good, setGood] = useState<Found[] | null>(null), cell = at ? `${at.lat.toFixed(2)},${at.lon.toFixed(2)}` : "";
   useEffect(() => { map.onHold((p) => { tick("tap"); go(spotPath({ ...p, name: "Pinned place" })); }); return () => map.onHold(null); }, []);
   useEffect(() => { if (!at) return; void getWeather(at); let on = true; const id = setTimeout(() => void near(at, { cats: ["beach", "viewpoint", "lighthouse", "fort", "kayak", "surf", "cycle", "boat", "museum", "sight", "waterfall"], km: 9, limit: 8, by: "best" }).then((x) => on && setGood(x)).catch(() => {}), 350); return () => { on = false; clearTimeout(id); }; }, [cell, towns.value.length]);
-  useEffect(() => { map.pins("near", good.length && !q ? good.map((f, i) => pinOf(f.spot, i)) : null, (k) => go(k)); return () => map.pins("near", null); }, [good, q]);
+  useEffect(() => { map.pins("near", good?.length && !q ? good.map((f, i) => pinOf(f.spot, i)) : null, (k) => go(k)); return () => map.pins("near", null); }, [good, q]);
   const w = weather.value, wOk = w && at && km(w, at) < 30 && now.value - w.at < 20 * 3600_000, s = at && sun(new Date(now.value), at.lat, at.lon);
   const name = t[0] && t[0].km < 9 ? t[0].t.name : st ? st.station.name : "";
   return <>
@@ -71,7 +74,8 @@ export function HomeView() {
       <Unready />
       {at && <NextTrains at={at} n={3} />}
       {t.length > 0 && <Sect title="Towns around here" end={<button type="button" onClick={() => go("guide")}>All towns</button>}>{t.slice(0, 3).map(({ t, km }) => <Row key={t.id} title={t.name} sub={t.tagline} end={sayKm(km)} onTap={() => go(`town/${t.id}`)} />)}</Sect>}
-      {good.length > 0 && <Sect title="Worth a look nearby">{good.map((f) => <SpotRow key={spotPath(f.spot)} f={f} />)}</Sect>}
+      {good && !good.length && !t.length && <p class="note" style="margin-top:14px">Nothing is listed within 9 km. {AREA}</p>}
+      {!!good?.length && <Sect title="Worth a look nearby">{good.map((f) => <SpotRow key={spotPath(f.spot)} f={f} />)}</Sect>}
       {wOk && <Sect title="Next hours"><div class="wx">{w.hours.filter((h) => h.t > now.value - 3600_000).slice(0, 14).map((h) => <div key={h.t}>{clock(new Date(h.t))}<b>{Math.round(h.temp)}°</b>{h.rain >= 10 ? `${h.rain}% rain` : "dry"}</div>)}</div><p class="note">Open-Meteo, fetched {clock(new Date(w.at))}. {w.wave ? `Highest waves today about ${w.wave.max.toFixed(1)} m. ` : ""}Ask people on the beach about currents before swimming.</p></Sect>}
       <p class="note" style="margin-top:22px">Hold a finger on the map to pin any spot.</p>
       {known && asksAnew.value && iPhone && !native && <p class="note" style="margin-top:10px">Does the iPhone ask for your location each time you open Kinara? Settings, Apps, Safari, Location, Allow stops that, for every website in Safari.</p>}
@@ -103,8 +107,8 @@ export function FindView() {
     {g.cats.length > 1 && <Chips label="Kind" value={kind} options={[{ v: "all", t: "All" }, ...g.cats.map((x) => ({ v: x, t: catOf(x).many }))]} onChange={(v) => (kindNow.value = { ...kindNow.value, [g.id]: v })} />}
     <div class="filters"><button type="button" class="chip" aria-pressed={byBest.value} onClick={() => (byBest.value = !byBest.value)}>{byBest.value ? "Best listed first" : "Nearest first"}</button>{away && <button type="button" class="chip" onClick={() => { setAuto(false); setCentre({ lat: c.lat, lon: c.lon, me: false }); }}>Search here on the map</button>}{centre && !centre.me && here.value && <button type="button" class="chip" onClick={() => setCentre({ lat: here.value!.lat, lon: here.value!.lon, me: true })}>Around me</button>}{["stay", "eat", "drink", "do", "medical"].includes(g.id) && <button type="button" class="chip" aria-pressed={phoneOnly.value} onClick={() => (phoneOnly.value = !phoneOnly.value)}>With a phone</button>}{g.id === "stay" && <button type="button" class="chip" aria-pressed={okOnly.value} onClick={() => (okOnly.value = !okOnly.value)}>Approved by Kerala Tourism</button>}</div>
     {g.id === "move" && <><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="boat" fill size={18} /></span>} title="Public boat times" sub="Kochi Water Metro and backwater boats" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats")} /><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="phone" fill size={18} /></span>} title="Bus stand numbers" sub="Ask for the next bus" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats?show=stands")} /></>}
-    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text="Move the map to another area and search there, or change the kind above." /> : <div>{list.slice(0, n).map((f, i) => { const p = part(f), head = i ? p !== part(list[i - 1]) : p !== 1; return <Fragment key={spotPath(f.spot) + f.spot.cat}>{head && <h2 class="nonum">{PARTS[p]}</h2>}<SpotRow f={f} /></Fragment>; })}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
-    {g.id === "drink" && <p class="note" style="margin-top:14px">In Kerala, bars and liquor shops usually close on the 1st of each month and some holidays. Ask before you walk.</p>}
+    {g.id === "drink" && <><DryNote at={centre} /><Row lead={<span class="dotc" style={{ background: "var(--drink)" }}><Icon n="info" fill size={18} /></span>} title="Rules, hours and dry days" sub="Legal age, what you may carry, the government’s lists" end={<Icon n="caret-right" size={18} />} onTap={() => go("drinks")} /></>}
+    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text={`Move the map to another area and search there, or change the kind above. ${AREA}`} /> : <div>{list.slice(0, n).map((f, i) => { const p = part(f), head = i ? p !== part(list[i - 1]) : p !== 1; return <Fragment key={spotPath(f.spot) + f.spot.cat}>{head && <h2 class="nonum">{PARTS[p]}</h2>}<SpotRow f={f} /></Fragment>; })}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
     <p class="note" style="margin-top:14px">From Overture Maps and OpenStreetMap{g.id === "stay" ? ", and Kerala Tourism’s own list of approved stays" : ""}. Nobody has phoned these places for this app: call before you go.</p>
   </>;
 }
@@ -118,11 +122,11 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
   const [s, set] = useState<Spot>({ name, lat, lon, cat: name === "Pinned place" ? "pin" : "" }), [busy, setBusy] = useState(true);
   useEffect(() => { let on = true; setBusy(true); set({ name, lat, lon, cat: name === "Pinned place" ? "pin" : "" }); void lookup(lat, lon, name).then((x) => { if (on) { if (x) set(x); setBusy(false); } }).catch(() => on && setBusy(false)); map.fly(lat, lon, Math.max(15, map.center?.zoom ?? 15)); return () => { on = false; }; }, [ll, name]);
   useEffect(() => { const c = catOf(s.cat || "pin"); map.pins("one", [{ lat, lon, icon: c.icon, color: c.color, key: "one", label: s.name, rank: 9 }], undefined, "one"); return () => map.pins("one", null); }, [s]);
-  const me = here.value, d = me ? km(me, s) : null, st = nearStations(s, 1)[0], sv = isSaved(s), c = catOf(s.cat || "pin"), g = encodeURIComponent(`${s.name} ${s.area ?? ""}`.trim()), stay = GROUPS[0].cats.includes(s.cat);
+  const me = here.value, d = me ? km(me, s) : null, st = nearStations(s, 1)[0], sv = isSaved(s), g = encodeURIComponent(`${s.name} ${s.area ?? ""}`.trim()), stay = GROUPS[0].cats.includes(s.cat);
   const web = s.web ? (/^https?:/.test(s.web) ? s.web : `https://${s.web}`) : "", need = (u: string) => (online.value ? openUrl(u) : toast("That needs a network."));
   return <>
     <Head title={s.name} end={<Btn icon="bookmark-simple" kind={sv ? "main" : "quiet"} label={sv ? "Remove from saved" : "Save"} onTap={() => { toggleSaved(s); toast(sv ? "Removed from saved places" : "Saved. It is under Trip."); }} />} />
-    <p class="pl-kind">{[c.t === s.name ? "" : c.t, s.price ?? (stay && s.text ? "ask the price" : ""), s.area].filter(Boolean).join(" · ")}</p>
+    <p class="pl-kind">{[kindOf(s) === s.name ? "" : s.cat ? kindOf(s) : "", s.price ?? (stay && s.text ? "ask the price" : ""), s.area].filter(Boolean).join(" · ")}</p>
     {s.phone && <div class="acts"><Btn kind="main" icon="phone" onTap={() => ring(s)}>Call {showPhone(s.phone)}</Btn>{isMobile(s.phone) && !s.central && <Btn icon="whatsapp-logo" label="WhatsApp" onTap={() => whatsapp(s.phone!, stay ? "Hello, do you have a room for one person tonight? What is the price?" : "")} />}</div>}
     {stay && <CallNote s={s} />}
     {s.central && <p class="note" style="margin-top:8px">This is the booking line of a chain or agency with many houses, not the house itself. Say which one you mean.</p>}

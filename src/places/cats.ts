@@ -27,3 +27,7 @@ export const GROUPS: Group[] = [
   { id: "beach", t: "Beach", icon: "island", cats: ["beach"] }, { id: "see", t: "See", icon: "binoculars", cats: ["viewpoint", "lighthouse", "fort", "museum", "temple", "church", "mosque", "waterfall", "sight", "park"] }, { id: "do", t: "Do", icon: "boat", cats: ["kayak", "surf", "cycle", "boat", "dive", "yoga", "ayurveda", "show", "scooter"] },
   { id: "move", t: "Bus, boat, taxi", icon: "bus", cats: ["busstand", "jetty", "taxi", "busstop", "fuel"] }, { id: "cash", t: "Cash", icon: "currency-inr", cats: ["atm"] }, { id: "medical", t: "Medical", icon: "first-aid", cats: ["hospital", "clinic", "pharmacy"] }, { id: "toilet", t: "Toilet, water", icon: "toilet", cats: ["toilet", "water"] }, { id: "shop", t: "Shops", icon: "basket", cats: ["grocery", "market", "laundry", "post", "luggage"] }, { id: "police", t: "Police", icon: "shield", cats: ["police"] },
 ];
+/** The kinds one stops for: beaches, sights and things to do; not shops, parks and rentals. */
+export const WORTH = GROUPS.filter((g) => ["beach", "see", "do"].includes(g.id)).flatMap((g) => g.cats).filter((c) => !["cycle", "scooter", "park", "yoga", "ayurveda"].includes(c));
+/** What a place is, as closely as it is known: "Palace", "Government liquor shop", "Homestay". */
+export const kindOf = (s: { cat: string; word?: string; lic?: { list: string } }) => s.word ?? (s.lic ? (s.lic.list === "ktdc" ? "State-run beer parlour" : s.cat === "toddy" ? "Licensed toddy shop" : "Government liquor shop") : catOf(s.cat).t);

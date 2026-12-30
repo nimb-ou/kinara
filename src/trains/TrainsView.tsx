@@ -81,6 +81,13 @@ function NoStart({ a }: { a: Asked }) {
   return <><Empty title={s === "asking" ? "Looking for GPS" : s === "denied" ? "Location is off" : "Where are you starting?"} text={s === "denied" ? "Choose a station, or allow location." : "Choose a station, or let the app find the nearest one."} act="Choose a station" onTap={() => a.open({ pick: "from" }, false)} />{s !== "asking" && <Btn icon="crosshair-simple" onTap={wantGps}>Use where I am</Btn>}</>;
 }
 
+const FULL = new Set(["Keralam", "Tamil Nadu", "Karnataka", "Goa", "Puducherry"]), CHENNAI = { lat: 13.0827, lon: 80.2757 };
+/** What the list does not have at these stations: local trains outside the south, and Chennai's suburban ones. */
+export function Lacks({ at }: { at: Station[] }) {
+  const out = at.find((s) => !FULL.has(s.state)), emu = at.some((s) => s.lat !== null && km(s as { lat: number; lon: number }, CHENNAI) < 70);
+  return out ? <p class="note rly-foot">Few local trains are listed outside Kerala, Tamil Nadu, Karnataka and Goa. Ask at {out.name} for those.</p> : emu ? <p class="note rly-foot">Chennai’s suburban (EMU) trains are not in this list. Ask at the station.</p> : null;
+}
+
 // ---------------------------------------------------------------- no destination
 /** Stops ahead worth naming: guide towns first; elsewhere in India the busiest stations. */
 export function worth(net: Network, l: Leaving, most = 4) {
@@ -131,6 +138,7 @@ function Next({ a, net, src }: { a: Asked; net: Network; src: Station }) {
     {rows.length > n && <Btn wide onTap={() => setN(n + 15)}>Show later trains</Btn>}
     {sibs.length > 0 && <div class="rly-sibs"><p class="note">Other stations in {net.placeOf[src.i].name}</p>{sibs.map((s) => <Btn key={s.code} onTap={() => { used(s.code); a.open({ from: s.code }); }}>{s.name}</Btn>)}</div>}
     {rows.length > 0 && <p class="note rly-foot">Planned times, in India time. Long-distance trains are often late. “Usually has general coaches” goes by the kind of train; “has” was read on a page about that train.</p>}
+    <Lacks at={[src]} />
     <button type="button" class="rly-more" onClick={() => go("tickets")}>Unreserved ticket rules</button>
   </>;
 }
@@ -150,6 +158,7 @@ function Far({ a, net, src }: { a: Asked; net: Network; src: Station }) {
     {rows.length === 0 ? <Empty title={`Nowhere by ${clock(latest, a.at)}`} text={`No ${a.all ? "" : "unreserved "}train gets to a town of the guide or a bigger station by then. Choose a later time.`} />
       : <div class="rly-list">{rows.slice(0, n).map((r) => <FarRow key={r.station} net={net} r={r} a={a} src={src} />)}</div>}
     {rows.length > n && <Btn wide onTap={() => setN(n + 40)}>Show {Math.min(40, rows.length - n)} more</Btn>}
+    <Lacks at={[src]} />
   </>;
 }
 function FarRow({ net, r, a, src }: { net: Network; r: Reached; a: Asked; src: Station }) {
@@ -182,6 +191,7 @@ function Ways({ a, src, dst }: { a: Asked; src: Station; dst: Station }) {
     {js.length > 0 && Math.floor((js[0].dep + 1) / DAY) < a.today + 7 && <Btn wide onTap={() => { const t = js[0].dep + 1; a.open({ day: String(Math.floor(t / DAY) % 7), at: fmtTime(t) }); }}>Look for later trains</Btn>}
     {towns.length > 0 && <div class="rly-sibs"><p class="note">From {dst.name}</p>{towns.slice(0, 4).map((t) => <Btn key={t.id} onTap={() => go(`town/${t.id}`)}>{townShort(t)}</Btn>)}</div>}
     {js.length > 0 && <p class="note rly-foot">Planned times, in India time. Long-distance trains are often late, so a longer wait at a change is the safer one.</p>}
+    <Lacks at={[src, dst]} />
   </>;
 }
 /** Until when you can stay, and how late you can still come back the same day. */

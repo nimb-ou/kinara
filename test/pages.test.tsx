@@ -88,6 +88,14 @@ describe("trains from a station", () => {
     const kottayam = (on: string) => line(see(`train/12201?from=KTYM&on=${on}`, "2026-12-30T10:00"), "Kottayam"); expect(kottayam("2027-01-02")).toContain("16:22"); expect(kottayam("2027-01-05")).toContain("16:07");
   });
 });
+describe("what a list does not have", () => {
+  it("says where local trains are missing, and only there", () => {
+    const foot = (p: string) => see(p, "2026-12-30T09:00").all("rly-foot").map((x) => x.text).join(" | ");
+    expect(foot("trains/from/NDLS?at=09:30&day=4")).toContain("Few local trains are listed outside Kerala"); expect(foot("trains/from/MAS?at=09:30&day=4")).toContain("Chennai’s suburban");
+    expect(foot("trains/from/ALLP?at=09:30&day=4")).not.toMatch(/Few local|suburban/); expect(foot("trains/go/ERS/NDLS?at=09:30&day=4")).toContain("Ask at New Delhi");
+  });
+});
+
 describe("what you need now comes first", () => {
   it("says until when you can go and come back the same day", () => {
     const l = see("trains/go/ALLP/ERS", "2026-12-30T10:00").all("rly-lasts")[0].text; expect(l).toMatch(/^Last direct train \d\d:\d\d there at \d\d:\d\d Last one back \d\d:\d\d( Thu)? back at \d\d:\d\d$/);

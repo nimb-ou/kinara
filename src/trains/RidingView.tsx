@@ -9,6 +9,7 @@ import { fmtTime } from "../core/format";
 import type { Network, Train } from "../core/network";
 import type { Dot } from "../map/map";
 import { keepAwake } from "../record/awake";
+import { Ahead } from "../places/ahead";
 import { Board, Btn, Chips, Empty, Fig, Head, Icon, Wait } from "../ui/kit";
 import { dayAt, dotAt, from1, Line, Need, path, townsAt, useDrawn, townShort, weekMinute, type Stop } from "./parts";
 import type { Now } from "./onboard";
@@ -71,6 +72,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
     {odd && !s.over && <div class="warnbox"><Icon n="warning" /><span>By the timetable this train left {net.stations[t.st[Math.max(0, Math.min(r.from, t.st.length - 2))]].name} {dayAt(weekMinute(due), weekMinute(now.value))}. Check the number on the coach. If it is another train, leave this one.</span></div>}
     {!later && <Gps s={s} gps={gps} />}
     <AlarmBox net={net} t={t} r={r} s={s} />
+    {!later && !s.over && !odd && <Ahead net={net} t={t} from={Math.max(0, n && s.at < 0 ? n.j - 1 : Math.max(0, s.at))} at={s.at >= 0 || !n ? 0 : s.km - t.km[Math.max(0, n.j - 1)]} eta={(c) => { const x = s.ahead.find((y) => net.stations[t.st[y.j]].code === c); return x ? { t: fmtTime(x.eta), mins: Math.max(1, dayNo(r.start) * DAY + x.eta - weekMinute(now.value)) } : null; }} />}
     <h2 class="rly-lh">Stops ahead</h2>
     {!past && (n?.j ?? last) > 1 && <button type="button" class="rly-earlier" onClick={() => setPast(true)}><Icon n="caret-up" size={16} />{later ? "Stops before yours" : "Stops already passed"}</button>}
     <Line label="Stops of this train" stops={rows} you={you} onTap={(j) => setOpen(open === j ? -1 : j)} />

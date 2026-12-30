@@ -71,6 +71,7 @@
 
 /* on the first screen */
 .rly-nextt .rly-nb1 { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; } .rly-nextt .rly-nb1 .board { min-width: 0; } .rly-nextt .rly-nb1 > .num { flex: none; color: var(--ink2); font-size: 15px; } .rly-nextt .note { padding: 6px 0; } .rly-nextt .rly-leave { padding-block: 9px; }
+.rly-els { font-size: 15.5px; font-weight: 700; } .rly-wh .rly-els { grid-column: 1 / -1; }
 .tr .rly-new { font-size: 15px; font-weight: 600; margin-top: 2px; } .tr .warnbox .btn { margin-top: 8px; }
 .rly-more { display: block; color: var(--sea); font-weight: 650; min-height: 44px; text-align: left; padding: 0; } .tr .rly-soon { margin: 12px 0 0; }
 .rly-leave .rly-when1 small { white-space: nowrap; }
