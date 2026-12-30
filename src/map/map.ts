@@ -9,9 +9,9 @@ import { sheetTop, wide } from "../app/sheet";
 import { dark, go, heading, here, route } from "../app/state";
 import { SOLID } from "../ui/icons";
 import { style } from "./style";
-import { tile } from "./tiles";
+import { outline, tile } from "./tiles";
 setWorkerUrl(workerUrl);
-addProtocol("k", async ({ url }, abort) => { const [z, x, y] = url.slice(4).split("/").map(Number); return { data: await tile(z, x, y, abort.signal) }; });
+for (const [name, get] of [["k", tile], ["i", outline]] as const) addProtocol(name, async ({ url }, abort) => { const [z, x, y] = url.slice(4).split("/").map(Number); return { data: await get(z, x, y, abort.signal) }; });
 
 export type LatLon = [lat: number, lon: number];
 export interface Dot { lat: number; lon: number; label?: string; /** stop: on a line · town: larger, always named · end: start or finish · small */ kind?: "stop" | "town" | "end" | "small"; color?: string; key?: string }

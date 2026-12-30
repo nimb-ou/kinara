@@ -3,6 +3,8 @@ import { rupees, onDay } from "./money";
 import { go, now, online } from "../app/state";
 import { plural } from "../core/format";
 import { newVersion, off, upd, useNew } from "../app/offline";
+import { counts, mine } from "./backup";
+import { say } from "./copyview";
 import { native } from "../app/native";
 import { Btn, Head, Icon, Row } from "../ui/kit";
 import { budget, spent } from "./moneyview";
@@ -14,6 +16,7 @@ import { sayMB } from "./files";
 import { today } from "./util";
 import "./trip.css";
 export { AboutView } from "./about";
+export { CopyView } from "./copyview";
 export { HelpView } from "./help";
 export { MoneyView } from "./moneyview";
 export { NotesView } from "./notes";
@@ -54,6 +57,7 @@ export function TripView() {
       {line("boats", "boat", "Boats and bus stands", "Public boat times and stand numbers")}
       {line("help", "lifebuoy", "Emergency", "112, your position, nearest hospital", "bad")}
       {line("offline", need ? "warning" : "download-simple", "Offline files", offLine(), need ? "bad" : "")}
+      {line("copy", "copy", "Your things in one file", say(counts(mine())) ? "Keep a copy, or move them to another phone" : native ? "Bring in what you made in Safari" : "Keep a copy, or bring one in")}
       {line("about", "info", "About the information", "Where it comes from and how old it is")}
     </div>
   </>;

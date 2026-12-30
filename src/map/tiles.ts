@@ -1,4 +1,4 @@
-// The offline basemap: two PMTiles files cut into 8 MB pieces (scripts/pack.mjs), read piece by piece with Range
+// The offline basemap: three PMTiles files (all of India in outline, the south, the coast in full) cut into 8 MB pieces (scripts/pack.mjs), read piece by piece with Range
 // requests. The same code reads them from the phone and, before they are downloaded, from the network.
 import { PMTiles, type RangeResponse, type Source } from "pmtiles";
 import { json, lazy, urlOf } from "../app/data";
@@ -26,5 +26,11 @@ class PartSource implements Source {
 const far = new PMTiles(new PartSource("overview")), close = new PMTiles(new PartSource("coast"));
 export async function tile(z: number, x: number, y: number, signal: AbortSignal) {
   const r = await (z <= 10 ? far : close).getZxy(z, x, y, signal);
+  return new Uint8Array(r?.data ?? new ArrayBuffer(0));
+}
+const india = new PMTiles(new PartSource("india"));
+/** Land, water, main roads and towns outside the south. A phone that still has the map files from before does not have it. */
+export async function outline(z: number, x: number, y: number, signal: AbortSignal) {
+  const r = (await PARTS()).files.india ? await india.getZxy(z, x, y, signal) : null;
   return new Uint8Array(r?.data ?? new ArrayBuffer(0));
 }

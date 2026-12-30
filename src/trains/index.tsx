@@ -27,7 +27,7 @@ export function NextTrains({ at, n = 3 }: { at: { lat: number; lon: number }; n?
   if (!near) return <div class="tr rly-nextt"><OnNow /><p class="note">No railway station within 60 km.</p></div>;
   const soon = rows.filter((r) => r.dep - wk <= SOON).slice(0, n), first = rows[0], s = near.station;
   return <div class="tr rly-nextt"><OnNow />
-    <button type="button" class="rly-nb1" aria-label={`Trains from ${s.name}`} onClick={() => go(`trains/from/${s.code}`)}><Board name={s.name} local={s.local} code={s.code} /><span class="num">{sayKm(near.km)}</span></button>
+    <button type="button" class="rly-nb1" aria-label={`Trains from ${s.name}`} onClick={() => go(`trains/from/${s.code}`)}><Board name={s.name} local={s.local.length > 22 ? "" : s.local} code={s.code} /><span class="num">{sayKm(near.km)}</span></button>
     {!net.ready ? <p class="note">Opening the timetable</p> : soon.length ? <div class="rly-list">{soon.map((l) => <LeaveRow key={`${l.train.no}${l.dep}`} net={net} l={l} wk={wk} short />)}</div>
       : <p class="note">{first ? `No unreserved train soon. The next one leaves ${first.dep - wk < 1440 && Math.floor(first.dep / 1440) === Math.floor(wk / 1440) ? `at ${fmtTime(first.dep)}, in ${sayMins(first.dep - wk)}` : dayAt(first.dep, wk)}.` : "No unreserved train in the next 24 hours."}</p>}
   </div>;

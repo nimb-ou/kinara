@@ -8,7 +8,7 @@ import { FindView, HomeView, PlaceView } from "../places";
 import { RecordView, TrackView, recording } from "../record";
 import { DirectionsView } from "../route";
 import { RidingView, TrainView, TrainsView } from "../trains";
-import { AboutView, HelpView, MoneyView, NotesView, OfflineView, PlanView, SavedView, TripView } from "../trip";
+import { AboutView, CopyView, HelpView, MoneyView, NotesView, OfflineView, PlanView, SavedView, TripView } from "../trip";
 import { Icon } from "../ui/kit";
 import { compass, locate, sayKm, wantGps } from "./location";
 import { tick } from "./native";
@@ -21,7 +21,7 @@ const PAGES: Record<string, { tab: string; view: ComponentType; at: At }> = {
   trains: { tab: "trains", view: TrainsView, at: "full" }, train: { tab: "trains", view: TrainView, at: "half" }, riding: { tab: "trains", view: RidingView, at: "half" }, tickets: { tab: "trains", view: TicketsView, at: "full" },
   guide: { tab: "guide", view: GuideView, at: "half" }, town: { tab: "guide", view: TownView, at: "half" },
   record: { tab: "record", view: RecordView, at: "half" }, track: { tab: "record", view: TrackView, at: "half" },
-  trip: { tab: "trip", view: TripView, at: "full" }, saved: { tab: "trip", view: SavedView, at: "half" }, plan: { tab: "trip", view: PlanView, at: "half" }, money: { tab: "trip", view: MoneyView, at: "full" }, notes: { tab: "trip", view: NotesView, at: "full" }, help: { tab: "trip", view: HelpView, at: "full" }, offline: { tab: "trip", view: OfflineView, at: "full" }, about: { tab: "trip", view: AboutView, at: "full" }, words: { tab: "trip", view: WordsView, at: "full" }, boats: { tab: "trip", view: MovesView, at: "full" },
+  trip: { tab: "trip", view: TripView, at: "full" }, saved: { tab: "trip", view: SavedView, at: "half" }, plan: { tab: "trip", view: PlanView, at: "half" }, money: { tab: "trip", view: MoneyView, at: "full" }, notes: { tab: "trip", view: NotesView, at: "full" }, help: { tab: "trip", view: HelpView, at: "full" }, offline: { tab: "trip", view: OfflineView, at: "full" }, about: { tab: "trip", view: AboutView, at: "full" }, copy: { tab: "trip", view: CopyView, at: "full" }, words: { tab: "trip", view: WordsView, at: "full" }, boats: { tab: "trip", view: MovesView, at: "full" },
 };
 const place = new Map<string, number>(); // where each page was scrolled to, for going back
 const lastIn: Record<string, string> = {}; // the page each tab was left on

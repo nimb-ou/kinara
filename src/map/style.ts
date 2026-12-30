@@ -15,6 +15,12 @@ const night: Partial<Flavor> = {
   roads_label_minor: "#a9bdbd", roads_label_minor_halo: "#142a2e", roads_label_major: "#c4d4d3", roads_label_major_halo: "#142a2e", ocean_label: "#5da2ab", subplace_label: "#9fb5b5", subplace_label_halo: "#142a2e", city_label: "#e9f2f1", city_label_halo: "#142a2e", state_label: "#6d8788", state_label_halo: "#142a2e", country_label: "#6d8788",
   landcover: { grassland: "#16302f", barren: "#2a3129", urban_area: "#182f33", farmland: "#17322f", glacier: "#2a4448", scrub: "#17322f", forest: "#18362f" },
 };
+/** The ground the southern map (raw/fetch.sh) covers at a zoom: whole tiles, so more than its box when far away. */
+const SOUTH = [73.4, 7.9, 80.4, 15.6], row = (lat: number, n: number) => ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * n, latOf = (y: number, n: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / n))) * 180) / Math.PI;
+export function covers(z: number): [w: number, s: number, e: number, n: number] {
+  const n = 2 ** z, lon = (x: number) => (x / n) * 360 - 180, col = (l: number) => ((l + 180) / 360) * n;
+  return [lon(Math.floor(col(SOUTH[0]))), latOf(Math.floor(row(SOUTH[1], n)) + 1, n), lon(Math.floor(col(SOUTH[2])) + 1), latOf(Math.floor(row(SOUTH[3], n)), n)];
+}
 export function style(isDark: boolean): StyleSpecification {
   const flavor = { ...namedFlavor(isDark ? "dark" : "light"), ...(isDark ? night : day), regular: "Noto Sans Regular", bold: "Noto Sans Medium", italic: "Noto Sans Italic" } as Flavor;
   const base = (layers("k", flavor, { lang: "en" }) as LayerSpecification[])
@@ -22,5 +28,12 @@ export function style(isDark: boolean): StyleSpecification {
     .map((l) => { if (l.type === "symbol" && l.layout) { const { "icon-image": _, ...layout } = l.layout as any; return { ...l, layout }; } return l; });
   const at = base.findIndex((l) => l.id === "roads_rail"), rail = base[at] as any;
   if (rail) base.splice(at, 1, { ...rail, layout: {}, paint: { "line-color": flavor.railway, "line-width": ["interpolate", ["exponential", 1.4], ["zoom"], 10, 1.4, 14, 3, 18, 8] } }, { ...rail, id: "roads_rail_ties", minzoom: 12, layout: {}, paint: { "line-color": flavor.earth, "line-dasharray": [3, 3], "line-width": ["interpolate", ["exponential", 1.4], ["zoom"], 12, 0.8, 14, 1.4, 18, 4.5] } });
-  return { version: 8, glyphs: new URL("./fonts/{fontstack}/{range}.pbf", document.baseURI).href.replace(/%7B/g, "{").replace(/%7D/g, "}"), sources: { k: { type: "vector", tiles: ["k://{z}/{x}/{y}"], maxzoom: 14, attribution: "© OpenStreetMap · Overture" } }, layers: base };
+  // All of India in outline lies under the detailed map, which hides it wherever it has a tile. No borders: they would come from a source that draws them its own way.
+  const under = (ids: RegExp) => base.filter((l) => ids.test(l.id)).map((l) => ({ ...l, id: `i_${l.id}`, source: "i" }) as any);
+  // a name is left out where the detailed map writes its own
+  const names = under(/^places_(locality|region)$/).flatMap((l) => [4, 5, 6, 7].map((z) => { const [w, s, e, n] = covers(z);
+    return { ...l, id: `${l.id}_${z}`, minzoom: z, maxzoom: z === 7 ? 11 : z + 1, filter: ["all", ["==", ["get", "kind"], l.id.slice("i_places_".length)], ["!", ["within", { type: "Polygon", coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] }]]] }; }));
+  const ground = under(/^(earth|landcover|water|water_river|roads_major|roads_highway)$/);
+  base.splice(base.findIndex((l) => l.type === "symbol"), 0, ...names); base.splice(1, 0, ...ground);
+  return { version: 8, glyphs: new URL("./fonts/{fontstack}/{range}.pbf", document.baseURI).href.replace(/%7B/g, "{").replace(/%7D/g, "}"), sources: { i: { type: "vector", tiles: ["i://{z}/{x}/{y}"], maxzoom: 7, bounds: [67.5, 5.6, 98.5, 38] }, k: { type: "vector", tiles: ["k://{z}/{x}/{y}"], maxzoom: 14, attribution: "© OpenStreetMap · Overture" } }, layers: base };
 }
