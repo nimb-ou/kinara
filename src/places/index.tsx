@@ -26,7 +26,9 @@ import { catOf, GROUPS, kindOf, kindsFor } from "./cats";
 import { find, loadPlaces, lookup, near, plain, type Found } from "./data";
 import { DryNote, Listed } from "./drinks";
 import { OnNow } from "./festivals";
+import { Stn } from "./discover";
 import { Dotc, Facts, hires } from "./parts";
+import { Hero, Strip } from "./pics";
 import "./places.css";
 
 /** Where to measure from: you, or the middle of the map while GPS is off. */
@@ -63,7 +65,7 @@ function Results({ q }: { q: string }) {
 export function HomeView() {
   const q = query.value, at = origin(), known = !!here.value, t = at ? townsNear(at, 45) : [], st = at ? nearStations(at, 1)[0] : undefined, [good, setGood] = useState<Found[] | null>(null), cell = at ? `${at.lat.toFixed(2)},${at.lon.toFixed(2)}` : "";
   useEffect(() => { map.onHold((p) => { tick("tap"); go(spotPath({ ...p, name: "Pinned place" })); }); return () => map.onHold(null); }, []);
-  useEffect(() => { if (!at) return; void getWeather(at); let on = true; const id = setTimeout(() => void near(at, { cats: ["beach", "viewpoint", "lighthouse", "fort", "kayak", "surf", "cycle", "boat", "museum", "sight", "waterfall"], km: 9, limit: 8, by: "best" }).then((x) => on && setGood(x)).catch(() => {}), 350); return () => { on = false; clearTimeout(id); }; }, [cell, towns.value.length]);
+  useEffect(() => { if (!at) return; void getWeather(at); }, [cell]);
   useEffect(() => { map.pins("near", good?.length && !q ? good.map((f, i) => pinOf(f.spot, i)) : null, (k) => go(k)); return () => map.pins("near", null); }, [good, q]);
   const w = weather.value, wOk = w && at && km(w, at) < 30 && now.value - w.at < 20 * 3600_000, s = at && sun(new Date(now.value), at.lat, at.lon);
   const name = t[0] && t[0].km < 9 ? t[0].t.name : st ? st.station.name : "";
@@ -77,7 +79,7 @@ export function HomeView() {
       {at && <OnNow at={at} />}
       {t.length > 0 && <Sect title="Towns around here" end={<button type="button" onClick={() => go("guide")}>All towns</button>}>{t.slice(0, 3).map(({ t, km }) => <Row key={t.id} title={t.name} sub={t.tagline} end={sayKm(km)} onTap={() => go(`town/${t.id}`)} />)}</Sect>}
       {good && !good.length && !t.length && <p class="note" style="margin-top:14px">Nothing is listed within 9 km. {AREA}</p>}
-      {!!good?.length && <Sect title="Worth a look nearby">{good.map((f) => <SpotRow key={spotPath(f.spot)} f={f} />)}</Sect>}
+      {at && <Strip at={at} title="Worth a look nearby" end={<button type="button" onClick={() => go("discover")}>On the map</button>} map={setGood} />}
       {wOk && <Sect title="Next hours"><div class="wx">{w.hours.filter((h) => h.t > now.value - 3600_000).slice(0, 14).map((h) => <div key={h.t}>{clock(new Date(h.t))}<b>{Math.round(h.temp)}°</b>{h.rain >= 10 ? `${h.rain}% rain` : "dry"}</div>)}</div><p class="note">Open-Meteo, fetched {clock(new Date(w.at))}. {w.wave ? `Highest waves today about ${w.wave.max.toFixed(1)} m. ` : ""}Ask people on the beach about currents before swimming.</p></Sect>}
       <p class="note" style="margin-top:22px">Hold a finger on the map to pin any spot.</p>
       {known && asksAnew.value && iPhone && !native && <p class="note" style="margin-top:10px">Does the iPhone ask for your location each time you open Kinara? Settings, Apps, Safari, Location, Allow stops that, for every website in Safari.</p>}
@@ -127,9 +129,11 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
   useEffect(() => { let on = true; setBusy(true); set({ name, lat, lon, cat: name === "Pinned place" ? "pin" : "" }); void lookup(lat, lon, name).then((x) => { if (on) { if (x) set(x); setBusy(false); } }).catch(() => on && setBusy(false)); map.fly(lat, lon, Math.max(15, map.center?.zoom ?? 15)); return () => { on = false; }; }, [ll, name]);
   useEffect(() => { const c = catOf(s.cat || "pin"); map.pins("one", [{ lat, lon, icon: c.icon, color: c.color, key: "one", label: s.name, rank: 9 }], undefined, "one"); return () => map.pins("one", null); }, [s]);
   const me = here.value, d = me ? km(me, s) : null, st = nearStations(s, 1)[0], sv = isSaved(s), g = encodeURIComponent(`${s.name} ${s.area ?? ""}`.trim()), stay = GROUPS[0].cats.includes(s.cat);
+  const mine = me ? nearStations(me, 1)[0]?.station.code : undefined; // trains go there from the station near you
   const web = s.web ? (/^https?:/.test(s.web) ? s.web : `https://${s.web}`) : "", need = (u: string) => (online.value ? openUrl(u) : toast("That needs a network."));
   return <>
     <Head title={s.name} end={<Btn icon="bookmark-simple" kind={sv ? "main" : "quiet"} label={sv ? "Remove from saved" : "Save"} onTap={() => { toggleSaved(s); toast(sv ? "Removed from saved places" : "Saved. It is under Trip."); }} />} />
+    <Hero s={s} />
     {s.local && <p class="pl-local" lang={tongue(s.local)}>{s.local}</p>}
     <p class="pl-kind">{[kindOf(s) === s.name ? "" : s.cat ? kindOf(s) : "", s.price && s.price.length <= 24 && !s.priced ? s.price : stay && s.text ? "ask the price" : "", s.area].filter(Boolean).join(" · ")}</p>
     {s.phone && <div class="acts"><Btn kind="main" icon="phone" onTap={() => ring(s)}>Call {showPhone(s.phone)}</Btn>{isMobile(s.phone) && !s.central && <Btn icon="whatsapp-logo" label="WhatsApp" onTap={() => whatsapp(s.phone!, stay ? "Hello, do you have a room for one person tonight? What is the price?" : "")} />}</div>}
@@ -137,10 +141,12 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
     {s.central && <p class="note" style="margin-top:8px">This is the booking line of a chain or agency with many houses, not the house itself. Say which one you mean.</p>}
     <div class="ways">{(["walk", "cycle", "drive"] as const).map((m) => { const k = d === null ? null : d * 1.3, t = k === null ? null : (k * 60) / (m === "walk" ? 4.7 : m === "cycle" ? 13 : 26); return <button type="button" key={m} onClick={() => { tick(); go(toPath(s, m)); }}><b>{t === null ? "Way" : t > 600 ? sayKm(k!) : `~${sayMins(t)}`}</b><span><Icon n={m === "walk" ? "person-simple-walk" : m === "cycle" ? "bicycle" : "motorcycle"} size={16} />{m === "walk" ? "on foot" : m === "cycle" ? "cycle" : "by road"}</span></button>; })}</div>
     {(s.cat === "liquor" || s.cat === "toddy" || s.cat === "bar") && <DryNote at={s} />}
+    {s.doubt && <div class="warnbox"><Icon n="warning" /><span>Not confirmed. In December 2026 no page of its own showed that it still runs. {s.phone ? "Phone before you go." : "Ask in the town first."}</span></div>}
     {s.rough && <div class="warnbox"><Icon n="warning" /><span>Its exact spot is not known: the pin is only the middle of the area. Ask for directions {s.phone ? "on the phone" : "on the way"}.</span></div>}
     {s.single && !s.rough && <p class="note" style="margin-top:8px">Only one source gives its position. Ask on the way if you do not see it.</p>}
     {s.big && <p class="note" style="margin-top:8px">It covers a large area and the pin is its middle, not the entrance.</p>}
     {d !== null && <p class="note" style="margin-top:6px">{sayKm(d)} away in a straight line. Tap for the way, also without a network.</p>}
+    {st && st.km > 0.4 && st.km < 30 && s.cat !== "rail" && <Stn still kind="rail" ask={`For this place, ${sayKm(st.km)} off`} n={{ name: st.station.name, code: st.station.code, at: 0 }} start={mine && mine !== st.station.code ? mine : st.station.code} />}
     {s.ok && <div class="okbox"><Icon n="check" /><span><b>Approved by Kerala Tourism</b>{s.ok[0] === "Approved" ? "Serviced villa" : s.ok[0]}, valid until {new Date(s.ok[1]).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}. The phone number is from their official list.{s.ok[2] && <small>{s.ok[2]}</small>}</span></div>}
     <Facts s={s} />
     {s.lic && <Listed s={s} />}
@@ -153,7 +159,6 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
       {web && <Row lead={<Icon n="globe" />} title={s.web!.replace(/^https?:\/\/(www\.)?/, "")} sub="Website" onTap={() => need(web)} />}
       {stay && <Row lead={<Icon n="ticket" />} title="Rooms and prices" sub="Search on Booking.com" onTap={() => need(`https://www.booking.com/searchresults.html?ss=${g}`)} />}
       {s.cat !== "pin" && <Row lead={<Icon n="map-pin" />} title="Photos and reviews" sub="Google Maps" onTap={() => need(`https://www.google.com/maps/search/?api=1&query=${g}`)} />}
-      {st && <Row lead={<Icon n="train" />} title={st.station.name} sub={`Nearest station, ${sayKm(st.km)} away`} onTap={() => go(`trains/from/${st.station.code}`)} />}
       {s.town && <Row lead={<Icon n="compass" />} title={towns.value.find((t) => t.id === s.town)?.name ?? "Town"} sub="Town guide" onTap={() => go(`town/${s.town}`)} />}
       <Row lead={<Icon n="share-network" />} title={`${lat.toFixed(5)}, ${lon.toFixed(5)}`} sub="Share this place" onTap={() => void shareText(`${s.name}\nhttps://maps.google.com/?q=${lat},${lon}`)} />
       {s.src && <Row lead={<Icon n="info" />} title={s.src.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]} sub="Where this comes from" onTap={() => need(s.src!)} />}

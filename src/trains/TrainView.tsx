@@ -8,10 +8,10 @@ import { dayMs, dayNo } from "../core/days";
 import { daysLabel, fmtTime, shiftDays } from "../core/format";
 import type { Network, Train } from "../core/network";
 import type { Dot } from "../map/map";
-import { Btn, Empty, Head, Icon } from "../ui/kit";
+import { Btn, Empty, Head, Icon, Row } from "../ui/kit";
 import { dayQuery, TrainChange, toldWord } from "./change";
 import { seatLong, seatShort } from "./kinds";
-import { clock, dayAt, dotAt, from1, Line, Need, path, townsAt, townShort, useDrawn, weekMinute, type Stop, dateFull } from "./parts";
+import { clock, dayAt, dotAt, from1, Line, Need, path, shortName, townsAt, townShort, useDrawn, weekMinute, type Stop, dateFull } from "./parts";
 import { underWay } from "./onboard";
 import { alsoNo, DAY, nextDep, seatIn, startOf } from "./plan";
 import { byNo, kindAt, noAt, renumOf } from "./renum";
@@ -79,6 +79,7 @@ function One({ net, all }: { net: Network; all: Train[] }) {
     <h2 class="rly-lh">Where it stops</h2>
     {!early && a > 1 && <button type="button" class="rly-earlier" onClick={() => setEarly(true)}><Icon n="caret-up" size={16} />{a} stops before {board.name}</button>}
     <Line label={`Stops of ${no}`} stops={rows} onTap={(j) => setOpen(open === j ? -1 : j)} />
+    {b > a && <Row lead={<Icon n="binoculars" fill />} title="What lies along this ride" sub={`Beaches, sights, food and drinks between ${shortName(board)} and ${shortName(net.stations[t.st[b]])}`} end={<Icon n="caret-right" size={18} />} onTap={() => go(`discover/rail/${board.code}/${net.stations[t.st[b]].code}`)} />}
     <h2 class="rly-lh">About this train</h2>
     <dl class="rly-facts">
       <div><dt>Ticket</dt><dd>{seatLong(t, seat)}{seat !== "reserved" && <button type="button" class="rly-more" onClick={() => go("tickets")}>Unreserved ticket rules</button>}</dd></div>

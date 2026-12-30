@@ -1,10 +1,10 @@
 .fromline { display: flex; width: calc(100% + 32px); margin: 0 -16px; padding: 6px 16px; min-height: 44px; align-items: center; gap: 12px; font-size: 16px; color: var(--ink2); } .fromline span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .fromline b { color: var(--ink); font-weight: 650; } .fromline em { font-style: normal; font-weight: 600; color: var(--sea); }
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6px 0 12px; border-radius: 12px; background: var(--press); overflow: hidden; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6px 0 12px; border-radius: 4px; background: var(--press); overflow: hidden; }
 .modes button { min-height: 86px; padding: 10px 6px 9px 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 2px; position: relative; }
 .modes button + button::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--line); }
 .modes .mt { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600; color: var(--ink2); white-space: nowrap; }
 .modes b { font-size: 19px; line-height: 1.1; font-weight: 700; font-stretch: 88%; font-variant-numeric: tabular-nums; } .modes i { font-style: normal; font-size: 14px; line-height: 1.2; color: var(--ink2); }
-.modes button[aria-pressed="true"] { background: var(--ink); color: var(--card); border-radius: 12px; } .modes button[aria-pressed="true"] :is(.mt, i) { color: inherit; } .modes button[aria-pressed="true"]::before, .modes button[aria-pressed="true"] + button::before { display: none; }
+.modes button[aria-pressed="true"] { background: var(--ink); color: var(--card); border-radius: 4px; } .modes button[aria-pressed="true"] :is(.mt, i) { color: inherit; } .modes button[aria-pressed="true"]::before, .modes button[aria-pressed="true"] + button::before { display: none; }
 .arrive { font-size: 17px; margin-bottom: 10px; } .light { display: flex; gap: 8px; margin: -2px 0 12px; font-size: 16px; } .light .ic { margin-top: 2px; }
 .elsewhere { margin-top: 6px; } .roads { margin-top: 12px; }
 .turnmark path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }

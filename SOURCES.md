@@ -17,6 +17,12 @@ The app shows the short form of this under Trip, "About the information". Dates 
 | Railway lines | OpenStreetMap | Sept 2026 | ODbL |
 | Which coaches are unreserved | Kind of train; for 74 pairs a page about that very train, most often Wikipedia, seen from Jan 2025 on (`content/coaches.json`, with the quoted line) | Dec 2026 | MEMU, DEMU and passenger trains are unreserved. "Has general coaches" needs such a page; "usually has" goes by the kind of train |
 | Stays approved by the state | Kerala Tourism, "Where to stay" (`content/approved.json`) | 29 Dec 2026 | Official list with number, address and the date until which the class is valid |
+| Sights | Wikidata (CC0) and OpenStreetMap (ODbL), one sentence from Wikipedia (CC BY-SA 4.0) | Dec 2026 | 1,434 sights (`pipeline/sights*.py`). Left out: what Wikidata gives a date of closing or demolition, and four found closed to visitors (`content/sights-out.json`) |
+| Photographs | Wikimedia Commons, each under its own free licence (CC0, CC BY, CC BY-SA, public domain) | Dec 2026, addresses only | 1,371 photographs, one per sight (`pipeline/photos.py`). The app loads them from Commons in its standard sizes when they are looked at, names who took them and links to the page. Nothing is copied into this repository |
+| Government drink shops | Bevco (warehouse pages, shop locations), Consumerfed (page of Aug 2022), KTDC motels, TASMAC for Kanniyakumari less the shops closed in 2026, Mahe's licence list of 15 Dec 2025 | Nov and Dec 2026 | Official lists (`pipeline/licensed.py`). No public list exists of Kerala's bars, beer parlours and clubs, or of Karnataka's shops: those are open listings and say so |
+| Toddy shops | Kerala, G.O.(Ms) No. 89/2023/Taxes, less the groups unsold or cancelled on 31 Jan 2026 | Dec 2026 | The licences ran to 31 March 2026. No newer list was found, and the app says so on every shop |
+| Things to do, bicycle and scooter hire | The providers' own pages or official ones, each linked (`pipeline/things.py`) | Dec 2026 | Often only the locality is known. Nobody was phoned |
+| Festivals | Kerala Tourism's digital event calendar 2027, Karnataka Tourism's events page | Dec 2026 | Dates can move; the app says to ask there |
 | Bus stand numbers, boat times, ticket rules | Official sites where possible, each with its link | Dec 2026 | See `content/move.json` |
 | Weather, waves | Open-Meteo, when there is a network | live | CC BY 4.0. The position is rounded to about a kilometre before asking |
 | Sunrise and sunset | Computed on the phone | | |
@@ -29,6 +35,7 @@ says over every list in the south that the rest are December's. When the new tim
 
 **Town guides, checked on 30 December 2026.** Every website named in a guide was opened and every phone number looked for on it
 (`pipeline/check_guide.py`, `content/checks.json`). Places that could not be shown to exist or to be open were taken out (109), wrong
-numbers corrected (`content/fixes.json`, each with its reason). Nobody was phoned.
+numbers corrected (`content/fixes.json`, each with its reason). 16 activities stay in with the words "not confirmed": no page of their own
+showed in December 2026 that they still run. Nobody was phoned.
 
-Not used: RailRadar, NTES or other railway back ends, Google Maps data, text or pictures copied from booking sites.
+Not used: RailRadar, NTES or other railway back ends, Google Maps data, text or pictures copied from booking sites. Openverse is not used either: its robots file asks programs to stay out.

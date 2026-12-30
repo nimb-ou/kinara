@@ -6,6 +6,8 @@ import { sayKm, sayMins, walkMins, wantGps } from "../app/location";
 import { call, isMobile, openUrl, showPhone, tick, whatsapp } from "../app/native";
 import { CallNote } from "../places/callnote";
 import { TownFestivals } from "../places/festivals";
+import { townShort } from "../trains/parts";
+import { Strip as Pictures } from "../places/pics";
 import { ring } from "../trip/calls";
 import { rail, stationBy } from "../app/rail";
 import { sheet, wide } from "../app/sheet";
@@ -45,13 +47,12 @@ export function GuideView() {
     return () => clearTimeout(t);
   }, [ok, sig, mapReady.value]);
   useEffect(() => () => map.dots("guide", null), []);
-  if (!ok) return <><Head title="Guide" noBack /><LoadState bad={bad} again={again} /></>;
+  if (!ok) return <><Head title="Towns" home="discover" /><LoadState bad={bad} again={again} /></>;
   const areas = [...new Set(list.map((t) => t.area ?? ""))], opts = wants(all);
   const spot = f ? onStrip(strip(all), f) : null;
   return <>
-    <Head title="Guide" sub={`${all.length} towns, north to south`} noBack />
+    <Head title="Towns" sub={`${all.length} guides, north to south`} home="discover" />
     <Field value={query.value} onInput={(v) => (query.value = v)} hint="Town, beach, stay or food" />
-    {!q && !w && <Row lead={<span class="dotc" style={{ background: "var(--do)" }}><Icon n="confetti" fill size={18} /></span>} title="Festivals" sub="What is on, and the crowds that come with it" end={<Icon n="caret-right" size={18} />} onTap={() => go("festivals")} />}
     {!q && opts.length > 0 && <div class="g-wants"><Chips label="Only towns with" value={w || null} options={opts.map((o) => ({ v: o.id, t: o.t, icon: o.icon }))} onChange={(v) => (want.value = v === w ? "" : v)} /></div>}
     {q ? <Hits q={q} hits={hits} /> : <>
       {w ? <p class="note g-count" role="status">{list.length === 1 ? "1 town" : `${list.length} towns`}<button type="button" onClick={() => (want.value = "")}>Show all</button></p>
@@ -146,7 +147,8 @@ function TownPage({ t }: { t: Town }) {
       <Head title={t.name} sub={t.tagline} home="guide" end={<Btn icon="bookmark-simple" kind={sv ? "main" : "quiet"} label={sv ? "Remove from saved" : "Save this town"} onTap={() => { toggleSaved(self); toast(sv ? "Removed from saved places" : "Saved. It is under Trip."); }} />} />
       <Chips label="Go to" value={sec} options={secs.map(([v, x]) => ({ v, t: x }))} onChange={jump} />
     </div>
-    <div data-sec="about"><p class="g-about">{said(t.about)}</p>{t.known_for.length > 0 && <p class="g-known">Known for: {t.known_for.join(", ")}</p>}{here.value && <p class="note">{kmHere(t)} from you in a straight line</p>}</div>
+    <div data-sec="about"><p class="g-about">{said(t.about)}</p>{t.known_for.length > 0 && <p class="g-known">Known for: {t.known_for.join(", ")}</p>}{here.value && <p class="note">{straight(here.value, t) < 1.5 ? `You are in ${townShort(t)} now` : `${kmHere(t)} from you in a straight line`}</p>}</div>
+    <Pictures at={t} km={10} title="Worth a look" end={<button type="button" onClick={() => { map.fly(t.lat, t.lon, 12.4); setTimeout(() => go("discover"), 60); }}>On the map</button>} />
     {t.arrive.length > 0 && S({ s: "arrive", title: "Getting here", children: <>
       {t.arrive.map((a, i) => { const s = a.station ? stationBy(a.station) : null; return <div key={i} class="g-arrive">{a.station && <p class="g-from"><Board small name={s?.name ?? a.station} code={a.station} onTap={() => go(`trains/from/${a.station}`)} />{a.km ? <span>{a.km} km</span> : null}</p>}<p>{said(a.text)}</p></div>; })}
       <Btn kind="main" wide icon="navigation-arrow" onTap={() => go(toPath(t))}>Directions to {t.name}</Btn>
@@ -210,7 +212,7 @@ const SWIM = { ok: ["check", "People swim here in calm weather", "good"], care: 
 const VEG = { veg: "vegetarian", both: "veg and non-veg", nonveg: "non-veg" };
 function Entry({ t, k, i }: { t: Town; k: Key; i: Item }) {
   const s = fromGuide(t, k, i), c = catOf(s.cat), sw = k === "beaches" ? SWIM[i.swim ?? ""] : null;
-  const facts = [k === "drink" || k === "do" ? c.t : "", i.veg ? VEG[i.veg] : "", i.price ? said(i.price) : "", i.hours ? said(i.hours) : "", here.value && i.lat ? `${sayKm(straight(here.value, s))} away` : i.lat && straight(s, t) > 0.3 && straight(s, t) < 3 ? `${sayMins(walkMins(straight(s, t)))} on foot from the middle of town` : ""].filter(Boolean).join(", ");
+  const facts = [k === "drink" || k === "do" ? c.t : "", i.doubt ? "not confirmed, phone first" : "", i.veg ? VEG[i.veg] : "", i.price ? said(i.price) : "", i.hours ? said(i.hours) : "", here.value && i.lat ? `${sayKm(straight(here.value, s))} away` : i.lat && straight(s, t) > 0.3 && straight(s, t) < 3 ? `${sayMins(walkMins(straight(s, t)))} on foot from the middle of town` : ""].filter(Boolean).join(", ");
   return <div class="g-entry">
     <button type="button" class="g-open" onClick={() => { tick("select"); go(spotPath(s)); }}><span class="dotc" style={{ background: `var(${c.color})` }}><Icon n={c.icon} fill size={18} /></span><span class="g-mid"><b>{i.name}</b>{facts && <span class="g-facts">{facts[0].toUpperCase() + facts.slice(1)}</span>}{sw && <span class={`g-swim ${sw[2]}`}><Icon n={sw[0]} size={17} />{sw[1]}</span>}{i.text && <p>{said(i.text)}</p>}{i.phone && <span class="note"><Number_ i={i} /></span>}</span></button>
     {i.phone && <Btn icon="phone" label={`Call ${i.name}`} onTap={() => call(i.phone!)} />}

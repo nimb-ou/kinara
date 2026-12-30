@@ -27,9 +27,12 @@ const licOf = (d: Raw, i: number) => { const l = d.lic?.[i]; return l ? { list: 
 /** The official lists themselves: who publishes them and of what day they are. */
 export const licences = async () => { const { raw } = await loadPlaces(); return { lists: raw.lists ?? [], seen: raw.licSeen ?? "" }; };
 export interface Found { spot: Spot; km: number; /** why it is in the answer, when its name does not say it: "also Alleppey", "Public boat to Kottayam" */ note?: string }
-const itemCat = (k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item) => (k === "stay" ? (i.kind ?? "hotel") : k === "eat" ? "restaurant" : k === "drink" ? (i.kind === "beer" ? "bar" : (i.kind ?? "bar")) : k === "beaches" ? "beach" : ({ see: "sight", craft: "sight", festival: "sight", food: "restaurant" } as Record<string, string>)[i.kind ?? ""] ?? i.kind ?? "sight");
+const itemCat = (k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item) => (k === "stay" ? (i.kind ?? "hotel") : k === "eat" ? "restaurant" : k === "drink" ? (i.kind === "beer" ? "bar" : (i.kind ?? "bar")) : k === "beaches" ? "beach" : doCat(i));
+/** What the guides only call something to see, swim or walk at has a kind of its own in its name. */
+const NAMED: [RegExp, string][] = [[/\b(museum|planetarium)\b/i, "museum"], [/\btemple\b/i, "temple"], [/\b(church|cathedral|basilica|shrine|palli)\b/i, "church"], [/\blighthouse\b/i, "lighthouse"], [/\bfort\b/i, "fort"], [/\bfalls\b/i, "waterfall"], [/\bbeach\b/i, "beach"], [/\b(sanctuary|bird)/i, "nature"], [/ayurved|kalari/i, "ayurveda"]];
+const doCat = ({ kind = "see", name }: Item) => (["see", "craft", "walk", "swim"].includes(kind) || (kind === "boat" && / beach$/i.test(name)) ? NAMED.find(([r]) => r.test(name))?.[1] : undefined) ?? (({ see: "sight", craft: "sight", festival: "sight", food: "restaurant" } as Record<string, string>)[kind] ?? kind);
 /** A guide entry as a place. Without a position of its own it stands at the town. */
-export const fromGuide = (t: Town, k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item): Spot => ({ name: i.name, cat: itemCat(k, i), lat: i.lat ?? t.lat, lon: i.lon ?? t.lon, phone: i.phone || undefined, web: i.web || undefined, area: t.name, text: i.text, price: i.price, good: i.good, watch: i.watch, src: i.src, town: t.id, hours: i.hours, score: 2.2, band: i.band });
+export const fromGuide = (t: Town, k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item): Spot => ({ name: i.name, cat: itemCat(k, i), lat: i.lat ?? t.lat, lon: i.lon ?? t.lon, phone: i.phone || undefined, web: i.web || undefined, area: t.name, text: i.text, price: i.price, good: i.good, watch: i.watch, src: i.src, town: t.id, hours: i.hours, score: i.doubt ? 1.2 : 2.2, band: i.band, doubt: i.doubt ? true : undefined });
 /** A name without its ending words and vowels: "Hotel Royal Park Alleppey" begins like "Royale Park". */
 const bones = (s: string) => plain(s).replace(/\b(the|hotels?|resorts?|home ?stays?|house|by|and)\b/g, "").replace(/[aeiou ]/g, "").replace(/(.)\1+/g, "$1");
 const alike = (a: string, b: string) => { const p = bones(a), q = bones(b); return Math.min(p.length, q.length) > 4 && (p.startsWith(q) || q.startsWith(p)); };
@@ -39,18 +42,26 @@ const ONE = new Set(["beach", ...GROUPS.find((g) => g.id === "see")!.cats]);
 /** Things to do that are about being at a place: where a sight stands, the sight says what it is. */
 const SEEN = new Set(["walk", "village", "nature", "show", "swim"]);
 const alikeSight = (a: Spot, b: Spot) => ONE.has(a.cat) && ONE.has(b.cat) && km(a, b) < 1.5 && (plain(a.name) === plain(b.name) || (km(a, b) < 0.7 && alike(a.name, b.name)));
-const isSame = (a: Spot, b: Spot) => same(a, b) || alikeSight(a, b);
+/** Two entries of one name are one thing only when their kinds go together: a kayak school is not the toddy shop beside it. */
+const KIN = [new Set([...ONE, ...SEEN]), new Set(["cycle", "scooter"]), new Set(["kayak", "boat"]), new Set(["yoga", "ayurveda", "show"])];
+const kin = (a: string, b: string) => a === b || a === "town" || KIN.some((k) => k.has(a) && k.has(b));
+/** What is sold there: two shops at one spot stay two. */
+const TRADE = new Set(GROUPS.filter((g) => ["stay", "eat", "drink"].includes(g.id)).flatMap((g) => g.cats));
+const words = (s: Spot) => plain(s.name).split(" ").filter((w) => w.length > 2 && !["the", "and", "sree", "sri", "shri"].includes(w));
+/** At one spot, and every word of the shorter name is in the longer: "Guruvayur Temple", "Guruvayur Sri Krishna Temple". */
+const within = (a: Spot, b: Spot) => { if (TRADE.has(a.cat) || TRADE.has(b.cat) || !kin(a.cat, b.cat) || km(a, b) > (a.cat === "beach" && b.cat === "beach" ? 0.7 : 0.08)) return false; const [p, q] = [words(a), words(b)].sort((x, y) => x.length - y.length), miss = p.filter((w) => !q.some((v) => v.startsWith(w) || w.startsWith(v))).length; return p.length > 1 && q.length - p.length < 4 && (miss === 0 || (miss === 1 && p.length > 3)); };
+const isSame = (a: Spot, b: Spot) => same(a, b) || alikeSight(a, b) || within(a, b);
 /** Places by small squares of the map, to find the one that is meant without comparing them all. */
 class Near { private m = new Map<number, number[]>(); constructor(readonly list: Spot[] = []) { list.forEach((s, i) => this.put(s, i)); }
   private put(s: Spot, i: number) { const k = cellOf(s.lat, s.lon), c = this.m.get(k); if (c) c.push(i); else this.m.set(k, [i]); }
   add(s: Spot) { this.put(s, this.list.length); this.list.push(s); }
-  find(s: Spot) { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const i of this.m.get(cellOf(s.lat + a / G, s.lon + b / G)) ?? []) if (isSame(this.list[i], s)) return i; return -1; } }
+  find(s: Spot, fits: (had: Spot) => boolean = () => true) { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const i of this.m.get(cellOf(s.lat + a / G, s.lon + b / G)) ?? []) if (isSame(this.list[i], s) && fits(this.list[i])) return i; return -1; } }
 /** Every place with something written about it, once: what the guides mention, joined with the sights. */
 export const told = computed<Near>(() => {
   const out = new Near();
-  for (const t of towns.value) for (const k of ["stay", "eat", "drink", "do", "beaches"] as const) for (const i of t[k] ?? []) if (i.lat && i.lon) { const s = fromGuide(t, k, i), j = out.find(s), had = out.list[j]; if (!had || !(ONE.has(s.cat) || (had.cat === s.cat && km(had, s) < 0.1) || (had.name === s.name && km(had, s) < 0.05))) out.add(s); } // one beach in two guides is one beach
-  for (const s of things.value) { const j = out.find(s), g = out.list[j]; if (!g || g.cat === "town") out.add(s); else out.list[j] = { ...s, ...Object.fromEntries(Object.entries(g).filter(([, v]) => v !== undefined)), cat: g.cat === "sight" ? s.cat : g.cat, price: s.price ?? g.price, phone: s.phone ?? g.phone, rents: s.rents, score: 2.4 } as Spot; }
-  for (const s of sights.value) { const j = out.find(s); if (j < 0) out.add(s); else { const g = out.list[j]; out.list[j] = { ...g, cat: ONE.has(g.cat) || SEEN.has(g.cat) ? s.cat : g.cat, word: s.word, local: s.local, fame: s.fame, wiki: g.text ? undefined : s.wiki, text: g.text ?? s.text, id: s.id, big: s.big, score: Math.max(g.score ?? 0, s.score ?? 0) + 0.3 }; } }
+  for (const t of towns.value) for (const k of ["stay", "eat", "drink", "do", "beaches"] as const) for (const i of t[k] ?? []) if (i.lat && i.lon) { const s = fromGuide(t, k, i), j = out.find(s, (h) => kin(h.cat, s.cat)), had = out.list[j]; if (!had || !(ONE.has(s.cat) || (had.cat === s.cat && km(had, s) < 0.1) || (had.name === s.name && km(had, s) < 0.05))) out.add(s); } // one beach in two guides is one beach
+  for (const s of things.value) { const j = out.find(s, (g) => kin(g.cat, s.cat) || (ONE.has(g.cat) && !TRADE.has(s.cat) && plain(g.name) === plain(s.name))), g = out.list[j]; if (!g || g.cat === "town") out.add(s); else out.list[j] = { ...s, ...Object.fromEntries(Object.entries(g).filter(([, v]) => v !== undefined)), cat: g.cat === "sight" ? s.cat : g.cat, price: s.price ?? g.price, phone: s.phone ?? g.phone, rents: s.rents, score: 2.4, doubt: undefined } as Spot; }
+  for (const s of sights.value) { const j = out.find(s, (g) => !g.id && (ONE.has(g.cat) || SEEN.has(g.cat)) && (plain(g.name) === plain(s.name) || (g.cat === "beach") === (s.cat === "beach"))); if (j < 0) out.add(s); else { const g = out.list[j], own = ONE.has(g.cat) && g.cat !== "sight" && g.cat !== s.cat; out.list[j] = { ...g, cat: own ? g.cat : s.cat, word: own ? undefined : s.word, local: s.local, fame: s.fame, wiki: g.text ? undefined : s.wiki, text: g.text ?? s.text, id: s.id, big: s.big, score: Math.max(g.score ?? 0, s.score ?? 0) + 0.3 }; } }
   return out;
 });
 const written = () => Promise.all([loadGuide(), loadSights(), loadThings()].map((p) => p.catch(() => {})));

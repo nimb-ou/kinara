@@ -32,7 +32,7 @@ export const dayAt = (m: number, today: number) => { const at = Math.floor(m / D
 /** The end of a link to the trains page: from that moment on. Nothing when it is past, or beyond the week the page can show. */
 export const from1 = (m: number, wk: number) => (m <= wk || Math.floor(m / DAY) - Math.floor(wk / DAY) > 6 ? "" : `?at=${fmtTime(m)}${Math.floor(m / DAY) === Math.floor(wk / DAY) ? "" : `&day=${((Math.floor(m / DAY) % 7) + 7) % 7}`}`);
 
-export const shortName = (s: { name: string }) => s.name.replace(/^KSR /, "").replace(/ (Junction|Jn\.?|Central|Terminus|Sivagiri)$/i, "");
+export const shortName = (s: { name: string }) => s.name.replace(/^KSR /, "").replace(/ (Junction|Jn\.?|Central|Terminus|Sivagiri|Halt Station|Halt)$/i, "");
 const townMap = computed(() => {
   const m = new Map<string, Town[]>();
   for (const t of towns.value) for (const c of t.stations) (m.get(c) ?? m.set(c, []).get(c)!).push(t);

@@ -14,7 +14,7 @@
 .g-state { min-height: 30px; align-items: center; } .g-state .g-line { align-self: stretch; } .g-state > span:last-child { font-size: 15px; color: var(--ink2); font-weight: 600; }
 .g-you { min-height: 44px; } .g-you .g-line i { background: var(--you); border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--you); } .g-you .g-t { color: var(--you); font-weight: 700; }
 /* a town */
-.g-top { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 0 16px 6px; background: var(--card); border-radius: 16px 16px 0 0; border-bottom: 1px solid var(--line); } .g-top .head { position: static; }
+.g-top { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 0 16px 6px; background: var(--card); border-bottom: 1px solid var(--line); } .g-top .head { position: static; }
 .town .sect { margin-top: 30px; } .town .sect > h2 { font-size: 21px; font-weight: 750; font-stretch: 88%; } .town .sect > h2 button { min-height: 44px; margin: -12px 0; }
 .g-about { margin-top: 14px; font-size: 18px; line-height: 1.45; } .g-known { margin-top: 10px; } .town .note { margin-top: 8px; }
 .g-arrive { margin: 6px 0 14px; } .g-from { display: flex; align-items: center; gap: 10px; min-height: 44px; } .g-from .board { min-height: 34px; align-items: center; }

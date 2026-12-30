@@ -11,7 +11,7 @@ const css = readFileSync("src/ui/base.css", "utf8"), rule = (sel: string) => css
 describe("the panel on an iPhone", () => {
   it("takes its own touches, or Safari does not scroll it at all", () => { for (const s of [".over", ".scroller", ".sheet"]) expect(rule(s)).not.toContain("pointer-events"); });
   it("lies in a frame that cuts off the empty part above it, so that the map gets those touches", () => {
-    expect(rule(".over")).toContain("overflow: hidden"); expect(readFileSync("src/app/shell.tsx", "utf8")).toContain('<div class="over"><div class="scroller"');
+    expect(rule(".over")).toContain("overflow: hidden"); expect(readFileSync("src/app/shell.tsx", "utf8")).toMatch(/<div class=\{`over[^>]*>\{split && <Grip \/>\}<div class="scroller"/);
   });
   it("does not move while the finger is still on a field, or the tap hits what comes under it", () => { for (const f of globSync("src/**/*.tsx")) expect(readFileSync(f, "utf8"), f).not.toMatch(/onPointerDown=\{\(\) => sheet\./); });
   it("two fingers never zoom the page itself", () => { expect(css).toMatch(/^html, body, #app \{[^}]*touch-action: pan-x pan-y/m); expect(readFileSync("src/main.tsx", "utf8")).toContain('addEventListener("gesturestart"'); });

@@ -13,6 +13,7 @@ import { Btn, Empty, Head, Icon, Row, Sect, Wait } from "../ui/kit";
 import { compassWord, type Mode, type Turn, type Way, type Why } from "./graph";
 import { endNav, nav, startNav, type Nav } from "./nav";
 import "./route.css";
+import { alongRoad } from "../places/discover";
 import { lightNote } from "./sun";
 import { findWay, roadsPart } from "./ways";
 export { path } from "./ways";
@@ -119,6 +120,7 @@ function Directions({ to, name }: { to: { lat: number; lon: number }; name: stri
       </>}
       {typeof res === "string" && <Away why={res} mode={mode} from={from} to={to} live={!chosen} retry={() => { setWays({}); setAgain(again + 1); }} />}
     </>}
+    {way && from && way.km > 0.8 && <Row lead={<Icon n="binoculars" fill />} title="Places along this way" sub="Beaches, sights, food and drinks beside it" end={<Icon n="caret-right" size={18} />} onTap={() => go(alongRoad(r.parts[1], r.parts[2] ?? "", mode, { lat: from.lat, lon: from.lon, name: chosen?.name ?? "here" }))} />}
     {!(typeof res === "string") && <div class="elsewhere"><Btn kind="plain" onTap={() => void google(to, mode)}>Open in Google Maps</Btn></div>}
     {other && <Row title={`Still guiding you to ${other.name}`} sub="Tap to go back to it" onTap={() => go(`to/${other.key}/${seg(other.name)}?by=${other.mode}`)} end={<Icon n="caret-right" />} />}
     {way && <Sect title={steps.length > 2 ? `${steps.length - 1} steps` : "The way"}>

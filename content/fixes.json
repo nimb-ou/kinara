@@ -522,7 +522,8 @@
 "why": "checked 30 Dec 2026"
 },
 "varkala|do|Sanjeevani Ayurveda Hospital": {
-"drop": "No such hospital found in Varkala."
+"drop": "No such hospital found in Varkala.",
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
 },
 "anchuthengu|do|Kayaloram Restaurant and Boating": {
 "drop": "No page names it at Anchuthengu."
@@ -772,7 +773,8 @@
 "kuttanad|do|Amphibianz Kayaking Club, Alleppey": {
 "src": "https://about.me/amphibianzkayaking",
 "why": "checked 30 Dec 2026",
-"two": "https://about.me/amphibianzkayaking"
+"two": "https://about.me/amphibianzkayaking",
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
 },
 "kuttanad|drink|A/C Canal Toddy Shop and Restaurant": {
 "src": "https://www.justdial.com/Alappuzha/Ac-Canal-Toddy-Shop-Ramankary/0477PX477-X477-230911054735-H4F4_BZDET",
@@ -849,7 +851,8 @@
 "drop": "No page found naming it."
 },
 "payyanur|do|Al-Ameen Kayaks": {
-"drop": "No page names this operator."
+"drop": "No page names this operator.",
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
 },
 "payyanur|drink|Archana Bar": {
 "drop": "Only Hotel Archana found, with no bar mentioned."
@@ -962,7 +965,8 @@
 "src": "https://www.keralatourism.org/homestays/kingfisher-home-stay-boats-club/3444",
 "why": "checked 30 Dec 2026",
 "text": "Homestay and boat club at Thekkuthai, Pozhiyoor, Poovar, with canopied motorboats on a backwater canal.",
-"two": "https://www.keralatourism.org/homestays/kingfisher-home-stay-boats-club/3444"
+"two": "https://www.keralatourism.org/homestays/kingfisher-home-stay-boats-club/3444",
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
 },
 "kannur|stay|KTDC Loom Land Kannur": {
 "phone": "9400008681",
@@ -974,5 +978,62 @@
 "own": true,
 "web": "https://www.ktdc.com/garden-house",
 "why": "the same number on its own page at ktdc.com, 30 Dec 2026"
+},
+"varkala|do|Sharanagati Yogahaus": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"kovalam|do|Atreya Ayurveda and Yoga Beach Retreat": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"alappuzha|do|Canoe Ville": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"marari|do|Canoe Ville": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"fort-kochi|do|Tropic Trails Cycling India": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"fort-kochi|do|Forte Kochi kayak and heritage cycle": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"kumbalangi|do|Forte Kochi kayak trip": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"bekal|do|Kayaking on the Kappil backwaters at Taj Bekal Resort": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"kannur|do|Ocean kayaking, Universal Adventures": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"munroe|do|Heaven of Munroe": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"cherthala|do|Kalavamkodam bird-watching by kayak": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"chavakkad|do|Nalumanikattu kayaking": {
+"doubt": "no page of its own or recent word of it was found on 30 Dec 2026"
+},
+"anchuthengu|do|Kayak Adventure": {
+"phone": "9745784679",
+"own": true,
+"text": "Water and land adventure operator at Arattumukku, Murukkumpuzha. Phone to ask what runs and the price.",
+"src": "https://kayakadventure.in/contact",
+"why": "the number on its own website, 30 Dec 2026"
+},
+"vadakara|do|Sargaalaya Kerala Arts and Crafts Village": {
+"phone": "9496998672",
+"own": true,
+"text": "Crafts village at Iringal where you can watch craftspeople at work and buy from them. It says it is being rebuilt while the gates stay open. Phone for the hours and the fee.",
+"src": "https://sargaalaya.in",
+"why": "the number on its own website, 30 Dec 2026"
+},
+"kanyakumari|do|Vattakottai Fort": {
+"text": "Old sea fort about 6 km north-east of town, with a beach beside it. Go by road: whether boats from the jetty still sail there was not confirmed. Check the sea before going in.",
+"why": "boats seen in January 2026, not confirmed since"
+},
+"kovalam|do|Walk to Vizhinjam harbour": {
+"drop": "Its source does not mention the harbour. The cave temple beside it is in the checked list."
 }
 }

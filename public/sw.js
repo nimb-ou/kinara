@@ -1,5 +1,6 @@
 // Keeps Kinara on the phone. Two stores:
 //   kinara-app-<version>  the app, trains, places, guide and fonts. Filled whole when a version installs, used first after that.
+//   kinara-pics           photographs that were on the screen once.
 //   kinara-data           the big map and road files, put there by src/app/offline.ts. "set.json" in it says which files belong
 //                         together, so a half-finished update never mixes old and new pieces.
 // The next line is filled in by scripts/files.mjs; a new version makes the browser install this file again.
@@ -81,8 +82,17 @@ async function list() {
   try { const r = await fetch(`${BASE}files.json`, { cache: "no-store", signal: AbortSignal.timeout(8000) }); if (r.ok) return r; } catch { /* no network */ }
   return (await mine()) ?? Response.error();
 }
+/** Photographs from Wikimedia Commons: kept once seen, the newest 900. */
+async function picture(req) {
+  const c = await caches.open("kinara-pics"), had = await c.match(req.url);
+  if (had) return had;
+  const r = await fetch(req);
+  if (r.ok && r.type === "cors") { await c.put(req.url, r.clone()); const k = await c.keys(); for (const old of k.slice(0, Math.max(0, k.length - 900))) void c.delete(old); }
+  return r;
+}
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
+  if (e.request.method === "GET" && u.host === "upload.wikimedia.org") return e.respondWith(picture(e.request));
   if (e.request.method !== "GET" || !u.href.startsWith(BASE)) return;
   const path = decodeURIComponent(u.href.slice(BASE.length).split(/[?#]/)[0]);
   if (u.searchParams.has("h")) return; // offline.ts fetching a piece: straight to the network

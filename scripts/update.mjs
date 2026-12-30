@@ -10,7 +10,7 @@ const server = createServer((q, r) => {
   r.writeHead(m ? 206 : 200, { "Content-Type": kind[f.split(".").pop()] ?? "application/octet-stream", "Content-Length": b - a + 1, "Accept-Ranges": "bytes", "Cache-Control": "max-age=600", ...(m && { "Content-Range": `bytes ${a}-${b}/${n}` }) }); createReadStream(f, { start: a, end: b }).pipe(r);
 }).listen(0); await wait(100);
 const base = `http://localhost:${server.address().port}/`, MB = () => { const x = (sent / 1e6).toFixed(1); sent = 0; return `${x} MB`; };
-const open = async () => { const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, userDataDir: dir, args: ["--use-angle=metal", "--enable-webgl", "--ignore-gpu-blocklist"] }), p = (await b.pages())[0]; await p.setViewport({ width: 393, height: 852, isMobile: true, hasTouch: true }); return { b, p }; };
+const open = async () => { const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, userDataDir: dir, args: ["--use-angle=metal", "--enable-webgl", "--ignore-gpu-blocklist", "--host-resolver-rules=MAP upload.wikimedia.org ~NOTFOUND"] }), p = (await b.pages())[0]; await p.setViewport({ width: 393, height: 852, isMobile: true, hasTouch: true }); return { b, p }; };
 const text = (p) => p.evaluate(() => document.body.innerText.replace(/\s+/g, " ")), running = (p) => p.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith("kinara-app-")).join(" "));
 let bad = 0, cut = 0; const say = (ok, what) => { if (!ok) bad++; console.log(ok ? "ok  " : "BAD ", what); };
 try {

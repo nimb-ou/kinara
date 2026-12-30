@@ -9,6 +9,10 @@ export const sheetAt = signal<At>("half");
 export const sheetTop = signal(0);
 export const wide = signal(innerWidth >= 900);
 export const PEEK = 214;
+/** On a page that shares the screen with the map: how much of the height the map has. Its list scrolls by itself below that edge. */
+export const edge = signal<number | null>(null);
+export const EDGES = [0.15, 0.41, 0.66];
+export const edgePx = (f = edge.value ?? 0) => Math.round(innerHeight * f);
 let el: HTMLElement | null = null;
 const px = (v: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v)) || 0, inset = () => px("--top"), tabs = () => 54 + px("--bot"); // as --tabs in base.css
 export const stops = () => { const h = innerHeight; const full = h - tabs() - PEEK - inset() - 8; return { peek: 0, /** the first screen: the board and the next trains show, the map keeps more than half */ low: Math.min(full, 128), half: Math.min(full, Math.max(0, Math.round(h * 0.56) - PEEK)), full }; };
@@ -23,16 +27,18 @@ export const sheet = {
     }, { passive: true });
     read();
   },
-  to(at: At, now = false) { if (!el || wide.value) return; const top = stops()[at]; if (now) sheetTop.value = cover(top); frame(true); el.scrollTo({ top, behavior: now || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); },
+  /** Share the screen with the map, or stop doing so. */
+  share(f: number | null) { edge.value = f; el?.parentElement?.classList.toggle("split", f !== null && !wide.value); /* at once: the next page is scrolled before it is drawn */ frame(false); sheetTop.value = cover(el?.scrollTop ?? 0); },
+  to(at: At, now = false) { if (!el || wide.value) return; if (edge.peek() !== null) { if (at === "full") sheet.share(EDGES[0]); return; } const top = stops()[at]; if (now) sheetTop.value = cover(top); frame(true); el.scrollTo({ top, behavior: now || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); },
   /** at least this open; leaves a taller sheet alone */
   open(at: At, now = false) { if (el && el.scrollTop < stops()[at] - 4) sheet.to(at, now); },
   get y() { return el?.scrollTop ?? 0; },
   set y(v: number) { frame(true); el?.scrollTo({ top: v, behavior: "instant" }); read(); },
 };
-const cover = (y: number) => (wide.value ? 0 : Math.min(innerHeight * 0.72, PEEK + y + tabs()));
+const cover = (y: number) => (wide.value ? 0 : edge.peek() !== null ? innerHeight - edgePx() : Math.min(innerHeight * 0.72, PEEK + y + tabs()));
 /** Open to the top of the screen, or only from the panel's upper edge (and the 14 px of its shadow above it). */
 function frame(open: boolean) {
-  const f = el?.parentElement; if (!f) return;
+  const f = el?.parentElement; if (!f) return; if (edge.peek() !== null && !wide.value) { f.style.top = `${edgePx()}px`; document.documentElement.style.setProperty("--edge", `${edgePx()}px`); return; }
   f.style.top = open || wide.value ? "0px" : `${Math.max(0, Math.round(el!.querySelector(".sheet")!.getBoundingClientRect().top) - 14)}px`;
 }
 let t = 0, held = false;

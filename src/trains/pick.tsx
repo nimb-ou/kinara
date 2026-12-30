@@ -14,10 +14,10 @@ import { findStations } from "./search";
 const recent = kept<string[]>("stations", []);
 export const used = (code: string) => { if (recent.peek()[0] !== code) recent.value = [code, ...recent.peek().filter((c) => c !== code)].slice(0, 8); };
 
-export function PickStation({ to, onPick, onNone }: { to: boolean; onPick: (code: string) => void; /** for To: no particular place · for From: the nearest one */ onNone: () => void }) {
-  return <><Head title={to ? "Where to?" : "From where?"} home="trains" /><Need what="stations">{() => <Body to={to} onPick={onPick} onNone={onNone} />}</Need></>;
+export function PickStation({ to, onPick, onNone, onBack }: { to: boolean; onPick: (code: string) => void; /** for To: no particular place · for From: the nearest one */ onNone?: () => void; /** where it is not a page of its own */ onBack?: () => void }) {
+  return <><Head title={to ? "Where to?" : "From where?"} home="trains" onBack={onBack} /><Need what="stations">{() => <Body to={to} onPick={onPick} onNone={onNone} />}</Need></>;
 }
-function Body({ to, onPick, onNone }: { to: boolean; onPick: (code: string) => void; onNone: () => void }) {
+function Body({ to, onPick, onNone }: { to: boolean; onPick: (code: string) => void; onNone?: () => void }) {
   const [q, setQ] = useState(""), net = rail.value!, at = here.value;
   const near = useMemo(() => (at ? nearStations(at, 5) : []), [net, at && Math.round(at.lat * 200), at && Math.round(at.lon * 200)]);
   const hits = useMemo(() => findStations(net, towns.value, q), [net, q, towns.value]);
@@ -28,8 +28,8 @@ function Body({ to, onPick, onNone }: { to: boolean; onPick: (code: string) => v
   return <div class="tr">
     <Field value={q} onInput={setQ} hint="Station, town or code" focus />
     {q.trim() ? hits.length ? <div class="rly-list">{hits.map((h) => line(h.st, { title: h.town, via: h.via }))}</div> : <Empty title={`No station called “${q.trim()}”`} text="Try the first letters, an older name, or the station code on the yellow board." /> : <>
-      {to && <Row title="Anywhere" sub="See what leaves next and how far you can get" onTap={onNone} />}
-      {!to && at && <Row title="The nearest station" sub="Changes as you move" onTap={onNone} />}
+      {to && onNone && <Row title="Anywhere" sub="See what leaves next and how far you can get" onTap={onNone} />}
+      {!to && at && onNone && <Row title="The nearest station" sub="Changes as you move" onTap={onNone} />}
       {!at && <div class="note rly-nogps">{locState.value === "asking" ? "Looking for GPS." : <Btn icon="crosshair-simple" onTap={wantGps}>Show the nearest stations</Btn>}</div>}
       {near.length > 0 && <Sect title="Near you">{near.map((n) => line(n.station))}</Sect>}
       {pick.length > 0 && <Sect title="Used lately">{pick.map((s) => line(s))}</Sect>}

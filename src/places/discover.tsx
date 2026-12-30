@@ -1,0 +1,221 @@
+// Discover: follow a railway, the shore or a road and see what lies along it, or look around one piece of the map.
+// The map stays above and the list runs below it; each shows what the other is at. Yellow boards say where to get off the train.
+import { signal } from "@preact/signals";
+import type { ComponentChildren } from "preact";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { km, sayKm, sayMins, walkMins } from "../app/location";
+import { showPhone, tick } from "../app/native";
+import { nearStations, rail, stationBy } from "../app/rail";
+import { EDGES, sheet, sheetAt } from "../app/sheet";
+import { back, go, here, route, seg } from "../app/state";
+import { spotPath, type Spot } from "../app/types";
+import { towns, townsNear } from "../guide/data";
+import { map, mapReady, moved, panned, type LatLon } from "../map/map";
+import type { Network } from "../core/network";
+import type { Mode } from "../route/graph";
+import { shortName, townShort } from "../trains/parts";
+import { PickStation } from "../trains/pick";
+import { Btn, Chips, Empty, Icon, Row, Sect, Wait } from "../ui/kit";
+import { paintOf } from "../ui/sign";
+import { alongLine, byStop, type Node, type Stop } from "./along";
+import { catOf, GROUPS, kindOf, WORTH } from "./cats";
+import { collect, type Box } from "./data";
+import { DryNote } from "./drinks";
+import { coastLine, railLine, roadLine, shoreTowns, type Kind, type Line } from "./follow";
+import { hires } from "./parts";
+import { loadPhotos, photoOf } from "./photos";
+import { Pic } from "./pics";
+import "./discover.css";
+
+/** What stands on the map above the list: the name of the line. */
+export const onMap = signal<ComponentChildren>(null);
+const of = (id: string) => GROUPS.find((g) => g.id === id)!.cats;
+const SHOW = [
+  { id: "", t: "Worth a stop", ask: "For any of these", none: "Nothing worth a stop is listed", cats: WORTH }, { id: "beach", t: "Beaches", ask: "For a beach", none: "No beach is listed", cats: of("beach") }, { id: "see", t: "Sights", ask: "To see these", none: "No sight is listed", cats: of("see") },
+  { id: "do", t: "Things to do", ask: "For these", none: "No activity is listed", cats: of("do").filter((c) => c !== "ayurveda") }, { id: "drink", t: "Toddy and bars", ask: "For a drink", none: "No bar, toddy shop or liquor shop is listed", cats: of("drink") }, { id: "eat", t: "Food", ask: "To eat", none: "No place to eat is listed", cats: of("eat") },
+  { id: "stay", t: "Stay", ask: "To sleep", none: "No place to stay is listed", cats: of("stay") }, { id: "ride", t: "Bikes to hire", ask: "To hire a bike", none: "Nobody who hires out bikes is listed", cats: of("ride") },
+];
+type Show = (typeof SHOW)[number];
+const calm = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
+
+/** The first sentence, or what else is known in a few words. */
+function about(s: Spot) {
+  const t = s.text?.match(/^.{12,}?[.!?](?=\s|$)/)?.[0] ?? s.text; if (t) return t;
+  return [s.rents ? hires(s.rents) : kindOf(s) === s.name ? "" : kindOf(s), s.price && s.price.length < 40 ? s.price : "", s.ok ? "approved by Kerala Tourism" : "", s.area && !s.name.includes(s.area) ? s.area : ""].filter(Boolean).join(", ");
+}
+const DRINK = new Set(["toddy", "bar", "liquor"]);
+function Card({ s, facts, on }: { s: Spot; facts: ComponentChildren; on: boolean }) {
+  return <button type="button" class={`pcard${on ? " on" : ""}`} data-k={spotPath(s)} onClick={() => { tick("select"); go(spotPath(s)); }}><Pic s={s} small={DRINK.has(s.cat) && s.phone ? showPhone(s.phone) : undefined} /><span class="pc-t"><b>{s.name}<i class="vh">. </i></b><span class="pc-x">{about(s)}<i class="vh"> </i></span>{s.doubt && <span class="pc-d">Not confirmed, phone first</span>}<span class="pc-f"><i />{facts}</span></span></button>;
+}
+const STICK = 122; // the filters and the board that stay at the top of the list
+const scroller = () => document.querySelector<HTMLElement>(".scroller")!;
+/** The card at the top of the list, and a way to bring one there. */
+function useTop(sig: string): { cur: string; hand: boolean; jump: (k: string) => void } {
+  const [cur, set] = useState(""), [hand, setHand] = useState(false); // hand: the list was moved, so the map may follow
+  useEffect(() => {
+    const box = scroller(); let raf = 0; if (!box) return;
+    const read = () => { raf = 0; const y = box.getBoundingClientRect().top + STICK + 70; let k = ""; for (const el of box.querySelectorAll<HTMLElement>("[data-k]")) if (el.getBoundingClientRect().bottom > y) { k = el.dataset.k!; break; } set(k); };
+    const on = () => { setHand(true); raf ||= requestAnimationFrame(read); }; read(); box.addEventListener("scroll", on, { passive: true });
+    return () => { box.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, [sig]);
+  return { cur, hand, jump: (k) => { const box = scroller(), el = box?.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`); if (el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - STICK + 2, behavior: calm() }); else go(k); } };
+}
+/** Marks the places on the map: painted boards for drinks, quiet dots for the rest, the chosen one in red. */
+function useMarks(list: Spot[], cur: string, jump: (k: string) => void) {
+  const sig = list.map((s) => spotPath(s)).join(), drinks = list.length > 0 && list.every((s) => DRINK.has(s.cat));
+  useEffect(() => {
+    if (!drinks) { map.pins("dp", null); map.dots("dd", list.map((s) => ({ lat: s.lat, lon: s.lon, kind: list.length > 24 ? "small" : "stop", color: "--ink", key: spotPath(s) })), jump); return; }
+    let on = true; map.dots("dd", null);
+    void Promise.all([document.fonts.load('800 14px "Anek Latin Variable"'), document.fonts.load('600 14px "Anek Malayalam"', "കള്ള്")]).catch(() => {}).then(() => { if (on) map.pins("dp", list.map((s, i) => ({ lat: s.lat, lon: s.lon, icon: catOf(s.cat).icon, color: catOf(s.cat).color, key: spotPath(s), sign: paintOf(s), rank: 500 - i })), jump, cur); });
+    return () => { on = false; };
+  }, [sig, drinks, drinks && cur]);
+  useEffect(() => () => { map.dots("dd", null); map.pins("dp", null); map.dots("dsel", null); map.line("dleg", null); }, []);
+}
+const Filters = ({ show, path }: { show: Show; path: string }) => <div class="d-top"><Chips label="Show" value={show.id} options={SHOW.map((s) => ({ v: s.id, t: s.t }))} onChange={(id) => { go(link(path, id), true); sheet.y = 0; }} /></div>;
+const link = (path: string, show: string) => { const [p, q = ""] = path.split("?"), x = new URLSearchParams(q); if (show) x.set("show", show); else x.delete("show"); return `${p}${x.size ? `?${x}` : ""}`; };
+
+export function DiscoverView() {
+  const r = route.value, show = SHOW.find((s) => s.id === (r.q.get("show") ?? "")) ?? SHOW[0], k = r.parts[1];
+  useEffect(() => () => { onMap.value = null; }, []);
+  if (k === "pick") return <Choose />;
+  return k === "rail" || k === "coast" || k === "road" ? <Along key={r.path.split("?")[0]} show={show} /> : <Around show={show} />;
+}
+function useTitle(node: ComponentChildren, sig: string) { useEffect(() => { onMap.value = node; }, [sig]); }
+
+// ---------------------------------------------------------------- along a line
+/** The last lines and what lies along them, so that coming back from a place finds the list where it was. */
+const kept = { line: new Map<string, Line>(), stops: new Map<string, Stop[]>(), open: new Map<string, ReadonlySet<number>>() };
+const keep = <T,>(m: Map<string, T>, k: string, v: T) => { m.delete(k); m.set(k, v); if (m.size > 6) m.delete(m.keys().next().value!); };
+/** The line the address names; a text says why there is none. */
+function useLine(): Line | string | null {
+  const { parts: [, kind, a = "", b = ""], q } = route.value, net = rail.value, ready = !!net?.ready, key = `${kind}/${a}/${b}?${q.get("by")}${q.get("from")}`, [got, set] = useState<{ key: string; v: Line | string } | null>(() => (kept.line.has(key) ? { key, v: kept.line.get(key)! } : null));
+  useEffect(() => {
+    if (got?.key === key && typeof got.v !== "string") return;
+    let on = true; const put = (v: Line | string | null) => { if (!on) return; if (v && typeof v !== "string") keep(kept.line, key, v); set({ key, v: v ?? "No such line is in the app." }); };
+    if (kind === "rail") { if (ready && towns.value.length) put(railLine(net!, a, b) ?? "No trains run between these two stations in the timetable."); }
+    else if (kind === "coast") { if (towns.value.length) void coastLine(a, b).then(put, () => put("The shore did not load.")); }
+    else { const to = a.split(",").map(Number), f = q.get("from")?.split(","), me = here.peek(), from = f ? { lat: +f[0], lon: +f[1], name: f.slice(2).join(",") || "the start" } : me ? { lat: me.lat, lon: me.lon, name: "here" } : null; if (!from) put("Turn on GPS, or open the way to a place and tap Places along this way."); else void roadLine(from, { lat: to[0], lon: to[1], name: b || "the place" }, (q.get("by") as Mode) ?? "cycle").then((v) => put(typeof v === "string" ? "No way was found between the two." : v), () => put("The way did not load.")); }
+    return () => { on = false; };
+  }, [key, ready, towns.value.length]);
+  return got?.key === key ? got.v : null;
+}
+const NONE: ReadonlySet<number> = new Set();
+const BYROAD = { walk: "On foot", cycle: "By cycle", drive: "By road" };
+function Along({ show }: { show: Show }) {
+  const r = route.value, line = useLine(), kind = r.parts[1] as Kind, ok = line && typeof line !== "string" ? line : null, id = `${r.path.split("?")[0]}|${r.q.get("by")}|${r.q.get("from")}|${show.id}`, [, redraw] = useState(0), [bad, setBad] = useState(0), [again, setAgain] = useState(0), all = kept.stops.get(id) ?? null, open = kept.open.get(id) ?? NONE;
+  const setOpen = (o: ReadonlySet<number>) => { keep(kept.open, id, o); redraw((n) => n + 1); };
+  useEffect(() => { if (!ok || kept.stops.has(id)) return; let on = true; setBad(0); alongLine(ok.f, show.cats).then((x) => { if (on) { keep(kept.stops, id, x); redraw((n) => n + 1); } }, () => on && setBad((n) => n + 1)); return () => { on = false; }; }, [ok, id, again]);
+  const groups = useMemo(() => (ok && all ? byStop(all, ok.f.nodes, 3, open) : []), [all, open, ok]), rows = groups.flatMap((g) => g.best), sig = rows.map((x) => spotPath(x.spot)).join();
+  const top = useTop(sig), len = ok ? Math.round(ok.f.way.len) : 0, turn = () => go(link(`discover/${kind}/${r.parts[3]}/${r.parts[2]}`, show.id), true);
+  useTitle(<Crest title={ok ? `${ok.from} to ${ok.to}` : typeof line === "string" ? "Follow a line" : "Finding the line"} sub={!ok ? "" : `${kind === "rail" ? "Railway" : kind === "coast" ? "Along the shore" : BYROAD[(r.q.get("by") as Mode) ?? "cycle"]}, ${len} km`} onBack onTurn={ok && kind !== "road" ? turn : undefined} />, `${ok?.from}${ok?.to}${len}${line}${show.id}`);
+  useMarks(rows.map((x) => x.spot), top.cur, top.jump);
+  // the line, and the boards of the stops that have something
+  useEffect(() => { if (!ok || !mapReady.value) return; const pts = ok.f.way.pts.map((p): LatLon => [p.lat, p.lon]); map.line("dl", pts, { color: "--ink", width: 5, far: kind === "rail" }); const t = setTimeout(() => map.fit(pts, 13, show.id === "drink" ? 34 : 0), 160); return () => { clearTimeout(t); map.line("dl", null); }; }, [ok, mapReady.value]);
+  const stops = groups.map((g) => g.node), cur = rows.find((x) => spotPath(x.spot) === top.cur) ?? rows[0], node = cur && ok ? ok.f.nodes[cur.node] : null;
+  useEffect(() => { if (kind === "road") return; map.boards("db", stops.length ? stops.map((n) => ({ lat: n.lat, lon: n.lon, name: shortName(n), key: n.code ?? n.town ?? n.name, on: n === node })) : null, (k) => { const g = groups.find((g) => (g.node.code ?? g.node.town ?? g.node.name) === k); if (g) top.jump(spotPath(g.best[0].spot)); }); }, [sig, node]);
+  useEffect(() => () => map.boards("db", null), []);
+  // the chosen place, tied to its stop; the map moves only when the list was moved
+  useEffect(() => {
+    if (!cur || !node) { map.dots("dsel", null); map.line("dleg", null); return; }
+    const p: LatLon = [cur.spot.lat, cur.spot.lon], n: LatLon = kind === "road" ? (({ lat, lon }): LatLon => [lat, lon])(ok!.f.way.point(cur.at)) : [node.lat, node.lon];
+    const t = setTimeout(() => { map.line("dleg", cur.from > 0.3 ? [n, p] : null, { color: "--mark", width: 3.5, dash: true }); map.dots("dsel", show.id === "drink" ? null : [{ lat: p[0], lon: p[1], kind: "end", color: "--mark", label: cur.spot.name, key: spotPath(cur.spot) }], (k) => go(k)); if (top.hand && sheetAt.peek() !== "peek") map.fit([n, p], kind === "road" ? 14.5 : 12.6, show.id === "drink" ? 34 : 0); }, 170);
+    return () => clearTimeout(t);
+  }, [top.cur, sig, top.hand]);
+  if (typeof line === "string") return <><h1 class="vh">Discover</h1><Empty title={line} act="Choose another line" onTap={() => go("discover/pick", true)} /></>;
+  return <>
+    <h1 class="vh">{ok ? `${ok.from} to ${ok.to}` : "Discover"}</h1>
+    <Filters show={show} path={r.path} />
+    {!ok || (!all && !bad) ? <Wait text={ok ? "Looking along the line" : "Finding the line"} /> : bad && !all ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => { setBad(0); setAgain(again + 1); }} /> : !groups.length ? <Empty title={`${show.none} beside this line`} text="Other kinds may be: choose one above." act={show.id ? "Show what is worth a stop" : undefined} onTap={() => go(link(r.path, ""), true)} /> : <>
+      {show.id === "drink" && <DryNote at={rows[0].spot} />}
+      {groups.map((g) => <section key={g.i}><Stn n={g.node} kind={kind} ask={show.ask} start={ok.f.nodes[0].code} />
+        {g.best.map((x) => <Card key={spotPath(x.spot)} s={x.spot} on={spotPath(x.spot) === spotPath(cur!.spot)} facts={far(x, ok)} />)}
+        {g.more > 0 && <button type="button" class="d-more" onClick={() => setOpen(new Set([...open, g.i]))}>{g.more} more {kind === "road" ? "on this stretch" : `near ${shortName(g.node)}`}<Icon n="caret-down" size={18} /></button>}</section>)}
+      <p class="note d-end">Up to {ok.f.way.reach} km off the line. Nobody has phoned these places for this app: call before you go far. <button type="button" onClick={() => go("about")}>Where this comes from</button></p></>}
+  </>;
+}
+/** How far along the line, how far off it, and on which side: the sea or the land. */
+function far(x: Stop, l: Line) {
+  const p = l.f.way.point(x.at), west = x.spot.lon < p.lon, coast = p.lon < 77.6 && p.lat < 15;
+  if ((x.out || x.at < 0.5) && l.kind !== "road" && !x.spot.rough) return <><b>{sayKm(x.from)}</b> from {l.kind === "rail" ? "the station" : "the town"}</>;
+  return <><b>{sayKm(x.at)}</b> along, {x.spot.rough ? "exact spot not known" : x.out ? <><b>{sayKm(x.off)}</b> past the end</> : x.off < 0.15 ? "right beside it" : <><b>{sayKm(x.off)}</b> {coast ? (west ? "to the sea" : "inland") : west ? "to the west" : "to the east"}</>}</>;
+}
+/** A stop on its board: yellow for a station, sea green for a town on the shore, dark for a stretch of road. */
+export function Stn({ n, kind, ask, start, still }: { /** not one of a list */ still?: boolean; n: Pick<Node, "name" | "code" | "town" | "at">; kind: Kind; ask: string; /** where the line begins */ start?: string }) {
+  const name = kind === "road" ? n.name : shortName(n), st = kind === "rail" && n.code ? stationBy(n.code) : null, to = kind === "rail" ? (n.code === start ? `trains/from/${n.code}` : `trains/go/${start}/${n.code}`) : n.town ? `town/${n.town}` : "";
+  const inner = <><small><span>{kind === "rail" ? `${ask}, get off at` : kind === "coast" ? "Near" : "On the way"}</span>{st?.local && st.local.length < 24 && <span lang={/[\u0d00-\u0d7f]/.test(st.local) ? "ml" : undefined}>{st.local.split(" ")[0]}</span>}</small><b style={{ "--n": String(Math.max(9, name.length)) }}>{name.toUpperCase()}</b></>;
+  return <h2 class={`stn ${kind}${still ? " still" : ""}`}>{to ? <button type="button" aria-label={kind === "rail" ? `${name}: trains there` : `${name}: town guide`} onClick={() => { tick("select"); go(to); }}>{inner}</button> : <span>{inner}</span>}</h2>;
+}
+/** The name of what is followed, on a white board over the map. */
+function Crest({ title, sub, onBack, onTurn, still }: { title: string; sub: string; onBack?: boolean; onTurn?: () => void; /** only a name, nothing to tap */ still?: boolean }) {
+  return <div class="crest">{onBack && <button type="button" class="cr-b" aria-label="Back" onClick={() => back("discover")}><Icon n="caret-left" size={22} /></button>}{still ? <div class="cr-t"><b>{title}</b><span>{sub}</span></div> : <button type="button" class="cr-t" onClick={() => go("discover/pick")}><b>{title}</b><span>{sub || "Follow another line"}<Icon n="caret-down" size={15} /></span></button>}{onTurn && <button type="button" class="cr-b" aria-label="The other way round" onClick={() => { tick("select"); onTurn(); }}><Icon n="arrows-down-up" size={20} /></button>}</div>;
+}
+
+// ---------------------------------------------------------------- around one piece of the map
+const areaKept = signal<{ show: string; box: Box; list: Spot[] } | null>(null); // kept while you look at a place and come back
+function Around({ show }: { show: Show }) {
+  const r = route.value, me = here.value, seen = useRef(panned.peek()), [n, setN] = useState(20), [bad, setBad] = useState(false), kept = areaKept.value?.show === show.id ? areaKept.value : null, [box, setBox] = useState<Box | null>(kept?.box ?? null), ready = mapReady.value;
+  // the piece of map above the list; it changes when you move the map by hand, not when the app does
+  useEffect(() => { if (!ready || kept || !me || !map.center || (km(map.center, me) < 25 && map.center.zoom > 9.5)) return; if (panned.peek() === 0) map.fly(me.lat, me.lon, 10.8); }, [ready, !!me]); // the first time it opens on you
+  useEffect(() => { if (!ready) return; const t = setTimeout(() => { const b = map.box; if (b && (!box || panned.value > seen.current)) { seen.current = panned.value; setBox(b); } }, box ? 250 : me ? 900 : 500); return () => clearTimeout(t); }, [ready, panned.value, !!me && !box]);
+  useEffect(() => { if (!box || (kept && kept.box === box)) return; let on = true; const mid = { lat: (box[0] + box[2]) / 2, lon: (box[1] + box[3]) / 2 }, most = show.id === "" || show.id === "beach" || show.id === "see" ? 1.2 : 0.35, b: Box = [Math.max(box[0], mid.lat - most), Math.max(box[1], mid.lon - most), Math.min(box[2], mid.lat + most), Math.min(box[3], mid.lon + most)], size = Math.max(2, km({ lat: b[0], lon: b[1] }, { lat: b[2], lon: b[3] }) / 2);
+    setN(20); setBad(false); const good = (s: Spot) => (s.score ?? 0) + (s.id ? 0.2 : 0) + (photoOf(s.id) ? 0.25 : 0) + (s.phone ? 0.05 : 0) - (km(s, mid) / size) * 0.5 - (s.rough ? 0.5 : 0) - (s.single ? 0.3 : 0);
+    Promise.all([collect(show.cats, b, () => true), loadPhotos().catch(() => {})]).then(([l]) => { if (on) areaKept.value = { show: show.id, box, list: l.map((s) => [good(s), s] as const).sort((p, q) => q[0] - p[0]).slice(0, 80).map((x) => x[1]) }; }, () => on && setBad(true)); return () => { on = false; }; }, [box, show.id]);
+  const list = (kept?.list ?? []).slice(0, n), sig = list.map(spotPath).join(), top = useTop(sig), cur = list.find((s) => spotPath(s) === top.cur) ?? list[0], c = (void moved.value, map.center), near = c && c.zoom > 9 ? townsNear(c, 14)[0]?.t : undefined, name = near ? townShort(near) : c && c.zoom > 9 ? nearStations(c, 1, 14).map((s) => shortName(s.station))[0] : undefined;
+  useTitle(<Crest title={name ? `Around ${name}` : "This part of the map"} sub="Or follow a line" />, `${name}`);
+  useMarks(list, top.cur, top.jump);
+  useEffect(() => { if (cur && show.id !== "drink") map.dots("dsel", [{ lat: cur.lat, lon: cur.lon, kind: "end", color: "--mark", label: cur.name, key: spotPath(cur) }], (k) => go(k)); else map.dots("dsel", null); }, [cur && spotPath(cur)]);
+  return <>
+    <h1 class="vh">Discover</h1>
+    <Filters show={show} path={r.path} />
+    <Suggest at={me ?? (c && c.zoom > 9 ? c : null)} />
+    {bad ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => { setBad(false); setBox(map.box); }} /> : !kept ? <Wait text="Looking around" /> : !list.length ? <Empty title={`${show.none} in this part of the map`} text="Move the map, or make it show more. Places are here for the coast from Gokarna to Kanyakumari and for Bengaluru." /> : <>
+      {show.id === "drink" && <DryNote at={list[0]} />}
+      {list.map((s) => <Card key={spotPath(s)} s={s} on={s === cur} facts={me ? (s.rough ? "exact spot not known" : <><b>{sayKm(km(me, s))}</b> away{km(me, s) < 4 ? `, ${sayMins(walkMins(km(me, s)))} on foot` : ""}</>) : (s.area ?? kindOf(s))} />)}
+      {kept.list.length > n && <button type="button" class="d-more" onClick={() => setN(n + 20)}>Show more<Icon n="caret-down" size={18} /></button>}</>}
+    <Sect><Row lead={<Icon n="map-pin" />} title="Towns along the coast" sub={`${towns.value.length || 36} guides: stay, food, trains, tips`} end={<Icon n="caret-right" size={18} />} onTap={() => go("guide")} /><Row lead={<Icon n="confetti" />} title="Festivals" sub="What is on, and the crowds that come with it" end={<Icon n="caret-right" size={18} />} onTap={() => go("festivals")} /></Sect>
+    <p class="note d-end">Move the map and the list follows. Photographs come from Wikimedia Commons while there is a network; those you have seen stay on the phone.</p>
+  </>;
+}
+type Idea = { kind: Kind; t: string; path: string };
+/** Lines that begin where you are: the towns that most trains go to from here, and a stretch of the shore both ways. */
+function useIdeas(at: { lat: number; lon: number } | null | undefined): Idea[] {
+  const [l, set] = useState<Idea[]>([]), net = rail.value, cell = at ? `${at.lat.toFixed(1)},${at.lon.toFixed(1)}` : "";
+  useEffect(() => { let on = true; void shoreTowns().then((all) => {
+    if (!on || !all.length || !net?.ready) return; const p = at ?? { lat: 9.97, lon: 76.29 }, i = all.reduce((m, t, j) => (km(t, p) < km(all[m], p) ? j : m), 0), far = km(all[i], p) > 60, out: Idea[] = [], a = nearStations(p, 1, 14)[0]?.station.code ?? all[i].stations[0];
+    const go = direct(net, a), best = (side: (typeof all)[number][]) => side.flatMap((t) => { const s = stationBy(t.stations[0] ?? ""), d = km(t, p); return s?.lat && km(t, { lat: s.lat, lon: s.lon! }) < 6 && (far || (d > 45 && d < 130)) && go.get(s.code) ? [{ s, n: go.get(s.code)! }] : []; }).sort((x, y) => y.n - x.n)[0]?.s;
+    for (const b of [best(all.slice(i + 1)), best(all.slice(0, i))]) if (b && b.code !== a && stationBy(a)) out.push({ kind: "rail", t: `${shortName(stationBy(a)!)} to ${shortName(b)}`, path: `discover/rail/${a}/${b.code}` });
+    for (const side of [all.slice(i + 1), all.slice(0, i).reverse()]) { const t = side.find((t) => km(t, all[i]) > 30) ?? side.at(-1); if (t) out.push({ kind: "coast", t: `${townShort(all[i])} to ${townShort(t)}`, path: `discover/coast/${all[i].id}/${t.id}` }); }
+    set(out);
+  }).catch(() => {}); return () => { on = false; }; }, [cell, net?.ready, towns.value.length]);
+  return l;
+}
+/** How many trains go from a station to each other one without a change. */
+function direct(net: Network, code: string) {
+  const at = net.stations.findIndex((s) => s.code === code), out = new Map<string, number>();
+  for (const t of net.trains) { const j = t.st.indexOf(at); if (j >= 0) for (let k = j + 1; k < t.st.length; k++) { const c = net.stations[t.st[k]].code; out.set(c, (out.get(c) ?? 0) + 1); } }
+  return out;
+}
+const LINE = { rail: ["Railway", "train"], coast: ["Shore", "island"], road: ["Road", "path"] } as const;
+function Suggest({ at }: { at: { lat: number; lon: number } | null | undefined }) {
+  const l = useIdeas(at); if (!l.length) return null;
+  return <div class="d-lines" role="group" aria-label="Follow a line">{l.map((x) => <button type="button" key={x.path} class={x.kind} onClick={() => { tick("select"); go(x.path); }}><small><Icon n={LINE[x.kind][1]} fill size={14} />{LINE[x.kind][0]}</small><b>{x.t}</b></button>)}<button type="button" class="road" onClick={() => go("discover/pick")}><small><Icon n="path" size={14} />Any line</small><b>Choose your own</b></button></div>;
+}
+function Choose() {
+  const [kind, setKind] = useState<Kind>("rail"), [a, setA] = useState(""), [b, setB] = useState(""), [ask, setAsk] = useState<"a" | "b" | null>(null), [shore, setShore] = useState<{ id: string; name: string }[]>([]), ideas = useIdeas(here.value), c = here.value ?? map.center;
+  useTitle(ask ? null : <Crest title="Follow a line" sub="A railway, the shore or a road" onBack still />, `pick${!!ask}`);
+  useEffect(() => { sheet.share(EDGES[ask ? 0 : 1]); }, [ask]);
+  useEffect(() => { void shoreTowns().then((l) => setShore(l.map((t) => ({ id: t.id, name: townShort(t) })))).catch(() => {}); }, [towns.value.length]);
+  useEffect(() => { if (kind === "rail" && !a && c) { const s = nearStations(c, 1)[0]; if (s) setA(s.station.code); } }, [rail.value?.stations.length, kind, !!c]);
+  if (ask) return <PickStation to={ask === "b"} onPick={(code) => { (ask === "a" ? setA : setB)(code); setAsk(null); }} onBack={() => setAsk(null)} />;
+  const name = (code: string) => stationBy(code)?.name ?? "", go2 = () => go(kind === "rail" ? `discover/rail/${a}/${b}` : `discover/coast/${a}/${b}`);
+  const Town = ({ v, on, t }: { v: string; on: (x: string) => void; t: string }) => <label class="d-pick"><span>{t}</span><select value={v} onChange={(e) => on(e.currentTarget.value)}><option value="">Choose a town</option>{shore.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select><Icon n="caret-down" size={18} /></label>;
+  return <>
+    <h1 class="vh">Follow a line</h1>
+    <div class="d-top"><Chips label="What to follow" value={kind} options={[{ v: "rail", t: "Railway", icon: "train" }, { v: "coast", t: "Shore", icon: "island" }, { v: "road", t: "Road or path", icon: "path" }]} onChange={(v) => { setKind(v); setA(""); setB(""); }} /></div>
+    {kind === "rail" ? <><button type="button" class="d-pick" onClick={() => setAsk("a")}><span>From</span><b>{name(a) || "Choose a station"}</b><Icon n="caret-right" size={18} /></button><button type="button" class="d-pick" onClick={() => setAsk("b")}><span>To</span><b>{name(b) || "Choose a station"}</b><Icon n="caret-right" size={18} /></button></> : kind === "coast" ? <><Town t="From" v={a} on={setA} /><Town t="To" v={b} on={setB} /></> : <p class="d-how">Open the place you want to go to, tap the way on foot, by cycle or by road, and there <b>Places along this way</b>.</p>}
+    <div class="acts">{kind === "road" ? <Btn kind="main" icon="magnifying-glass" onTap={() => go("")}>Search a place</Btn> : <Btn kind="main" disabled={!a || !b || a === b} onTap={go2}>Show what lies along it</Btn>}</div>
+    {ideas.length > 0 && <Sect title="From here">{ideas.map((x) => <Row key={x.path} lead={<Icon n={LINE[x.kind][1]} fill />} title={x.t} sub={LINE[x.kind][0]} end={<Icon n="caret-right" size={18} />} onTap={() => go(x.path)} />)}</Sect>}
+  </>;
+}
+/** The way to this page for a road: from the directions. */
+export const alongRoad = (to: string, name: string, by: Mode, from: { lat: number; lon: number; name?: string } | null) => `discover/road/${to}/${seg(name)}?by=${by}${from ? `&from=${encodeURIComponent(`${from.lat.toFixed(5)},${from.lon.toFixed(5)},${from.name ?? ""}`)}` : ""}`;

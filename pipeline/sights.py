@@ -1,8 +1,8 @@
 """Sights for the app: public/d/sights.json.gz. From Wikidata (CC0) and the first sentences of English Wikipedia (CC BY-SA 4.0, named on each page).
 A position counts as sure when a second source agrees: OpenStreetMap by its Wikidata number, a place of that name in our own list, or the camera
 position of its photograph. Where they disagree, OpenStreetMap and our list win over Wikidata. Things nobody would go to see are left out.
-Run after sights_find.py, sights_osm.py, sights_files.py: .venv/bin/python pipeline/sights.py"""
-import collections, datetime, gzip, json, math, re, sys, unicodedata
+Run after sights_find.py, sights_osm.py, sights_files.py, sights_gone.py: .venv/bin/python pipeline/sights.py"""
+import collections, datetime, gzip, json, math, os, re, sys, unicodedata
 sys.path.insert(0, 'pipeline')
 from sights_kind import sights
 S = sights(); O = json.load(open('raw/sights/osm.json')); F = json.load(open('raw/sights/files.json')); T = json.load(open('raw/sights/text.json')); A = json.load(open('raw/sights/artpos.json')); D = json.load(gzip.open('public/d/places.json.gz'))
@@ -60,9 +60,12 @@ def tongue(at, words):
     f = [k for k, w in (('ml', r'\bKerala'), ('kn', r'\bKarnataka'), ('ta', r'\bTamil Nadu')) if re.search(w, words)]
     if len(f) == 1: return f[0]
     s = min(ST, key=lambda p: km(p, at))[2]; return {'Karnataka': 'kn', 'Tamil Nadu': 'ta'}.get(s, 'ml')
+GONE = json.load(open('raw/sights/gone.json')) if os.path.exists('raw/sights/gone.json') else {}  # Wikidata's dates of closing and demolition (sights_gone.py)
+OUT = {x['q'] for x in json.load(open('content/sights-out.json'))}  # closed to visitors, each with a page that says so
 rows = []; why = collections.Counter(); moved = []
 for q, s in S.items():
     if s['k'] in SKIP_WORD: why['nothing to see'] += 1; continue
+    if q in OUT or any(p in ('P576', 'P3999', 'P582') for p, _ in GONE.get(q, [])): why['closed or gone'] += 1; continue
     w = (s['lat'], s['lon']); big = s['k'] in BIG; tol = 6 if big else 1.2; at, sure = w, 0
     osm = O.get(q); cam = next((F[i]['at'] for i in s['img'] if i in F and F[i]['at']), None); o = ours(s, w); art = A.get(T.get(s['w'], {}).get('t', s['w'])) if s['w'] else None
     if osm and km(osm, (11, 76)) < 700: at, sure = (osm[0], osm[1]), 1; why['OpenStreetMap'] += 1

@@ -31,6 +31,20 @@ export function AboutView() {
     <Sect title="Guide">
       <p>{all.length ? `${all.length} towns and ${stays} stays, ` : "Towns and stays, "}written in December 2026 from official tourism pages, travel guides, booking sites and the places' own sites. Every town lists its pages. {ok ? `${ok} of the stays have a phone number from the open listings. No one phoned them for this app.` : ""} Prices are what a page said at that time. Nobody from Kinara has stayed there.</p>
     </Sect>
+    <Sect title="Sights and photographs">
+      <p>Sights are from Wikidata (CC0) and OpenStreetMap, with a sentence from Wikipedia where there is one (CC BY-SA 4.0). What Wikidata calls closed or gone is left out, and so is what we found closed to visitors. A small temple, a dam or a palace can still keep you at the gate, so ask there.</p>
+      <p>Photographs are from Wikimedia Commons, under free licences. Each is of the place itself. Its page names who took it, and one tap there opens the original. They come over the network the first time you see them and then stay on the phone. Without a network, and where no free photograph was found, a painted board says what the place is.</p>
+      <Src t="Wikimedia Commons" url="https://commons.wikimedia.org/" /><Src t="Wikidata" url="https://www.wikidata.org/" /><Src t="Wikipedia" url="https://en.wikipedia.org/" />
+    </Sect>
+    <Sect title="Toddy, bars and shops">
+      <p>Government shops are from the official lists of Bevco, Consumerfed (its page is from August 2022), KTDC and, for Kanniyakumari, TASMAC. Mahe’s shops are from Puducherry’s list of December 2025. No official list of Kerala’s bars or of Karnataka’s shops is public, so those are open listings and say so.</p>
+      <p><b>Toddy shops are from the state’s licence list that ran until March 2026.</b> No newer one was found, so ask nearby if a shop is open.</p>
+      <Src t="Bevco" url="https://bevco.in/whs/" /><Src t="Consumerfed" url="https://consumerfed.net/shops/" /><Src t="TASMAC" url="https://tasmac.tn.gov.in/" /><Src t="Kerala Excise, toddy" url="https://etoddy.keralaexcise.gov.in/" />
+    </Sect>
+    <Sect title="Things to do, rentals and festivals">
+      <p>Kayak clubs, surf schools, bicycle and scooter hire are from their own pages or official ones, read in December 2026. Often only the locality is known, not the door. Nobody phoned them. Festival dates are from Kerala Tourism’s and Karnataka Tourism’s calendars. Temples can move a date, so ask there.</p>
+      <Src t="Kerala Tourism" url="https://www.keralatourism.org/" /><Src t="Karnataka Tourism" url="https://karnatakatourism.org/en/events/" />
+    </Sect>
     <Sect title="Emergency numbers"><p>Read in December 2026 on the official pages named beside them.</p></Sect>
     <Sect title="Not in Kinara"><ul><li>Live bus and ferry times. Local people and the board at the stand know best.</li><li>Whether a room is free, or tonight's price.</li><li>Whether the sea is safe today. Red flags and lifeguards decide.</li><li>Whether a bar or toddy shop is open today.</li></ul></Sect>
     <Sect title="Yours"><p>Saved places, plans, notes, money and tracks stay on this phone. Kinara has no account and sends them nowhere.</p></Sect>

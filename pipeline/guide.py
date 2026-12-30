@@ -35,6 +35,7 @@ for i in ids:
             seen = CHECK.get(f"{i}|{k}|{x['name']}", {}); fixed = FIX.get(f"{i}|{k}|{x['name']}", {})
             if CHECK and x.get('web') and seen.get('web') != 'own' and not fixed.get('web'): x.pop('web'); stats['weboff'] = stats.get('weboff', 0) + 1
             if p and (seen.get('phone') == 'own' and not fixed.get('phone') or fixed.get('own')): x['own'] = 1; stats['own'] = stats.get('own', 0) + 1
+            if fixed.get('doubt'): x['doubt'] = 1  # nobody could confirm that it runs: the app says so
             if p and not x.get('own') and fixed.get('two'): x['two'] = 1  # the same number on a second, separate page
             if p and fixed.get('differ') and fixed['differ'] != p and not x.get('own'): x['alt'] = fixed['differ']; x.pop('two', None)  # another page gives this one
             for z in ('lat','lon'):

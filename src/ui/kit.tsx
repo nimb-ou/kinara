@@ -27,8 +27,8 @@ export function Chips<T extends string | number>({ options, value, onChange, lab
   return <div class="chips" role="group" aria-label={label} ref={ref}>{options.map((o) => <button type="button" key={o.v} class="chip" aria-pressed={o.v === value} onClick={() => { tick("select"); onChange(o.v); }}>{o.icon && <Icon n={o.icon} size={18} fill />}{o.t}</button>)}</div>;
 }
 /** The top of a page: back, title, and one thing on the right. Stays in view while the page scrolls. */
-export function Head({ title, sub, home = "", end, noBack }: { title: ComponentChildren; sub?: ComponentChildren; home?: string; end?: ComponentChildren; noBack?: boolean }) {
-  return <header class="head">{!noBack && <button type="button" class="nav" aria-label="Back" onClick={() => back(home)}><Icon n="caret-left" size={22} /></button>}<div class="ht"><h1>{title}</h1>{sub && <p>{sub}</p>}</div>{end}</header>;
+export function Head({ title, sub, home = "", end, noBack, onBack }: { title: ComponentChildren; sub?: ComponentChildren; home?: string; end?: ComponentChildren; noBack?: boolean; /** one step back inside the page */ onBack?: () => void }) {
+  return <header class="head">{!noBack && <button type="button" class="nav" aria-label="Back" onClick={() => (onBack ? onBack() : back(home))}><Icon n="caret-left" size={22} /></button>}<div class="ht"><h1>{title}</h1>{sub && <p>{sub}</p>}</div>{end}</header>;
 }
 export function Sect({ title, end, children }: { title?: ComponentChildren; end?: ComponentChildren; children: ComponentChildren }) {
   return <section class="sect">{title && <h2><span>{title}</span>{end}</h2>}{children}</section>;

@@ -1,11 +1,12 @@
 // Proves that the published site works with no network at all: downloads it once, then starts the browser again with every address blocked.
+// A test never loads photographs from Wikimedia: they are for readers.
 // node scripts/offline.mjs [https://nimb-ou.github.io/kinara/] [folder for pictures]
 import { mkdtempSync, rmSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path"; import puppeteer from "puppeteer-core";
 const base = process.argv[2] ?? "https://nimb-ou.github.io/kinara/", pics = process.argv[3] ?? "", dir = mkdtempSync(join(tmpdir(), "kinara-off-")), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const open = async (...more) => { const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, userDataDir: dir, args: ["--use-angle=metal", "--enable-webgl", "--ignore-gpu-blocklist", ...more] }), p = await b.newPage(); await p.setViewport({ width: 393, height: 852, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await b.defaultBrowserContext().overridePermissions(new URL(base).origin, ["geolocation"]); await p.setGeolocation({ latitude: 9.601, longitude: 76.299, accuracy: 12 }); return { b, p }; };
 let bad = 0, cut = 0; // cut: broken off by the page itself when the test moves on, not a missing file
 try {
-  const t0 = Date.now(), { b, p } = await open(); await p.goto(`${base}#/offline`, { waitUntil: "load", timeout: 40000 }); await wait(2500);
+  const t0 = Date.now(), { b, p } = await open("--host-resolver-rules=MAP upload.wikimedia.org ~NOTFOUND"); await p.goto(`${base}#/offline`, { waitUntil: "load", timeout: 40000 }); await wait(2500);
   const said = await p.evaluate(() => { const x = [...document.querySelectorAll("button")].find((e) => /download/i.test(e.textContent)); x?.click(); return x?.textContent ?? document.querySelector(".scroller")?.innerText.slice(0, 300); }); console.log("pressed:", said);
   let s = ""; for (let i = 0; i < 100; i++) { await wait(2000); s = await p.evaluate(() => document.querySelector(".scroller")?.innerText.replace(/\s+/g, " ").slice(0, 260) ?? ""); if (/works without|ready|everything is on/i.test(s)) break; } console.log(`after ${Math.round((Date.now() - t0) / 1000)} s:`, s);
   if (pics) await p.screenshot({ path: join(pics, "off0.png") }); await b.close();
