@@ -25,7 +25,7 @@ export const dateFull = (d: number) => `${dayFull(d)} ${new Date(dayMs(d) + 43_2
 /** "09:25", with the day when it is not the day of `ref`. */
 export const clock = (m: number, ref: number) => fmtTime(m) + (Math.floor(m / DAY) === Math.floor(ref / DAY) ? "" : ` ${dayShort(Math.floor(m / DAY))}`);
 /** "in 25 min", "in 4 h 48": short, for a narrow column. */
-export const inShort = (m: number) => (m < 60 ? `in ${Math.round(m)} min` : `in ${Math.floor(m / 60)} h${Math.round(m % 60) ? ` ${Math.round(m % 60)}` : ""}`);
+export const inShort = (mins: number) => { const m = Math.round(mins); return m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ""}`; };
 /** "today at 07:25", "tomorrow at 07:25", "on Friday at 07:25" */
 export const dayAt = (m: number, today: number) => { const at = Math.floor(m / DAY), d = at - Math.floor(today / DAY); return `${d === 0 ? "today" : d === 1 ? "tomorrow" : d === -1 ? "yesterday" : `on ${d > 0 && d < 7 ? dayFull(at) : dateFull(at)}`} at ${fmtTime(m)}`; };
 

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { kindsFor } from "../src/places/cats";
 // the app reads its files with fetch; here they come from public/
 const ROOT = "http://app/";
 vi.stubGlobal("document", { baseURI: ROOT, addEventListener() {}, hidden: false, documentElement: {}, querySelector: () => null });
@@ -29,8 +30,24 @@ describe("find", () => {
   const top = async (q: string) => (await D.find(q, at)).slice(0, 4).map((f) => `${f.spot.cat}:${f.spot.name}`);
   it("puts towns and stations first", async () => { expect((await top("varkala"))[0]).toMatch(/^town:Varkala/); expect((await top("mararikulam")).join()).toMatch(/rail:Mararikulam/); });
   it("knows station codes", async () => expect(await top("ALLP")).toContain("rail:Alappuzha"));
+  it("knows the names people still say, and forgives a slip", async () => {
+    for (const [typed, town, station] of [["Alleppey", "Alappuzha", "Alappuzha"], ["calicut", "Kozhikode", "Kozhikode"], ["Cannanore", "Kannur", "Kannur"], ["trivandrum", "Thiruvananthapuram", "Thiruvananthapuram Central"], ["quilon", "Kollam", "Kollam Junction"], ["varkalla", "Varkala", "Varkala"], ["alapuzha", "Alappuzha", "Alappuzha"]]) { const t = await top(typed); expect(t[0], typed).toMatch(new RegExp(`^town:${town}`)); expect(t[1], typed).toMatch(new RegExp(`^rail:${station}`)); }
+    expect((await D.find("alleppey", at))[0].note).toBe("also Alleppey"); expect((await D.find("alappuzha", at))[0].note).toBeUndefined(); expect((await top("majestic"))[0]).toBe("rail:KSR Bengaluru");
+  });
+  it("does not add names that only sound alike when there is a town of that name", async () => expect((await top("cherai")).filter((x) => x.startsWith("rail:"))).toEqual([]));
+  it("says why a town is in the answer when its name does not", async () => { const [f] = await D.find("theyyam", at); expect(f.spot).toMatchObject({ cat: "town", name: "Kannur" }); expect(f.note).toContain("Theyyam"); });
   it("understands a pasted position", async () => { const [f] = await D.find("9.6012, 76.2990", at); expect(f.spot).toMatchObject({ cat: "pin", lat: 9.6012, lon: 76.299 }); expect(f.km).toBeLessThan(0.1); });
   it("answers quickly and never with rubbish", async () => { const t = performance.now(); expect(await D.find("zzqqxx", at)).toEqual([]); await D.find("beach resort", at); expect(performance.now() - t).toBeLessThan(900); });
+});
+it("never says 1000 m or 1 h 60 min", async () => {
+  const { sayKm, sayMins } = await import("../src/app/location");
+  expect([0.003, 0.09, 0.4, 0.97, 0.98, 1, 9.94, 12.4].map(sayKm)).toEqual(["5 m", "90 m", "400 m", "950 m", "1.0 km", "1.0 km", "9.9 km", "12 km"]);
+  expect([0.2, 1.4, 59.4, 59.7, 60, 119.6, 125].map(sayMins)).toEqual(["1 min", "1 min", "59 min", "1 h", "1 h", "2 h", "2 h 5 min"]);
+});
+it("takes a kind of place for what it is, and a name for a name", () => {
+  const kinds = (q: string) => kindsFor(q).map((k) => k.cat);
+  for (const [q, want] of [["atm near me", ["atm"]], ["petrol pump", ["fuel"]], ["beer", ["bar"]], ["bike rental", ["cycle", "scooter"]], ["guest house", ["homestay"]], ["ferry", ["jetty"]], ["fort", ["fort"]]] as const) expect(kinds(q), q).toEqual(want);
+  for (const q of ["fort kochi", "marari beach", "ban", "mar", "kannur", "near me", ""]) expect(kinds(q), q).toEqual([]);
 });
 it("opens the same place again from its address", async () => {
   for (const f of (await D.near(at, { cats: ["homestay"], km: 3, limit: 12 }))) { const s = await D.lookup(f.spot.lat, f.spot.lon, f.spot.name); expect(s?.name).toBe(f.spot.name); expect(s?.phone).toBe(f.spot.phone); }

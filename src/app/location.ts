@@ -49,7 +49,7 @@ export function bearing(a: { lat: number; lon: number }, b: { lat: number; lon: 
   const x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) - Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos((b.lon - a.lon) * rad);
   return ((Math.atan2(y, x) / rad) + 360) % 360;
 }
-export const sayKm = (k: number) => (k < 0.095 ? `${Math.max(5, Math.round(k * 200) * 5)} m` : k < 1 ? `${Math.round(k * 20) * 50} m` : k < 10 ? `${k.toFixed(1)} km` : `${Math.round(k)} km`);
-export const sayMins = (m: number) => (m < 1 ? "1 min" : m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h${Math.round(m % 60) ? ` ${Math.round(m % 60)} min` : ""}`);
+export const sayKm = (k: number) => (k < 0.095 ? `${Math.max(5, Math.round(k * 200) * 5)} m` : k < 0.975 ? `${Math.round(k * 20) * 50} m` : k < 10 ? `${k.toFixed(1)} km` : `${Math.round(k)} km`);
+export const sayMins = (mins: number) => { const m = Math.max(1, Math.round(mins)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`; };
 /** Walking time for lists, before real directions are worked out: streets are about 1.3 times the straight line. */
 export const walkMins = (straightKm: number) => (straightKm * 1.3 * 60) / 4.7;

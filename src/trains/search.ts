@@ -5,7 +5,7 @@ export interface Hit { st: Station; /** what matched when it is not the station'
 interface TownLike { id: string; name: string; stations: string[] }
 export const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 /** Names still heard and printed that the station list does not have. */
-const HEARD: Record<string, string> = { ALLP: "Alleppey", QLN: "Quilon", CLT: "Calicut", CAN: "Cannanore", TLY: "Tellicherry", TCR: "Trichur", PGT: "Palghat", BDJ: "Badagara", AWY: "Alwaye", CAPE: "Cape Comorin", TPJ: "Trichy", ERS: "Ernakulam South", ERN: "Ernakulam North" };
+const HEARD: Record<string, string> = { ALLP: "Alleppey", QLN: "Quilon", CLT: "Calicut", CAN: "Cannanore", TLY: "Tellicherry", TCR: "Trichur", PGT: "Palghat", BDJ: "Badagara", AWY: "Alwaye", CAPE: "Cape Comorin", TPJ: "Trichy", ERS: "Ernakulam South", ERN: "Ernakulam North", SBC: "Majestic" };
 interface Names { st: Station; own: string[]; other: [plain: string, shown: string][] }
 const made = new WeakMap<Station[], Names[]>();
 function names(net: Network) {

@@ -10,6 +10,16 @@ export const CATS: Record<string, Cat> = {
   rail: c("Railway station", "Railway stations", "train", "--ink"), busstand: c("Bus stand", "Bus stands", "bus", "--need"), busstop: c("Bus stop", "Bus stops", "bus", "--need"), jetty: c("Boat jetty", "Boat jetties", "boat", "--need"), taxi: c("Taxi or auto stand", "Taxis and autos", "taxi", "--need"), scooter: c("Scooter hire", "Scooter hire", "scooter", "--do"), fuel: c("Petrol pump", "Petrol pumps", "gas-pump", "--need"),
   atm: c("Bank or ATM", "Banks and ATMs", "currency-inr", "--need"), hospital: c("Hospital", "Hospitals", "first-aid", "--need"), clinic: c("Clinic or health centre", "Clinics and health centres", "stethoscope", "--need"), pharmacy: c("Pharmacy", "Pharmacies", "pill", "--need"), police: c("Police", "Police stations", "shield", "--need"), toilet: c("Toilet", "Toilets", "toilet", "--need"), water: c("Drinking water", "Drinking water", "drop", "--need"), post: c("Post office", "Post offices", "envelope-simple", "--need"), laundry: c("Laundry", "Laundries", "t-shirt", "--need"), grocery: c("Grocery", "Groceries", "basket", "--need"), luggage: c("Luggage store", "Luggage stores", "suitcase", "--need"), market: c("Market", "Markets", "storefront", "--need"), cinema: c("Cinema", "Cinemas", "film-strip", "--need"), pin: c("Pinned place", "Pinned places", "push-pin", "--ink"), town: c("Town", "Towns", "map-pin", "--sea"),
 };
+/** More words people type when they want a kind of place and not one by name. */
+const WORDS: Record<string, string> = {
+  homestay: "home stay guest house", hotel: "lodge room rooms", hostel: "dorm dormitory", restaurant: "food meals lunch dinner breakfast", cafe: "cafe coffee tea", bar: "beer pub", liquor: "wine alcohol bevco", cycle: "bike rental rent", scooter: "bike rental rent scooty", taxi: "auto rickshaw cab", busstand: "ksrtc", jetty: "ferry", fuel: "diesel fuel", atm: "atm atms cash money", hospital: "doctor emergency", pharmacy: "chemist medicine medical", toilet: "washroom bathroom", grocery: "supermarket", luggage: "cloakroom locker", kayak: "kayaks canoe", surf: "surf", ayurveda: "massage",
+};
+/** The kinds that a typed word means: "atm", "petrol pump", "beer", "bike rental". Short words must be typed whole. */
+export function kindsFor(typed: string): { cat: string; group: string }[] {
+  const ws = typed.toLowerCase().replace(/\b(near ?by|near me|near|around here|around)\b/g, " ").split(/[^a-z]+/).filter(Boolean);
+  if (!ws.length) return [];
+  return GROUPS.flatMap((g) => g.cats.map((cat) => ({ cat, group: g.id }))).filter(({ cat }) => { const has = `${CATS[cat].t} ${CATS[cat].many} ${WORDS[cat] ?? ""}`.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && w !== "and"); return ws.every((w) => has.some((h) => h === w || (w.length > 3 && h.startsWith(w)))); }).slice(0, 3);
+}
 export const catOf = (k: string): Cat => CATS[k] ?? c(k, k, "map-pin", "--need");
 export interface Group { id: string; t: string; icon: string; cats: string[] }
 export const GROUPS: Group[] = [

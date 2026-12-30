@@ -9,10 +9,11 @@ export function fmtTime(m: number) {
 }
 
 /** Minutes -> "45m", "2h", "8h 40m". */
-export function fmtMins(m: number) {
-  if (m < 60) return `${Math.round(m)}m`;
+export function fmtMins(mins: number) {
+  const m = Math.round(mins);
+  if (m < 60) return `${m}m`;
   const h = Math.floor(m / 60);
-  const mm = Math.round(m % 60);
+  const mm = m % 60;
   return mm ? `${h}h ${mm}m` : `${h}h`;
 }
 

@@ -4,7 +4,9 @@ import { json, lazy } from "../app/data";
 import { km } from "../app/location";
 import { rail } from "../app/rail";
 import type { Spot } from "../app/types";
+import { slips } from "../core/fuzzy";
 import { loadGuide, towns, type Item, type Town } from "../guide/data";
+import { findStations } from "../trains/search";
 type Raw = { cats: string[]; areas: string[]; rows: [name: string, cat: number, lat: number, lon: number, phone: string, web: string, area: number, score: number, hours: string][]; /** rows whose position is only the middle of a town */ rough: number[]; ok: Record<string, [string, string, string]>; okSeen: string; /** numbers of booking centres, each shared by many houses */ central: string[] };
 interface Index { raw: Raw; low: string[]; cell: Map<number, number[]>; rough: Set<number>; central: Set<string> }
 const G = 50; // grid cells per degree, about 2 km
@@ -16,7 +18,7 @@ export const loadPlaces = () => lazy<Index>("places", async () => {
 });
 export const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const spot = (x: Index, i: number): Spot => { const r = x.raw.rows[i]; return { name: r[0], cat: x.raw.cats[r[1]], lat: r[2] / 1e5, lon: r[3] / 1e5, phone: r[4] || undefined, web: r[5] || undefined, area: x.raw.areas[r[6]] || undefined, score: r[7] / 100, hours: r[8] || undefined, rough: x.rough.has(i) || undefined, ok: x.raw.ok[i], central: x.central.has(r[4]) || undefined }; };
-export interface Found { spot: Spot; km: number }
+export interface Found { spot: Spot; km: number; /** why it is in the answer, when its name does not say it: "also Alleppey", "Public boat to Kottayam" */ note?: string }
 const itemCat = (k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item) => (k === "stay" ? (i.kind ?? "hotel") : k === "eat" ? "restaurant" : k === "drink" ? (i.kind === "beer" ? "bar" : (i.kind ?? "bar")) : k === "beaches" ? "beach" : ({ see: "sight", craft: "sight", festival: "sight", food: "restaurant" } as Record<string, string>)[i.kind ?? ""] ?? i.kind ?? "sight");
 /** A guide entry as a place. Without a position of its own it stands at the town. */
 export const fromGuide = (t: Town, k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item): Spot => ({ name: i.name, cat: itemCat(k, i), lat: i.lat ?? t.lat, lon: i.lon ?? t.lon, phone: i.phone || undefined, web: i.web || undefined, area: t.name, text: i.text, price: i.price, good: i.good, watch: i.watch, src: i.src, town: t.id, hours: i.hours, score: 2.2, band: i.band });
@@ -45,15 +47,22 @@ export async function near(at: { lat: number; lon: number }, o: { cats: string[]
 }
 /** How many places of a kind are close, for "12 stays within 3 km". */
 export async function countNear(at: { lat: number; lon: number }, cats: string[], within: number) { return (await near(at, { cats, km: within, limit: 9999 })).length; }
-/** Find by name: towns, stations, then places; close and well-listed ones first. Also understands "9.60, 76.29". */
+/** Names of towns that people still say though the map and the guide print another. */
+const SAID: Record<string, string[]> = { alappuzha: ["Alleppey"], kozhikode: ["Calicut"], kannur: ["Cannanore"], thalassery: ["Tellicherry"], vadakara: ["Badagara"], kollam: ["Quilon"], trivandrum: ["Trivandrum"], thrissur: ["Trichur"], palakkad: ["Palghat"], mangaluru: ["Mangalore"], ernakulam: ["Kochi", "Cochin"], "fort-kochi": ["Fort Cochin", "Cochin", "Kochi"], kanyakumari: ["Cape Comorin", "Kanniyakumari"], kodungallur: ["Cranganore"], anchuthengu: ["Anjengo"] };
+/** Find by name: towns, stations, then places; close and well-listed ones first. Old names and a slip of the finger still find a town or station. Also understands "9.60, 76.29". */
 export async function find(q: string, at: { lat: number; lon: number } | null, limit = 30): Promise<Found[]> {
   const m = q.match(/(-?\d{1,2}\.\d+)[,\s]+(\d{2,3}\.\d+)/);
   if (m) { const s = { name: `${m[1]}, ${m[2]}`, cat: "pin", lat: +m[1], lon: +m[2] }; return [{ spot: s, km: at ? km(at, s) : 0 }]; }
   const k = plain(q); if (k.length < 2) return [];
   const ws = k.split(" "), out: { f: Found; r: number }[] = [], d = (s: { lat: number; lon: number }) => (at ? km(at, s) : 0);
   const fit = (n: string) => (n === k ? 0 : n.startsWith(k) ? 1 : ws.every((w) => n.startsWith(w) || n.includes(` ${w}`)) ? 2 : ws.every((w) => n.includes(w)) ? 3.4 : 9);
-  for (const t of towns.value) { const r = Math.min(fit(plain(t.name)), ...t.known_for.map((x) => fit(plain(x)) + 1.6)); if (r < 9) out.push({ f: { spot: { name: t.name, cat: "town", lat: t.lat, lon: t.lon, town: t.id, text: t.tagline }, km: d(t) }, r: r - 3 }); }
-  for (const s of rail.value?.stations ?? []) if (s.lat !== null && s.lon !== null) { const r = s.code.toLowerCase() === k ? 0 : fit(plain(s.name)); if (r < 3.5) { const p = { lat: s.lat, lon: s.lon }; out.push({ f: { spot: { name: s.name, cat: "rail", ...p, area: s.code }, km: d(p) }, r: r - 1.2 - Math.min(1, s.halts / 80) + Math.min(2, d(p) / 700) }); } }
+  const also = (via?: string) => (via ? `also ${via}` : undefined);
+  const town = (t: Town, r: number, note?: string) => out.push({ f: { spot: { name: t.name, cat: "town", lat: t.lat, lon: t.lon, town: t.id, text: t.tagline }, km: d(t), note }, r: r - 3 });
+  const best = (l: string[], f: (n: string) => number) => l.reduce<[number, string?]>((a, n) => { const r = f(plain(n)); return r < a[0] ? [r, n] : a; }, [Infinity]);
+  for (const t of towns.value) { const own = fit(plain(t.name)), [r, via] = best(SAID[t.id] ?? [], fit), [f, famous] = best(t.known_for, fit); if (own < 9 && own <= r) town(t, own); else if (r < 9) town(t, r + 0.1, also(via)); else if (f < 3) town(t, f + 1.6, famous); }
+  const sure = out.some((o) => o.r < 0); // a town of that very name: then nothing that only sounds like it
+  if (!sure) for (const t of towns.value) { const own = best(t.name.split(/ and |[()]/), (n) => slips(k, n))[0], [r, via] = best(SAID[t.id] ?? [], (n) => slips(k, n)); if (Math.min(own, r) < Infinity) town(t, 1.5 + Math.min(own, r) / 2, r < own ? also(via) : undefined); }
+  if (rail.value) for (const { st: s, via } of findStations(rail.value, [], q, 60)) if (s.lat !== null && s.lon !== null) { const r = s.code.toLowerCase() === k ? 0 : Math.min(fit(plain(s.name)), via ? fit(plain(via)) + 0.1 : 9, sure ? 6 : 2.4), p = { lat: s.lat, lon: s.lon }; out.push({ f: { spot: { name: s.name, cat: "rail", ...p, area: s.code }, km: d(p), note: via && !plain(s.name).includes(plain(via)) ? also(via) : undefined }, r: r - 1.2 - Math.min(1, s.halts / 80) + Math.min(2, d(p) / 700) }); }
   const told = guideSpots(); for (const s of told) { const r = fit(plain(s.name)); if (r < 9) out.push({ f: { spot: s, km: d(s) }, r: r - 0.8 + Math.min(2, d(s) / 200) }); }
   const x = await loadPlaces().catch(() => null);
   if (x) for (let i = 0; i < x.low.length; i++) { if (!x.low[i].includes(ws[0])) continue; const r = fit(x.low[i]); if (r >= 9) continue; const s = spot(x, i); if (r < 3 || out.length < 4000) out.push({ f: { spot: s, km: d(s) }, r: r - (s.score ?? 0) * 0.4 + Math.min(4, d(s) / 45) }); }

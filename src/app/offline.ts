@@ -161,7 +161,7 @@ export async function lookForNew(): Promise<string> {
 }
 export const getNew = async () => { upd.value = { ...upd.value, state: "downloading", done: 0 }; await ask("update.get"); };
 const tell = () => toast("New version ready", "Use it", () => void useNew());
-const found = () => { if (newVersion.value) return; newVersion.value = true; tell(); };
+const found = () => { newVersion.value = true; tell(); };
 /** Says when a newer version is on the phone: one that waits already, one being fetched at this moment (iPhone Safari begins that
  *  before the page's own code runs, so nobody would hear of it), and every later one. */
 export function newer(reg: ServiceWorkerRegistration, say: () => void) {
@@ -177,6 +177,8 @@ async function watch() {
   const reg = await navigator.serviceWorker.ready;
   clearInterval(again);
   appKept.value = true;
+  // It arrived the last time and waits: on opening, take it at once. Nothing is under way yet, and nobody has to catch a notice.
+  if (reg.waiting && performance.now() < 5000) { void useNew(); await new Promise((r) => setTimeout(r, 3000)); }
   newer(reg, found);
   let last = Date.now();
   document.addEventListener("visibilitychange", () => {
