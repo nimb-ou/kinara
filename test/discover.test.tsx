@@ -48,7 +48,7 @@ describe("boards", () => {
 });
 describe("photographs", () => {
   it("are in the app itself, each with a name and a licence", () => {
-    const l = I.sights.value.map((s) => P.photoOf(s.id)).filter((p) => p !== null), files = new Set(readdirSync("public/p")); expect(l.length).toBeGreaterThan(450);
+    const l = I.sights.value.map((s) => P.photoOf(s.id)).filter((p) => p !== null), files = new Set(readdirSync("public/p")); expect(l.length).toBeGreaterThan(1300);
     for (const p of l) { expect(files.has(p.src.replace("./p/", "")), p.src).toBe(true); expect(p.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:./); expect(p.lic).toMatch(/^(CC BY|CC0|Public domain)/); expect(p.by.length, p.page).toBeGreaterThan(1); expect(p.by).not.toMatch(/uploader was|machine-readable|If you would/); }
   });
   it("are all used: no picture is carried along for nothing", () => { const used = new Set(I.sights.value.map((s) => P.photoOf(s.id)?.src.replace("./p/", ""))); expect(readdirSync("public/p").filter((f) => !used.has(f))).toEqual([]); });
