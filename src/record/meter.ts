@@ -27,8 +27,9 @@ export class Meter {
     if (!(acc > 0) || acc > r.acc) return;
     const dt = this.last ? (t - this.last[0]) / 1000 : 0;
     if (this.x && dt > r.gap) this.cut();
-    if (this.x) {
-      const far = metres(this.x, { lat, lon }), limit = r.top * Math.max(1, (t - this.x.t) / 1000) + acc + 10;
+    if (this.x && this.last) {
+      // from the last fix, not from the smoothed place: that trails behind the faster you go
+      const far = metres({ lat: this.last[1], lon: this.last[2] }, { lat, lon }), limit = r.top * Math.max(1, dt) + acc + 10;
       if (far > limit) { // a jump: a bad fix, unless the next ones agree with it
         this.odd.push(p);
         if (this.odd.length < 5) return;
@@ -74,7 +75,7 @@ export class Meter {
     if (t - w[0].t < 24_000 || w.length < 4) return;
     const mid = (t + w[0].t) / 2, half = (a: typeof w) => ({ t: a.reduce((s, x) => s + x.t, 0) / a.length, lat: a.reduce((s, x) => s + x.lat, 0) / a.length, lon: a.reduce((s, x) => s + x.lon, 0) / a.length });
     const a = half(w.filter((x) => x.t < mid)), b = half(w.filter((x) => x.t >= mid)), secs = (b.t - a.t) / 1000; if (!(secs > 5)) return;
-    const v = metres(a, b) / secs, need = Math.max(this.r.slow, (acc * 0.85) / secs);
+    const v = metres(a, b) / secs, need = Math.max(this.r.slow, Math.min(1, (acc * 0.85) / secs)); // at most 1 m/s: rough GPS must not swallow a real walk
     this.stopped = v < (this.stopped ? need * 1.5 : need);
   }
   /** Metres a second over about the last half minute; 0 when standing. */

@@ -9,10 +9,11 @@ import { rail } from "../app/rail";
 import { sheet } from "../app/sheet";
 import { go, here, now, toast, type Fix } from "../app/state";
 import { kept } from "../app/store";
-import { gotOffAt, lineOf, nowOn, onLine, runOf, stillAt, track, type Line, type Now, type Still, type Track } from "./onboard";
+import { keepAwake } from "../record/awake";
+import { gotOffAt, lineOf, nowOn, onLine, runOf, stillAt, track, underWay, type Line, type Now, type Still, type Track } from "./onboard";
 
-export interface Alarm { j: number; name: string; lat: number; lon: number; meters: number; /** when it rang, ms */ rang?: number; /** what the iPhone app said it can do */ sound?: "alarm" | "notification" | "none" }
-export interface Riding { no: string; /** 00:00 of the day it left its first station, ms */ start: number; /** halts you got on and mean to get off at, -1 = not said */ from: number; to: number; /** the same two by station code, to find them again after an update */ at?: [string, string]; since: number; alarm: Alarm | null; last: Track | null; still?: Still; /** "No, still aboard": not asked again before, ms */ hush?: number }
+export interface Alarm { j: number; name: string; lat: number; lon: number; meters: number; /** set before the train left, close to the stop: it waits until you have been away from there */ inside?: boolean; /** when it rang, ms */ rang?: number; /** what the iPhone app said it can do */ sound?: "alarm" | "notification" | "none" }
+export interface Riding { no: string; /** 00:00 of the day it left its first station, ms */ start: number; /** halts you got on and mean to get off at, -1 = not said */ from: number; to: number; /** the same two by station code, to find them again after an update */ at?: [string, string]; since: number; alarm: Alarm | null; last: Track | null; still?: Still; /** seen moving off before its time */ gone?: boolean; /** "No, still aboard": not asked again before, ms */ hush?: number }
 export const riding = kept<Riding | null>("riding", null);
 /** The newest place on the line; saved into `riding` only now and then. */
 const live = signal<Track | null>(null);
@@ -23,22 +24,38 @@ const ALARM = "station";
 export const METERS = [3000, 6000, 10000, 15000];
 
 const lines = new WeakMap<Train["geom"], Line>();
-const lineFor = (t: Train) => { const net = rail.value!; let l = lines.get(t.geom); if (!l) lines.set(t.geom, (l = lineOf(net, t))); return l; };
+export const lineFor = (t: Train) => { const net = rail.value!; let l = lines.get(t.geom); if (!l) lines.set(t.geom, (l = lineOf(net, t))); return l; };
 export const ridingTrain = computed<Train | null>(() => { const r = riding.value, net = rail.value; return r && net?.ready ? trainThen(net.trains.filter((t) => t.no === r.no), r.start) : null; });
 /** The timetable of the day it left its first station. */
 const trainThen = (all: Train[], start: number) => all.find((t) => dayNo(start) >= t.since && dayNo(start) <= t.until) ?? all[0] ?? null;
 /** What to show now; null when you are on no train or the timetable is still loading. */
 export const status = computed<Now | null>(() => {
   const r = riding.value, t = ridingTrain.value;
-  return r && t ? nowOn(t, r.start, live.value ?? r.last, Math.max(now.value, live.value?.t ?? 0), r.from) : null;
+  if (!r || !t) return null;
+  // before it leaves, it stands at your stop, wherever you are
+  if (toCome.value) { const j = boards(r, t); return nowOn(t, r.start, { km: t.km[j], t: now.value, late: 0, speed: null, trail: [] }, now.value, j); }
+  return nowOn(t, r.start, live.value ?? r.last, Math.max(now.value, live.value?.t ?? 0), r.from);
+});
+/** The halt where you get on; the first one when that was not said. */
+const boards = (r: Riding, t: Train) => Math.min(Math.max(0, r.from), t.st.length - 2);
+/** When it leaves there by its timetable, ms. */
+export const leavesAt = (r: Riding, t: Train) => r.start + t.dep[boards(r, t)] * 60_000;
+/** It has not left yet, perhaps not before tomorrow: until then GPS says where you wait, not where the train is. */
+export const toCome = computed(() => { const r = riding.value, t = ridingTrain.value; return !!r && !!t && !r.gone && now.value < leavesAt(r, t); });
+/** Another run of the same train that you could be on already: today's, when the ride is for tomorrow. */
+export const otherRun = computed<number | null>(() => {
+  const r = riding.value, t = ridingTrain.value, net = rail.value;
+  if (!r || !t || !net || !toCome.value) return null;
+  const s = underWay(net.trains.filter((x) => x.no === r.no), lineFor(t), now.value, fresh(here.value), boards(r, t));
+  return s === r.start ? null : s;
 });
 
-/** "I'm on this train." The halt you are standing at is where you got on, when none was chosen. */
-export function ride(all: Train[], from = -1, to = -1) {
-  const t = all[0], f = fresh(here.peek()), start = runOf(all, lineFor(t), Date.now(), f, Math.max(0, from));
+/** "I'm on this train." The halt you are standing at is where you got on, when none was chosen. `start`: the run that was meant, else the likeliest now. */
+export function ride(all: Train[], from = -1, to = -1, start?: number) {
+  const t = all[0], f = fresh(here.peek()); start ??= runOf(all, lineFor(t), Date.now(), f, Math.max(0, from));
   if (from < 0 && f) { let d = 2; t.st.forEach((s, j) => { const x = rail.value!.stations[s]; if (x.lat === null) return; const k = km(f, x as { lat: number; lon: number }); if (k < d) { d = k; from = j; } }); }
   clearAlarm();
-  live.value = null; away.value = null;
+  live.value = null; away.value = null; stood = false;
   riding.value = { no: t.no, start, from, to, at: codes(t, from, to), since: Date.now(), alarm: null, last: null };
   void locate();
   if (f) take(f);
@@ -64,9 +81,19 @@ export function settle(r: Riding, t: Train, stations: { code: string; lat: numbe
 effect(() => { const r = riding.value, t = ridingTrain.value; if (!r || !t) return; const s = settle(r, t, rail.peek()!.stations); if (s !== r) riding.value = s; });
 const fresh = (f: Fix | null) => (f && Date.now() - f.t < 180_000 ? f : null);
 
+let stood = false; // you were seen at the stop where you get on
+/** Off before its time: you were at your stop, and now you move along its line. A new timetable can do that. */
+function leftEarly(r: Riding, t: Train, f: Fix) {
+  const j = boards(r, t), s = rail.peek()!.stations[t.st[j]];
+  if (leavesAt(r, t) - f.t > 90 * 60_000 || f.acc > 200 || s.lat === null) return false;
+  if (km(f, s as { lat: number; lon: number }) < 1) stood = true;
+  const k = stood ? track(t, lineFor(t), r.start, null, f, r.from) : null;
+  return !!k && k.km - t.km[j] > 3 && (k.speed ?? 0) > 20;
+}
 function take(f: Fix) {
-  const r = riding.peek(), t = ridingTrain.peek();
+  let r = riding.peek(); const t = ridingTrain.peek();
   if (!r || !t || f.acc > 3000) return;
+  if (!r.gone && f.t < leavesAt(r, t)) { if (!leftEarly(r, t, f)) return; r = { ...r, gone: true }; riding.value = r; }
   const l = lineFor(t), had = live.peek() ?? r.last, k = track(t, l, r.start, had, f, r.from);
   if (!k) { away.value = onLine(l, f, null)?.off ?? null; return; }
   away.value = null;
@@ -78,7 +105,7 @@ function take(f: Fix) {
 /** You seem to have got off: at this station, or (null) far from the line. It only asks, for the alarm hangs on the ride. */
 export const offAt = computed<{ name: string | null } | null>(() => {
   const r = riding.value, t = ridingTrain.value, s = status.value;
-  if (!r || !t || !s || now.value < (r.hush ?? 0)) return null;
+  if (!r || !t || !s || toCome.value || now.value < (r.hush ?? 0)) return null;
   if (away.value !== null) return { name: null };
   const j = gotOffAt(t, s, r, now.value);
   return j < 0 ? null : { name: rail.value!.stations[t.st[j]].name };
@@ -98,22 +125,24 @@ export async function setAlarm(j: number, meters = 6000): Promise<void> {
   if (!r || !t || !net) return;
   const s = net.stations[t.st[j]];
   if (s.lat === null || s.lon === null) return toast("The place of this station is not known, so an alarm cannot be set for it.");
-  const at = { lat: s.lat, lon: s.lon }, f = fresh(here.peek()), d = f ? km(f, at) * 1000 : Infinity;
-  if (d < 1500) return toast(`You are at ${s.name} already.`);
+  const at = { lat: s.lat, lon: s.lon }, f = fresh(here.peek()), later = toCome.value, on = net.stations[t.st[boards(r, t)]];
+  // how far you ride: from here, or from where you get on when the train has not left yet
+  const base = later ? (on.lat === null ? null : (on as { lat: number; lon: number })) : f, d = base ? km(base, at) * 1000 : Infinity;
+  if (!later && d < 1500) return toast(`You are at ${s.name} already.`);
   // closer than the chosen distance: ring halfway instead of at once
   const m = d <= meters ? Math.round((d / 2) / 500) * 500 || 500 : meters;
-  if (m !== meters) toast(`${s.name} is only ${Math.round(d / 1000)} km away. It will ring ${m / 1000} km before.`);
-  const alarm: Alarm = { j, name: s.name, ...at, meters: m };
+  if (m !== meters) toast(`${s.name} is only ${Math.round(d / 1000)} km ${later ? `from ${on.name}` : "away"}. It will ring ${m / 1000} km before.`);
+  const alarm: Alarm = { j, name: s.name, ...at, meters: m, ...(later && f && km(f, at) * 1000 <= m + 1000 ? { inside: true } : {}) };
   riding.value = { ...r, to: j, at: codes(t, r.from, j), alarm };
   void locate();
   if (!native) { arm(); return; }
-  const eta = etaOf(j), was = await ask("alarm.set", { id: ALARM, ...at, meters: m, title: `${s.name} is next`, body: `About ${m / 1000} km to go. Get your things together.`, ...(eta ? { eta } : {}) });
+  const eta = etaOf(j), was = await ask("alarm.set", { id: ALARM, ...at, meters: m, title: `${s.name} is next`, body: `About ${m / 1000} km to go. Get your things together.`, ...(eta ? { eta } : {}), ...(later ? { starts: leavesAt(r, t) } : {}) });
   const cur = riding.value;
   if (cur?.alarm?.j !== j || cur.alarm.meters !== m) return;
   riding.value = { ...cur, alarm: { ...cur.alarm, sound: was?.ok ? was.sound : "none" } };
 }
 export function clearAlarm() {
-  stopRinging(); lock?.release().catch(() => {}); lock = null;
+  stopRinging();
   if (riding.peek()?.alarm) { if (native) void ask("alarm.clear", { id: ALARM }); riding.value = { ...riding.peek()!, alarm: null }; }
 }
 /** Expected arrival at halt `j`, ms. */
@@ -131,7 +160,15 @@ hear("alarm", (p) => { if (p?.id === ALARM) ring(); });
 effect(() => {
   const a = riding.value?.alarm, f = here.value, s = status.value; void now.value;
   if (native || !a || a.rang) return;
-  if (f && f.acc < 2500 && now.value - f.t < 180_000) { if (km(f, a) * 1000 <= a.meters || (s && s.from === "gps" && s.next > a.j)) ring(); return; }
+  const later = toCome.value;
+  if (f && f.acc < 2500 && now.value - f.t < 180_000) {
+    const d = km(f, a) * 1000;
+    // the evening before, near the stop you will travel to: only once you have been away from it
+    if (later && a.inside) { if (d > a.meters + 1000) riding.value = { ...riding.peek()!, alarm: { ...a, inside: undefined } }; return; }
+    if (d <= a.meters || (!later && s && s.from === "gps" && s.next > a.j)) ring();
+    return;
+  }
+  if (later) return;
   // no GPS: go by the time it should be there, with some minutes in hand
   const eta = etaOf(a.j);
   if (s && ((eta !== null && eta - Date.now() < 10 * 60_000) || s.next > a.j)) ring();
@@ -139,16 +176,15 @@ effect(() => {
 
 /** False after a restart, until a tap: a browser starts no sound by itself. */
 export const soundReady = signal(false);
-let sound: AudioContext | null = null, beeps = 0, lock: WakeLockSentinel | null = null;
-async function stayOn() { try { lock = (await navigator.wakeLock?.request("screen")) ?? null; } catch { /* not allowed: the page says to keep the screen on */ } }
-document.addEventListener("visibilitychange", () => { const a = riding.peek()?.alarm; if (!document.hidden && !native && a && !a.rang) void stayOn(); });
+let sound: AudioContext | null = null, beeps = 0;
+// a web page can only ring while the screen is on; for tomorrow's train that starts a quarter of an hour before it leaves
+effect(() => { const r = riding.value, t = ridingTrain.value, a = r?.alarm; keepAwake("alarm", !native && !!r && !!t && !!a && !a.rang && (!toCome.value || leavesAt(r, t) - now.value < 15 * 60_000)); });
 /** Make sound possible and keep the screen on. Must be called from a tap. */
 export function arm() {
   try {
     const session = (navigator as { audioSession?: { type: string } }).audioSession; if (session) session.type = "playback"; // sounds with the silent switch on
     sound ??= new AudioContext(); void sound.resume().then(() => (soundReady.value = sound?.state === "running"));
   } catch { /* no sound here; it still shows and vibrates */ }
-  void stayOn();
 }
 function beep() {
   navigator.vibrate?.([500, 150, 500]);

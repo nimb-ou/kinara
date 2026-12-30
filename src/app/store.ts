@@ -33,7 +33,7 @@ const db = () => (dbp ??= new Promise((ok, no) => {
 }));
 const run = async <T,>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>) => {
   const t = (await db()).transaction("kv", mode);
-  return new Promise<T>((ok, no) => { const r = f(t.objectStore("kv")); t.oncomplete = () => ok(r.result); t.onerror = () => no(t.error); });
+  return new Promise<T>((ok, no) => { const r = f(t.objectStore("kv")); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); // a full disk only says abort
 };
 /** Larger things, by key: big.put("track/abc", {...}) */
 export const big = {

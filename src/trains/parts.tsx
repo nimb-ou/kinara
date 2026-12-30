@@ -29,8 +29,8 @@ export const inShort = (mins: number) => { const m = Math.round(mins); return m 
 /** "today at 07:25", "tomorrow at 07:25", "on Friday at 07:25" */
 export const dayAt = (m: number, today: number) => { const at = Math.floor(m / DAY), d = at - Math.floor(today / DAY); return `${d === 0 ? "today" : d === 1 ? "tomorrow" : d === -1 ? "yesterday" : `on ${d > 0 && d < 7 ? dayFull(at) : dateFull(at)}`} at ${fmtTime(m)}`; };
 
-/** The end of a link to the trains page: from that moment on. Nothing when it is past, so the page starts now. */
-export const from1 = (m: number, wk: number) => (m <= wk ? "" : `?at=${fmtTime(m)}${Math.floor(m / DAY) === Math.floor(wk / DAY) ? "" : `&day=${((Math.floor(m / DAY) % 7) + 7) % 7}`}`);
+/** The end of a link to the trains page: from that moment on. Nothing when it is past, or beyond the week the page can show. */
+export const from1 = (m: number, wk: number) => (m <= wk || Math.floor(m / DAY) - Math.floor(wk / DAY) > 6 ? "" : `?at=${fmtTime(m)}${Math.floor(m / DAY) === Math.floor(wk / DAY) ? "" : `&day=${((Math.floor(m / DAY) % 7) + 7) % 7}`}`);
 
 export const shortName = (s: { name: string }) => s.name.replace(/^KSR /, "").replace(/ (Junction|Jn\.?|Central|Terminus|Sivagiri)$/i, "");
 const townMap = computed(() => {

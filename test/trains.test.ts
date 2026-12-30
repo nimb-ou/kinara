@@ -127,10 +127,13 @@ describe("the board", () => {
 describe("the last direct train of a day", () => {
   it("is the last one there is, until two at night, on every day of the week", () => {
     for (const [a, b] of [["ALLP", "ERS"], ["ERS", "ALLP"], ["ALLP", "VAK"], ["CAN", "CLT"], ["SBC", "MYS"], ["MAQ", "CAN"]]) for (const free of [true, false]) for (let d = 20_820; d < 20_827; d++) {
-      const goals = net.placeOf[s(b)].stations, all = [...board(net, s(a), d * DAY, free), ...board(net, s(a), (d + 1) * DAY, free, 120)].filter((l) => [...l.train.st].some((x, i) => i > l.j && goals.includes(x))), l = lastDirect(net, s(a), s(b), d, free);
+      const goals = net.placeOf[s(b)].stations, all = net.placeOf[s(a)].stations.flatMap((x) => [...board(net, x, d * DAY, free), ...board(net, x, (d + 1) * DAY, free, 120)]).sort((x, y) => x.dep - y.dep).filter((l) => [...l.train.st].some((x, i) => i > l.j && goals.includes(x))), l = lastDirect(net, s(a), s(b), d, free);
       expect(l?.dep, `${a} ${b} ${d}`).toBe(all.at(-1)?.dep);
       if (l) { expect(runsOn(l.train, startOf(l.train, l.from, l.dep))).toBe(true); expect(l.arr).toBeGreaterThan(l.dep); expect(goals).toContain(l.train.st[l.to]); }
     }
+  });
+  it("counts the city's other station too", () => { // 31 December, Ernakulam to Kottayam: 18:15 from Junction, 00:45 from Town
+    const d = dayNo(Date.parse("2026-12-31T12:00:00+05:30")), l = lastDirect(net, s("ERS"), s("KTYM"), d, true)!; expect(l.dep - d * DAY).toBe(DAY + 45); expect(l.train.st[l.from]).toBe(s("ERN"));
   });
   it("is nothing where no train goes without a change", () => expect(lastDirect(net, s("SBC"), s("GUV"), 20_820, true)).toBeNull());
 });
@@ -139,6 +142,7 @@ describe("finding a station", () => {
   const first = (q: string) => findStations(net, towns, q)[0]?.st.code;
   it("by name, old name, code, town and with a slip", () => {
     expect(first("alapp")).toBe("ALLP"); expect(first("Alleppey")).toBe("ALLP"); expect(first("allp")).toBe("ALLP"); expect(first("quilon")).toBe("QLN");
+    expect(first("kochuveli")).toBe("TVCN"); expect(first("nizamuddin")).toBe("NZM"); expect(first("edappally")).toBe("IPL"); expect(first("kanyakumary")).toBe("CAPE");
     expect(first("fort kochi")).toBe("ERS"); expect(first("banglore")).toBe("SBC"); expect(first("varkla")).toBe("VAK"); expect(findStations(net, towns, "zzqx")).toEqual([]);
   });
 });

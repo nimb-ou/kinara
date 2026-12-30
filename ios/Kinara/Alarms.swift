@@ -20,6 +20,8 @@ nonisolated struct Station: Codable, Sendable {
   let title: String
   let body: String
   let eta: Double?  // ms, from the page
+  let starts: Double?  // ms: when the train leaves. Set the evening before, that is hours away
+  var away: Bool?  // we have been outside the circle since then
   var made = Date.now.ms
   var first: [Double]?  // [ms, metres left] at the first fix, for the average speed
   var backup: Double?  // ms: when the system rings by itself
@@ -134,11 +136,22 @@ final class Alarms {
     let wasNear = near
     for station in waiting {
       let left = fix.distance(from: CLLocation(latitude: station.lat, longitude: station.lon))
+      let early = (station.starts ?? 0) > Date.now.ms
+      if left > station.meters + 1000, station.away != true,
+        let i = waiting.firstIndex(where: { $0.id == station.id })
+      {
+        waiting[i].away = true
+      }
+      // The train has not left, and we sleep near the stop it goes to: wait until we have been away from there.
+      if early, left <= station.meters + 1000, station.away != true {
+        gap[station.id] = 1_000_000
+        continue
+      }
       gap[station.id] = left - station.meters
       if left <= station.meters, fix.horizontalAccuracy <= max(5000, station.meters * 2) {
         log.notice("\(Int(left)) m from \(station.id, privacy: .public): ring")
         fire(station)
-      } else {
+      } else if !early {
         estimate(station, left)
       }
     }

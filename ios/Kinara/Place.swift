@@ -172,7 +172,8 @@ final class Place: NSObject, CLLocationManagerDelegate {
     }
     manager.allowsBackgroundLocationUpdates = working
     // Never coarser than 100 m and never with a distance filter: iOS would then put the app to sleep.
-    let best = recording || looking && precise || Alarms.shared.near
+    // With the map in front of you the dot has to be right.
+    let best = recording || looking || Alarms.shared.near
     let accuracy = best ? kCLLocationAccuracyBest : kCLLocationAccuracyHundredMeters
     if accuracy != manager.desiredAccuracy {
       log.notice("GPS \(best ? "best" : "coarse", privacy: .public)")

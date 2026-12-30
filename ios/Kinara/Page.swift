@@ -148,7 +148,8 @@ final class Page: UIViewController {
       let station = Station(
         id: try ask.text("id"), lat: try ask.number("lat"), lon: try ask.number("lon"),
         meters: try ask.number("meters"),
-        title: try ask.text("title"), body: ask.body["body"] as? String ?? "", eta: ask.maybe("eta")
+        title: try ask.text("title"), body: ask.body["body"] as? String ?? "", eta: ask.maybe("eta"),
+        starts: ask.maybe("starts")
       )
       guard abs(station.lat) <= 90, abs(station.lon) <= 180, station.meters > 0 else {
         throw Trouble(text: "lat, lon or meters is out of range")
@@ -179,6 +180,10 @@ final class Page: UIViewController {
       return ["ok": true]
 
     case "share":
+      // Without a name it is a message, not a file.
+      if let words = ask.body["text"] as? String, (ask.body["name"] as? String ?? "").isEmpty {
+        return ["ok": share(words)]
+      }
       let text = (ask.body["text"] as? String).map { Data($0.utf8) }
       let bytes = (ask.body["base64"] as? String).flatMap {
         Data(base64Encoded: $0, options: .ignoreUnknownCharacters)
@@ -245,8 +250,11 @@ final class Page: UIViewController {
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     let file = folder.appending(path: name)
     try data.write(to: file)
+    return share(file)
+  }
+  private func share(_ thing: Any) -> Bool {
     top.present(
-      UIActivityViewController(activityItems: [file], applicationActivities: nil), animated: true)
+      UIActivityViewController(activityItems: [thing], applicationActivities: nil), animated: true)
     return true
   }
 

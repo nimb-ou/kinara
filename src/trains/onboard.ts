@@ -67,7 +67,7 @@ export function track(t: Train, l: Line, start: number, before: Track | null, f:
   let p = onLine(l, f, near);
   if (!p || p.off > FAR + f.acc / 1000) return null;
   // a small step back is GPS noise or a bend in the real track, not a train going backwards
-  if (before && p.km < before.km && before.km - p.km < 3 && gap < 30) p = { ...p, km: before.km };
+  if (before && p.km < before.km && before.km - p.km < 0.6 + f.acc / 1000 && gap < 30) p = { ...p, km: before.km };
   const trail = [...(before?.trail ?? []).filter((x) => f.t - x.t < 180_000), { t: f.t, km: p.km, lat: f.lat, lon: f.lon }].slice(-40);
   const old = trail.find((x) => f.t - x.t >= 20_000 && f.t - x.t <= 180_000) ?? null;
   let speed = f.speed !== null && f.speed >= 0 ? f.speed * 3.6 : null;
@@ -136,6 +136,13 @@ export function gotOffAt(t: Train, s: Now, r: { start: number; from: number; to:
   return stood >= 600_000 ? j : -1;
 }
 
+/** A run you could be on now, or still be waiting for: it has left halt `from` by its timetable and is not four hours behind it. */
+export function underWay(all: Train[], l: Line, ms: number, p: Pos | null, from = 0): number | null {
+  const start = runOf(all, l, ms, p, from), d = dayNo(start), t = all.find((x) => d >= x.since && d <= x.until) ?? all[0], m = (ms - start) / 60_000;
+  const dep = t.dep[Math.min(Math.max(0, from), t.st.length - 2)], on = p ? onLine(l, p, null) : null, due = on && on.off <= FAR ? Math.max(dep, timeAt(t, on.km)) : dep;
+  return m >= dep && m - due < 240 ? start : null;
+}
+
 /** India is always +05:30. Midnight in India, in ms, of the day `days` after the one holding `ms`. */
 export const midnight = (ms: number, days = 0) => (Math.floor((ms + 19_800_000) / 86_400_000) + days) * 86_400_000 - 19_800_000;
 
@@ -150,7 +157,7 @@ export function runOf(all: Train[], l: Line, ms: number, p: Pos | null, from = 0
   for (const t of all) for (let d = -Math.floor(t.arr[t.st.length - 1] / 1440) - 1; d <= 1; d++) {
     const start = midnight(ms, d), m = (ms - start) / 60_000;
     if (!runsOn(t, dayNo(start))) continue;
-    // hours late is possible but rare: beyond four, the next run is the likelier one (an alarm set the evening before)
+    // hours late is possible but rare: beyond four it counts three times
     const cost1 = (due: number) => (m - due > 240 ? 240 + (m - due - 240) * 3 : Math.abs(m - due));
     let c = cost1(sure ? timeAt(t, on.km) : t.dep[Math.min(from, t.st.length - 2)]);
     if (sure) c = Math.min(c, cost1(t.dep[Math.min(from, t.st.length - 2)]) + 1);

@@ -99,6 +99,11 @@ export function renumOf(net: Network, t: Train): Renum | null {
 }
 /** The number painted on the train that leaves its first station on a day. */
 export const noAt = (net: Network, t: Train, start: number) => { const r = renumOf(net, t); return !r ? t.no : start >= r.from ? r.now : r.old; };
+/** The kind of train that goes with that number: some become superfast with their new one, some stop being it. */
+export const kindAt = (net: Network, t: Train, start: number) => {
+  const no = noAt(net, t, start), fast = /^(12|2)/.test(no);
+  return no === t.no ? t.typeLabel : fast && t.typeLabel === "Express" ? "Superfast" : !fast && t.typeLabel === "Superfast" ? "Express" : t.typeLabel;
+};
 /** All timetables of a number, old or new: one, or two when its times change on a day. */
 export function byNo(net: Network, no: string): Train[] {
   const l = net.trains.filter((t) => t.no === no); if (l.length) return l;

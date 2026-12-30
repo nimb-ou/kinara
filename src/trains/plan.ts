@@ -177,7 +177,7 @@ export function reach(net: Network, q: Ask, want: (station: number) => boolean):
     if (s === q.from || !want(s)) continue;
     let best = -1, cost = INF;
     for (let r = 0; r < RIDES; r++) { const a = f.arr[r * ix.nS + s]; if (a < INF && a + r * PER_CHANGE < cost) { cost = a + r * PER_CHANGE; best = r; } }
-    if (best >= 0) out.push({ station: s, journey: finish(net, walkBack(net, ix, f, best, s)) });
+    if (best >= 0) out.push({ station: s, journey: finish(net, atChosen(walkBack(net, ix, f, best, s), q.from, q.at, s)) });
   }
   return out.sort((a, b) => a.journey.arr - b.journey.arr);
 }
@@ -350,17 +350,17 @@ export function board(net: Network, station: number, at: number, unreserved: boo
   return out;
 }
 export interface Last { train: Train; from: number; to: number; dep: number; arr: number }
-/** The last train of a day, until two at night, from a station to any station of a city without a change. */
+/** The last train of a day, until two at night, from any station of one city to any of another without a change. */
 export function lastDirect(net: Network, from: number, to: number, day: number, unreserved: boolean): Last | null {
-  const ix = indexOf(net), goals = net.placeOf[to].stations.includes(from) ? [to] : net.placeOf[to].stations, end = day * DAY + DAY + 120;
+  const ix = indexOf(net), same = net.placeOf[to].stations.includes(from), goals = same ? [to] : net.placeOf[to].stations, starts = same ? [from] : net.placeOf[from].stations, end = day * DAY + DAY + 120;
   let best: Last | null = null;
-  for (const ti of new Set(net.trainsAt[from])) {
+  for (const ti of new Set(starts.flatMap((s) => [...net.trainsAt[s]]))) {
     const t = net.trains[ti];
     if (unreserved && !ix.open[ti]) continue;
     for (let j = 0; j < t.st.length - 1; j++) {
-      if (t.st[j] !== from || t.dep[j] < 0) continue;
+      if (!starts.includes(t.st[j]) || t.dep[j] < 0) continue;
       const k = t.st.findIndex((s, i) => i > j && goals.includes(s)); if (k < 0) continue;
-      for (let D = day + 1; D >= day; D--) { const dep = D * DAY + (t.dep[j] % DAY); if (dep >= end || !runsOn(t, startOf(t, j, dep))) continue; if (!best || dep > best.dep) best = { train: t, from: j, to: k, dep, arr: dep + t.arr[k] - t.dep[j] }; break; }
+      for (let D = day + 1; D >= day; D--) { const dep = D * DAY + (t.dep[j] % DAY); if (dep >= end || !runsOn(t, startOf(t, j, dep))) continue; if (!best || dep > best.dep || (dep - best.dep > -60 && t === best.train && t.st[j] === from)) best = { train: t, from: j, to: k, dep, arr: dep + t.arr[k] - t.dep[j] }; break; }
     }
   }
   return best;

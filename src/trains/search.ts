@@ -5,7 +5,8 @@ export interface Hit { st: Station; /** what matched when it is not the station'
 interface TownLike { id: string; name: string; stations: string[] }
 export const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 /** Names still heard and printed that the station list does not have. */
-const HEARD: Record<string, string> = { ALLP: "Alleppey", QLN: "Quilon", CLT: "Calicut", CAN: "Cannanore", TLY: "Tellicherry", TCR: "Trichur", PGT: "Palghat", BDJ: "Badagara", AWY: "Alwaye", CAPE: "Cape Comorin", TPJ: "Trichy", ERS: "Ernakulam South", ERN: "Ernakulam North", SBC: "Majestic" };
+const HEARD: Record<string, string[]> = { ALLP: ["Alleppey"], QLN: ["Quilon"], CLT: ["Calicut"], CAN: ["Cannanore"], TLY: ["Tellicherry"], TCR: ["Trichur"], PGT: ["Palghat"], BDJ: ["Badagara"], AWY: ["Alwaye"], CAPE: ["Cape Comorin", "Kanyakumari"], TPJ: ["Trichy"], ERS: ["Ernakulam South"], ERN: ["Ernakulam North"], IPL: ["Edappally"], SBC: ["Majestic"] };
+const bare = (s: string) => plain(s).replace(/ (jn|junction)$/, "");
 interface Names { st: Station; own: string[]; other: [plain: string, shown: string][] }
 const made = new WeakMap<Station[], Names[]>();
 function names(net: Network) {
@@ -13,10 +14,10 @@ function names(net: Network) {
   if (!l) {
     l = net.stations.filter((s) => s.halts > 0).map((st) => {
       const p = net.placeOf[st.i], other: [string, string][] = [];
-      if (HEARD[st.code]) other.push([plain(HEARD[st.code]), HEARD[st.code]]);
+      for (const a of HEARD[st.code] ?? []) other.push([plain(a), a]);
       if (st.was) other.push([plain(st.was[1]), st.was[1]], [plain(st.was[0]), st.was[1]]);
-      // a city's other names lead to its main station; its smaller stations keep only their own
-      if (p.stations[0] === st.i) for (const a of [p.name, ...p.aka]) other.push([plain(a), a]);
+      // a city's other names lead to its main station; its smaller stations keep only their own, their former ones too
+      if (p.stations[0] === st.i) { const theirs = new Set(p.stations.slice(1).flatMap((s) => (net.stations[s].was ?? []).map(bare))); for (const a of [p.name, ...p.aka]) if (!theirs.has(bare(a))) other.push([plain(a), a]); }
       return { st, own: [plain(st.name)], other };
     });
     made.set(net.stations, l);

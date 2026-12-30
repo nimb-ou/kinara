@@ -17,18 +17,18 @@ Missing file → 404. A request that WebKit stopped must not be answered (that c
 |---|---|---|
 | `hello` | | `{app, build, ios, web, from: "bundle" or "update"}` |
 | `ready` | | `{}`: the page has started; ends the start-up watch below |
-| `loc` | `on, precise` | `{state: "on","off","asking","denied"}`; fixes then arrive as `loc` events, at most one a second |
+| `loc` | `on, precise` | `{state: "on","off","asking","denied"}`; fixes then arrive as `loc` events, at most one a second. GPS is at its best while Kinara is in front; `precise` also asks for "Precise Location" when that is off |
 | `heading` | `on` | `{}` |
 | `track.start` | `id, kind` | `{ok}` |
 | `track.pause` `track.resume` `track.stop` | `id` | `{ok}` |
 | `track.points` | `id, from` | `{points: [[ms, lat, lon, acc, alt or null, speed or null], …], total}` from index `from` |
 | `track.active` | | `{id, kind, started, paused}` or `null`; still right after the app was killed |
-| `alarm.set` | `id, lat, lon, meters, title, body, eta` (ms, optional) | `{ok, sound: "alarm","notification","none"}` |
+| `alarm.set` | `id, lat, lon, meters, title, body`, optional `eta` and `starts` (ms: when the train leaves; before that it does not ring for a stop you are still beside) | `{ok, sound: "alarm","notification","none"}` |
 | `alarm.clear` | `id` | `{ok}` |
 | `alarm.list` | | `{alarms: […]}` |
 | `remind.set` | `id, title, body, at` (ms) | `{ok}` local notification |
 | `remind.clear` | `id` | `{ok}` |
-| `share` | `name, mime, text` or `base64` | `{ok}` share sheet with a real file |
+| `share` | `name, mime, text` or `base64` | `{ok}` share sheet with a real file; with an empty `name`, with the text itself |
 | `open` | `url` | `{ok}` tel, sms, whatsapp, maps, comgooglemaps via the system; https in an in-app Safari sheet |
 | `can` | `url` | `{ok}` whether an app can open it |
 | `haptic` | `kind: select,tap,success,warning` | `{}` |

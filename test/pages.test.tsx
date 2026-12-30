@@ -57,6 +57,28 @@ describe("trains from a station", () => {
     const r = see("trains/go/ALLP/ERS?day=1&at=23:30", "2026-12-30T10:00"); expect(r.text).not.toContain("Look for later trains"); // the last day of the row
     const q = see("trains/go/ALLP/ERS?day=4&at=06:00", "2026-12-30T10:00"); q.tap("Look for later trains"); expect(S.route.value.path).toMatch(/day=4&at=06:/);
   });
+  it("names the station when a train leaves from the city's other one", () => {
+    const r = see("trains/go/ERS/KTYM?at=07:00&day=4", "2026-12-31T06:00").all("rly-way").map((x) => x.text), at = (t: string) => r.find((x) => x.startsWith(t))!;
+    expect(at("08:00")).toMatch(/From Ernakulam Town, 2\.\d km away/); expect(r.filter((x) => !x.includes("Ernakulam Town")).length).toBeGreaterThan(0);
+    const far = see("trains/from/ERS?v=far&at=07:00&day=4", "2026-12-31T06:00").all("rly-farr").map((x) => x.text); expect(far.filter((x) => x.includes("from Ernakulam Town")).length).toBeGreaterThan(3); expect(far.some((x) => !x.includes(" from "))).toBe(true);
+    // the same train stops at Thiruvananthapuram Central too: its time there counts
+    const t = see("trains/from/TVC?v=far&at=06:00&day=3", "2026-12-30T10:00").all("rly-farr").map((x) => x.text).find((x) => x.startsWith("Kanniyakumari") || x.includes("Nagercoil"))!; expect(t).toContain("06:50"); expect(t).not.toContain("from Thiruvananthapuram North");
+  });
+  it("says when a time is only estimated, and that the others may be December's, wherever such trains stop", () => {
+    const v = see("trains/from/VAK?at=07:00&day=4", "2026-12-31T20:20").all("rly-leave").map((x) => x.text).find((x) => x.includes("20630"))!; expect(v).toContain("estimated time");
+    // a notice where most are like that, else beside each one; and the ones the railway has published stay clean
+    for (const [p, w] of [["trains/from/ALLP?at=07:00&day=4", "2026-12-31T07:50"], ["trains/from/MAQ?at=07:00&day=4", "2026-12-31T07:50"], ["trains/go/MAQ/CLT", "2027-01-01T09:00"], ["trains/from/SBC", "2027-01-01T09:00"], ["trains/from/NDLS?all=1", "2027-01-01T09:00"]]) {
+      const r = see(p, w), notice = r.text.includes("December’s times"), rows = [...r.all("rly-leave"), ...r.all("rly-way")].map((x) => x.text); expect(rows.length, p).toBeGreaterThan(2);
+      for (const no of ["16243", "16511", "22609"]) { const x = rows.find((y) => y.includes(` ${no} `)); if (x) expect(notice || x.includes("December’s time"), `${p} ${no}`).toBe(true); }
+      for (const x of rows) if (x.includes("new time")) expect(x).not.toContain("December’s time");
+      if (p.includes("ALLP")) expect(notice).toBe(true); if (p.includes("NDLS")) expect(notice).toBe(false);
+    }
+    expect(see("trains/from/ALLP", "2026-12-30T09:00").text).not.toMatch(/December’s time/);
+  });
+  it("opens no list for today from a stop more than a week ahead", async () => {
+    const r = see("train/16316?from=KPN&on=2027-01-12", "2026-12-30T10:00"); r.all("rly-stop").find((x) => x.text.includes("Bengaluru Cantonment"))!.press(); await new Promise((f) => setTimeout(f, 20)); r.tap("Trains from here"); expect(S.route.value.path).not.toContain("day=");
+  });
+  it("calls a train superfast when its new number says so", () => { const r = see("train/20616", "2027-01-04T08:00"); expect(r.text).toContain("20616 · Superfast"); expect(see("train/16351", "2026-12-28T08:00").text).toContain("16351 · Express"); });
   it("offers no special train as a local one, and no train under a number it no longer has", () => {
     const net = R.rail.value!; for (const no of ["06013", "06014", "06596", "05223", "16505", "16506", "17381"]) expect(net.trains.some((t) => t.no === no)).toBe(false);
     expect(net.trains.filter((t) => ["MEMU", "DEMU", "Pass"].includes(t.type) && t.no[0] === "0" && t.km[t.st.length - 1] > 340)).toEqual([]);

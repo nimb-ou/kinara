@@ -113,13 +113,21 @@ export async function finish(): Promise<string | null> {
   tracks.value = [info, ...tracks.peek().filter((t) => t.id !== n.id)];
   const full: Full = { info, points: list, pauses: cur.pauses.map(([x, y]) => [x, y ?? ended]) };
   now.value = null; points = []; show(); await saving;
-  try { await big.put(`track/${n.id}`, shift ? { ...full, points: await parts(n.id) } : full); await drop(); } catch (e) { console.warn("track kept in parts", e); }
+  try { await big.put(`track/${n.id}`, shift ? { ...full, points: await parts(n.id) } : full); await drop(); }
+  catch (e) { // no room: the whole track stays here as long as the app is open, and what was written on the way stays in its parts
+    console.warn("track not saved", e);
+    if (!shift) unsaved.set(n.id, full);
+    toast(n.by === "phone" ? "The phone is full. The track is only in the phone's own file for now. Free some space." : "The phone is full, so the end of this track is not saved. Free some space, or share the track now, before you close Kinara.");
+  }
   return n.id;
 }
+/** Finished tracks the phone had no room for. */
+const unsaved = new Map<string, Full>();
 async function parts(id: string): Promise<P[]> { const out: P[] = []; for (const k of (await big.keys(`trackpts/${id}/`)).sort()) out.push(...((await big.get<P[]>(k)) ?? [])); return out; }
 /** A finished track with its points: from the page's store, else from pieces left by a crash, else from the phone's own file. */
 export async function open(id: string): Promise<Full | null> {
-  const full = await big.get<Full>(`track/${id}`).catch(() => undefined), info = tracks.peek().find((t) => t.id === id) ?? full?.info;
+  const wait = unsaved.get(id); if (wait) await big.put(`track/${id}`, wait).then(() => unsaved.delete(id), () => {}); // there may be room now
+  const full = wait ?? await big.get<Full>(`track/${id}`).catch(() => undefined), info = tracks.peek().find((t) => t.id === id) ?? full?.info;
   if (!info) return null;
   if (full) return { ...full, info };
   let list = await parts(id).catch(() => [] as P[]);

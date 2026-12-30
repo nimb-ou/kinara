@@ -44,3 +44,20 @@ describe("words", () => {
   it("says durations and pace", () => { expect(dur(754)).toBe("12:34"); expect(dur(3849)).toBe("1:04:09"); expect(pace(1000 / 390)).toBe("6:30"); expect(pace(0)).toBe(""); });
   it("names a track by where it went, else by the time in India", () => { const t = Date.UTC(2026, 0, 5, 1); expect(title("walk", t, "Alappuzha", "Marari")).toBe("Walk, Alappuzha to Marari"); expect(title("travel", t, "Alappuzha", "Varkala")).toBe("Alappuzha to Varkala"); expect(title("ride", t, "Varkala", "Varkala")).toBe("Ride in Varkala"); expect(title("run", t, null, null)).toBe("Morning run"); });
 });
+
+describe("rough GPS", () => {
+  // what a phone reports between houses: a position that drifts slowly by a good part of its stated accuracy
+  let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(6.283 * rnd());
+  const go = (v: number, secs: number, acc: number, s = 3): { p: P[]; m: number } => {
+    seed = s; let n = 0, e = 0, h = 0, a = 0, b = 0, since = 0; const p: P[] = [];
+    for (let i = 1; i <= secs; i++) { since += v; if (since > 80) { since = 0; h += (rnd() - 0.5) * 1.6; } n += v * Math.cos(h); e += v * Math.sin(h); a = 0.98 * a + 0.2 * acc * 0.4 * g(); b = 0.98 * b + 0.2 * acc * 0.4 * g(); p.push([1.8e12 + i * 1000, 9.49 + (n + a) / 111195, 76.32 + (e + b) / 109670, acc, null, v]); }
+    return { p, m: v * secs };
+  };
+  it("loses no distance at any speed the kind allows", () => {
+    for (const [kind, v] of [["walk", 1.3], ["walk", 1.8], ["walk", 3.3], ["run", 5], ["ride", 14], ["ride", 18], ["paddle", 2.5]] as [Kind, number][]) for (const acc of [10, 20, 30, 38]) {
+      const x = go(v, 1800, acc), m = measure(kind, x.p); expect(Math.abs((m.km * 1000) / x.m - 1), `${kind} ${v} m/s, ${acc} m: ${m.km}`).toBeLessThan(0.1); expect(m.pieces().length, `${kind} ${v} ${acc}`).toBe(1);
+    }
+  });
+  it("still counts next to nothing while you stand", () => { for (const acc of [10, 20, 30, 38]) expect(measure("walk", go(0, 3600, acc).p).km, `${acc} m`).toBeLessThan(0.12); });
+  it("still drops a single wild fix", () => { const x = go(1.3, 1200, 10); x.p[600] = [x.p[600][0], x.p[600][1] + 0.05, x.p[600][2], 10, null, 1.3]; expect(Math.abs((measure("walk", x.p).km * 1000) / x.m - 1)).toBeLessThan(0.05); });
+});
