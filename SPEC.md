@@ -92,5 +92,12 @@ One trip holds trains, tickets, stays, places, notes and what a day has cost, an
 - **Reminders** (`bells`): 20:00 the evening before, time to set off (way + 20 minutes, or an hour before when no starting place is known), and ten minutes before arrival by the timetable when no station alarm is set. They ring only in the iPhone app; a browser says so.
 - **Station alarm** (`src/trip/remind.ts`): the next train of the trip arms it from 36 hours before, unless you are on another train. Taken off by hand, it stays off.
 - Times are looked up again whenever the timetable in the app changes. A train that no longer runs that day is marked, not removed.
+- **December's times** (`unsure` in `src/trip/remind.ts`): a train of the trip on or after 1 January 2027 whose time is not among the published new ones says so on the Trip page, in the plan and in its reminders. A time typed from a ticket is taken as it is.
+- On the plan's map a train is a solid line through its stops; dots join places as the crow flies.
 - Two permission questions at once and iOS refuses one without a word: `alarm.set` and `remind.set` wait for each other (`src/app/native.ts`).
 - The iOS 27.2 simulator cannot show AlarmKit's question (it always answers no). The alarm permission can only be checked on a real iPhone.
+
+## Big files in the web app
+Map, roads and photographs are fetched together (`src/app/offline.ts`), but the map does not depend on the photographs: `compare` in `src/trip/files.ts` calls a set usable when its map and
+road files are whole (`pics` when only photographs are missing). Otherwise one missing photograph would have made the next version drop a map that is on the phone.
+Known limit: the iPhone app's updater (`ios/Kinara/Updates.swift`) fetches new files one after the other and starts again when another version is published meanwhile. With many new photographs, install with `ios/phone.sh` instead.
