@@ -21,8 +21,8 @@ for i in ids:
     if re.search(r'\b20(2[4-9]|3\d)\b', ' '.join(g.get('tips', []) + g.get('around', []))): say(i, 'a year in tips or around')
     c = json.load(open(f'raw/cand/{i}.json')) if os.path.exists(f'raw/cand/{i}.json') else {}
     listed = {x['phone'] for k in ('stay','drink','eat','do') for x in c.get(k, []) if x['phone']}
-    for k in ('do','eat','drink','stay'):
-        for x in g.get(k) or []: x.update({a: b for a, b in FIX.get(f"{i}|{k}|{x.get('name')}", {}).items() if a in ('phone','web','text','src','kind')})
+    for k in ('do','eat','drink','stay','beaches'):
+        for x in g.get(k) or []: x.update({a: b for a, b in FIX.get(f"{i}|{k}|{x.get('name')}", {}).items() if a in ('phone','web','text','src','kind','lat','lon')})
         gone = [x['name'] for x in g.get(k) or [] if FIX.get(f"{i}|{k}|{x.get('name')}", {}).get('drop')]; stats['gone'] = stats.get('gone', 0) + len(gone); g[k] = [x for x in g.get(k) or [] if x.get('name') not in gone]
     for k in ('do','eat','drink','stay','beaches'):
         for x in g.get(k) or []:

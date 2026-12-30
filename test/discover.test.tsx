@@ -59,6 +59,14 @@ describe("one place is one place", () => {
     const b = list(/^Alappuzha Beach$/); expect(b.length).toBe(1); expect(b[0].cat).toBe("beach"); expect(b[0].word).not.toBe("Pier"); expect(list(/^Alappuzha Beach pier$/).length).toBe(1);
     expect(list(/^Marari Beach$/)[0].cat).toBe("beach"); expect(list(/^Marari Beach Hut/)[0].id).toBeUndefined(); expect(list(/^Cherai Beach$/)[0].cat).toBe("beach"); expect(list(/^Mangrove Aquaventures$/)[0].cat).toBe("kayak");
   });
+  it("the great temples stand there once, where they are", async () => {
+    const all = await D.collect(["temple"], [8, 76, 10, 77.5], () => true), at = (n: RegExp) => all.filter((s) => n.test(s.name)); // guide, sights and the map name them differently
+    const p = at(/^(Sree )?Padmanabhaswamy Temple$/).filter((s) => Math.abs(s.lat - 8.4828) < 0.02), o = at(/^Oachira/); expect(p.map((s) => [s.lat, s.lon])).toEqual([[8.48275, 76.94388]]); expect(o.length).toBe(1); expect(o[0].lat).toBeCloseTo(9.1358, 3);
+  });
+  it("worth a stop is only what somebody wrote about or photographed, or a beach, fort, lighthouse, museum or waterfall", async () => {
+    const r = await draw("discover/rail/ALLP/QLN", (r) => cards(r).length > 8), names = cards(r).map((c) => c.text); expect(names.some((t) => /Aryattuparambu|Vyakulamatha/.test(t))).toBe(false); expect(names.some((t) => /Ambalappuzha Sree Krishna Swamy Temple/.test(t))).toBe(true);
+    const see = await draw("discover/rail/ALLP/QLN?show=see", (r) => cards(r).length > 8); expect(cards(see).length).toBeGreaterThan(20); // all of them are still under Sights
+  });
   it("two names for one temple or beach are joined", () => { expect(list(/^Guruvayur.*Temple$/).length).toBe(1); expect(list(/^Muzhappilangad.*Beach$/i).length).toBe(1); expect(list(/Mahadeva Temple$/i).filter((s) => s.name.startsWith("Mararikulam")).length).toBe(1); expect(list(/^Mattancherry Palace$/)[0].word).not.toBe("Murals"); });
   it("what nobody could confirm says so", () => { const s = list(/^Amphibianz/); expect(s[0].doubt).toBe(true); expect(list(/^Kayak Adventure/)[0].doubt).toBeUndefined(); });
 });

@@ -9,6 +9,7 @@ import { shortName } from "../trains/parts";
 import { Row, Sect } from "../ui/kit";
 import { alongLine, byStop, follow, type Follow, type Stop } from "./along";
 import { catOf, WORTH } from "./cats";
+import { loadPhotos, worthIt } from "./photos";
 import { sights } from "./sights";
 import { Dotc } from "./parts";
 /** The rest of a train's line from one of its halts, with the halts as stops. */
@@ -21,7 +22,7 @@ export const sideWords = (s: Pick<Stop, "off" | "side" | "out">) => (s.out ? `${
 /** The few best things ahead. `ahead` are the halts to come with their expected minute of the day and distance. */
 export function Ahead({ net, t, from, at, eta }: { net: Network; t: Train; /** the halt before you */ from: number; /** km already done from that halt */ at: number; eta: (code: string) => { t: string; mins: number } | null }) {
   const f = useMemo(() => restOf(net, t, from), [net, t, from]), [all, set] = useState<Stop[] | null>(null);
-  useEffect(() => { let on = true; void alongLine(f, WORTH).then((x) => on && set(x)).catch(() => on && set([])); return () => { on = false; }; }, [f, sights.value.length, towns.value.length]);
+  useEffect(() => { let on = true; void Promise.all([alongLine(f, WORTH), loadPhotos().catch(() => {})]).then(([x]) => on && set(x.filter((s) => worthIt(s.spot)))).catch(() => on && set([])); return () => { on = false; }; }, [f, sights.value.length, towns.value.length]);
   const list = useMemo(() => byStop((all ?? []).filter((s) => s.at > at + 0.2 && s.good > 0.9), f.nodes, 2).flatMap((g) => g.best).slice(0, 6), [all, f, Math.round(at)]);
   if (!list.length) return null;
   return <Sect title="Coming up beside the line" end={<button type="button" onClick={() => go(`discover/rail/${f.nodes[0].code}/${f.nodes[f.nodes.length - 1].code}`)}>All of it</button>}>{list.map((s) => { const n = f.nodes[s.node], e = eta(n.code!); return <Row key={spotPath(s.spot)} lead={<Dotc cat={s.spot.cat} />} title={s.spot.name} sub={<>{s.spot.word ?? catOf(s.spot.cat).t}, {sideWords(s)}<br />{e ? `Get off at ${shortName(n)} at ${e.t}, in ${sayMins(e.mins)}` : `Nearest stop ${shortName(n)}`}</>} onTap={() => go(spotPath(s.spot))} />; })}</Sect>;

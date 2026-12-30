@@ -25,7 +25,7 @@ import { collect, type Box } from "./data";
 import { DryNote } from "./drinks";
 import { coastLine, railLine, roadLine, shoreTowns, type Kind, type Line } from "./follow";
 import { hires } from "./parts";
-import { loadPhotos, photoOf } from "./photos";
+import { loadPhotos, photoOf, worthIt } from "./photos";
 import { Pic } from "./pics";
 import "./discover.css";
 
@@ -116,11 +116,12 @@ const BYROAD = { walk: "On foot", cycle: "By cycle", drive: "By road" };
 function Along({ show }: { show: Show }) {
   const r = route.value, line = useLine(), kind = r.parts[1] as Kind, ok = line && typeof line !== "string" ? line : null, id = `${r.path.split("?")[0]}|${r.q.get("by")}|${r.q.get("from")}|${show.id}`, [, redraw] = useState(0), [bad, setBad] = useState(0), [again, setAgain] = useState(0), all = kept.stops.get(id) ?? null, open = kept.open.get(id) ?? NONE;
   const setOpen = (o: ReadonlySet<number>) => { keep(kept.open, id, o); redraw((n) => n + 1); };
-  useEffect(() => { if (!ok || kept.stops.has(id)) return; let on = true; setBad(0); alongLine(ok.f, show.cats).then((x) => { if (on) { keep(kept.stops, id, x); redraw((n) => n + 1); } }, () => on && setBad((n) => n + 1)); return () => { on = false; }; }, [ok, id, again]);
+  useEffect(() => { if (!ok || kept.stops.has(id)) return; let on = true; setBad(0); Promise.all([alongLine(ok.f, show.cats), loadPhotos().catch(() => {})]).then(([x]) => { if (on) { keep(kept.stops, id, show.id ? x : x.filter((s) => worthIt(s.spot))); redraw((n) => n + 1); } }, () => on && setBad((n) => n + 1)); return () => { on = false; }; }, [ok, id, again]);
   const groups = useMemo(() => (ok && all ? byStop(all, ok.f.nodes, 3, open).map((g) => (kind === "road" ? { ...g, off: [] as Stop[] } : { ...g, best: g.best.filter((x) => x.from <= HOP), off: g.best.filter((x) => x.from > HOP) })) : []), [all, open, ok]), rows = groups.flatMap((g) => [...g.best, ...g.off]), sig = rows.map((x) => spotPath(x.spot)).join();
   const top = useTop(sig), len = ok ? Math.round(ok.f.way.len) : 0, turn = () => go(link(`discover/${kind}/${r.parts[3]}/${r.parts[2]}`, show.id), true);
   useTitle(<Crest title={ok ? `${ok.from} to ${ok.to}` : typeof line === "string" ? "Follow a line" : "Finding the line"} sub={!ok ? "" : `${kind === "rail" ? "Railway" : kind === "coast" ? "Along the shore" : BYROAD[(r.q.get("by") as Mode) ?? "cycle"]}, ${len} km`} onBack onTurn={ok && kind !== "road" ? turn : undefined} />, `${ok?.from}${ok?.to}${len}${line}${show.id}`);
-  const net = rail.value, wk = weekMinute(now.value), mine = here.value ? nearStations(here.value, 1, 3)[0]?.station : undefined, start = !ok || kind !== "rail" ? undefined : (ok.f.nodes.find((n) => n.code === mine?.code) ?? ok.f.nodes[0]), next = useMemo(() => (net?.ready && start?.code ? nextTo(net, start.code, wk) : null), [net, start?.code, wk]);
+  const net = rail.value, wk = weekMinute(now.value), mine = here.value ? nearStations(here.value, 1, 3)[0]?.station : undefined, first = ok?.f.nodes[0], start = !ok || kind !== "rail" ? undefined : here.value && first && km(here.value, first) < 4 ? first : (ok.f.nodes.find((n) => n.code === mine?.code) ?? first), // you may be nearer to a halt than to the big station the line begins at
+    next = useMemo(() => (net?.ready && start?.code ? nextTo(net, start.code, wk) : null), [net, start?.code, wk]);
   const whole = () => map.fit(ok!.f.way.pts.map((p): LatLon => [p.lat, p.lon]), 13, 34);
   // the line, and the boards of the stops that have something
   useEffect(() => { if (!ok || !mapReady.value) return; const pts = ok.f.way.pts.map((p): LatLon => [p.lat, p.lon]); map.line("dl", pts, { color: "--ink", width: 5, far: kind === "rail" }); const t = setTimeout(whole, 160); return () => { clearTimeout(t); map.line("dl", null); }; }, [ok, mapReady.value]);
@@ -178,7 +179,7 @@ function Around({ show }: { show: Show }) {
   useEffect(() => { if (!ready) return; const t = setTimeout(() => { const b = map.box; if (b && (!box || panned.value > seen.current)) { seen.current = panned.value; setBox(b); } }, box ? 250 : me ? 900 : 500); return () => clearTimeout(t); }, [ready, panned.value, !!me && !box]);
   useEffect(() => { if (!box || (kept && kept.box === box)) return; let on = true; const mid = { lat: (box[0] + box[2]) / 2, lon: (box[1] + box[3]) / 2 }, most = show.id === "" || show.id === "beach" || show.id === "see" ? 1.2 : 0.35, b: Box = [Math.max(box[0], mid.lat - most), Math.max(box[1], mid.lon - most), Math.min(box[2], mid.lat + most), Math.min(box[3], mid.lon + most)], size = Math.max(2, km({ lat: b[0], lon: b[1] }, { lat: b[2], lon: b[3] }) / 2);
     setN(20); setBad(false); const good = (s: Spot) => (s.score ?? 0) + (s.id ? 0.2 : 0) + (photoOf(s.id) ? 0.25 : 0) + (s.phone ? 0.05 : 0) - (km(s, mid) / size) * 0.5 - (s.rough ? 0.5 : 0) - (s.single ? 0.3 : 0);
-    Promise.all([collect(show.cats, b, () => true), loadPhotos().catch(() => {})]).then(([l]) => { if (on) areaKept.value = { show: show.id, box, list: l.map((s) => [good(s), s] as const).sort((p, q) => q[0] - p[0]).slice(0, 80).map((x) => x[1]) }; }, () => on && setBad(true)); return () => { on = false; }; }, [box, show.id]);
+    Promise.all([collect(show.cats, b, () => true), loadPhotos().catch(() => {})]).then(([l]) => { if (on) areaKept.value = { show: show.id, box, list: l.filter((s) => show.id || worthIt(s)).map((s) => [good(s), s] as const).sort((p, q) => q[0] - p[0]).slice(0, 80).map((x) => x[1]) }; }, () => on && setBad(true)); return () => { on = false; }; }, [box, show.id]);
   const still = useRef(kept ? -1 : panned.peek()); // the first time, the map goes to where the best of the list can be seen
   useEffect(() => { if (still.current !== panned.peek() || !kept?.list.length) return; still.current = -1; const l = kept.list.slice(0, 5); map.fit([...l.map((s): LatLon => [s.lat, s.lon]), ...(me && km(me, l[0]) < 15 ? [[me.lat, me.lon] as LatLon] : [])], 14.5, 34); }, [kept]);
   const list = (kept?.list ?? []).slice(0, n), sig = list.map(spotPath).join(), top = useTop(sig, CHIPS), cur = list.find((s) => spotPath(s) === top.cur) ?? list[0], c = (void moved.value, map.center), near = c && c.zoom > 9 ? townsNear(c, 14)[0]?.t : undefined, name = near ? townShort(near) : c && c.zoom > 9 ? nearStations(c, 1, 14).map((s) => shortName(s.station))[0] : undefined;

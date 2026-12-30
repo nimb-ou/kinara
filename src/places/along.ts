@@ -20,11 +20,17 @@ export async function alongLine(f: Follow, cats: Iterable<string>): Promise<Stop
   return out.sort((a, b) => a.at - b.at);
 }
 export interface Group { node: Node; i: number; /** at a stop the best of it first, on a stretch of road in the order you pass it */ best: Stop[]; more: number }
+/** The best first, but not three boat tours in a row while there is a beach: each kind already taken counts less. */
+function mixed(l: Stop[], n: number): Stop[] {
+  const left = [...l].sort((a, b) => b.good - a.good), out: Stop[] = [], had = new Map<string, number>(), rank = (s: Stop) => s.good - 0.55 * (had.get(s.spot.cat) ?? 0);
+  while (out.length < n && left.length) { let b = 0; for (let i = 1; i < left.length; i++) if (rank(left[i]) > rank(left[b])) b = i; const [s] = left.splice(b, 1); out.push(s); had.set(s.spot.cat, (had.get(s.spot.cat) ?? 0) + 1); }
+  return out;
+}
 /** The list by stop: at each the `per` best; `open` shows all of one stop. */
 export function byStop(list: Stop[], nodes: Node[], per: number, open: ReadonlySet<number> = new Set()): Group[] {
   const g = new Map<number, Stop[]>(); for (const s of list) { const l = g.get(s.node); if (l) l.push(s); else g.set(s.node, [s]); }
   const passed = (a: Stop, b: Stop) => a.at - b.at || a.off - b.off;
-  return [...g].sort((a, b) => a[0] - b[0]).map(([i, l]) => { const good = [...l].sort((a, b) => b.good - a.good), some = open.has(i) || l.length <= per + 1 ? good : good.slice(0, per), best = nodes[i].code || nodes[i].town ? some : some.sort(passed); return { node: nodes[i], i, best, more: l.length - best.length }; });
+  return [...g].sort((a, b) => a[0] - b[0]).map(([i, l]) => { const some = mixed(l, open.has(i) || l.length <= per + 1 ? l.length : per), best = nodes[i].code || nodes[i].town ? some : some.sort(passed); return { node: nodes[i], i, best, more: l.length - best.length }; });
 }
 /** A line through these points with these stops on it. */
 export function follow(pts: P[], stops: Omit<Node, "at">[], reach: number): Follow { const way = new Way(pts, reach); return { way, nodes: stops.map((s) => ({ ...s, at: way.find(s)?.at ?? 0 })).sort((a, b) => a.at - b.at) }; }

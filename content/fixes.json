@@ -673,8 +673,10 @@
 },
 "trivandrum|do|Sree Padmanabhaswamy Temple": {
 "src": "https://www.keralatourism.org/destination/padmanabha-swamy-temple-thiruvananthapuram/13/",
-"why": "checked 30 Dec 2026",
-"text": "Only Hindus may enter. Strict dress code: men wear mundu or dhoti, no shirt; women wear sari, set-mundu, skirt-blouse or half-sari. Dhotis can be rented."
+"why": "Wikidata has the temple itself, the old pin was 280 m east of it, 30 Dec 2026",
+"text": "Only Hindus may enter. Strict dress code: men wear mundu or dhoti, no shirt; women wear sari, set-mundu, skirt-blouse or half-sari. Dhotis can be rented.",
+"lat": 8.48275,
+"lon": 76.94388
 },
 "kovalam|eat|Swiss Cafe": {
 "src": "https://wanderlog.com/place/details/2683854/swiss-cafe",
@@ -1035,5 +1037,38 @@
 },
 "kovalam|do|Walk to Vizhinjam harbour": {
 "drop": "Its source does not mention the harbour. The cave temple beside it is in the checked list."
+},
+"kannur|eat|MVK Restaurant": {
+"phone": "4972767192",
+"lat": 11.87245,
+"lon": 75.3643,
+"text": "Casual place on SM Road in the town, opposite Kamala International Hotel, liked for Kerala food and breakfast; heavily reviewed.",
+"src": "https://nz.trip.com/restaurant/india/kannur/detail/mvk-restaurant-19967018",
+"why": "the number and pin were those of MVK Travellers, another branch 3 km east; the listing and the map agree on SM Road, 30 Dec 2026"
+},
+"chavakkad|beaches|Chavakkad Beach": {
+"lat": 10.57237,
+"lon": 76.00765,
+"why": "the pin was 2 km inland; OpenStreetMap draws the beach here, 30 Dec 2026"
+},
+"vadakara|beaches|Payyoli Beach": {
+"lat": 11.51272,
+"lon": 75.60878,
+"why": "the pin was 1.3 km inland; OpenStreetMap draws the beach here, at the end of Payyoli Beach Road, 30 Dec 2026"
+},
+"marari|beaches|Chethy Beach": {
+"lat": 9.62306,
+"lon": 76.29522,
+"why": "the pin was 600 m inland; OpenStreetMap marks the beach here, 30 Dec 2026"
+},
+"palakkad|do|Palakkad Fort": {
+"lat": 10.76362,
+"lon": 76.6568,
+"why": "Wikidata and the map agree on this spot, 300 m further south, 30 Dec 2026"
+},
+"kayamkulam|do|Oachira Parabrahma Temple": {
+"lat": 9.13575,
+"lon": 76.51051,
+"why": "Wikidata and two listings agree on this spot, 1.1 km from the old pin, 30 Dec 2026"
 }
 }
