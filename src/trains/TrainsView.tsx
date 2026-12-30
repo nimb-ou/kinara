@@ -22,7 +22,7 @@ function useAsk() {
   const r = route.value, q = r.q, net = rail.value;
   const from = r.parts[1] === "from" || r.parts[1] === "go" ? r.parts[2] : "-", to = r.parts[1] === "go" ? (r.parts[3] ?? "") : "";
   const wk = weekMinute(now.value), today = Math.floor(wk / DAY), d = q.get("day"), chosen = d !== null && /^[0-6]$/.test(d) ? today + ((Number(d) - today % 7 + 7) % 7) : today;
-  const t = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(q.get("at") ?? ""), isToday = chosen === today;
+  const isToday = chosen === today, hm = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(q.get("at") ?? ""), t = hm && isToday && Number(hm[1]) * 60 + Number(hm[2]) < wk % DAY ? null : hm; // over for today: now
   const min = t ? Number(t[1]) * 60 + Number(t[2]) : isToday ? wk % DAY : 5 * 60;
   const at = chosen * DAY + min;
   const f = here.value ?? recentFix(), cell = f ? `${f.lat.toFixed(3)},${f.lon.toFixed(3)}` : "";
@@ -67,7 +67,7 @@ function Ends({ a }: { a: Asked }) {
 function When({ a }: { a: Asked }) {
   const days = Array.from({ length: 7 }, (_, i) => ({ v: a.today + i, t: i === 0 ? "Today" : i === 1 ? "Tomorrow" : dayNum(a.today + i) }));
   return <>
-    <div class="rly-when"><label class="rly-time"><Icon n="clock" size={18} /><span>{a.isToday && !a.timed ? "Now" : fmtTime(a.at)}</span><input type="time" aria-label="Leaving at or after" value={fmtTime(a.at)} onClick={(e) => { try { e.currentTarget.showPicker?.(); } catch { /* opens by itself */ } }} onChange={(e) => a.open({ at: e.currentTarget.value || null })} /></label>
+    <div class="rly-when"><label class="rly-time"><Icon n="clock" size={18} /><span>{a.isToday && !a.timed ? "Now" : fmtTime(a.at)}</span><input type="time" aria-label="Leaving at or after" value={fmtTime(a.at)} onClick={(e) => { try { e.currentTarget.showPicker?.(); } catch { /* opens by itself */ } }} onChange={(e) => { const v = e.currentTarget.value, over = a.isToday && v && Number(v.slice(0, 2)) * 60 + Number(v.slice(3)) < a.wk % DAY; a.open({ at: v || null, ...(over && { day: String((a.today + 1) % 7) }) }); }} /></label>
       {a.timed && <button type="button" class="rly-reset" aria-label={a.isToday ? "Back to now" : "Back to 05:00"} onClick={() => a.open({ at: null })}><Icon n="x" size={16} /></button>}
       <Chips label="Day" options={days} value={a.chosen} onChange={(d) => a.open({ day: d === a.today ? null : String(d % 7) })} /></div>
   </>;
@@ -93,7 +93,7 @@ export function worth(net: Network, l: Leaving, most = 4) {
 export function LeaveRow({ net, l, wk, short }: { net: Network; l: Leaving; wk: number; short?: boolean }) {
   const w = worth(net, l, short ? 3 : 4), mins = l.dep - wk, t = l.train, code = net.stations[t.st[l.j]].code, word = toldWord(t, l.j);
   return <button type="button" class="rly-leave" onClick={() => { tick("select"); go(`train/${t.no}?from=${code}&on=${dayQuery(Math.floor(l.dep / DAY))}`); }}>
-    <span class="rly-when1"><b class="num">{fmtTime(l.dep)}</b><small>{mins < 0 ? "left" : mins === 0 ? "now" : mins < 600 ? inShort(mins) : dayShort(Math.floor(l.dep / DAY))}</small></span>
+    <span class="rly-when1"><b class="num">{fmtTime(l.dep)}</b><small>{mins < 0 ? "was due" : mins === 0 ? "now" : mins < 600 ? inShort(mins) : dayShort(Math.floor(l.dep / DAY))}</small></span>
     <span class="rly-what"><b>{shortName(w.end.st)}</b><span class="rly-k">{t.typeLabel} {noAt(net, t, startOf(t, l.j, l.dep))}{!short && `, ${seatShort(t, l.seat)}`}</span>{word && <span class="rly-new">{word}</span>}
       {w.pick.length > 0 && <span class="rly-via">{w.pick.map((x, i) => <span key={x.st.code}>{i > 0 && ", "}<span class="rly-nb">{shortName(x.st)} <span class="num">{fmtTime(x.m)}</span></span></span>)}{w.more > 0 && ` and ${w.more} more`}</span>}
       {!short && !t.days && <span class="rly-old">Running days not known. Ask at the station.</span>}</span>
@@ -108,8 +108,10 @@ function Anywhere({ a, src }: { a: Asked; src: Station }) {
 }
 function Next({ a, net, src }: { a: Asked; net: Network; src: Station }) {
   const [n, setN] = useState(10), key = `${src.code}${a.chosen}${a.all}${a.timed}`;
-  useEffect(() => setN(10), [key]);
+  useEffect(() => { setN(10); setLate(false); }, [key]);
   const rows = useMemo(() => board(net, src.i, a.at, !a.all), [net, src, a.at, a.all]);
+  // trains are often late: what was due in the last hour may still come
+  const [late, setLate] = useState(false), due = useMemo(() => (a.isToday && !a.timed ? board(net, src.i, a.at - 60, !a.all).filter((l) => l.dep < a.at) : []), [net, src, a.at, a.all, a.isToday, a.timed]);
   const sibs = net.placeOf[src.i].stations.filter((s) => s !== src.i && net.stations[s].halts > 20).slice(0, 3).map((s) => net.stations[s]);
   const dots = useMemo(() => {
     const m = new Map<string, Dot>(), me = dotAt(src, "end", src.name); if (me) m.set(src.code, me);
@@ -119,6 +121,7 @@ function Next({ a, net, src }: { a: Asked; net: Network; src: Station }) {
   useDrawn([], dots, `next${key}`, (c) => c !== src.code && a.open({ to: c }, false));
   return <>
     <StationChange state={src.state} name={src.name} day={a.chosen} today={a.today} />
+    {due.length > 0 && (late ? <div class="rly-list rly-due">{due.map((l) => <LeaveRow key={`${l.train.no}${l.dep}`} net={net} l={l} wk={a.wk} />)}</div> : <button type="button" class="rly-earlier" onClick={() => setLate(true)}><Icon n="caret-up" size={16} />{due.length} due in the last hour, may still come</button>)}
     {rows.length === 0 ? <Empty title={a.all ? "No train leaves here in the next 24 hours" : "No unreserved train in the next 24 hours"} text={a.all ? "Choose another day, or another station." : "Some trains here may carry reserved coaches only."} act={a.all ? undefined : "Show reserved trains too"} onTap={() => a.open({ all: "1" })} />
       : <div class="rly-list">{rows.slice(0, n).map((l, i) => <div key={`${l.train.no}${l.dep}`}>{(i ? Math.floor(rows[i - 1].dep / DAY) : Math.floor(a.at / DAY)) !== Math.floor(l.dep / DAY) && <h3 class="rly-dayh">{dateFull(Math.floor(l.dep / DAY))}</h3>}<LeaveRow net={net} l={l} wk={a.wk} /></div>)}</div>}
     {rows.length > n && <Btn wide onTap={() => setN(n + 15)}>Show later trains</Btn>}
@@ -171,7 +174,7 @@ function Ways({ a, src, dst }: { a: Asked; src: Station; dst: Station }) {
     <StationChange state={src.state} name={src.name} day={a.chosen} today={a.today} />
     {js.length === 0 ? <Empty title={a.all ? "No way there by train" : "No way on unreserved trains"} text={`Nothing from ${src.name} to ${dst.name} within four days, with up to five changes.`} act={a.all ? undefined : "Look at reserved trains too"} onTap={() => a.open({ all: "1" })} />
       : <ol class="rly-ways">{js.map((j) => { const k = sigOf(j), o = on === j; return <Way key={k} net={net} j={j} at={a.at} wk={a.wk} open={o} onTap={() => setSel(o ? "none" : k)} />; })}</ol>}
-    {js.length > 0 && <Btn wide onTap={() => { const t = js[0].dep + 1; a.open({ day: String(Math.floor(t / DAY) % 7), at: fmtTime(t) }); }}>Look for later trains</Btn>}
+    {js.length > 0 && Math.floor((js[0].dep + 1) / DAY) < a.today + 7 && <Btn wide onTap={() => { const t = js[0].dep + 1; a.open({ day: String(Math.floor(t / DAY) % 7), at: fmtTime(t) }); }}>Look for later trains</Btn>}
     {towns.length > 0 && <div class="rly-sibs"><p class="note">From {dst.name}</p>{towns.slice(0, 4).map((t) => <Btn key={t.id} onTap={() => go(`town/${t.id}`)}>{townShort(t)}</Btn>)}</div>}
     {js.length > 0 && <p class="note rly-foot">Planned times, in India time. Long-distance trains are often late, so a longer wait at a change is the safer one.</p>}
   </>;

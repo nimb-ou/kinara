@@ -144,6 +144,9 @@ for n, t in T.items():
     else: k = b['type']
     H = halts_of(n)
     if not H: continue
+    if n[0] == '0' and k in LOCAL and distances(n, H)[-1] > 330:  # a special to the other end of India that carries an old local train's name: not a MEMU, and not all unreserved
+        if not b: why['one-season special'].append(n); continue
+        k = 'Exp'
     A, B = H[0][0], H[-1][0]
     if b:
         old = (one(bh[n][0]['station']), one(bh[n][-1]['station']))
@@ -158,7 +161,15 @@ for n, nm in pairs({n: (t['name'], (halts[n][0]['station'], halts[n][-1]['statio
 # the copy already lists many trains under the number they get on 1 January too: the same train, shown once (src/trains/renum.ts has both numbers)
 both = [(a, b) for a, b in re.findall(r'\["(\d{5})", "(\d{5})"', open(HERE/'src/trains/renum.ts').read()) if a in tr and b in tr and halts[a][0]['station'] == halts[b][0]['station'] and halts[a][-1]['station'] == halts[b][-1]['station']]
 print('listed under two numbers:', len(both), '| other days under the new one:', [(a, tr[a]['days'], b, tr[b]['days']) for a, b in both if tr[a]['days'] != tr[b]['days']])
-for a, b in both: del tr[b], halts[b]
+other = {}  # where the copy already has other times under the new number, those hold from the day of the new number (newtimes.py)
+for a, b in both:
+    x, y = ([(h['station'], h['arr'], h['dep']) for h in halts[n]] for n in (a, b))
+    if x != y and [h[0] for h in x] == [h[0] for h in y]: other[a] = [h[1:] for h in y]; print('  other times under the new number:', a, b, [(p[0], p[1], q[1]) for p, q in zip(x, y) if p != q][:8])
+    elif x != y: print('  other stops under the new number:', a, b, set(h[0] for h in x) ^ set(h[0] for h in y))
+    del tr[b], halts[b]
+json.dump(other, open(HERE/'raw/renum-times.json', 'w'))
+for a, b in re.findall(r'"(\d{5})": "(\d{5})"', open(HERE/'src/trains/renum.ts').read()):  # and a few still under a number they no longer have
+    if a in tr and b in tr: del tr[a], halts[a]
 # specials that became regular trains in 2026 (the railway's list), and any other special that is a regular train to the minute
 shape = lambda n: [(h['station'], h['arr'][:5], h['dep'][:5]) for h in halts[n]]; usual = {(x[0], x[-1]) for x in (shape(n) for n in tr if n[0] != '0')}
 old = [a for a, b in json.load(open(HERE/'content/swr2027.json'))['regular'] if a in tr] ; old += [n for n in tr if n[0] == '0' and n not in old and (shape(n)[0], shape(n)[-1]) in usual]

@@ -31,9 +31,10 @@ export function Shell() {
   const r = route.value, page = PAGES[r.parts[0] ?? ""] ?? PAGES[""], View = page.view, key = r.path.split("?")[0];
   useLayoutEffect(() => { sheet.attach(box.current); startMap(mapRef.current!); }, []);
   useEffect(() => map.resize(), [wide.value]);
+  lastIn[page.tab] = r.path; // with its day, time and filters
   useLayoutEffect(() => {
     if (was === key && box.current) return;
-    was = key; lastIn[page.tab] = r.path;
+    was = key;
     const y = r.back ? place.get(key) : undefined;
     if (wide.peek()) { sheet.y = y ?? 0; return; }
     if (y !== undefined) sheet.y = y; else sheet.to(page.at, true);

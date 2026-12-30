@@ -1,6 +1,7 @@
 """New times from a date on. Reads content/swr2027.json (South Western Railway's official list) and content/press2027.json (single times printed
 in newspapers), compares them with db/, and writes public/d/rail/next.json.gz for the app: for every train with a new time, all its stops again.
-Each stop says where its time is from: 1 the railway's list, 2 a newspaper, 3 our estimate because a neighbour moved, 0 still December's.
+Each stop says where its time is from: 1 the railway's list, 2 a newspaper, 3 our estimate because a neighbour moved, 4 the timetable's own times
+under the train's new number (these hold from the day of the number, given last), 0 still December's.
 Run after trains.py and build_network.py."""
 import csv, gzip, json, math, re, collections
 from datetime import date
@@ -49,18 +50,22 @@ for no, new in want.items():
     if all((s[0], s[1]) == (b[1], b[2]) for s, b in zip(S, B)): continue
     for s, b in zip(S, B): moved[(s[2], (s[0], s[1]) != (b[1], b[2]))] += 1
     out[no] = [''.join(str(s[2]) for s in S), [s[0] for s in S], [s[1] for s in S]]
+NEW = {a: d for a, _, d in re.findall(r'\["(\d{5})", "(\d{5})", "(\d{4}-\d\d-\d\d)"', open(HERE/'src/trains/renum.ts').read())}
+for no, hs in json.load(open(HERE/'raw/renum-times.json')).items():
+    if no in out or no not in H: continue
+    S = [[mins(a) if a else -1, mins(d) if d else -1] for a, d in hs]; out[no] = [''.join('4' if s != b[1:] else '0' for s, b in zip(S, H[no])), [s[0] for s in S], [s[1] for s in S], (date.fromisoformat(NEW[no]) - date(1970, 1, 1)).days]; print('  from the day of its new number:', no, NEW[no], out[no][0])
 day = (date.fromisoformat(O['from_']) - date(1970, 1, 1)).days
 text = json.dumps(dict(day=day, trains=out, faster={k: v for k, v in O['faster'] if k in H}, unread=[n for n in bad if n in H]), separators=(',', ':'))
 (HERE/'public/d/rail/next.json.gz').write_bytes(gzip.compress(text.encode(), 9, mtime=0))
-print(len(out), 'trains with new times;', 'stops:', {f"{['December','official','newspaper','estimated'][k[0]]}{', changed' if k[1] else ', the same'}": v for k, v in sorted(moved.items())})
+print(len(out), 'trains with new times;', 'stops:', {f"{['December','official','newspaper','estimated','new number'][k[0]]}{', changed' if k[1] else ', the same'}": v for k, v in sorted(moved.items())})
 print('do not add up, December kept:', bad); print('rows left out:', len(left), left[:40])
-ch = [abs(s - b[2]) for no, (k, _, D) in out.items() for c, s, b in zip(k, D, H[no]) if c == '1' and b[2] >= 0]; ch.sort(); early = [b[2] - s for no, (k, _, D) in out.items() for c, s, b in zip(k, D, H[no]) if c == '1' and b[2] >= 0]
+ch = [abs(s - b[2]) for no, (k, _, D, *_x) in out.items() for c, s, b in zip(k, D, H[no]) if c == '1' and b[2] >= 0]; ch.sort(); early = [b[2] - s for no, (k, _, D, *_x) in out.items() for c, s, b in zip(k, D, H[no]) if c == '1' and b[2] >= 0]
 print('how far official times move: middle', ch[len(ch)//2], 'min; 90% within', ch[int(len(ch)*.9)], '; 95%', ch[int(len(ch)*.95)], '; leaves more than 15 min earlier:', sum(e > 15 for e in early), 'of', len(early), '; more than 5:', sum(e > 5 for e in early))
 if '--why' in __import__('sys').argv:
     f = lambda m: '--' if m < 0 else f'{m//60%24:02d}:{m%60:02d}'
     for no in bad:
         B = H[no]; new = want[no]; print(no, ' '.join(f"{b[0]} {f(b[1])}/{f(b[2])}" + (f" > {f(new[i][0])}/{f(new[i][1])}" if i in new else '') + ' |' for i, b in enumerate(B) if any(j in new for j in (i-1, i, i+1))))
     st = {r['code']: r for r in csv.DictReader(open(HERE/'db/stations.csv'))}
-    for no, (k, A, D) in out.items():
+    for no, (k, A, D, *_x) in out.items():
         for c, a, d, b in zip(k, A, D, H[no]):
             if c == '3' and st[b[0]]['state'] in ('Kerala', 'Tamil Nadu'): print('est', no, b[0], f(b[1]), f(b[2]), '>', f(a), f(d))

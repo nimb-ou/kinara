@@ -63,7 +63,7 @@ export interface Train {
 }
 
 /** public/d/rail/next.json: times from a day on (days since 1970), for the halts of the trains that change. Made by pipeline/newtimes.py. */
-export interface NextFile { day: number; trains: Record<string, [told: string, arr: number[], dep: number[]]>; /** minutes a train takes less, when only that is known */ faster: Record<string, number>; /** trains whose new times could not be read for certain */ unread: string[] }
+export interface NextFile { day: number; trains: Record<string, [told: string, arr: number[], dep: number[], /** when it is another day than the rest */ day?: number]>; /** minutes a train takes less, when only that is known */ faster: Record<string, number>; /** trains whose new times could not be read for certain */ unread: string[] }
 
 /** A train we know runs (from Wikipedia) but whose halts and times we don't have yet. */
 export interface NewerTrain {
@@ -331,10 +331,10 @@ function* timetableSteps(net: Network, meta: MetaFile, timetable: ArrayBuffer, n
 
 /** Put the trains that change in a second time, with their new times, and end the old ones the day before. */
 export function applyNext(net: Network, next: NextFile) {
-  const from = next.day + 3; // see days.ts
   for (const t of net.trains.slice()) {
     const n = next.trains[t.no];
     if (!n || n[1].length !== t.st.length) continue;
+    const from = (n[3] ?? next.day) + 3; // see days.ts
     const told = Uint8Array.from(n[0], Number), i = net.trains.length;
     t.until = from - 1;
     net.trains.push({ ...t, i, arr: Int32Array.from(n[1]), dep: Int32Array.from(n[2]), approx: Uint8Array.from(told, (x) => (x === 3 ? 1 : 0)), since: from, until: Infinity, of: t.i, told });

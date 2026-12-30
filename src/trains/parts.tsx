@@ -29,6 +29,9 @@ export const inShort = (m: number) => (m < 60 ? `in ${Math.round(m)} min` : `in 
 /** "today at 07:25", "tomorrow at 07:25", "on Friday at 07:25" */
 export const dayAt = (m: number, today: number) => { const at = Math.floor(m / DAY), d = at - Math.floor(today / DAY); return `${d === 0 ? "today" : d === 1 ? "tomorrow" : d === -1 ? "yesterday" : `on ${d > 0 && d < 7 ? dayFull(at) : dateFull(at)}`} at ${fmtTime(m)}`; };
 
+/** The end of a link to the trains page: from that moment on. Nothing when it is past, so the page starts now. */
+export const from1 = (m: number, wk: number) => (m <= wk ? "" : `?at=${fmtTime(m)}${Math.floor(m / DAY) === Math.floor(wk / DAY) ? "" : `&day=${((Math.floor(m / DAY) % 7) + 7) % 7}`}`);
+
 export const shortName = (s: { name: string }) => s.name.replace(/^KSR /, "").replace(/ (Junction|Jn\.?|Central|Terminus|Sivagiri)$/i, "");
 const townMap = computed(() => {
   const m = new Map<string, Town[]>();
@@ -53,6 +56,11 @@ export function Need({ what = "timetable", children }: { what?: "timetable" | "s
 }
 
 // ---------------------------------------------------------------- the line of stops
+/** What a stop is good for. When the town is some way from the station, its name and how far come first; festivals are not on every day. */
+export function goodFor(t: Town, st: Station) {
+  const k = t.known_for.filter((x) => !/festival|pooram|chariot/i.test(x)).slice(0, 2).join(" · ") || t.tagline, far = t.arrive.find((a) => a.station === st.code)?.km ?? (st.lat === null || st.lon === null ? 0 : km(t, st as { lat: number; lon: number }));
+  return far > 5 ? `${townShort(t)}, ${Math.round(far)} km away: ${k}` : k;
+}
 export interface Stop { j: number; st: Station; time: ComponentChildren; under?: ComponentChildren; /** on the part you ride */ on: boolean; /** already passed */ past?: boolean; open?: boolean; body?: ComponentChildren }
 /** A train as a painted line with the stops you can get off at. A stop with a guide town carries its yellow board. */
 export function Line({ stops, onTap, you, label }: { stops: Stop[]; onTap?: (j: number) => void; /** you are between this halt and the one before it (0..1 of the way) */ you?: { before: number; f: number } | null; label: string }) {
@@ -60,7 +68,7 @@ export function Line({ stops, onTap, you, label }: { stops: Stop[]; onTap?: (j: 
     const ts = townsAt(s.st.code), t = ts[0], more = ts.slice(1).map(townShort);
     const inner = <><span class="rly-tm num">{s.time}</span><span class="rly-mk" aria-hidden="true" /><span class="rly-nm">
       {t ? <Board small name={s.st.name} code={s.st.code} /> : <span class="rly-n">{s.st.name}</span>}{s.st.local && <span class="rly-lo">{s.st.local}</span>}
-      {t && <span class="rly-kn">{t.known_for.slice(0, 2).join(" · ") || t.tagline}{more.length > 0 && <>. Also for {more.join(", ")}</>}</span>}{s.under && <span class="rly-un">{s.under}</span>}</span></>;
+      {t && <span class="rly-kn">{goodFor(t, s.st)}{more.length > 0 && <>. Also for {more.join(", ")}</>}</span>}{s.under && <span class="rly-un">{s.under}</span>}</span></>;
     return <li key={s.j} class={`${s.on ? "on" : ""}${s.on && stops[i + 1]?.on ? " go" : ""}${s.past ? " past" : ""}${t ? " town" : ""}${i === 0 ? " first" : ""}${i === stops.length - 1 ? " last" : ""}`}>
       {you?.before === s.j && <span class="rly-you" style={{ top: `${-34 + you.f * 34}px` }} aria-hidden="true" />}
       {onTap ? <button type="button" class="rly-stop" aria-expanded={!!s.open} onClick={() => { tick("select"); onTap(s.j); }}>{inner}<Icon n={s.open ? "caret-up" : "caret-down"} size={16} /></button> : <div class="rly-stop">{inner}</div>}

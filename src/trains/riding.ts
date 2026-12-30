@@ -12,7 +12,7 @@ import { kept } from "../app/store";
 import { lineOf, nowOn, onLine, runOf, track, type Line, type Now, type Track } from "./onboard";
 
 export interface Alarm { j: number; name: string; lat: number; lon: number; meters: number; /** when it rang, ms */ rang?: number; /** what the iPhone app said it can do */ sound?: "alarm" | "notification" | "none" }
-export interface Riding { no: string; /** 00:00 of the day it left its first station, ms */ start: number; /** halts you got on and mean to get off at, -1 = not said */ from: number; to: number; since: number; alarm: Alarm | null; last: Track | null }
+export interface Riding { no: string; /** 00:00 of the day it left its first station, ms */ start: number; /** halts you got on and mean to get off at, -1 = not said */ from: number; to: number; /** the same two by station code, to find them again after an update */ at?: [string, string]; since: number; alarm: Alarm | null; last: Track | null }
 export const riding = kept<Riding | null>("riding", null);
 /** The newest place on the line; saved into `riding` only now and then. */
 const live = signal<Track | null>(null);
@@ -39,7 +39,7 @@ export function ride(all: Train[], from = -1, to = -1) {
   if (from < 0 && f) { let d = 2; t.st.forEach((s, j) => { const x = rail.value!.stations[s]; if (x.lat === null) return; const k = km(f, x as { lat: number; lon: number }); if (k < d) { d = k; from = j; } }); }
   clearAlarm();
   live.value = null; away.value = null;
-  riding.value = { no: t.no, start, from, to, since: Date.now(), alarm: null, last: null };
+  riding.value = { no: t.no, start, from, to, at: codes(t, from, to), since: Date.now(), alarm: null, last: null };
   void locate();
   if (f) take(f);
 }
@@ -48,6 +48,20 @@ export function leave() {
   clearAlarm(); live.value = null; away.value = null; riding.value = null;
   if (was) toast("You left the train.", "Undo", () => { riding.value = { ...was, alarm: null, last: k ?? was.last }; if (was.alarm && !was.alarm.rang) void setAlarm(was.alarm.j, was.alarm.meters); });
 }
+const codes = (t: Train, from: number, to: number): [string, string] => [from, to].map((j) => (j < 0 ? "" : rail.peek()!.stations[t.st[j]].code)) as [string, string];
+/** An update can bring a train other stops. Get on, get off and the alarm are then looked up again: by station, the alarm by its place. */
+export function settle(r: Riding, t: Train, stations: { code: string; lat: number | null; lon: number | null }[]): Riding {
+  const st = [...t.st].map((s) => stations[s]), find = (c: string | undefined, j: number) => (c === undefined ? j : c && st[j]?.code !== c ? st.findIndex((x) => x.code === c) : j);
+  let { from, to, alarm } = r;
+  from = find(r.at?.[0], from); to = find(r.at?.[1], to);
+  if (alarm && (st[alarm.j]?.lat !== alarm.lat || st[alarm.j]?.lon !== alarm.lon)) {
+    let d = Infinity, j = -1; st.forEach((x, i) => { if (x.lat === null) return; const k = km(alarm!, x as { lat: number; lon: number }); if (k < d) { d = k; j = i; } });
+    if (!r.at) from = -1; // saved before codes were kept: only the alarm's place is certain
+    alarm = { ...alarm, j }; to = j;
+  }
+  return from === r.from && to === r.to && alarm === r.alarm ? r : { ...r, from, to, alarm };
+}
+effect(() => { const r = riding.value, t = ridingTrain.value; if (!r || !t) return; const s = settle(r, t, rail.peek()!.stations); if (s !== r) riding.value = s; });
 const fresh = (f: Fix | null) => (f && Date.now() - f.t < 180_000 ? f : null);
 
 function take(f: Fix) {
@@ -80,7 +94,7 @@ export async function setAlarm(j: number, meters = 6000): Promise<void> {
   const m = d <= meters ? Math.round((d / 2) / 500) * 500 || 500 : meters;
   if (m !== meters) toast(`${s.name} is only ${Math.round(d / 1000)} km away. It will ring ${m / 1000} km before.`);
   const alarm: Alarm = { j, name: s.name, ...at, meters: m };
-  riding.value = { ...r, to: j, alarm };
+  riding.value = { ...r, to: j, at: codes(t, r.from, j), alarm };
   void locate();
   if (!native) { arm(); return; }
   const eta = etaOf(j), was = await ask("alarm.set", { id: ALARM, ...at, meters: m, title: `${s.name} is next`, body: `About ${m / 1000} km to go. Get your things together.`, ...(eta ? { eta } : {}) });

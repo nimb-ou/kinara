@@ -9,8 +9,9 @@ import { fmtTime } from "../core/format";
 import type { Network, Train } from "../core/network";
 import type { Dot } from "../map/map";
 import { Board, Btn, Chips, Empty, Fig, Head, Icon, Wait } from "../ui/kit";
-import { dayAt, dotAt, Line, Need, path, townsAt, useDrawn, townShort, weekMinute, type Stop } from "./parts";
+import { dayAt, dotAt, from1, Line, Need, path, townsAt, useDrawn, townShort, weekMinute, type Stop } from "./parts";
 import type { Now } from "./onboard";
+import { DAY } from "./plan";
 import { alarmKm, away, clearAlarm, leave, METERS, riding, ridingTrain, ringing, setAlarm, soundReady, status, stopRinging, trySound, type Riding } from "./riding";
 import { noAt } from "./renum";
 import { openLive } from "./TrainView";
@@ -39,7 +40,7 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
     const st = net.stations[t.st[j]], x = ahead.get(j), plan = fmtTime(j ? t.arr[j] : t.dep[0]), eta = x ? fmtTime(x.eta) : plan, mine = r.alarm?.j === j;
     rows.push({ j, st, on: j >= first && j <= end, past: !x, time: eta, open: open === j,
       under: <>{x ? <>{sayKm(x.km)} to go{eta !== plan && `, due ${plan}`}</> : j === s.at ? "You are here" : "Passed"}{mine && !r.alarm?.rang && <b>. Alarm set</b>}</>,
-      body: <>{townsAt(st.code).slice(0, 3).map((w) => <Btn key={w.id} icon="compass" onTap={() => go(`town/${w.id}`)}>About {townShort(w)}</Btn>)}<Btn icon="train" onTap={() => go(`trains/from/${st.code}?at=${eta}`)}>Trains from here</Btn>{x && !mine && <Btn icon="alarm" onTap={() => { setOpen(-1); void setAlarm(j, r.alarm?.meters ?? 6000); }}>Wake me before</Btn>}</> });
+      body: <>{townsAt(st.code).slice(0, 3).map((w) => <Btn key={w.id} icon="compass" onTap={() => go(`town/${w.id}`)}>About {townShort(w)}</Btn>)}<Btn icon="train" onTap={() => go(`trains/from/${st.code}${x ? from1(dayNo(r.start) * DAY + x.eta, weekMinute(now.value)) : ""}`)}>Trains from here</Btn>{x && !mine && <Btn icon="alarm" onTap={() => { setOpen(-1); void setAlarm(j, r.alarm?.meters ?? 6000); }}>Wake me before</Btn>}</> });
   }
   const dots = useMemo(() => [...t.st].map((c, j) => { const x = net.stations[c], tw = townsAt(x.code).length > 0, e = j === end || j === n?.j; return dotAt(x, e ? "end" : tw ? "stop" : "small", e || tw ? x.name : undefined); }).filter((d): d is Dot => !!d), [t, end, n?.j, townsAt("ALLP")]);
   const from = Math.max(0, (n?.j ?? last) - 1);

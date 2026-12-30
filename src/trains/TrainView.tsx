@@ -9,9 +9,9 @@ import { daysLabel, fmtTime, shiftDays } from "../core/format";
 import type { Network, Train } from "../core/network";
 import type { Dot } from "../map/map";
 import { Btn, Empty, Head, Icon } from "../ui/kit";
-import { TrainChange, toldWord } from "./change";
+import { dayQuery, TrainChange, toldWord } from "./change";
 import { seatLong, seatShort } from "./kinds";
-import { clock, dotAt, Line, Need, path, townsAt, townShort, useDrawn, weekMinute, type Stop, dateFull } from "./parts";
+import { clock, dotAt, from1, Line, Need, path, townsAt, townShort, useDrawn, weekMinute, type Stop, dateFull } from "./parts";
 import { alsoNo, DAY, nextDep, seatIn, startOf } from "./plan";
 import { byNo, noAt, renumOf } from "./renum";
 import { ride, riding, setAlarm } from "./riding";
@@ -32,12 +32,11 @@ const halt = (net: Network, t: Train, code: string | null, after = -1) => { if (
 function One({ net, all }: { net: Network; all: Train[] }) {
   const q = route.value.q, wake = q.get("wake") === "1", wk = weekMinute(now.value), on = Date.parse(`${q.get("on")}T12:00:00+05:30`), when = Math.max(wk, on ? dayNo(on) * DAY : 0);
   const soonest = (at: number, j: number) => { let b = all[all.length - 1], m = Infinity; for (const x of all) { const d = nextDep(x, j, at); if (d !== null && d < m) { m = d; b = x; } } return b; };
-  // the stops are the same in both, so the first one tells which stop is meant
-  const t = soonest(when, Math.max(0, halt(net, all[0], q.get("from")))), last = t.st.length - 1;
-  const asked = halt(net, t, q.get("from")), to = halt(net, t, q.get("to"), asked), f = here.value;
+  // the stops are the same in both, so the first one tells which stop is meant; nobody gets on at the last one
+  const last = all[0].st.length - 1, said = halt(net, all[0], q.get("from")), asked = said === last ? -1 : said, to = halt(net, all[0], q.get("to"), asked), f = here.value;
   // standing at one of its stops: that is where you would get on
-  const near = useMemo(() => { if (asked >= 0 || !f) return -1; let d = 3, b = -1; t.st.forEach((s, j) => { const x = net.stations[s]; if (x.lat === null || j === last) return; const k = km(f, x as { lat: number; lon: number }); if (k < d) { d = k; b = j; } }); return b; }, [asked, f && Math.round(f.lat * 100), f && Math.round(f.lon * 100)]);
-  const from = asked >= 0 ? asked : near, a = Math.max(0, from), b = to > a ? to : last;
+  const near = useMemo(() => { if (asked >= 0 || !f) return -1; let d = 3, b = -1; all[0].st.forEach((s, j) => { const x = net.stations[s]; if (x.lat === null || j === last) return; const k = km(f, x as { lat: number; lon: number }); if (k < d) { d = k; b = j; } }); return b; }, [asked, f && Math.round(f.lat * 100), f && Math.round(f.lon * 100)]);
+  const from = asked >= 0 ? asked : near, a = Math.max(0, from), b = to > a ? to : last, t = q.get("new") === "1" ? all[all.length - 1] : soonest(when, a);
   const [open, setOpen] = useState(-1), [early, setEarly] = useState(false);
   const next = nextDep(t, a, when), start = next === null ? Math.floor(when / DAY) : startOf(t, a, next), days = shiftDays(t.days, Math.floor(t.dep[a] / DAY)), seat = seatIn(net, t), also = useMemo(() => alsoNo(net, t), [t]), ren = useMemo(() => renumOf(net, t), [t]), no = noAt(net, t, start);
   const mine = riding.value?.no === t.no, board = net.stations[t.st[a]];
@@ -50,9 +49,9 @@ function One({ net, all }: { net: Network; all: Train[] }) {
   const rows: Stop[] = [];
   for (let j = !early && a > 1 && !wake ? a : wake ? a + 1 : 0; j <= last; j++) {
     const st = net.stations[t.st[j]], arr = j ? t.arr[j] : t.dep[0], stay = j && j < last ? t.dep[j] - t.arr[j] : 0;
-    rows.push({ j, st, on: j >= a && j <= b, time: clock(arr, t.dep[a]), open: open === j && !wake,
+    rows.push({ j, st, on: j >= a && j <= b, time: clock(start * DAY + arr, dep), open: open === j && !wake,
       under: [stay >= 5 ? `stops ${sayMins(stay)}, leaves ${fmtTime(t.dep[j])}` : "", t.approx[j] ? "estimated time" : toldWord(t, j)].filter(Boolean).join(". "),
-      body: <>{townsAt(st.code).slice(0, 3).map((w) => <Btn key={w.id} icon="compass" onTap={() => go(`town/${w.id}`)}>About {townShort(w)}</Btn>)}<Btn icon="train" onTap={() => go(`trains/from/${st.code}`)}>Trains from here</Btn>{j > a && <Btn icon="alarm" onTap={() => get(j)}>Wake me before</Btn>}</> });
+      body: <>{townsAt(st.code).slice(0, 3).map((w) => <Btn key={w.id} icon="compass" onTap={() => go(`town/${w.id}`)}>About {townShort(w)}</Btn>)}<Btn icon="train" onTap={() => go(`trains/from/${st.code}${from1(start * DAY + arr, wk)}`)}>Trains from here</Btn>{j > a && <Btn icon="alarm" onTap={() => get(j)}>Wake me before</Btn>}</> });
   }
   if (wake) return <><Head title="Wake me before" sub={`${t.typeLabel} ${no}`} home={`train/${t.no}`} /><p class="note">Choose where you get off. It rings 6 km before; you can change that next.</p><Line label="Choose a stop" stops={rows} onTap={get} /></>;
   return <><Head title={t.name} sub={`${no}${!ren && also.length ? `, also ${also.join(", ")}` : ""} · ${t.typeLabel}`} home="trains" />
@@ -63,7 +62,7 @@ function One({ net, all }: { net: Network; all: Train[] }) {
       <p class={seat === "reserved" ? "rly-old" : ""}>{seatShort(t, seat).replace(/^./, (c) => c.toUpperCase())}.</p>
     </div>
     <Btn kind="main" icon="train" wide onTap={() => (mine ? go("riding") : get(-1))}>{mine ? "Show where this train is" : "I’m on this train"}</Btn>
-    <div class="acts"><Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}&wake=1`)}>Wake me up</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live status</Btn></div>
+    <div class="acts"><Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}${to > a ? `&to=${q.get("to")}` : ""}&on=${dayQuery(Math.floor(dep / DAY))}${q.get("new") ? "&new=1" : ""}&wake=1`)}>Wake me up</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live status</Btn></div>
     <TrainChange net={net} t={t} day={start} from={board.code} />
     <h2 class="rly-lh">Where it stops</h2>
     {!early && a > 1 && <button type="button" class="rly-earlier" onClick={() => setEarly(true)}><Icon n="caret-up" size={16} />{a} stops before {board.name}</button>}

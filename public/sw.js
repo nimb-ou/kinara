@@ -59,10 +59,14 @@ async function piece(path) {
 async function data(req, path) {
   let b = await piece(path), r = null;
   if (!b) {
-    try { r = await fetch(req); if (r.ok) return r; } catch { /* no network */ }
-    // kept, but the phone's store did not answer: ask again before the map stays empty
-    for (const ms of [120, 500, 1500]) { await new Promise((go) => setTimeout(go, ms)); set = null; if ((b = await piece(path))) break; }
-    if (!b) return r ?? Response.error();
+    // Not found: it was never kept, or the phone's store did not answer. Ask the network, and the store again meanwhile:
+    // on a train the network often neither answers nor fails.
+    const net = fetch(req).then((x) => { r = x; if (!x.ok) throw x; return x; });
+    const again = (async () => { for (const ms of [120, 500, 1500]) { await new Promise((go) => setTimeout(go, ms)); set = null; const p = await piece(path); if (p) return p; } throw new Error("not kept"); })();
+    const first = await Promise.any([net, again]).catch(() => null);
+    if (first instanceof Response) return first;
+    if (!first) return r ?? Response.error();
+    b = first;
   }
   const type = path.endsWith(".json") ? "application/json" : "application/octet-stream";
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("Range") ?? "");

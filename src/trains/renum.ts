@@ -90,6 +90,8 @@ const LIST: [old: string, now: string, from: string][] = [
   ["76823", "56841", "2027-01-01"],
   ["76824", "56842", "2027-01-01"],
 ];
+/** Printed under two numbers; the first is no longer painted on the train. The railway's list of December 2026 has only the second. */
+const WAS: Record<string, string> = { "16505": "20685", "16506": "20686", "17381": "17391" };
 export interface Renum { old: string; now: string; /** the first day it leaves under the new number (core/days.ts) */ from: number; day: string }
 export function renumOf(net: Network, t: Train): Renum | null {
   const nos = [t.no, ...alsoNo(net, t)], r = LIST.find(([a, b]) => nos.includes(a) || nos.includes(b));
@@ -100,7 +102,7 @@ export const noAt = (net: Network, t: Train, start: number) => { const r = renum
 /** All timetables of a number, old or new: one, or two when its times change on a day. */
 export function byNo(net: Network, no: string): Train[] {
   const l = net.trains.filter((t) => t.no === no); if (l.length) return l;
-  const o = LIST.find(([, b]) => b === no); return o ? net.trains.filter((t) => t.no === o[0]) : [];
+  const o = LIST.find(([, b]) => b === no)?.[0] ?? WAS[no]; return o ? net.trains.filter((t) => t.no === o) : [];
 }
 /** Trains whose number, old or new, begins with these digits; each once. */
-export const likeNo = (net: Network, digits: string) => net.trains.filter((t) => t.of === undefined && (t.no.startsWith(digits) || LIST.some(([a, b]) => a === t.no && b.startsWith(digits))));
+export const likeNo = (net: Network, digits: string) => net.trains.filter((t) => t.of === undefined && (t.no.startsWith(digits) || LIST.some(([a, b]) => a === t.no && b.startsWith(digits)) || Object.entries(WAS).some(([a, b]) => b === t.no && a.startsWith(digits))));

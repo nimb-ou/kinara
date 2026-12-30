@@ -16,10 +16,11 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) now.
 
 // ---- pages: "#/trains/from/ALLP?day=2" -> parts ["trains","from","ALLP"], q day=2
 export interface Route { path: string; parts: string[]; q: URLSearchParams; back: boolean }
+const plainly = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } }; // a stray % is only a %
 function read(back = false): Route {
   const raw = location.hash.replace(/^#\/?/, "");
   const [p, q = ""] = raw.split("?");
-  return { path: raw, parts: p.split("/").filter(Boolean).map(decodeURIComponent), q: new URLSearchParams(q), back };
+  return { path: raw, parts: p.split("/").filter(Boolean).map(plainly), q: new URLSearchParams(q), back };
 }
 export const route = signal<Route>(read());
 let depth = (history.state?.depth as number) ?? 0;
