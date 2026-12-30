@@ -25,7 +25,7 @@ export const sheet = {
   },
   to(at: At, now = false) { if (!el || wide.value) return; const top = stops()[at]; if (now) sheetTop.value = cover(top); frame(true); el.scrollTo({ top, behavior: now || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); },
   /** at least this open; leaves a taller sheet alone */
-  open(at: At) { if (el && el.scrollTop < stops()[at] - 4) sheet.to(at); },
+  open(at: At, now = false) { if (el && el.scrollTop < stops()[at] - 4) sheet.to(at, now); },
   get y() { return el?.scrollTop ?? 0; },
   set y(v: number) { frame(true); el?.scrollTo({ top: v, behavior: "instant" }); read(); },
 };

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { page } from "./dom";
 
@@ -13,6 +13,7 @@ describe("the panel on an iPhone", () => {
   it("lies in a frame that cuts off the empty part above it, so that the map gets those touches", () => {
     expect(rule(".over")).toContain("overflow: hidden"); expect(readFileSync("src/app/shell.tsx", "utf8")).toContain('<div class="over"><div class="scroller"');
   });
+  it("does not move while the finger is still on a field, or the tap hits what comes under it", () => { for (const f of globSync("src/**/*.tsx")) expect(readFileSync(f, "utf8"), f).not.toMatch(/onPointerDown=\{\(\) => sheet\./); });
   it("two fingers never zoom the page itself", () => { expect(css).toMatch(/^html, body, #app \{[^}]*touch-action: pan-x pan-y/m); expect(readFileSync("src/main.tsx", "utf8")).toContain('addEventListener("gesturestart"'); });
 });
 describe("a new version", () => {

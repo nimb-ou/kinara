@@ -22,5 +22,5 @@ export function Area({ value, onInput, hint, focus, label }: { value: string; on
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { const el = ref.current!; el.style.height = "0"; el.style.height = `${el.scrollHeight + 2}px`; }, [value]);
   useEffect(() => { if (focus) { const el = ref.current!; el.focus({ preventScroll: true }); el.setSelectionRange(el.value.length, el.value.length); } }, []);
-  return <textarea ref={ref} class="tp-area" rows={2} placeholder={hint} aria-label={label ?? hint} value={value} onPointerDown={() => sheet.open("full")} onInput={(e) => onInput(e.currentTarget.value)} />;
+  return <textarea ref={ref} class="tp-area" rows={2} placeholder={hint} aria-label={label ?? hint} value={value} onFocus={() => sheet.open("full", true)} onInput={(e) => onInput(e.currentTarget.value)} />;
 }

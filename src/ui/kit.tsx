@@ -43,11 +43,13 @@ export function Board({ name, local, code, onTap, small }: { name: string; local
   const inner = <><span class="bn">{name}</span>{local && !small && <span class="bl">{local}</span>}<span class="bc">{code}</span></>;
   return onTap ? <button type="button" class={`board${small ? " small" : ""}`} onClick={onTap}>{inner}</button> : <span class={`board${small ? " small" : ""}`}>{inner}</span>;
 }
+/** The keyboard's own key closes it: what was typed already counts. */
+export const endsTyping = (e: KeyboardEvent) => { if (e.key === "Enter" && !e.isComposing) (e.currentTarget as HTMLElement).blur(); };
 export function Field({ value, onInput, hint, focus, onFocus, type = "search", icon = "magnifying-glass" }: { value: string; onInput: (v: string) => void; hint: string; focus?: boolean; onFocus?: () => void; type?: "search" | "text" | "tel"; icon?: string }) {
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => { if (focus) ref.current?.focus(); }, []);
-  // the sheet goes up before the keyboard does, so Safari has no reason to push the page
-  return <label class="field" onPointerDown={() => sheet.to("full", true)}><Icon n={icon} /><input ref={ref} {...({ type } as { type: "search" })} enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck={false} placeholder={hint} aria-label={hint} value={value} onFocus={onFocus} onInput={(e) => onInput(e.currentTarget.value)} />{value && <button type="button" aria-label="Clear" onClick={(e) => { e.preventDefault(); onInput(""); ref.current?.focus(); }}><Icon n="x" size={18} /></button>}</label>;
+  // The sheet goes up before the keyboard does, so Safari has no reason to push the page. Not before the finger is up: the tap would then hit what comes under it.
+  return <label class="field"><Icon n={icon} /><input ref={ref} {...({ type } as { type: "search" })} enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck={false} placeholder={hint} aria-label={hint} value={value} onFocus={() => { sheet.to("full", true); onFocus?.(); }} onKeyDown={endsTyping} onInput={(e) => onInput(e.currentTarget.value)} />{value && <button type="button" aria-label="Clear" onClick={(e) => { e.preventDefault(); onInput(""); ref.current?.focus(); }}><Icon n="x" size={18} /></button>}</label>;
 }
 /** Number with its unit underneath, for the few figures that matter. */
 export const Fig = ({ v, u }: { v: ComponentChildren; u: string }) => <div class="fig"><b>{v}</b><span>{u}</span></div>;

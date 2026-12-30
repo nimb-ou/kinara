@@ -31,8 +31,8 @@ function On({ net, r, t, s }: { net: Network; r: Riding; t: Train; s: Now }) {
   const wait = s.at >= 0 && s.at === r.from && s.at < t.st.length - 1, gps = locState.value;
   useEffect(() => { if (gps === "off") void locate(); }, []);
   useEffect(() => { if (native) void ask("awake", { on: true }); return () => { if (native) void ask("awake", { on: false }); }; }, []);
-  // hours out: most likely another train, or another day
-  const due = r.start + (r.from >= 0 ? t.dep[Math.min(r.from, t.st.length - 2)] : t.dep[0]) * 60_000, odd = Math.abs(s.late) > 240 || due - now.value > 180 * 60_000;
+  // hours late, or far ahead of its time (a train never leaves early, it only makes up its spare time): most likely another train, or another day
+  const due = r.start + (r.from >= 0 ? t.dep[Math.min(r.from, t.st.length - 2)] : t.dep[0]) * 60_000, odd = s.late > 240 || s.late < -75 || due - now.value > 180 * 60_000;
   const first = Math.max(0, r.from), last = t.st.length - 1, end = r.to > first ? r.to : last;
   const ahead = new Map(s.ahead.map((x) => [x.j, x]));
   const rows: Stop[] = [];
