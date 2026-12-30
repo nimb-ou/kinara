@@ -26,7 +26,8 @@ export function WordsView() {
 
 type At = [lat: number, lon: number] | null;
 interface Boat { op: "water" | "swtd"; from: string; to: string; a: At; b: At; times?: string[]; mins?: number; fare?: string; src: string }
-interface Move { seen: string; boats: Boat[]; stands: { town: string; at: At; phones: { n: string; t?: string }[]; src: string }[]; rules: { topic: string; text: string; note?: string; src: string; official: boolean }[]; metro: { first: string; firstSunday: string; last: string; every: string; src: string; stops: [string, number, number][] }; help: { t: string; n: string[]; src: string }[]; /** changes that hold for one day only */ days: { day: string; op: string; text: string; src: string }[] }
+interface Ferry { name: string; kind: string; from: string; to: string; a: At; b: At; text: string; src: string }
+interface Move { seen: string; boats: Boat[]; /** boats that carry vehicles; no times are known */ ferries: Ferry[]; stands: { town: string; at: At; phones: { n: string; t?: string }[]; src: string }[]; rules: { topic: string; text: string; note?: string; src: string; official: boolean }[]; metro: { first: string; firstSunday: string; last: string; every: string; src: string; stops: [string, number, number][] }; help: { t: string; n: string[]; src: string }[]; /** changes that hold for one day only */ days: { day: string; op: string; text: string; src: string }[] }
 const move = signal<Move | null>(null), moveBad = signal(false);
 const loadMove = () => lazy("move", async () => (move.value = await json<Move>("move.json"))).then(() => (moveBad.value = false), () => (moveBad.value = true));
 const site = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
@@ -73,9 +74,14 @@ function MetroPart({ m }: { m: Move }) {
     {d >= 30 && d < 9999 && <p class="note" style="margin-top:12px">The metro runs only in Kochi, {sayKm(d)} from {here.value ? "you" : "the middle of the map"}.</p>}
     <p class="note" style="margin-top:12px">Stations from the south: {[...m.metro.stops].reverse().map((s) => s[0]).join(", ")}. <Source src={m.metro.src} /></p></>;
 }
+/** The way by cycle or scooter to the other shore. */
+function FerryRow({ f }: { f: Ferry }) {
+  const ends = [[f.a, f.from], [f.b, f.to]] as [At, string][], [at, side] = dist(f.a) <= dist(f.b) ? ends[0] : ends[1], d = dist(at);
+  return <div class="boat"><h3>{f.name}</h3><p class="nx">{f.kind}: ask for the times</p><p class="note">{f.text} <Source src={f.src} official={false} /></p><div class="acts"><button type="button" class="act" onClick={() => walkTo(at, `${side} ferry jetty`)}>Way to the {side} jetty{d < 60 ? `, ${sayKm(d)}` : ""}</button></div></div>;
+}
 export function MovesView() {
   useEffect(() => void loadMove(), []); const m = move.value, [pick, setPick] = useState<"water" | "swtd" | "stands" | "metro" | null>((["stands", "metro"] as const).find((x) => x === route.value.q.get("show")) ?? null);
-  const least = (op: string) => Math.min(9999, ...(m?.boats ?? []).filter((b) => b.op === op).map((b) => dist(b.a))), what = pick ?? (least("swtd") < least("water") ? "swtd" : "water"), first = least(what), far = first > 25; // the boats nearest to you come first
+  const ferries = m?.ferries ?? [], here1 = ferries.some((f) => Math.min(dist(f.a), dist(f.b)) < 8), least = (op: string) => Math.min(9999, ...(m?.boats ?? []).filter((b) => b.op === op).map((b) => dist(b.a))), what = pick ?? (least("swtd") < least("water") ? "swtd" : "water"), first = least(what), far = first > 25; // the boats nearest to you come first
   const boats = m && what !== "stands" && what !== "metro" ? m.boats.filter((b) => b.op === what).sort((a, b) => dist(a.a) - dist(b.a)) : [];
   return <>
     <Head title="Boats, metro and buses" home="trip" />
@@ -88,11 +94,13 @@ export function MovesView() {
       <Row lead={<Icon n="globe" />} title="Bus routes online" sub="Directions by bus in Google Maps" onTap={() => (online.value ? openUrl("https://www.google.com/maps/dir/?api=1&travelmode=transit") : toast("That needs a network."))} />
       <p class="note" style="margin-top:12px">From the state bus companies’ own lists: <Source src={m.stands[0].src} /> and <Source src="https://ksrtc.karnataka.gov.in" />.</p></div>
     : <>
+      {what === "water" && here1 && ferries.map((f) => <FerryRow key={f.name} f={f} />)}
       <div style="margin-top:14px"><p class="note">{what === "water" ? "Clean, quiet public boats with fixed fares. Times are from the operator’s own timetable, which was last changed in January 2026 or earlier." : "State boats (SWTD) through the villages, the cheapest way to see the backwaters. No current timetable could be found, so no times are shown: call, or ask at the jetty the evening before."}</p>
         <button type="button" class="act" onClick={() => call(what === "water" ? WATER[0] : SWTD)}>Call {what === "water" ? showPhone(WATER[0]) : "0477 2252015"}</button></div>
       <DayNote m={m} op={what} />
       {far && first < 9999 && <p class="note" style="margin-top:12px">These boats are far from {here.value ? "you" : "the middle of the map"}. The nearest jetty, {boats[0].from}, is {sayKm(first)} away.</p>}
       {boats.map((b) => <BoatRow b={b} far={far} key={`${b.from}>${b.to}`} />)}
+      {what === "water" && !here1 && ferries.map((f) => <FerryRow key={f.name} f={f} />)}
       <p class="note" style="margin-top:12px">Boats stop for weather, water level and repairs. Ask at the jetty before you count on the last one. <Source src={boats[0]?.src ?? "https://watermetro.co.in"} /></p></>}
   </>;
 }

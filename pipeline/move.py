@@ -58,6 +58,6 @@ hit = {n: spots.get(n) or next((v for k, v in spots.items() if k.lower().startsw
 if any(v is None for v in hit.values()): print('metro stations without a position:', [n for n, v in hit.items() if v is None])
 metro = {**src['metro'], 'stops': [[n.replace("'", '’').replace('M. G.', 'MG'), *v] for n, v in hit.items() if v]}
 helps = [{'t': h['name'], 'n': h['phone'], 'src': h['src']} for h in src['bushelp']]
-out = {'seen': src['seen'], 'boats': boats, 'stands': list(stands.values()), 'rules': src['rail_rules'], 'metro': metro, 'help': helps, 'days': src['days']}
+out = {'seen': src['seen'], 'boats': boats, 'stands': list(stands.values()), 'rules': src['rail_rules'], 'metro': metro, 'help': helps, 'days': src['days'], 'ferries': src['ferries']}
 json.dump(out, open('public/d/move.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(boats), 'boats,', sum('times' in b for b in boats), 'with times;', len(stands), 'towns with a bus stand number;', len(metro['stops']), 'metro stations;', len(out['rules']), 'rules; no position:', sorted(missing))

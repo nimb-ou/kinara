@@ -11,6 +11,14 @@ GONE = W(r'non ?-?working|not working|\bclosed\b|abandon|demolish|\bformer(ly)?\
 # Oyo's numbered listings are from 2018 to 2021; most of those houses have left it, and without a number nobody can ask
 OYO = W(r'\boyo\b|\bspot ?on\b|\bcapital o\b|\bcollection o\b|^silver ?key\b|^(super )?town ?house\b|^palette\b')
 NOSTAY = W(r'private limited|\bpvt|hilite|\bzolo|stanza living|co-?living|z express|paying guest|monthly rooms|builders|properties\b|real estate|for (rent|sale)|realt|apartments? hsr|\btravels\b|tour operator|tours? packages?|air ?port (hotels|shuttle|taxi)|serviced office|group of (hotels|resorts|companies)|kalyana|convention|auditorium')
+# shops, banks and garages that stand under "hotel" or "homestay", unless the name also says that one can stay there
+SHOP = W(r"make ?up|skin ?care|beauty|parlou?rs?\b|\bsalo+n\b|hyper ?market|super ?market|\bstores?\b|textiles?\b|electricals?\b|sanitary|\bmobiles\b|steel door|\bjewels\b|jeweller|tailor|\bmotors?\b|motocorp|\bagenc(y|ies)\b|enterprises\b|\bbank\b|\batm\b|metal scrap|\btyres?\b|marketing\b|educational institution|co-?operative society|cultural association|police officers|technologies\b|clinical wellness|fitness|furniture|hardware|optical|pharmac|medicals\b|\bassociates$")
+SLEEP = W(r'\brooms?\b|residen|\binn\b|lodg|tourist|resort|stay|suites|hotel|villa|cottage|guest|apartments|hostel')
+# a "beach resort" two kilometres inland stands at the middle of its town, not where it is
+SHORE, EDGE = W(r'\bbeach'), W(r'\bcliff|sea ?(shore|side|view|face|front)\b')
+def adrift(name, la, lo, coast):
+    if not (SHORE.search(name) or EDGE.search(name)) or lo > 77.5: return False
+    d = coast.km(la, lo); return d > 1 and (bool(SHORE.search(name)) or d < 6)
 LODGE = W(r'\brooms?\b|residen[ct]|\binn\b|\blodg|tourist|touris[mt]|regency|resort|stay|suites?\b|palace|\bgrand\b|plaza|internation|intl|heritage|\bhomes?\b|villa|cottage|retreat|holiday|rest ?house|guest|dormitor|mansion|castle|hermitage|hostel|\bnest\b|boutique|comforts?|continental|ktdc|\bttdc|\bksrtc|\bdtpc|bungalow|chalet|beach|lake|river ?(view|side)|backwater|lagoon|\bbnb\b|b ?& ?b|zostel|backpack|treebo|fabhotel|ginger|taj\b|raviz|radisson|marriott|novotel|ibis|lemon tree|trident|vivanta|le meridien|hyatt|leela|casino hotel|abad|\bparadise\b|sea ?(view|shell|side|face|breeze|green)|waves?\b|coco|palm')
 EAT = W(r'restaura|restura|\bfoods?\b|\btea\b|\bt shop\b|baker|cafe\b|coffee|\bjuice|ice ?cream|cool ?bar|biri?[iy]ani|\bmeals?\b|\bmess\b|thattu|kitchen|cater|chicken|\bfish\b|\bveg\b|vegetarian|ud[iu]pi|saravana|\baryaa?s?\b|\bdosa|family res\b|\bstall\b|canteen|curry|\bgrill|\bbbq|bar ?be ?que|barbe|shawarma|pizza|burger|sweets?\b|snacks?|\bkada\b|fast ?food|dhaba|ruchi|\bbread|tiffin|thali|mandhi|mandi\b|rahma(th|tulla)|kayees|\bzain|\bfry\b')
 SEE = W(r'falls?\b|vellachat|kuthu?\b|view ?point|\bview\b|palace|kottaram|\bfort|\bkotta\b|museum|memorial|smarak|monument|statue|\brock\b|para\b|\bhills?\b|island|thuruth|\blake\b|kayal\b|\bdam\b|reservoir|zoo\b|sanctuary|wild ?life|\btiger|reserve|national park|\bcaves?\b|bridge|temple|kshet?ra|church|cathedral|basilica|mosque|masjid|synagogue|beach|backwater|light ?house|clock ?tower|\bpier\b|sea ?bridge|sunset|\bpeak\b|\bmala\b|\bmudi\b|gallery|\bbird|mangrove|plantation|botanical|aquarium|planetarium|\bbasadi\b|\bruins?\b|archaeolog|megalith|dolmen|petroglyph|inscription|heritage|tomb|cemetery|obelisk|carving|handloom|weav|coir|pottery|snake ?boat|kathakali|kalari|theyy?am|harbou?r|promenade|walk ?way|lagoon|estuary|spring\b|valley|meadow|eco ?tour|elephant|butterfly|deer|art\b|sculpture|murals?|jatayu|gandhi|tipp?u|arikamedu|jew|dutch|portugu|chinese|tharavad|illam\b|mana\b')
@@ -70,7 +78,7 @@ def why(r, coast):
         for t, p in TOWNS.items():
             if re.search(rf'\b{t}\b', n, re.I) and km(la, lo, *p[:2]) > (p[2] if len(p) > 2 else 45): return 'misplaced'
     if k in STAY and OYO.search(n) and (not ph or ph in CENTRAL or re.search(r'\b\d{3,6}\b', n)) or k not in STAY and re.match(r'oyo\b', n, re.I): return 'old Oyo listing'
-    if k in STAY and (NOSTAY.search(n) or one and re.search(r'\btours?\b|\btravel|holy ?days\b|designer|\bstudio$|cooking|group of', n, re.I) and not re.search(r'home ?stay|hotel|\brooms?\b|resort|\binn\b|boat|lodge|cottage|villa', n, re.I)): return 'not a stay'
+    if k in STAY and (NOSTAY.search(n) or SHOP.search(n) and not SLEEP.search(n) or one and re.search(r'\btours?\b|\btravel|holy ?days\b|designer|\bstudio$|cooking|group of', n, re.I) and not re.search(r'home ?stay|hotel|\brooms?\b|resort|\binn\b|boat|lodge|cottage|villa', n, re.I)): return 'not a stay'
     if k in STAY and one and re.search(r'ayurved', n, re.I) and re.search(r'cent(re|er)|clinic|hospital|wellness|pharma|treatment|massage|\bspa\b', n, re.I) and not re.search(r'resort|stay|hotel|retreat|villa|heritage|beach|house|\binn\b|lodge', n, re.I): r[1] = 'ayurveda'; return ''
     if k == 'hospital':
         if re.search(r'veterinar|\bvet\b|animal|cattle|\bpets?\b|quarters|canteen|\bstop\b|\bbus\b|anganwadi|ground$', n, re.I): return 'not a hospital'
@@ -194,7 +202,7 @@ def clean(F='public/d/places.json.gz', write=True):
     left = sorted([r[10] for r in out] + [i for i in ok if i < n] + list(range(n, len(R)))); to = {i: j for j, i in enumerate(left)}
     used = sorted({R[i][6] for i in left}); area = {a: j for j, a in enumerate(used)}; was = collections.Counter(a[1] for a in A)
     d['rows'] = [[*R[i][:6], area[R[i][6]], *R[i][7:]] for i in left]; d['areas'] = [d['areas'][a] for a in used]
-    d['rough'] = [to[i] for i in d['rough'] if i in to]; d['ok'] = {to[int(i)]: v for i, v in d['ok'].items()}; d['base'] = sum(i < n for i in left); d['sane'] = 1; d['central'] = sorted(CENTRAL)
+    coast = Coast(); d['rough'] = sorted({to[i] for i in d['rough'] if i in to} | {to[i] for i in left if i not in ok and cats[R[i][1]] in STAY and adrift(R[i][0], R[i][2] / 1e5, R[i][3] / 1e5, coast)}); d['ok'] = {to[int(i)]: v for i, v in d['ok'].items()}; d['base'] = sum(i < n for i in left); d['sane'] = 1; d['central'] = sorted(CENTRAL)
     if write: gzip.GzipFile(F, 'wb', 9, mtime=0).write(json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode())
     return was, collections.Counter(cats[r[1]] for r in d['rows'][:d['base']]), out, gone, len(d['rows'])
 if __name__ == '__main__':

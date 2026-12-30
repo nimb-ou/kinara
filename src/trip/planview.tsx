@@ -1,23 +1,28 @@
 // The plan: days, stops in order, how far it is from one to the next. Order by buttons, by dragging, or the shortest way.
 import { signal } from "@preact/signals";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { sayKm, sayMins } from "../app/location";
 import { tick } from "../app/native";
+import { nearStations, rail } from "../app/rail";
 import { sheet } from "../app/sheet";
-import { go, here, toast } from "../app/state";
+import { go, here, now, toast } from "../app/state";
 import { newId } from "../app/store";
 import { toPath, type Spot } from "../app/types";
-import { dayLabel } from "../core/days";
+import { dayLabel, dayNo } from "../core/days";
 import { towns } from "../guide/data";
 import { map, mapReady, type LatLon } from "../map/map";
 import { catOf } from "../places/cats";
 import { find } from "../places/data";
+import { shortName } from "../trains/parts";
+import { between } from "../trains/plan";
 import { Btn, Chips, Empty, Field, Head, Icon, Row, Wait } from "../ui/kit";
 import { dropStop, lay, moveTo, pathKm, placed, planText, rough, shortest, step, type Plan, type Stop } from "./plan";
 import { addStop, dayOn, newPlan, planOn, plans, setPlan, stopOf, thePlan } from "./plans";
 import { openSpot, savedByDistance } from "./savedview";
 import { copy, sayDay } from "./util";
 
+/** The stop with a position before this one. */
+const prevOf = (rows: ReturnType<typeof lay>, n: number) => rows.slice(0, n - 1).map((r) => r.stop).filter(placed).at(-1);
 const open = signal(""), adding = signal<string | null>(null), naming = signal(false);
 const undoable = (p: Plan, next: Plan, text: string) => { setPlan(next); toast(text, "Undo", () => { if (plans.value.some((x) => x.id === p.id)) setPlan(p); else plans.value = [...plans.value, p]; }); };
 
@@ -47,6 +52,16 @@ export function PlanView() {
   </>;
 }
 
+/** Between two stops far enough apart: the unreserved trains, from a station near the one to a station near the other. */
+function ByTrain({ a, b, date }: { a: { lat: number; lon: number }; b: { lat: number; lon: number }; date?: string }) {
+  const net = rail.value, today = dayNo(now.value), day = date && dayNo(Date.parse(`${date}T12:00:00+05:30`)) > today ? dayNo(Date.parse(`${date}T12:00:00+05:30`)) : today;
+  const way = useMemo(() => {
+    if (!net?.ready) return null; const A = nearStations(a, 3, 1, 12), B = nearStations(b, 3, 1, 12); if (!A.length || !B.length || A.some((x) => B.some((y) => y.station === x.station))) return null;
+    const all = A.flatMap((x) => B.map((y) => ({ x, y, l: between(net, x.station.i, y.station.i, day) }))), score = (w: (typeof all)[number]) => w.l.length - (w.x.km + w.y.km) * 1.5 + (w.l.length ? 40 : 0); return all.sort((p, q) => score(q) - score(p))[0];
+  }, [net, a.lat, a.lon, b.lat, b.lon, day]);
+  if (!way) return null; const { x, y, l } = way, mins = l.map((t) => t.arr - t.dep).sort((p, q) => p - q)[l.length >> 1];
+  return <button type="button" class="tp-train" onClick={() => { tick("select"); go(`trains/go/${x.station.code}/${y.station.code}${day > today ? `?day=${day % 7}&at=05:00` : ""}`); }}><Icon n="train" fill size={18} /><span><b>{shortName(x.station)} to {shortName(y.station)}</b> {l.length ? `about ${sayMins(mins)}, ${l.length === 1 ? "one unreserved train" : `${l.length} unreserved trains`} ${day > today ? "that day" : "a day"}` : "with a change of train"}</span><Icon n="caret-right" size={18} /></button>;
+}
 interface Drag { id: string; y0: number; dy: number; day: number; at: number }
 function Days({ p, rows }: { p: Plan; rows: ReturnType<typeof lay> }) {
   const box = useRef<HTMLDivElement>(null), [drag, setDrag] = useState<Drag | null>(null), live = useRef<{ y: number; top: number; raf: number } | null>(null);
@@ -77,6 +92,7 @@ function Days({ p, rows }: { p: Plan; rows: ReturnType<typeof lay> }) {
       {mine.map((r) => { const s = r.stop, on = open.value === s.id, me = drag?.id === s.id, slot = me ? -1 : k++, leg = r.km !== null ? rough(r.km) : null, first = i === 0 && r.at === 0, last = i === p.days.length - 1 && r.at === d.stops.length - 1;
         return <div key={s.id} data-stop={s.id} class={`tp-stop${me ? " held" : ""}${drag && drag.day === i && drag.at === slot ? " drop" : ""}${s.done ? " done" : ""}${on ? " on" : ""}`} style={me ? { transform: `translateY(${drag!.dy}px)` } : undefined}>
           {leg && !me && <p class="tp-leg">{sayKm(r.km!)}, about {sayMins(leg.mins)} {leg.by === "walk" ? "on foot" : "by road"}</p>}
+          {leg && !me && r.km! > 8 && placed(s) && prevOf(rows, r.n) && <ByTrain a={prevOf(rows, r.n)!} b={s} date={d.date} />}
           <div class="tp-line"><button type="button" class="tp-main" aria-expanded={on} onClick={() => { tick("select"); open.value = on ? "" : s.id; }}><span class={`tp-num${s.id === next ? " next" : ""}`}>{s.done ? <Icon n="check" size={17} /> : r.n}</span><span class="tp-mid"><b>{s.name}</b>{s.cat && <span>{catOf(s.cat).t}</span>}</span></button>
             <button type="button" class="tp-grip" aria-label={`Drag to move ${s.name}`} tabIndex={-1} onPointerDown={(e) => down(e, s.id)} onPointerMove={move} onPointerUp={(e) => up(e, true)} onPointerCancel={(e) => up(e, false)}><Icon n="list" size={22} /></button></div>
           {on && <div class="tp-open"><div class="acts"><Btn icon="caret-up" label={`Move ${s.name} up`} disabled={first} onTap={() => setPlan(step(p, s.id, -1))} /><Btn icon="caret-down" label={`Move ${s.name} down`} disabled={last} onTap={() => setPlan(step(p, s.id, 1))} /><Btn icon="check" onTap={() => { setPlan({ ...p, days: p.days.map((x) => ({ ...x, stops: x.stops.map((y) => (y.id === s.id ? { ...y, done: !y.done } : y)) })) }); open.value = ""; }}>{s.done ? "Not done" : "Done"}</Btn><Btn icon="trash" kind="danger" label={`Remove ${s.name}`} onTap={() => undoable(p, dropStop(p, s.id), `Removed ${s.name}`)} /></div>

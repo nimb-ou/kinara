@@ -87,7 +87,7 @@ async function picture(req) {
   const c = await caches.open("kinara-pics"), had = await c.match(req.url);
   if (had) return had;
   const r = await fetch(req);
-  if (r.ok && r.type === "cors") { await c.put(req.url, r.clone()); const k = await c.keys(); for (const old of k.slice(0, Math.max(0, k.length - 900))) void c.delete(old); }
+  if (r.ok && r.type === "cors") try { await c.put(req.url, r.clone()); const k = await c.keys(); for (const old of k.slice(0, Math.max(0, k.length - 900))) void c.delete(old); } catch { /* no room on the phone: it is shown all the same */ }
   return r;
 }
 self.addEventListener("fetch", (e) => {

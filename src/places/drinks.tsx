@@ -5,6 +5,7 @@ import { nearStations } from "../app/rail";
 import { go, here, now, route } from "../app/state";
 import { dayNo } from "../core/days";
 import { nextDry } from "../core/dry";
+import { stateOf } from "../core/states";
 import { map } from "../map/map";
 import { dateFull } from "../trains/parts";
 import { Chips, Empty, Head, Icon, Row, Sect, Wait } from "../ui/kit";
@@ -15,8 +16,8 @@ interface Rule { state: string; t: string; text: string; src: string; date: stri
 interface File { seen: string; rules: Rule[]; lists: Licence[]; names: Record<string, Record<string, string[]>> }
 const load = () => lazy("toddy", () => json<File>("toddy.json.gz"));
 const STATES: Record<string, string> = { Keralam: "Kerala", Karnataka: "Karnataka", "Tamil Nadu": "Tamil Nadu", Puducherry: "Puducherry", Goa: "Goa" };
-/** The state a point is in, by its nearest station: the law on drinks is the state's. */
-export const stateAt = (p: { lat: number; lon: number } | null) => (p ? (STATES[nearStations(p, 1)[0]?.station.state ?? ""] ?? "") : "");
+/** The state a point is in: the law on drinks is the state's. By its border, for Munnar's nearest station is in Tamil Nadu; further away by the nearest station. */
+export const stateAt = (p: { lat: number; lon: number } | null) => (p ? (stateOf(p) ?? STATES[nearStations(p, 1)[0]?.station.state ?? ""] ?? "") : "");
 /** "Friday 1 January is a dry day", from two days before. Only for Kerala, whose days are known. */
 export function DryNote({ at, toddy }: { at: { lat: number; lon: number } | null; /** on the page of a toddy shop */ toddy?: boolean }) {
   const today = dayNo(now.value), d = stateAt(at) === "Kerala" ? nextDry(today, 2) : null; if (!d) return null;
@@ -32,7 +33,7 @@ export function Listed({ s }: { s: Spot }) {
 export function DrinksView() {
   const [d, set] = useState<File | null>(null), [bad, setBad] = useState(false), again = () => { setBad(false); load().then(set, () => setBad(true)); };
   useEffect(again, []);
-  const at = here.value ?? map.center, mine = stateAt(at), state = route.value.q.get("in") ?? (mine === "Karnataka" || mine === "Tamil Nadu" ? mine : "Kerala"), dist = route.value.q.get("d") ?? "";
+  const at = here.value ?? map.center, mine = stateAt(at), state = route.value.q.get("in") ?? (["Karnataka", "Tamil Nadu", "Mahe"].includes(mine) ? mine : "Kerala"), dist = route.value.q.get("d") ?? "";
   const to = (o: Record<string, string>) => { const p = new URLSearchParams(route.value.q); for (const [k, v] of Object.entries(o)) if (v) p.set(k, v); else p.delete(k); go(`drinks?${p}`, true); };
   if (!d) return <><Head title="Rules on drinks" home="find/drink" />{bad ? <Empty title="This page did not load" text="It is part of the offline files." act="Try again" onTap={again} /> : <Wait text="Opening" />}</>;
   const rules = d.rules.filter((r) => r.state === state || r.state === ""), ranges = Object.entries(d.names[dist] ?? {});

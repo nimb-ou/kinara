@@ -8,13 +8,13 @@ export class El {
   get attributes() { return Object.entries(this.at).map(([name, value]) => ({ name, value })); }
   get firstChild() { return this.childNodes[0] ?? null; } get lastChild() { return this.childNodes[this.childNodes.length - 1] ?? null; }
   get nextSibling(): El | null { const l = this.parentNode?.childNodes; return l?.[l.indexOf(this) + 1] ?? null; }
-  get isConnected() { return true; } get children() { return this.childNodes.filter((c) => c.nodeType === 1); }
+  get parentElement() { return this.parentNode; } get isConnected() { return true; } get children() { return this.childNodes.filter((c) => c.nodeType === 1); }
   insertBefore(n: El, ref: El | null) { n.remove(); const i = ref ? this.childNodes.indexOf(ref) : -1; if (i < 0) this.childNodes.push(n); else this.childNodes.splice(i, 0, n); n.parentNode = this; return n; }
   appendChild(n: El) { return this.insertBefore(n, null); } append(...l: El[]) { l.forEach((n) => this.appendChild(n)); }
   removeChild(n: El) { const i = this.childNodes.indexOf(n); if (i >= 0) this.childNodes.splice(i, 1); n.parentNode = null; return n; } remove() { this.parentNode?.removeChild(this); }
   setAttribute(k: string, v: string) { this.at[k] = String(v); } removeAttribute(k: string) { delete this.at[k]; } getAttribute(k: string) { return this.at[k] ?? null; }
   addEventListener(k: string, f: (e: unknown) => void) { this.on[k] = f; } removeEventListener(k: string) { delete this.on[k]; }
-  scrollTo() {} focus() {} contains() { return false; } getBoundingClientRect() { return { top: 0, left: 0, width: 393, height: 40 }; } closest() { return null; } querySelector() { return null; }
+  scrollTo() {} static focused: El | null = null; focus() { El.focused = this; } contains() { return false; } getBoundingClientRect() { return { top: 0, left: 0, width: 393, height: 40 }; } closest() { return null; } querySelector() { return null; } /** only [data-k], the places of a list */ querySelectorAll(_: string): El[] { return this.childNodes.flatMap((c) => [...(c.at["data-k"] ? [Object.assign(c, { dataset: { k: c.at["data-k"] } })] : []), ...c.querySelectorAll(_)]); }
   get textContent(): string { return this.nodeType === 3 ? this.data : this.childNodes.map((c) => c.textContent).join(" "); } set textContent(s: string) { if (this.nodeType === 3) this.data = s; else this.childNodes = s ? [new El("#text", s)] : []; }
   /** all parts with this tag or class */ all(q: string): El[] { return this.childNodes.flatMap((c) => [...(c.nodeType === 1 && (c.localName === q || (c.at.class ?? String((c as unknown as { className?: string }).className ?? "")).split(" ").includes(q)) ? [c] : []), ...c.all(q)]); }
   /** its words, in one line */ get text() { return this.textContent.replace(/\s+/g, " ").trim(); }

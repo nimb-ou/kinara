@@ -2,7 +2,7 @@
 import { signal } from "@preact/signals";
 import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { sayKm, sayMins, walkMins, wantGps } from "../app/location";
+import { sayKm, wantGps } from "../app/location";
 import { call, isMobile, openUrl, showPhone, tick, whatsapp } from "../app/native";
 import { CallNote } from "../places/callnote";
 import { TownFestivals } from "../places/festivals";
@@ -12,7 +12,7 @@ import { ring } from "../trip/calls";
 import { rail, stationBy } from "../app/rail";
 import { sheet, wide } from "../app/sheet";
 import { go, here, locState, route, toast } from "../app/state";
-import { spotPath, toPath, type Spot } from "../app/types";
+import { aroundPath, spotPath, toPath, type Spot } from "../app/types";
 import { map, mapReady, type LatLon, type Pin } from "../map/map";
 import { catOf, GROUPS } from "../places/cats";
 import { fromGuide, near, type Found } from "../places/data";
@@ -20,7 +20,7 @@ import { NextTrains } from "../trains";
 import { straight } from "../trip/plan";
 import { isSaved, toggleSaved } from "../trip/saved";
 import { Board, Btn, Chips, Empty, Field, Head, Icon, Row, Sect, Wait } from "../ui/kit";
-import { loadGuide, townById, towns, type Item, type Town } from "./data";
+import { BANDS, loadGuide, numberIs, townById, towns, type Item, type Town } from "./data";
 import "./guide.css";
 import { answers, host, link, onStrip, plain, said, search, strip, wants, type Key, type StripStop } from "./logic";
 
@@ -91,10 +91,12 @@ function Hits({ q, hits }: { q: string; hits: ReturnType<typeof search> }) {
 }
 
 // ---- one town
-const BANDS = { low: "Under ₹1,200", mid: "₹1,200 to 3,000", high: "Over ₹3,000", ask: "Ask the price" } as const;
-type Band = keyof typeof BANDS;
-const bandOf = (s: Item): Band => s.band || "ask";
-const bandPick = signal<Record<string, Band | "all">>({});
+const PRICES = { ...BANDS, ask: "Ask the price" } as const;
+type Price = keyof typeof PRICES;
+const bandOf = (s: Item): Price => s.band || "ask";
+const bandPick = signal<Record<string, Price | "all">>({});
+/** From you when you are near the town, else from its middle, and it says which. */
+const awayIn = (t: Town, s: { lat: number; lon: number }) => { const me = here.value; return me && straight(me, t) < 30 ? `${sayKm(straight(me, s))} away` : `${sayKm(straight(s, t))} from the middle of town`; };
 const KEYS: Key[] = ["stay", "eat", "drink", "do", "beaches"];
 type Sec = "about" | "arrive" | Key | "around" | "trains" | "tips" | "src";
 
@@ -112,7 +114,7 @@ function TownPage({ t }: { t: Town }) {
   const place = (s: Sec) => top.current?.parentElement?.querySelector<HTMLElement>(`[data-sec="${s}"]`);
   // which section is under the chips
   useEffect(() => {
-    const box = scroller()!; let raf = 0;
+    const box = scroller(); let raf = 0; if (!box) return;
     const read = () => { raf = 0; if (busy.current || !top.current) return; const line = top.current.getBoundingClientRect().bottom + 48; const cur = secs.map((s) => s[0]).filter((s) => (place(s)?.getBoundingClientRect().top ?? 1e9) <= line).at(-1) ?? "about"; setSec(cur); };
     const on = () => { raf ||= requestAnimationFrame(read); }, end = () => { busy.current = false; on(); };
     box.addEventListener("scroll", on, { passive: true }); box.addEventListener("scrollend", end);
@@ -148,7 +150,7 @@ function TownPage({ t }: { t: Town }) {
       <Chips label="Go to" value={sec} options={secs.map(([v, x]) => ({ v, t: x }))} onChange={jump} />
     </div>
     <div data-sec="about"><p class="g-about">{said(t.about)}</p>{t.known_for.length > 0 && <p class="g-known">Known for: {t.known_for.join(", ")}</p>}{here.value && <p class="note">{straight(here.value, t) < 1.5 ? `You are in ${townShort(t)} now` : `${kmHere(t)} from you in a straight line`}</p>}</div>
-    <Pictures at={t} km={10} title="Worth a look" end={<button type="button" onClick={() => { map.fly(t.lat, t.lon, 12.4); setTimeout(() => go("discover"), 60); }}>On the map</button>} />
+    <Pictures at={t} km={10} title="Worth a look" say={(f) => awayIn(t, f.spot)} end={<button type="button" onClick={() => go(aroundPath(t, townShort(t)))}>On the map</button>} />
     {t.arrive.length > 0 && S({ s: "arrive", title: "Getting here", children: <>
       {t.arrive.map((a, i) => { const s = a.station ? stationBy(a.station) : null; return <div key={i} class="g-arrive">{a.station && <p class="g-from"><Board small name={s?.name ?? a.station} code={a.station} onTap={() => go(`trains/from/${a.station}`)} />{a.km ? <span>{a.km} km</span> : null}</p>}<p>{said(a.text)}</p></div>; })}
       <Btn kind="main" wide icon="navigation-arrow" onTap={() => go(toPath(t))}>Directions to {t.name}</Btn>
@@ -160,22 +162,22 @@ function TownPage({ t }: { t: Town }) {
     {!!t.beaches?.length && S({ s: "beaches", title: "Beaches", end: bring("beaches"), children: <>{t.beaches.map((i, n) => <Entry key={n} t={t} k="beaches" i={i} />)}<p class="note">The sea changes by the day. Red flags, lifeguards and local fishermen know more than this page.</p></> })}
     <TownFestivals id={t.id} />
     {t.around.length > 0 && S({ s: "around", title: "Getting around", children: <Lines list={t.around} /> })}
-    {t.stations.length > 0 && S({ s: "trains", title: "Next trains from here", children: <>{st && net?.ready && <NextTrains at={{ lat: st.lat!, lon: st.lon! }} n={5} />}{t.stations.map((c) => <Row key={c} lead={<Icon n="train" fill />} title={`All trains from ${stationBy(c)?.name ?? c}`} end={<Icon n="caret-right" size={18} />} onTap={() => go(`trains/from/${c}`)} />)}</> })}
+    {t.stations.length > 0 && S({ s: "trains", title: "Next trains from here", children: <>{st && net?.ready && <NextTrains at={{ lat: st.lat!, lon: st.lon! }} n={5} away={here.value && straight(here.value, t) < 30 ? sayKm(straight(here.value, { lat: st.lat!, lon: st.lon! })) : ""} />}{t.stations.map((c) => <Row key={c} lead={<Icon n="train" fill />} title={`All trains from ${stationBy(c)?.name ?? c}`} end={<Icon n="caret-right" size={18} />} onTap={() => go(`trains/from/${c}`)} />)}</> })}
     {t.tips.length > 0 && S({ s: "tips", title: "Good to know", children: <Lines list={t.tips} /> })}
     {t.src.length > 0 && S({ s: "src", title: "Where this comes from", children: <><p class="note">Written from the pages below and from open map listings. Prices and numbers change: call before you go.</p>{[...new Set(t.src.map(link).filter((u): u is string => !!u))].map((u) => <Row key={u} title={host(u)} sub={<span class="g-url">{u.replace(/^https?:\/\/[^/]+/, "") || "/"}</span>} end={<Icon n="arrow-up-right" size={18} />} onTap={() => openUrl(u)} />)}</> })}
   </div>;
 }
 const calm = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
 const Lines = ({ list }: { list: string[] }) => <ul class="g-lines">{list.map((x) => <li key={x}>{said(x)}</li>)}</ul>;
-const Number_ = ({ i }: { i: Item }) => (i.phone ? <span class="num">{showPhone(i.phone)}{i.appr ? ", on Kerala Tourism’s approved list" : i.own ? ", also on its own website" : i.two ? ", the same on two separate pages" : i.ok ? ", from open map listings and not confirmed elsewhere" : ""}{i.alt && `. Another page gives ${showPhone(i.alt)}`}</span> : null);
+const Number_ = ({ i }: { i: Item }) => (i.phone ? <span class="num">{showPhone(i.phone)}{numberIs(i) && `, ${numberIs(i)}`}{i.alt && `. Another page gives ${showPhone(i.alt)}`}</span> : null);
 
 function Stays({ t }: { t: Town }) {
-  const all = t.stay, bands = (Object.keys(BANDS) as Band[]).filter((b) => all.some((s) => bandOf(s) === b)), pick = bandPick.value[t.id] ?? "all";
+  const all = t.stay, bands = (Object.keys(PRICES) as Price[]).filter((b) => all.some((s) => bandOf(s) === b)), pick = bandPick.value[t.id] ?? "all";
   const list = pick === "all" || !bands.includes(pick) ? all : all.filter((s) => bandOf(s) === pick);
   const more = <Listed t={t} known={all.map((s) => plain(s.name))} />;
   if (!all.length) return <><p class="note">No stay in {t.name} is written up yet.</p>{more}</>;
   return <>
-    {bands.length > 1 && all.length > 2 && <Chips label="Price for two, one night" value={pick} options={[{ v: "all" as const, t: `All ${all.length}` }, ...bands.map((b) => ({ v: b, t: BANDS[b] }))]} onChange={(v) => (bandPick.value = { ...bandPick.value, [t.id]: v })} />}
+    {bands.length > 1 && all.length > 2 && <Chips label="Price for two, one night" value={pick} options={[{ v: "all" as const, t: `All ${all.length}` }, ...bands.map((b) => ({ v: b, t: PRICES[b] }))]} onChange={(v) => (bandPick.value = { ...bandPick.value, [t.id]: v })} />}
     {list.map((s) => <Stay key={s.name} t={t} i={s} />)}
     {more}
   </>;
@@ -212,7 +214,7 @@ const SWIM = { ok: ["check", "People swim here in calm weather", "good"], care: 
 const VEG = { veg: "vegetarian", both: "veg and non-veg", nonveg: "non-veg" };
 function Entry({ t, k, i }: { t: Town; k: Key; i: Item }) {
   const s = fromGuide(t, k, i), c = catOf(s.cat), sw = k === "beaches" ? SWIM[i.swim ?? ""] : null;
-  const facts = [k === "drink" || k === "do" ? c.t : "", i.doubt ? "not confirmed, phone first" : "", i.veg ? VEG[i.veg] : "", i.price ? said(i.price) : "", i.hours ? said(i.hours) : "", here.value && i.lat ? `${sayKm(straight(here.value, s))} away` : i.lat && straight(s, t) > 0.3 && straight(s, t) < 3 ? `${sayMins(walkMins(straight(s, t)))} on foot from the middle of town` : ""].filter(Boolean).join(", ");
+  const facts = [k === "drink" || k === "do" ? c.t : "", i.doubt ? "not confirmed, phone first" : "", i.veg ? VEG[i.veg] : "", i.price ? said(i.price) : "", i.hours ? said(i.hours) : "", i.lat ? awayIn(t, s) : ""].filter(Boolean).join(", ");
   return <div class="g-entry">
     <button type="button" class="g-open" onClick={() => { tick("select"); go(spotPath(s)); }}><span class="dotc" style={{ background: `var(${c.color})` }}><Icon n={c.icon} fill size={18} /></span><span class="g-mid"><b>{i.name}</b>{facts && <span class="g-facts">{facts[0].toUpperCase() + facts.slice(1)}</span>}{sw && <span class={`g-swim ${sw[2]}`}><Icon n={sw[0]} size={17} />{sw[1]}</span>}{i.text && <p>{said(i.text)}</p>}{i.phone && <span class="note"><Number_ i={i} /></span>}</span></button>
     {i.phone && <Btn icon="phone" label={`Call ${i.name}`} onTap={() => call(i.phone!)} />}

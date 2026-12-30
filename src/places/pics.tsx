@@ -27,9 +27,9 @@ export function Hero({ s }: { s: Spot }) {
   return s.cat === "toddy" ? <div class="lookfor"><span class="pic"><Sign s={s} /></span><p>Look for this word on its board. It says toddy.</p></div> : null;
 }
 /** The best near a point in pictures, in a row that scrolls sideways. */
-export function Strip({ at, km: r = 9, title, end, map }: { at: { lat: number; lon: number }; km?: number; title: string; end?: preact.ComponentChildren; /** tells the page what is shown */ map?: (l: Found[]) => void }) {
+export function Strip({ at, km: r = 9, title, say, end, map }: { at: { lat: number; lon: number }; km?: number; title: string; /** how far it is, in words; else the distance from `at` */ say?: (f: Found) => string; end?: preact.ComponentChildren; /** tells the page what is shown */ map?: (l: Found[]) => void }) {
   const [l, set] = useState<Found[] | null>(null), cell = `${at.lat.toFixed(2)},${at.lon.toFixed(2)}`;
   useEffect(() => { let on = true; const t = setTimeout(() => void Promise.all([near(at, { cats: WORTH, km: r, limit: 24, by: "best" }), loadPhotos().catch(() => {})]).then(([all]) => { if (!on) return; const x = [...all.filter((f) => photoOf(f.spot.id)), ...all.filter((f) => !photoOf(f.spot.id))].slice(0, 12); set(x); map?.(x); }).catch(() => {}), 300); return () => { on = false; clearTimeout(t); }; }, [cell, towns.value.length, sights.value.length]);
   if (!l?.length) return null;
-  return <Sect title={title} end={end}><div class="strip-p">{l.map((f) => <button type="button" key={spotPath(f.spot)} onClick={() => go(spotPath(f.spot))}><Pic s={f.spot} /><b>{f.spot.name}</b><small>{f.spot.rough ? "exact spot not known" : sayKm(f.km)}</small></button>)}</div></Sect>;
+  return <Sect title={title} end={end}><div class="strip-p">{l.map((f) => <button type="button" key={spotPath(f.spot)} onClick={() => go(spotPath(f.spot))}><Pic s={f.spot} /><b>{f.spot.name}</b><small>{f.spot.rough ? "exact spot not known" : say ? say(f) : sayKm(f.km)}</small></button>)}</div></Sect>;
 }

@@ -8,13 +8,15 @@ import { Chips, Empty, Head, Sect, Wait } from "../ui/kit";
 import { site, web } from "./parts";
 import { festivals, loadThings, soon, type Dated, type Festival } from "./things";
 const today = () => isoDay(new Date(now.value)), MON = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-IN", { month: "short", timeZone: "UTC" });
-const span = (d: Dated) => (d.f.open ? `from ${dayLabel(d.from)}, last day not announced` : d.from === d.to ? dayLabel(d.from) : `${dayLabel(d.from)} to ${dayLabel(d.to)}`);
+/** A day more than five months off is said with its year: "12 Dec" in December would be read as this one. */
+const far = (iso: string) => daysBetween(today(), iso) > 150, day = (iso: string) => dayLabel(iso) + (far(iso) ? ` ${iso.slice(0, 4)}` : "");
+const span = (d: Dated) => (d.f.open ? `from ${day(d.from)}, last day not announced` : d.from === d.to ? day(d.from) : `${dayLabel(d.from)} to ${day(d.to)}`);
 const when = (d: Dated) => { const n = daysBetween(today(), d.from); return n < 0 || (n === 0 && d.to !== d.from) ? "on now" : n === 0 ? "today" : n === 1 ? "tomorrow" : n < 60 ? `in ${n} days` : ""; };
 const place = (f: Festival) => townById(f.id)?.name ?? f.town;
 /** One festival: its day on the left as on a calendar leaf. */
 export function FestivalRow({ d, f, brief }: { d: Dated | null; f: Festival; brief?: boolean }) {
   const w = d && when(d);
-  return <article class="fest">{d ? <span class={`leaf${w === "on now" || w === "today" ? " now" : ""}`} aria-hidden="true"><b>{+d.from.slice(8)}</b>{MON(d.from)}</span> : <span class="leaf none" aria-hidden="true" />}<div><h3>{f.name}</h3><p class="note">{[d ? span(d) : "", w, brief ? "" : place(f)].filter(Boolean).join(" · ")}</p>{!d && <p>{f.rule}</p>}<p>{f.text}</p>{!brief && <p class="note">{d && /confirm/i.test(f.rule) ? "Date from Kerala Tourism’s calendar, to be confirmed locally. " : ""}{f.id && <button type="button" onClick={() => go(`town/${f.id}`)}>{place(f)}</button>}{f.id && " "}<button type="button" onClick={() => web(f.src[0])}>{site(f.src[0])}</button></p>}</div></article>;
+  return <article class="fest">{d ? <span class={`leaf${w === "on now" || w === "today" ? " now" : ""}`} aria-hidden="true"><b>{+d.from.slice(8)}</b>{MON(d.from)}{far(d.from) && <small>{d.from.slice(0, 4)}</small>}</span> : <span class="leaf none" aria-hidden="true" />}<div><h3>{f.name}</h3><p class="note">{[d ? span(d) : "", w, brief ? "" : place(f)].filter(Boolean).join(" · ")}</p>{!d && <p>{f.rule}</p>}<p>{f.text}</p>{!brief && <p class="note">{d && /confirm/i.test(f.rule) ? "Date from Kerala Tourism’s calendar, to be confirmed locally. " : ""}{f.id && <button type="button" onClick={() => go(`town/${f.id}`)}>{place(f)}</button>}{f.id && " "}<button type="button" onClick={() => web(f.src[0])}>{site(f.src[0])}</button></p>}</div></article>;
 }
 export function FestivalsView() {
   const [bad, setBad] = useState(false), again = () => { setBad(false); loadThings().catch(() => setBad(true)); };

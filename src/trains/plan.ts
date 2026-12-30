@@ -349,19 +349,22 @@ export function board(net: Network, station: number, at: number, unreserved: boo
   }
   return out;
 }
+/** The unreserved trains from one station to another without a change, on one day. */
+export function between(net: Network, from: number, to: number, day: number): { dep: number; arr: number }[] {
+  return board(net, from, day * DAY, true).flatMap((l) => { const k = l.train.st.findIndex((s, i) => i > l.j && s === to && l.train.arr[i] >= 0); return k < 0 ? [] : [{ dep: l.dep, arr: l.dep + l.train.arr[k] - l.train.dep[l.j] }]; });
+}
 export interface Last { train: Train; from: number; to: number; dep: number; arr: number }
-/** The last train of a day, until two at night, from any station of one city to any of another without a change. */
+/** The last train of a day, until two at night, from any station of one city to any of another without a change. A train that stops at the station asked for counts there, not at another one of the city it passes later or earlier. */
 export function lastDirect(net: Network, from: number, to: number, day: number, unreserved: boolean): Last | null {
   const ix = indexOf(net), same = net.placeOf[to].stations.includes(from), goals = same ? [to] : net.placeOf[to].stations, starts = same ? [from] : net.placeOf[from].stations, end = day * DAY + DAY + 120;
   let best: Last | null = null;
   for (const ti of new Set(starts.flatMap((s) => [...net.trainsAt[s]]))) {
     const t = net.trains[ti];
     if (unreserved && !ix.open[ti]) continue;
-    for (let j = 0; j < t.st.length - 1; j++) {
-      if (!starts.includes(t.st[j]) || t.dep[j] < 0) continue;
-      const k = t.st.findIndex((s, i) => i > j && goals.includes(s)); if (k < 0) continue;
-      for (let D = day + 1; D >= day; D--) { const dep = D * DAY + (t.dep[j] % DAY); if (dep >= end || !runsOn(t, startOf(t, j, dep))) continue; if (!best || dep > best.dep || (dep - best.dep > -60 && t === best.train && t.st[j] === from)) best = { train: t, from: j, to: k, dep, arr: dep + t.arr[k] - t.dep[j] }; break; }
-    }
+    const down = (j: number) => { const l: number[] = []; for (let i = j + 1; i < t.st.length; i++) if (goals.includes(t.st[i]) && t.arr[i] >= 0) l.push(i); return l.find((i) => t.st[i] === to) ?? l[0] ?? -1; };
+    const ups: [j: number, k: number][] = []; for (let j = 0; j < t.st.length - 1; j++) if (starts.includes(t.st[j]) && t.dep[j] >= 0) { const k = down(j); if (k >= 0) ups.push([j, k]); }
+    const own = ups.filter(([j]) => t.st[j] === from);
+    for (const [j, k] of own.length ? own : ups) for (let D = day + 1; D >= day; D--) { const dep = D * DAY + (t.dep[j] % DAY); if (dep >= end || !runsOn(t, startOf(t, j, dep))) continue; if (!best || dep > best.dep) best = { train: t, from: j, to: k, dep, arr: dep + t.arr[k] - t.dep[j] }; break; }
   }
   return best;
 }

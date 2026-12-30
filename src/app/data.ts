@@ -12,6 +12,8 @@ export async function bytes(name: string): Promise<ArrayBuffer> {
 export const json = async <T,>(name: string): Promise<T> => JSON.parse(new TextDecoder().decode(await bytes(name)));
 /** Which big files failed, for a plain message with a way to try again. */
 export const failed = signal<Record<string, string>>({});
+/** Before trying again: the page waits for the new answer and does not show the old failure. */
+export const forget = (...keys: string[]) => { failed.value = Object.fromEntries(Object.entries(failed.peek()).filter(([k]) => !keys.includes(k))); };
 const once = new Map<string, Promise<any>>();
 /** Load a thing once; a failure is forgotten so the next call tries again. */
 export function lazy<T>(key: string, make: () => Promise<T>): Promise<T> {

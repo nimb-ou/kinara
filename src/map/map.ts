@@ -17,7 +17,7 @@ for (const [name, get] of [["k", tile], ["i", outline]] as const) addProtocol(na
 export type LatLon = [lat: number, lon: number];
 export interface Dot { lat: number; lon: number; label?: string; /** stop: on a line · town: larger, always named · end: start or finish · small */ kind?: "stop" | "town" | "end" | "small"; color?: string; key?: string }
 export interface Pin { lat: number; lon: number; icon: string; color: string; key: string; label?: string; /** a painted board on a post instead of the round badge */ sign?: Paint; /** higher is drawn first when crowded */ rank?: number }
-let gl: GL | null = null, styled = false, touched = false, byHand = false, wanted: (() => void) | null = null; // wanted: a move asked for before the map existed
+let gl: GL | null = null, styled = false, touched = false, byHand = false, handAt = 0, wanted: (() => void) | null = null; // wanted: a move asked for before the map existed
 export const mapReady = signal(false);
 /** Counts up after every move of the map; read it to react to panning. */
 export const moved = signal(0);
@@ -33,6 +33,8 @@ const css = (v: string) => getComputedStyle(document.documentElement).getPropert
 const color = (c?: string) => (!c ? css("--sea") : c.startsWith("--") ? css(c) : c);
 const pad = () => ({ top: edge.value === null ? 70 : 96 + (parseFloat(css("--top")) || 0), bottom: (wide.value ? 40 : Math.max(40, sheetTop.value + 24)) + (edge.value === null ? 0 : 26), left: edge.value === null ? 34 : 76, right: edge.value === null ? 64 : 90 });
 
+/** With the phone held sideways the boards above and the panel below leave no map between them, and nothing would move: then the points may lie under the boards, and last under the panel. */
+export function room<T extends { top: number; bottom: number }>(p: T, height: number): T { if (p.top + p.bottom <= height - 90) return p; const top = Math.max(12, height - 90 - p.bottom); return { ...p, top, bottom: Math.max(0, Math.min(p.bottom, height - 60 - top)) }; }
 export function startMap(node: HTMLElement) {
   const at = here.value ?? lastFix();
   const view = JSON.parse(localStorage.getItem("k.view") ?? "null") ?? (at ? [at.lon, at.lat, 13] : [76.2, 10.2, 6.4]);
@@ -40,7 +42,7 @@ export function startMap(node: HTMLElement) {
   gl.addControl(new AttributionControl({ compact: true }), "top-left");
   gl.on("style.load", () => { styled = true; rails(); for (const d of keepers.values()) d(); me(); });
   gl.on("load", () => { mapReady.value = true; });
-  gl.on("moveend", () => { const c = gl!.getCenter(); localStorage.setItem("k.view", JSON.stringify([+c.lng.toFixed(5), +c.lat.toFixed(5), +gl!.getZoom().toFixed(2)])); moved.value = moved.peek() + 1; if (byHand) { byHand = false; panned.value = panned.peek() + 1; } });
+  gl.on("moveend", () => { const c = gl!.getCenter(); localStorage.setItem("k.view", JSON.stringify([+c.lng.toFixed(5), +c.lat.toFixed(5), +gl!.getZoom().toFixed(2)])); moved.value = moved.peek() + 1; handAt = byHand ? Date.now() : 0; if (byHand) { byHand = false; panned.value = panned.peek() + 1; } });
   gl.on("movestart", (e) => { if ((e as { originalEvent?: unknown }).originalEvent) byHand = true; });
   gl.on("dragstart", () => { follow.value = "off"; touched = true; });
   if (wanted) { const w = wanted; wanted = null; w(); }
@@ -119,10 +121,12 @@ const low = () => gl!.getStyle().layers.find((l) => "source" in l && /^[dpb]:/.t
 
 export const map = {
   get center() { const c = gl?.getCenter(); return c ? { lat: c.lat, lon: c.lng, zoom: gl!.getZoom() } : null; },
+  /** Where your hand has left the map in the last ten minutes; null when the app moved it since. */
+  get hand() { return Date.now() - handAt < 600_000 ? map.center : null; },
   /** What the map shows above the panel: [south, west, north, east] */
   get box(): [number, number, number, number] | null { if (!gl) return null; const h = gl.getContainer().clientHeight, w = gl.getContainer().clientWidth, a = gl.unproject([0, h - (wide.value ? 0 : sheetTop.value)]), b = gl.unproject([w, 0]); return [a.lat, a.lng, b.lat, b.lng]; },
   fly(lat: number, lon: number, zoom?: number) { follow.value = "off"; if (!gl) { wanted = () => map.fly(lat, lon, zoom); return; } touched = true; gl.easeTo({ center: [lon, lat], zoom: zoom ?? Math.max(gl.getZoom(), 14), padding: pad(), duration: 600 }); },
-  fit(points: LatLon[], max = 15, /** room for boards that stand above the points */ head = 0) { if (!points.length) return; if (!gl) { wanted = () => map.fit(points, max, head); return; } follow.value = "off"; touched = true; const b = new LngLatBounds(); for (const [a, o] of points) b.extend([o, a]); const p = pad(); p.top += head; gl.fitBounds(b, { padding: p, absolutePadding: true, maxZoom: max, duration: 600 }); },
+  fit(points: LatLon[], max = 15, /** room for boards that stand above the points */ head = 0) { if (!points.length) return; if (!gl) { wanted = () => map.fit(points, max, head); return; } follow.value = "off"; touched = true; const b = new LngLatBounds(); for (const [a, o] of points) b.extend([o, a]); const p = pad(); p.top += head; gl.fitBounds(b, { padding: room(p, gl.getContainer().clientHeight), absolutePadding: true, maxZoom: max, duration: 600 }); },
   /** A line on the map, or null to remove it. */
   line(id: string, points: LatLon[] | null, o: { color?: string; width?: number; dash?: boolean; opacity?: number; /** only from afar: closer in, the tracks themselves show */ far?: boolean } = {}) {
     if (!points) { whenStyled(`l:${id}`, null); drop([`${id}-line`, `${id}-case`], `l:${id}`); return; }

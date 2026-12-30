@@ -1,7 +1,7 @@
 // The first screen, finding places of a kind, and one place's page.
 import { signal } from "@preact/signals";
 import { Fragment } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { failed } from "../app/data";
 import { asksAnew, HOW, km, muted, sayKm, sayMins, walkMins, wantGps } from "../app/location";
 import { isMobile, native, openUrl, shareText, showPhone, tick, whatsapp } from "../app/native";
@@ -13,8 +13,8 @@ import { clock, sun } from "../app/sun";
 import { spotPath, toPath, type Spot } from "../app/types";
 import { getWeather, SKY, weather } from "../app/weather";
 import { dayNo } from "../core/days";
-import { towns, townsNear } from "../guide/data";
-import { map, moved } from "../map/map";
+import { BANDS, towns, townsNear, type Band } from "../guide/data";
+import { map, moved, panned } from "../map/map";
 import { NextTrains } from "../trains";
 import { likeNo, noAt } from "../trains/renum";
 import { calledTo, ring } from "../trip/calls";
@@ -88,35 +88,38 @@ export function HomeView() {
   </>;
 }
 
-const PARTS = ["Has a room", "Not asked yet", "Without a number: go and ask", "Full when you asked"], KNOWN = ["Looked up one by one", "Only listed on open maps: call first", "Only listed, without a number"];
-const kindNow = signal<Record<string, string>>({}), byBest = signal(false), phoneOnly = signal(false), okOnly = signal(false);
+const PARTS = ["Has a room", "", "Not asked yet", "Without a number: go and ask", "Full when you asked"], UNPRICED = ["Has a room", "", "Price not known: call and ask", "Price not known, and no number", "Full when you asked"], KNOWN = ["Looked up one by one", "Only listed on open maps: call first", "Only listed, without a number"];
+const kindNow = signal<Record<string, string>>({}), byBest = signal(false), phoneOnly = signal(false), okOnly = signal(false), band = signal<Band | "">("");
 const PAINTED = new Set(["stay", "eat", "drink", "beach", "see", "do", "ride"]);
 export function FindView() {
   const id = route.value.parts[1] ?? "stay", g = GROUPS.find((x) => x.id === id) ?? GROUPS[0], kind = kindNow.value[g.id] ?? "all";
   const [centre, setCentre] = useState(() => { const o = origin(); return o ? { lat: o.lat, lon: o.lon, me: !!here.value } : null; }), [r, set] = useState<Found[] | null>(null), [err, setErr] = useState(false), [n, setN] = useState(40);
-  const [auto, setAuto] = useState(true); // until you choose, GPS decides as soon as it answers
-  useEffect(() => { if (auto && here.value && !centre?.me) setCentre({ lat: here.value.lat, lon: here.value.lon, me: true }); else if (!centre && origin()) setCentre({ lat: origin()!.lat, lon: origin()!.lon, me: false }); }, [here.value, moved.value, auto]);
+  const [auto, setAuto] = useState(true), follows = useRef(false), hand = useRef(0), me = here.value, price = g.id === "stay" ? band.value : ""; // auto: until you choose, GPS decides as soon as it answers
+  // "Around you" stays true while you move: the distances at once, the order after 300 m, or after 3 km while you read further down
+  useEffect(() => { if (me && (centre?.me ? km(me, centre) > (sheet.y < 160 ? 0.3 : 3) : auto)) { follows.current = !!centre?.me; setCentre({ lat: me.lat, lon: me.lon, me: true }); } else if (!centre && origin()) setCentre({ lat: origin()!.lat, lon: origin()!.lon, me: false }); }, [here.value, moved.value, auto]);
   useEffect(() => {
-    if (!centre) return; let on = true; setErr(false); setN(40);
+    if (!centre) return; let on = true; setErr(false); if (!follows.current) setN(40);
     const cats = kind === "all" ? g.cats.filter((c) => !["busstop", "fuel", "ayurveda"].includes(c)) : [kind];
-    (async () => { let x: Found[] = []; for (const k of [3, 10, 30]) { x = await near(centre, { cats, km: k, limit: 160, by: byBest.value ? "best" : "near", ok: g.id === "stay" && okOnly.value }); if (x.length >= 12) break; } return x; })().then((x) => on && set(x), () => on && setErr(true));
+    (async () => { let x: Found[] = []; for (const k of [3, 10, 30]) { x = await near(centre, { cats, km: k, limit: 160, by: byBest.value ? "best" : "near", ok: g.id === "stay" && okOnly.value }); if (x.length >= 12) break; } if (price) { const all = await near(centre, { cats, km: 30, limit: 9999, ok: okOnly.value }); x = [...all.filter((f) => f.spot.band === price), ...x.filter((f) => !f.spot.band)]; } return x; })().then((x) => on && set(x), () => on && setErr(true));
     return () => { on = false; };
-  }, [centre, g.id, kind, byBest.value, okOnly.value, towns.value.length]);
+  }, [centre, g.id, kind, byBest.value, okOnly.value, price, towns.value.length]);
   // those that have a room, then those you can ask, those without a number, and the full ones last
   const looked = g.id === "do" || g.id === "ride"; // here some were looked up on their own pages; those come first
-  const part = (f: Found) => { if (looked) return f.spot.asof || f.spot.text ? 0 : f.spot.phone ? 1 : 2; const c = g.id === "stay" ? calledTo(f.spot, now.value)?.said : undefined; return c === "room" ? 0 : c === "full" ? 3 : g.id === "stay" && !f.spot.phone ? 2 : 1; };
-  const list = (r ?? []).filter((f) => !phoneOnly.value || f.spot.phone).sort((a, b) => part(a) - part(b));
+  const part = (f: Found) => { if (looked) return f.spot.asof || f.spot.text ? 0 : f.spot.phone ? 1 : 2; const c = g.id === "stay" ? calledTo(f.spot, now.value)?.said : undefined; return c === "room" ? 0 : c === "full" ? 4 : price && f.spot.band === price ? 1 : g.id === "stay" && !f.spot.phone ? 3 : 2; };
+  const list = (r ?? []).filter((f) => !phoneOnly.value || f.spot.phone).map((f) => (me && centre?.me ? { ...f, km: km(me, f.spot) } : f)).sort((a, b) => part(a) - part(b));
+  const priced = price ? list.filter((f) => f.spot.band === price).length : 0;
   useEffect(() => { map.pins("find", list.length ? list.slice(0, 60).map((f, i) => pinOf(f.spot, i)) : null, (k) => go(k)); return () => map.pins("find", null); }, [r, phoneOnly.value]);
-  useEffect(() => { if (r?.length && centre) map.fit([[centre.lat, centre.lon], ...list.slice(0, 12).map((f) => [f.spot.lat, f.spot.lon] as [number, number])], 16); }, [r]);
+  useEffect(() => { const by = follows.current; follows.current = false; if (by && panned.peek() !== hand.current) return; hand.current = panned.peek(); if (r?.length && centre) map.fit([[centre.lat, centre.lon], ...list.slice(0, 12).map((f) => [f.spot.lat, f.spot.lon] as [number, number])], 16); }, [r]);
   const c = (void moved.value, map.center), away = c && centre && km(c, centre) > 1.5 && sheet.y < 700;
   return <>
-    <Head title={g.t} sub={centre ? `${centre.me ? "Around you" : "Around the middle of the map"}${r ? `, ${list.length >= 160 ? "nearest 160" : `${list.length} found`}` : ""}` : "Looking for where you are"} />
+    <Head title={g.t} sub={centre ? `${centre.me ? "Around you" : "Around the middle of the map"}${!r ? "" : price ? `, ${priced} at this price, ${list.length - priced} to ask` : `, ${list.length >= 160 ? "nearest 160" : `${list.length} found`}`}` : "Looking for where you are"} />
     {g.cats.length > 1 && <Chips label="Kind" value={kind} options={[{ v: "all", t: "All" }, ...g.cats.map((x) => ({ v: x, t: catOf(x).many }))]} onChange={(v) => (kindNow.value = { ...kindNow.value, [g.id]: v })} />}
-    <div class="filters"><button type="button" class="chip" aria-pressed={byBest.value} onClick={() => (byBest.value = !byBest.value)}>{byBest.value ? "Best listed first" : "Nearest first"}</button>{away && <button type="button" class="chip" onClick={() => { setAuto(false); setCentre({ lat: c.lat, lon: c.lon, me: false }); }}>Search here on the map</button>}{centre && !centre.me && here.value && <button type="button" class="chip" onClick={() => setCentre({ lat: here.value!.lat, lon: here.value!.lon, me: true })}>Around me</button>}{["stay", "eat", "drink", "do", "medical"].includes(g.id) && <button type="button" class="chip" aria-pressed={phoneOnly.value} onClick={() => (phoneOnly.value = !phoneOnly.value)}>With a phone</button>}{g.id === "stay" && <button type="button" class="chip" aria-pressed={okOnly.value} onClick={() => (okOnly.value = !okOnly.value)}>Approved by Kerala Tourism</button>}</div>
+    <div class="filters"><button type="button" class="chip" aria-pressed={byBest.value} onClick={() => (byBest.value = !byBest.value)}>{byBest.value ? "Best listed first" : "Nearest first"}</button>{g.id === "stay" && <label class={`chip pick${price ? " on" : ""}`}><span>{price ? BANDS[price] : "Any price"}</span><Icon n="caret-down" size={16} /><select aria-label="Price for two, one night" value={price} onChange={(e) => { tick("select"); band.value = e.currentTarget.value as Band | ""; }}><option value="">Any price</option>{(Object.keys(BANDS) as Band[]).map((b) => <option key={b} value={b}>{BANDS[b]}</option>)}</select></label>}{away && <button type="button" class="chip" onClick={() => { setAuto(false); setCentre({ lat: c.lat, lon: c.lon, me: false }); }}>Search here on the map</button>}{centre && !centre.me && here.value && <button type="button" class="chip" onClick={() => setCentre({ lat: here.value!.lat, lon: here.value!.lon, me: true })}>Around me</button>}{["stay", "eat", "drink", "do", "medical"].includes(g.id) && <button type="button" class="chip" aria-pressed={phoneOnly.value} onClick={() => (phoneOnly.value = !phoneOnly.value)}>With a phone</button>}{g.id === "stay" && <button type="button" class="chip" aria-pressed={okOnly.value} onClick={() => (okOnly.value = !okOnly.value)}>Approved by Kerala Tourism</button>}</div>
+    {price && r && <p class="note" style="margin-top:10px">Few pages say what a night costs. {priced ? `Those within 30 km that ask ${BANDS[price].toLowerCase()} come first, then those you have to ask.` : `Nobody within 30 km is known to ask ${BANDS[price].toLowerCase()}. These you have to ask.`}</p>}
     {g.id === "move" && <><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="boat" fill size={18} /></span>} title="Public boat times" sub="Kochi Water Metro and backwater boats" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats")} /><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="phone" fill size={18} /></span>} title="Bus stand numbers" sub="Ask for the next bus" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats?show=stands")} /></>}
     {g.id === "drink" && <><DryNote at={centre} /><Row lead={<span class="dotc" style={{ background: "var(--drink)" }}><Icon n="info" fill size={18} /></span>} title="Rules, hours and dry days" sub="Legal age, what you may carry, the government’s lists" end={<Icon n="caret-right" size={18} />} onTap={() => go("drinks")} /></>}
     {g.id === "ride" && <Row lead={<span class="dotc" style={{ background: "var(--do)" }}><Icon n="info" fill size={18} /></span>} title="Before you hire" sub="Licence, helmet, the right number plate, auto fares" end={<Icon n="caret-right" size={18} />} onTap={() => go("ride")} />}
-    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text={`Move the map to another area and search there, or change the kind above. ${AREA}`} /> : <div>{list.slice(0, n).map((f, i) => { const p = part(f), head = i ? p !== part(list[i - 1]) : looked || p !== 1; return <Fragment key={spotPath(f.spot) + f.spot.cat}>{head && <h2 class="nonum">{(looked ? KNOWN : PARTS)[p]}</h2>}<SpotRow f={f} board={PAINTED.has(g.id)} showKind={g.cats.length > 1} /></Fragment>; })}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
+    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text={`Move the map to another area and search there, or change the kind above. ${AREA}`} /> : <div>{list.slice(0, n).map((f, i) => { const p = part(f), head = i ? p !== part(list[i - 1]) : looked || !!price || p !== 2; return <Fragment key={spotPath(f.spot) + f.spot.cat}>{head && <h2 class="nonum">{looked ? KNOWN[p] : p === 1 && price ? BANDS[price] : (price ? UNPRICED : PARTS)[p]}</h2>}<SpotRow f={f} board={PAINTED.has(g.id)} showKind={g.cats.length > 1} /></Fragment>; })}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
     <p class="note" style="margin-top:14px">From Overture Maps and OpenStreetMap{g.id === "stay" ? ", and Kerala Tourism’s own list of approved stays" : ""}. Nobody has phoned these places for this app: call before you go.</p>
   </>;
 }
@@ -137,10 +140,11 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
     <Head title={s.name} end={<Btn icon="bookmark-simple" kind={sv ? "main" : "quiet"} label={sv ? "Remove from saved" : "Save"} onTap={() => { toggleSaved(s); toast(sv ? "Removed from saved places" : "Saved. It is under Trip."); }} />} />
     <Hero s={s} />
     {s.local && <p class="pl-local" lang={tongue(s.local)}>{s.local}</p>}
-    <p class="pl-kind">{[kindOf(s) === s.name ? "" : s.cat ? kindOf(s) : "", s.price && s.price.length <= 24 && !s.priced ? s.price : stay && s.text ? "ask the price" : "", s.area].filter(Boolean).join(" · ")}</p>
+    <p class="pl-kind">{[kindOf(s) === s.name ? "" : s.cat ? kindOf(s) : "", s.price && s.price.length <= 24 && !s.priced ? s.price : stay && s.band ? `${BANDS[s.band]}${s.price ? "" : ", ask the price"}` : stay && s.text ? "ask the price" : "", s.area].filter(Boolean).join(" · ")}</p>
     {s.text && <p class="pl-text">{s.text}</p>}
     {s.wiki && <p class="note pl-from">From <button type="button" onClick={() => need(`https://en.wikipedia.org/wiki/${encodeURIComponent(s.wiki!.replace(/ /g, "_"))}`)}>Wikipedia</button>, free to share under <button type="button" onClick={() => need("https://creativecommons.org/licenses/by-sa/4.0/")}>CC BY-SA 4.0</button>.</p>}
     {s.phone && <div class="acts"><Btn kind="main" icon="phone" onTap={() => ring(s)}>Call {showPhone(s.phone)}</Btn>{isMobile(s.phone) && !s.central && <Btn icon="whatsapp-logo" label="WhatsApp" onTap={() => whatsapp(s.phone!, stay ? "Hello, do you have a room for one person tonight? What is the price?" : "")} />}</div>}
+    {s.phone && s.num && <p class="note pl-num">This number is {s.num}.{s.alt && ` Another page gives ${showPhone(s.alt)}.`}</p>}
     {stay && <CallNote s={s} />}
     {s.central && <p class="note" style="margin-top:8px">This is the booking line of a chain or agency with many houses, not the house itself. Say which one you mean.</p>}
     <h2 class="nonum pl-h">Directions{d !== null && <span>{sayKm(d)} in a straight line</span>}</h2>

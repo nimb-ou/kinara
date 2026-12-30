@@ -6,7 +6,7 @@ import { km } from "../app/location";
 import { rail } from "../app/rail";
 import type { Spot } from "../app/types";
 import { slips } from "../core/fuzzy";
-import { loadGuide, towns, type Item, type Town } from "../guide/data";
+import { loadGuide, numberIs, towns, type Item, type Town } from "../guide/data";
 import { findStations } from "../trains/search";
 import { GROUPS } from "./cats";
 import { loadSights, sights } from "./sights";
@@ -32,7 +32,7 @@ const itemCat = (k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item) => (k 
 const NAMED: [RegExp, string][] = [[/\b(museum|planetarium)\b/i, "museum"], [/\btemple\b/i, "temple"], [/\b(church|cathedral|basilica|shrine|palli)\b/i, "church"], [/\blighthouse\b/i, "lighthouse"], [/\bfort\b/i, "fort"], [/\bfalls\b/i, "waterfall"], [/\bbeach\b/i, "beach"], [/\b(sanctuary|bird)/i, "nature"], [/ayurved|kalari/i, "ayurveda"]];
 const doCat = ({ kind = "see", name }: Item) => (["see", "craft", "walk", "swim"].includes(kind) || (kind === "boat" && / beach$/i.test(name)) ? NAMED.find(([r]) => r.test(name))?.[1] : undefined) ?? (({ see: "sight", craft: "sight", festival: "sight", food: "restaurant" } as Record<string, string>)[kind] ?? kind);
 /** A guide entry as a place. Without a position of its own it stands at the town. */
-export const fromGuide = (t: Town, k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item): Spot => ({ name: i.name, cat: itemCat(k, i), lat: i.lat ?? t.lat, lon: i.lon ?? t.lon, phone: i.phone || undefined, web: i.web || undefined, area: t.name, text: i.text, price: i.price, good: i.good, watch: i.watch, src: i.src, town: t.id, hours: i.hours, score: i.doubt ? 1.2 : 2.2, band: i.band, doubt: i.doubt ? true : undefined });
+export const fromGuide = (t: Town, k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item): Spot => ({ name: i.name, cat: itemCat(k, i), lat: i.lat ?? t.lat, lon: i.lon ?? t.lon, phone: i.phone || undefined, web: i.web || undefined, area: t.name, text: i.text, price: i.price, good: i.good, watch: i.watch, src: i.src, town: t.id, hours: i.hours, score: i.doubt ? 1.2 : 2.2, band: i.band || undefined, num: (i.phone && numberIs(i)) || undefined, alt: i.alt, doubt: i.doubt ? true : undefined });
 /** A name without its ending words and vowels: "Hotel Royal Park Alleppey" begins like "Royale Park". */
 const bones = (s: string) => plain(s).replace(/\b(the|hotels?|resorts?|home ?stays?|house|by|and)\b/g, "").replace(/[aeiou ]/g, "").replace(/(.)\1+/g, "$1");
 const alike = (a: string, b: string) => { const p = bones(a), q = bones(b); return Math.min(p.length, q.length) > 4 && (p.startsWith(q) || q.startsWith(p)); };
@@ -85,7 +85,7 @@ export async function collect(cats: Iterable<string>, box: Box, inside: (s: { la
   }
   return ok ? out.filter((p) => p.ok) : out;
 }
-const boxAround = (at: { lat: number; lon: number }, r: number): Box => { const a = r / 111, b = r / (111 * Math.cos((at.lat * Math.PI) / 180)); return [at.lat - a, at.lon - b, at.lat + a, at.lon + b]; };
+export const boxAround = (at: { lat: number; lon: number }, r: number): Box => { const a = r / 111, b = r / (111 * Math.cos((at.lat * Math.PI) / 180)); return [at.lat - a, at.lon - b, at.lat + a, at.lon + b]; };
 /** Places of some kinds around a point, nearest first; those without an exact position count as 1.5 km further. */
 export async function near(at: { lat: number; lon: number }, o: { cats: string[]; km: number; limit: number; by?: "near" | "best"; ok?: boolean }): Promise<Found[]> {
   const out = (await collect(o.cats, boxAround(at, o.km), (p) => km(at, p) <= o.km, o.ok)).map((s) => ({ spot: s, km: km(at, s) }));
@@ -122,7 +122,7 @@ export async function lookup(lat: number, lon: number, name: string): Promise<Sp
   await written(); const at = { lat, lon, name, cat: "" };
   const g = told.value.list.find((s) => s.name === name && km(s, at) < 0.05);
   const t = towns.value.flatMap((t) => (["stay", "eat", "drink", "do", "beaches"] as const).flatMap((k) => (t[k] ?? []).filter((i) => i.name === name && km(at, { lat: i.lat ?? t.lat, lon: i.lon ?? t.lon }) < 0.05).map((i) => fromGuide(t, k, i))))[0];
-  const x = await loadPlaces().catch(() => null); let l: Spot | null = null;
-  if (x) for (const [a, b] of [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, -1], [1, -1], [-1, 1]]) for (const i of x.cell.get(cellOf(lat + a / G, lon + b / G)) ?? []) { const s = spot(x, i); if ((s.name === name && km(s, at) < 0.05) || same(s, at as Spot)) { l = s; if (s.name === name) break; } }
-  const w = g ?? t; return w ? { ...w, phone: l?.ok ? l.phone : (w.phone ?? l?.phone), web: w.web ?? l?.web, hours: w.hours ?? l?.hours, rough: l?.rough, ok: l?.ok, lic: l?.lic } : l;
+  const x = await loadPlaces().catch(() => null); let l: Spot | null = null, exact = false;
+  if (x) for (const [a, b] of [[0, 0], [0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, -1], [1, -1], [-1, 1]]) for (const i of x.cell.get(cellOf(lat + a / G, lon + b / G)) ?? []) { const s = spot(x, i), own = s.name === name && km(s, at) < 0.05; if (own ? !exact || (!l?.lic && s.lic) : !exact && same(s, at as Spot)) { l = s; exact = own; } }
+  const w = g ?? t; return w ? { ...w, phone: l?.ok ? l.phone : (w.phone ?? l?.phone), num: l?.ok ? undefined : w.num, web: w.web ?? l?.web, hours: w.hours ?? l?.hours, rough: l?.rough, ok: l?.ok, lic: l?.lic } : l;
 }

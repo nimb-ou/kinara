@@ -7,6 +7,10 @@ import { go, here, locState, now, route, seg } from "../app/state";
 import { dayNo } from "../core/days";
 import { fmtTime } from "../core/format";
 import type { Network, Station } from "../core/network";
+import { aroundPath } from "../app/types";
+import { near, type Found } from "../places/data";
+import { WORTH } from "../places/cats";
+import { loadPhotos, worthIt } from "../places/photos";
 import { Btn, Chips, Empty, Head, Icon } from "../ui/kit";
 import type { Dot } from "../map/map";
 import { dayQuery, isOld, StationChange, timeWord } from "./change";
@@ -109,11 +113,18 @@ export function LeaveRow({ net, l, wk, short, mark }: { net: Network; l: Leaving
       {!short && !t.days && <span class="rly-old">Running days not known. Ask at the station.</span>}</span>
     <Icon n="caret-right" size={16} /></button>;
 }
+/** What is worth a look near a station, in one line: the names of the best three, and the way to all of it. */
+function NearIt({ s }: { s: Station }) {
+  const [l, set] = useState<Found[]>([]), at = s.lat !== null && s.lon !== null ? { lat: s.lat, lon: s.lon } : null;
+  useEffect(() => { set([]); if (!at) return; let on = true; void Promise.all([near(at, { cats: WORTH, km: 8, limit: 60, by: "best" }), loadPhotos().catch(() => {})]).then(([x]) => on && set(x.filter((f) => !f.spot.rough && worthIt(f.spot)).slice(0, 3)), () => {}); return () => { on = false; }; }, [s.code]);
+  if (!at || !l.length || (here.value && km(here.value, at) < 3)) return null; // where you are, the first screen says it
+  return <button type="button" class="rly-near" onClick={() => { tick("select"); go(aroundPath(at, shortName(s))); }}><Icon n="compass" size={20} /><span><b>Near {shortName(s)}</b><i>{l.map((f) => `${f.spot.name}, ${sayKm(f.km)}`).join("; ")}</i></span><Icon n="caret-right" size={16} /></button>;
+}
 const roundUp = (m: number) => Math.ceil(m / 60) * 60;
 
 function Anywhere({ a, src }: { a: Asked; src: Station }) {
   const net = rail.value!, view = a.q.get("v") === "far" ? "far" : "next";
-  return <><div class="rly-two" role="tablist">{([["next", "Leaving next"], ["far", "Where can I get to"]] as const).map(([v, t]) => <button type="button" role="tab" key={v} aria-selected={view === v} onClick={() => { tick("select"); a.open({ v: v === "far" ? v : null }); }}>{t}</button>)}</div>
+  return <><NearIt s={src} /><div class="rly-two" role="tablist">{([["next", "Leaving next"], ["far", "Where can I get to"]] as const).map(([v, t]) => <button type="button" role="tab" key={v} aria-selected={view === v} onClick={() => { tick("select"); a.open({ v: v === "far" ? v : null }); }}>{t}</button>)}</div>
     {view === "next" ? <Next a={a} net={net} src={src} /> : <Far a={a} net={net} src={src} />}</>;
 }
 function Next({ a, net, src }: { a: Asked; net: Network; src: Station }) {
@@ -190,6 +201,7 @@ function Ways({ a, src, dst }: { a: Asked; src: Station; dst: Station }) {
       : <ol class="rly-ways">{js.map((j) => { const k = sigOf(j), o = on === j; return <Way key={k} net={net} src={src} dst={dst} mark={mark} j={j} at={a.at} wk={a.wk} open={o} onTap={() => setSel(o ? "none" : k)} />; })}</ol>}
     {js.length > 0 && Math.floor((js[0].dep + 1) / DAY) < a.today + 7 && <Btn wide onTap={() => { const t = js[0].dep + 1; a.open({ day: String(Math.floor(t / DAY) % 7), at: fmtTime(t) }); }}>Look for later trains</Btn>}
     {towns.length > 0 && <div class="rly-sibs"><p class="note">From {dst.name}</p>{towns.slice(0, 4).map((t) => <Btn key={t.id} onTap={() => go(`town/${t.id}`)}>{townShort(t)}</Btn>)}</div>}
+    <NearIt s={dst} />
     {js.length > 0 && <p class="note rly-foot">Planned times, in India time. Long-distance trains are often late, so a longer wait at a change is the safer one.</p>}
     <Lacks at={[src, dst]} />
   </>;
@@ -198,8 +210,8 @@ function Ways({ a, src, dst }: { a: Asked; src: Station; dst: Station }) {
 function Lasts({ a, net, src, dst }: { a: Asked; net: Network; src: Station; dst: Station }) {
   const [there, back] = useMemo(() => [lastDirect(net, src.i, dst.i, a.chosen, !a.all), lastDirect(net, dst.i, src.i, a.chosen, !a.all)], [net, src, dst, a.chosen, a.all]);
   if (!there && !back) return null;
-  const cell = (what: string, there: string, st: Station, l: typeof back) => l && <button type="button" onClick={() => { tick("select"); go(`train/${l.train.no}?from=${net.stations[l.train.st[l.from]].code}&to=${net.stations[l.train.st[l.to]].code}&on=${dayQuery(Math.floor(l.dep / DAY))}`); }}><span>{what}</span><b class="num">{clock(l.dep, a.chosen * DAY)}</b><small>{l.dep < a.wk ? "has left" : `${there} at ${clock(l.arr, l.dep)}`}{l.train.st[l.from] !== st.i && `, from ${net.stations[l.train.st[l.from]].name}`}</small></button>;
-  return <div class="rly-lasts" role="group" aria-label="The last direct trains of the day">{cell("Last direct train", "there", src, there)}{cell("Last one back", "back", dst, back)}</div>;
+  const cell = (what: string, there: string, st: Station, end: Station, l: typeof back) => l && <button type="button" onClick={() => { tick("select"); go(`train/${l.train.no}?from=${net.stations[l.train.st[l.from]].code}&to=${net.stations[l.train.st[l.to]].code}&on=${dayQuery(Math.floor(l.dep / DAY))}`); }}><span>{what}{l.train.st[l.from] !== st.i && `, from ${net.stations[l.train.st[l.from]].name}`}</span><b class="num">{clock(l.dep, a.chosen * DAY)}</b><small>{l.dep < a.wk ? "has left" : `${there} at ${clock(l.arr, l.dep)}`}{l.dep >= a.wk && l.train.st[l.to] !== end.i && `, at ${net.stations[l.train.st[l.to]].name}`}</small></button>;
+  return <div class="rly-lasts" role="group" aria-label="The last direct trains of the day">{cell("Last direct train", "there", src, dst, there)}{cell("Last one back", "back", dst, src, back)}</div>;
 }
 function Way({ net, src, dst, mark, j, at, wk, open, onTap }: { net: Network; src: Station; dst: Station; mark: boolean; j: Journey; at: number; wk: number; open: boolean; onTap: () => void }) {
   const c = j.changes.length, tight = j.changes.some((x) => x.tight), left = j.dep - wk;

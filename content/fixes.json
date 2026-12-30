@@ -900,9 +900,8 @@
 "drop": "No page found naming it."
 },
 "marari|do|Walk or cycle the fishing villages": {
-"src": "https://www.keralatourism.org/destination/marari-beach/613",
-"why": "checked 30 Dec 2026",
-"text": "Walk or cycle through the neighbouring villages and watch fisherfolk at work. Ask your host about bicycles."
+"kind": "village",
+"why": "A walk or ride of one's own; nobody hires out cycles there, so it does not belong under bikes to hire, 30 Dec 2026"
 },
 "marari|eat|Cafe Cloud 9": {
 "drop": "Wanderlog marks it temporarily closed."

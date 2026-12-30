@@ -31,7 +31,7 @@ export function railLine(net: Network, a: string, b: string): Line | null {
     if (!best) return null; legs = best.rides.map((r) => finest(net, r.train.st[r.from], r.train.st[r.to]));
   }
   const pts: P[] = [], nodes: Omit<Node, "at">[] = [], seen = new Set<string>();
-  for (const l of legs) { if (!l) continue; const g = l.t.geom; for (let i = 0; i < g.st.length; i++) { if (g.km[i] < l.x - 0.01 || g.km[i] > l.y + 0.01) continue; const s = net.stations[g.st[i]]; if (s.lat === null || s.lon === null) continue; pts.push({ lat: s.lat, lon: s.lon }); if (s.halts > 0 && !seen.has(s.code)) { seen.add(s.code); nodes.push({ lat: s.lat, lon: s.lon, name: s.name, code: s.code, town: townOwn(s.code)?.id }); } } }
+  for (const l of legs) { if (!l) continue; const g = l.t.geom; for (let i = 0; i < g.st.length; i++) { if (g.km[i] < l.x - 0.01 || g.km[i] > l.y + 0.01) continue; const s = net.stations[g.st[i]]; if (s.lat === null || s.lon === null) continue; pts.push({ lat: s.lat, lon: s.lon }); if (s.halts > 0 && !seen.has(s.code)) { seen.add(s.code); nodes.push({ lat: s.lat, lon: s.lon, name: s.name, code: s.code, town: townOwn(s.code)?.id, halts: s.halts }); } } }
   return pts.length > 1 ? { kind: "rail", from: shortName(A), to: shortName(B), f: follow(pts, nodes, REACH.rail) } : null;
 }
 /** The towns of the guide on the shore, north to south. */
@@ -43,7 +43,8 @@ export async function coastLine(a: string, b: string): Promise<Line | null> {
 }
 export async function roadLine(from: P & { name: string }, to: P & { name: string }, mode: Mode): Promise<Line | string> {
   const w = await findWay([from.lat, from.lon], [to.lat, to.lon], mode); if (typeof w === "string") return w;
-  return { kind: "road", from: from.name, to: to.name, f: stretches(w.points.map(([lat, lon]) => ({ lat, lon })), REACH[mode]) };
+  const f = stretches(w.points.map(([lat, lon]) => ({ lat, lon })), REACH[mode]), sea = await loadShore().catch(() => []);
+  return { kind: "road", from: from.name, to: to.name, f: sea.length > 1 ? { ...f, shore: new Way(sea, 8) } : f };
 }
 /** Whether a railway between two stations is in the timetable that is loaded. */
 export const railReady = () => !!rail.value?.ready;
