@@ -34,7 +34,8 @@ export function style(isDark: boolean): StyleSpecification {
   const under = (ids: RegExp) => base.filter((l) => ids.test(l.id)).map((l) => ({ ...l, id: `i_${l.id}`, source: "i" }) as any);
   // a name is left out where the detailed map writes its own
   const names = under(/^places_(locality|region)$/).flatMap((l) => [4, 5, 6, 7].map((z) => { const [w, s, e, n] = covers(z);
-    return { ...l, id: `${l.id}_${z}`, minzoom: z, maxzoom: z === 7 ? 11 : z + 1, filter: ["all", READ, ["==", ["get", "kind"], l.id.slice("i_places_".length)], ["!", ["within", { type: "Polygon", coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] }]]] }; }));
+    const english = ["coalesce", ["get", "name:en"], ["get", "name"]], text = l.id.endsWith("region") ? ["step", ["zoom"], ["coalesce", ["get", "ref:en"], ["get", "ref"], ""], 6, english] : english; // one line: a second one in Urdu or Tajik has no letters in the app
+    return { ...l, layout: { ...l.layout, "text-field": text }, id: `${l.id}_${z}`, minzoom: z, maxzoom: z === 7 ? 11 : z + 1, filter: ["all", READ, ["==", ["get", "kind"], l.id.slice("i_places_".length)], ["!", ["within", { type: "Polygon", coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] }]]] }; }));
   const ground = under(/^(earth|landcover|water|water_river|roads_major|roads_highway)$/);
   base.splice(base.findIndex((l) => l.type === "symbol"), 0, ...names); base.splice(1, 0, ...ground);
   return { version: 8, glyphs: new URL("./fonts/{fontstack}/{range}.pbf", document.baseURI).href.replace(/%7B/g, "{").replace(/%7D/g, "}"), sources: { i: { type: "vector", tiles: ["i://{z}/{x}/{y}"], maxzoom: 7, bounds: [67.5, 5.6, 98.5, 38] }, k: { type: "vector", tiles: ["k://{z}/{x}/{y}"], maxzoom: 14, attribution: "© OpenStreetMap · Overture" } }, layers: base };
