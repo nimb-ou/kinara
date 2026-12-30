@@ -2,9 +2,15 @@
 type Reply = Record<string, any>;
 const port = (window as any).webkit?.messageHandlers?.kinara as { postMessage(m: Reply): Promise<Reply> } | undefined;
 export const native = !!port;
+// These may make the iPhone ask for a permission. Two questions at once and it refuses one of them without a word, so they wait for each other.
+const ASKS = new Set(["alarm.set", "remind.set"]); let line: Promise<unknown> = Promise.resolve();
 export async function ask<T extends Reply = Reply>(cmd: string, args: Reply = {}): Promise<T | null> {
   if (!port) return null;
-  try { return (await port.postMessage({ cmd, ...args })) as T; } catch (e) { console.warn("native", cmd, e); return null; }
+  if (ASKS.has(cmd)) { const before = line; let done!: () => void; line = new Promise<void>((ok) => (done = ok)); await before; try { return await send<T>(cmd, args); } finally { done(); } }
+  return send<T>(cmd, args);
+}
+async function send<T extends Reply>(cmd: string, args: Reply): Promise<T | null> {
+  try { return (await port!.postMessage({ cmd, ...args })) as T; } catch (e) { console.warn("native", cmd, e); return null; }
 }
 const ears = new Map<string, Set<(p: any) => void>>();
 export function hear(type: string, fn: (payload: any) => void) {

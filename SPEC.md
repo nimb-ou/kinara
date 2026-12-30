@@ -79,3 +79,17 @@ Pages: `` home · `find/<group>` · `place/<lat>,<lon>/<name>` · `to/<lat>,<lon
 `discover/road/<lat>,<lon>/<name>?by=cycle&from=<lat>,<lon>,<name>` · `discover/pick`; `?show=beach|see|do|drink|eat|stay|ride` keeps one kind.
 
 Look at a page: `node scripts/look.mjs out.png "trains/from/ALLP" --at=9.4981,76.3388 [--dark] [--wide] [--tap="Text"]` with the dev server on port 5190. It never loads photographs from Wikimedia.
+
+## Your trip (30 December 2026)
+
+One trip holds trains, tickets, stays, places, notes and what a day has cost, and puts itself in order.
+
+- **Add to my trip** on a train saves the run of that day. A ticket can also be typed or read from its booking message (`ticket`). Nothing is looked up with a PNR, and it never leaves the phone except in your own copy file.
+- **My stay** (`mystay`) is a house Kinara may not know: name, position (Google Maps link, two numbers, a plus code, a tap on the map, or "I'm there now"), nights, phone, note. Google's short links hold no position; the page says so.
+- **Order** (`src/trip/ride.ts`): days by date, things by time. A train without a later thing stands before the place it leads to. A day begins at the bed of the night before. A train keeps its date when its day is moved.
+- **The way** between two things is worked out on the offline road map: on foot up to 3 km, else by road. "About" marks a guess from the straight distance.
+- **Reminders** (`bells`): 20:00 the evening before, time to set off (way + 20 minutes, or an hour before when no starting place is known), and ten minutes before arrival by the timetable when no station alarm is set. They ring only in the iPhone app; a browser says so.
+- **Station alarm** (`src/trip/remind.ts`): the next train of the trip arms it from 36 hours before, unless you are on another train. Taken off by hand, it stays off.
+- Times are looked up again whenever the timetable in the app changes. A train that no longer runs that day is marked, not removed.
+- Two permission questions at once and iOS refuses one without a word: `alarm.set` and `remind.set` wait for each other (`src/app/native.ts`).
+- The iOS 27.2 simulator cannot show AlarmKit's question (it always answers no). The alarm permission can only be checked on a real iPhone.

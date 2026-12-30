@@ -1,6 +1,6 @@
 // What the phone does for the trip by itself: the ways between its places, reminders, and the alarm before your station.
 import { computed, effect, signal } from "@preact/signals";
-import { ask, native } from "../app/native";
+import { ask, hear, native } from "../app/native";
 import { off } from "../app/offline";
 import { rail } from "../app/rail";
 import { now } from "../app/state";
@@ -66,11 +66,14 @@ async function ring(l: Bell[]) {
 export const toRing = computed(() => plans.value.flatMap((p) => bells(p, now.value, wayOrGuess, armed.value)).sort((a, b) => a.at - b.at).slice(0, 40));
 
 let timer = 0, busy: Promise<void> = Promise.resolve();
+/** Hand the phone what it does not have yet: after a change, and again when a permission may have been given meanwhile. */
+export const ringAgain = () => (busy = busy.then(() => ring(toRing.peek())));
 export function startTrip() {
+  hear("resume", () => void ringAgain());
   // times by the timetable of today's app: an update may have moved a train
   effect(() => { const net = rail.value; if (!net?.ready) return; for (const s of rides()) { const f = rideNow(net, s.ride); if (f && (f.dep !== s.ride.dep || f.arr !== s.ride.arr)) { patch(s.id, (x) => ({ ...x, ride: { ...x.ride!, dep: f.dep, arr: f.arr } })); return; } } });
   effect(() => { const l = plans.value.flatMap(legsOf); void (async () => { for (const [a, b] of l) await work(a, b); })(); });
-  effect(() => { const l = toRing.value; void rail.value; clearTimeout(timer); timer = setTimeout(() => { busy = busy.then(() => ring(l)); }, 600) as unknown as number; });
+  effect(() => { void toRing.value; void rail.value; clearTimeout(timer); timer = setTimeout(() => void ringAgain(), 600) as unknown as number; });
   effect(() => { void now.value; void plans.value; void rail.value; void riding.value; if (native) setTimeout(() => arm(), 300); });
   // the alarm of a train of the trip was taken off by hand: it stays off. The train was taken out of the trip: its alarm goes too
   let was = ""; effect(() => { const id = armed.value, had = was; was = id; if (!had || id) return; setTimeout(() => {

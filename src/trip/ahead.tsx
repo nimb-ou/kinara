@@ -3,8 +3,9 @@ import { km, sayKm, sayMins } from "../app/location";
 import { ask, call, native, showPhone } from "../app/native";
 import { go, here, now, toast } from "../app/state";
 import { Btn, Empty, Head, Icon, Sect } from "../ui/kit";
+import { rings } from "./addto";
 import { bedFor, goTo, isoNo, lay, type Plan, type Stop } from "./plan";
-import { armed, mayRemind, toRing, wayOrGuess } from "./remind";
+import { armed, mayRemind, ringAgain, toRing, wayOrGuess } from "./remind";
 import { begins, ends, hm, isoOf } from "./ride";
 import { sayDay, today } from "./util";
 
@@ -18,7 +19,7 @@ export function Ahead({ p }: { p: Plan | undefined }) {
   const at = now.value, l = ahead(p, at), n = l[0], me = here.value && at - here.value.t < 600_000 ? here.value : null;
   if (!p || !n) { const bed = p && bedFor(p, isoNo(today())); return <div class="tk-none">{bed ? <Bed s={bed} me={me} /> : <p>{p?.days.some((d) => d.stops.length) ? "Everything in your trip is done." : "Put a train, a ticket or your stay in here. The days, the way between them and the reminders then come by themselves."}</p>}</div>; }
   const s = n.stop, d = p.days[n.day], r = s.ride, b = begins(s, d), day = r ? isoOf(r.dep) : d.date, to = goTo(s), was = me && (!day || day === today()) ? { lat: me.lat, lon: me.lon, name: "where you are" } : n.was, w = was && to && km(was, to) > 0.08 ? wayOrGuess(was, to) : null;
-  const go1 = to && <Btn icon="navigation-arrow" onTap={() => go(wayPath(s, was === n.was ? n.was : null, w?.by ?? "walk"))}>{r ? "Way to the station" : "Way there"}</Btn>;
+  const go1 = to && <Btn icon="navigation-arrow" onTap={() => go(wayPath(s, was === n.was ? n.was : null, w?.by ?? "walk"))}>{r ? "To the station" : "Way there"}</Btn>;
   const wayText = w ? `${w.guess ? "about " : ""}${sayMins(w.mins)} ${w.by === "walk" ? "on foot" : "by road"}${was === n.was && was ? ` from ${was.name}` : " from here"}` : "";
   return <section class="tk-next" aria-label="Next">
     <h2>{day ? sayDay(day) : "Next"}</h2>
@@ -26,6 +27,7 @@ export function Ahead({ p }: { p: Plan | undefined }) {
       <p>Train {r.no}{r.coach || r.seat ? `, seat ${[r.coach, r.seat].filter(Boolean).join(" ")}` : ""}{r.pnr ? `, PNR ${r.pnr}` : ""}</p>
       {at < r.dep ? w && <p>Set off by <b>{hm(r.dep - (Math.round(w.mins) + 20) * 60_000)}</b>: {wayText}, and 20 min for the ticket.</p> : <p>{at < r.arr ? "By the timetable you are on it now." : "By the timetable it has arrived."}</p>}
       {s.note && <p class="tk-note">{s.note}</p>}
+      {!s.done && <p class="note tk-ring">{rings(s)}</p>}
       <div class="acts">{armed.value === s.id && at > r.dep - 20 * 60_000 ? <Btn kind="main" icon="train" onTap={() => go("riding")}>Follow the train</Btn> : null}<Btn icon="train" onTap={() => (r.own ? go(`ticket?id=${s.id}`) : go(trainPath(s)))}>{r.own ? "Your ticket" : "The train"}</Btn>{at < r.dep && go1}</div></>
       : <><p class="tk-what">{b !== null && <span class="num">{hm(b)}</span>}{s.name}</p>{w && <p>{sayKm(w.km)}, {wayText}</p>}{s.note && <p class="tk-note">{s.note}</p>}<div class="acts">{go1}{s.bed?.phone && <Btn icon="phone" onTap={() => call(s.bed!.phone!)}>Call {showPhone(s.bed.phone)}</Btn>}</div></>}
     {l.length > 1 && <ol class="tk-then">{l.slice(1, 6).map((x) => { const e = begins(x.stop, p.days[x.day]), dd = x.stop.ride ? isoOf(x.stop.ride.dep) : p.days[x.day].date; return <li key={x.stop.id}><button type="button" onClick={() => go("plan")}><span class="num">{e !== null ? hm(e) : ""}</span><Icon n={x.stop.ride ? "train" : x.stop.bed ? "bed" : "map-pin"} fill size={18} /><span><b>{x.stop.name}</b>{dd && dd !== day ? ` ${sayDay(dd)}` : ""}</span></button></li>; })}</ol>}
@@ -38,7 +40,7 @@ function Bed({ s, me }: { s: Stop; me: { lat: number; lon: number } | null }) {
 export const nextBell = () => toRing.value[0];
 export function RemindersView() {
   const l = toRing.value, days = [...new Set(l.map((b) => isoOf(b.at)))];
-  const test = async () => { const r = await ask("remind.set", { id: "try", title: "Reminders work", body: "This is how Kinara will remind you.", at: Date.now() + 8000 }); mayRemind.value = !!r?.ok; toast(r?.ok ? "Lock the phone: it comes in 8 seconds." : "Notifications are off for Kinara. Allow them in the iPhone’s Settings."); };
+  const test = async () => { const r = await ask("remind.set", { id: "try", title: "Reminders work", body: "This is how Kinara will remind you.", at: Date.now() + 8000 }); mayRemind.value = !!r?.ok; if (r?.ok) void ringAgain(); toast(r?.ok ? "Lock the phone: it comes in 8 seconds." : "Notifications are off for Kinara. Allow them in the iPhone’s Settings."); };
   return <><Head title="Reminders" sub={l.length ? `${l.length} to come` : undefined} home="trip" />
     {!native && <div class="warnbox"><Icon n="warning" /><span>In the browser nothing can ring while Kinara is closed. The iPhone app does it. This is what it would say.</span></div>}
     {native && mayRemind.value === false && <div class="warnbox"><Icon n="warning" /><span>Notifications are off for Kinara. Turn them on in the iPhone’s Settings, under Kinara, Notifications.</span></div>}
