@@ -17,7 +17,19 @@ def inside(p, rings):
 FULL = set(src['full'])  # districts whose official shops are all in the lists
 box = {k: (min(y for q in v for r in q for x, y in r), max(y for q in v for r in q for x, y in r), min(x for q in v for r in q for x, y in r), max(x for q in v for r in q for x, y in r)) for k, v in DIST.items()}
 district = lambda p: next((k for k, v in DIST.items() if box[k][0] <= p[0] <= box[k][1] and box[k][2] <= p[1] <= box[k][3] and any(inside(p, q) for q in v)), None)
+LOCAL = re.compile('[\u0900-\u0dff\u200b-\u200f]+'); KIND = {'restaurant', 'hospital', 'pharmacy', 'catering', 'medicals', 'textiles', 'library'}
+def one_script(name):  # "Chess Park ചെസ്സ് പാർക്ക്": the part in Latin letters, if it says enough on its own
+    if not LOCAL.search(name): return name
+    t = re.sub(r'\s+\d(\.\d)?\s+\d+ reviews?\b.*$', '', name); t = re.sub(r'\(\s*,?\s*\)|«\s*»', ' ', LOCAL.sub(' ', t)); t = re.sub(r'\s+', ' ', t).strip(' -–:|/,&(«»"')
+    w = re.findall(r"[A-Za-z][A-Za-z'.]+", t); return t if len(''.join(w)) > 7 and (len(w) > 1 or w[0].lower() not in KIND) else name
 lic = {}; drop = set(); add = []; n = collections.Counter(); pos = lambda i: (R[i][2] / 1e5, R[i][3] / 1e5); lists = [x['id'] for x in src['lists']]
+seen = collections.defaultdict(list)
+for i, r in enumerate(R):
+    t = one_script(r[0])
+    if t != r[0]: r[0] = t; n['name in two scripts, one kept'] += 1; seen[plain(t), r[1]].append(i)
+for (name, kind), l in seen.items():  # the same place twice, which only the spelling hid
+    for i in l[1:]:
+        if km(pos(i), pos(l[0])) < .15: drop.add(i); n['the same place twice'] += 1
 for c in json.load(open('content/closed.json')):  # places known to have closed for good, each with the page that says so
     hit = [i for i, r in enumerate(R) if plain(r[0]) == plain(c['name']) and km(pos(i), (c['lat'], c['lon'])) < 1]; drop.update(hit); n['closed for good: left out'] += len(hit)
 cell = collections.defaultdict(list)

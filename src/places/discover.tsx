@@ -121,17 +121,18 @@ function Along({ show }: { show: Show }) {
   const top = useTop(sig), len = ok ? Math.round(ok.f.way.len) : 0, turn = () => go(link(`discover/${kind}/${r.parts[3]}/${r.parts[2]}`, show.id), true);
   useTitle(<Crest title={ok ? `${ok.from} to ${ok.to}` : typeof line === "string" ? "Follow a line" : "Finding the line"} sub={!ok ? "" : `${kind === "rail" ? "Railway" : kind === "coast" ? "Along the shore" : BYROAD[(r.q.get("by") as Mode) ?? "cycle"]}, ${len} km`} onBack onTurn={ok && kind !== "road" ? turn : undefined} />, `${ok?.from}${ok?.to}${len}${line}${show.id}`);
   const net = rail.value, wk = weekMinute(now.value), mine = here.value ? nearStations(here.value, 1, 3)[0]?.station : undefined, start = !ok || kind !== "rail" ? undefined : (ok.f.nodes.find((n) => n.code === mine?.code) ?? ok.f.nodes[0]), next = useMemo(() => (net?.ready && start?.code ? nextTo(net, start.code, wk) : null), [net, start?.code, wk]);
+  const whole = () => map.fit(ok!.f.way.pts.map((p): LatLon => [p.lat, p.lon]), 13, 34);
   // the line, and the boards of the stops that have something
-  useEffect(() => { if (!ok || !mapReady.value) return; const pts = ok.f.way.pts.map((p): LatLon => [p.lat, p.lon]); map.line("dl", pts, { color: "--ink", width: 5, far: kind === "rail" }); const t = setTimeout(() => map.fit(pts, 13, 34), 160); return () => { clearTimeout(t); map.line("dl", null); }; }, [ok, mapReady.value]);
+  useEffect(() => { if (!ok || !mapReady.value) return; const pts = ok.f.way.pts.map((p): LatLon => [p.lat, p.lon]); map.line("dl", pts, { color: "--ink", width: 5, far: kind === "rail" }); const t = setTimeout(whole, 160); return () => { clearTimeout(t); map.line("dl", null); }; }, [ok, mapReady.value]);
   const stops = groups.map((g) => g.node), cur = rows.find((x) => spotPath(x.spot) === top.cur) ?? rows[0], node = cur && ok ? ok.f.nodes[cur.node] : null;
   useMarks(rows.map((x) => x.spot), cur?.spot, (k) => top.jump(k));
   useEffect(() => { if (kind === "road") return; map.boards("db", stops.length ? stops.map((n) => ({ lat: n.lat, lon: n.lon, name: shortName(n), key: n.code ?? n.town ?? n.name, on: n === node })) : null, (k) => { const g = groups.find((g) => (g.node.code ?? g.node.town ?? g.node.name) === k); if (g) top.jump(spotPath((g.best[0] ?? g.off[0]).spot), true); }); }, [sig, node]);
   useEffect(() => () => map.boards("db", null), []);
-  // the chosen place, tied to its stop; the map moves only when the list was moved
+  // the chosen place, tied to its stop; the map moves only when the list was moved, and at its top, also after another kind was chosen, it shows the whole line
   useEffect(() => {
     if (!cur || !node) { map.line("dleg", null); return; }
     const p: LatLon = [cur.spot.lat, cur.spot.lon], n: LatLon = kind === "road" ? (({ lat, lon }): LatLon => [lat, lon])(ok!.f.way.point(cur.at)) : [node.lat, node.lon];
-    const t = setTimeout(() => { map.line("dleg", cur.from > 0.3 ? [n, p] : null, { color: "--mark", width: 3.5, dash: true }); if (top.hand && sheetAt.peek() !== "peek") map.fit([n, p], kind === "road" ? 14.5 : 12.6, 34); }, 170);
+    const t = setTimeout(() => { map.line("dleg", cur.from > 0.3 ? [n, p] : null, { color: "--mark", width: 3.5, dash: true }); if (!top.hand) return; if (sheetAt.peek() === "peek") whole(); else map.fit([n, p], kind === "road" ? 14.5 : 12.6, 34); }, 170);
     return () => clearTimeout(t);
   }, [top.cur, sig, top.hand]);
   if (typeof line === "string") return <><h1 class="vh">Discover</h1><Empty title={line} act="Choose another line" onTap={() => go("discover/pick", true)} /></>;
