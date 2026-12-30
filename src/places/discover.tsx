@@ -47,18 +47,19 @@ const DRINK = new Set(["toddy", "bar", "liquor"]);
 function Card({ s, facts, on }: { s: Spot; facts: ComponentChildren; on: boolean }) {
   return <button type="button" class={`pcard${on ? " on" : ""}`} data-k={spotPath(s)} onClick={() => { tick("select"); go(spotPath(s)); }}><Pic s={s} small={DRINK.has(s.cat) && s.phone ? showPhone(s.phone) : undefined} /><span class="pc-t"><b>{s.name}<i class="vh">. </i></b><span class="pc-x">{about(s)}<i class="vh"> </i></span>{s.doubt && <span class="pc-d">Not confirmed, phone first</span>}<span class="pc-f"><i />{facts}</span></span></button>;
 }
-const STICK = 122; // the filters and the board that stay at the top of the list
+const CHIPS = 57, STICK = 122; // what stays at the top of the list: the filters, and the board where a line is followed
 const scroller = () => document.querySelector<HTMLElement>(".scroller")!;
 /** The card at the top of the list, and a way to bring one there. */
-function useTop(sig: string): { cur: string; hand: boolean; jump: (k: string) => void } {
+function useTop(sig: string, stick = STICK): { cur: string; hand: boolean; jump: (k: string) => void } {
   const [cur, set] = useState(""), [hand, setHand] = useState(false); // hand: the list was moved, so the map may follow
   useEffect(() => {
     const box = scroller(); let raf = 0; if (!box) return;
-    const read = () => { raf = 0; const y = box.getBoundingClientRect().top + STICK + 70; let k = ""; for (const el of box.querySelectorAll<HTMLElement>("[data-k]")) if (el.getBoundingClientRect().bottom > y) { k = el.dataset.k!; break; } set(k); };
+    const read = () => { raf = 0; const y = box.getBoundingClientRect().top + stick + 50; let k = ""; for (const el of box.querySelectorAll<HTMLElement>("[data-k]")) if (el.getBoundingClientRect().bottom > y) { k = el.dataset.k!; break; } set(k); };
     const on = () => { setHand(true); raf ||= requestAnimationFrame(read); }; read(); box.addEventListener("scroll", on, { passive: true });
-    return () => { box.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+    const size = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { raf ||= requestAnimationFrame(read); }); if (box.firstElementChild) size?.observe(box.firstElementChild); // something above the cards came later
+    return () => { box.removeEventListener("scroll", on); size?.disconnect(); cancelAnimationFrame(raf); };
   }, [sig]);
-  return { cur, hand, jump: (k) => { const box = scroller(), el = box?.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`); if (el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - STICK + 2, behavior: calm() }); else go(k); } };
+  return { cur, hand, jump: (k) => { const box = scroller(), el = box?.querySelector<HTMLElement>(`[data-k="${CSS.escape(k)}"]`); if (el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - stick + 2, behavior: calm() }); else go(k); } };
 }
 /** Marks the places on the map: painted boards for drinks, quiet dots for the rest, the chosen one in red. */
 function useMarks(list: Spot[], cur: string, jump: (k: string) => void) {
@@ -160,7 +161,9 @@ function Around({ show }: { show: Show }) {
   useEffect(() => { if (!box || (kept && kept.box === box)) return; let on = true; const mid = { lat: (box[0] + box[2]) / 2, lon: (box[1] + box[3]) / 2 }, most = show.id === "" || show.id === "beach" || show.id === "see" ? 1.2 : 0.35, b: Box = [Math.max(box[0], mid.lat - most), Math.max(box[1], mid.lon - most), Math.min(box[2], mid.lat + most), Math.min(box[3], mid.lon + most)], size = Math.max(2, km({ lat: b[0], lon: b[1] }, { lat: b[2], lon: b[3] }) / 2);
     setN(20); setBad(false); const good = (s: Spot) => (s.score ?? 0) + (s.id ? 0.2 : 0) + (photoOf(s.id) ? 0.25 : 0) + (s.phone ? 0.05 : 0) - (km(s, mid) / size) * 0.5 - (s.rough ? 0.5 : 0) - (s.single ? 0.3 : 0);
     Promise.all([collect(show.cats, b, () => true), loadPhotos().catch(() => {})]).then(([l]) => { if (on) areaKept.value = { show: show.id, box, list: l.map((s) => [good(s), s] as const).sort((p, q) => q[0] - p[0]).slice(0, 80).map((x) => x[1]) }; }, () => on && setBad(true)); return () => { on = false; }; }, [box, show.id]);
-  const list = (kept?.list ?? []).slice(0, n), sig = list.map(spotPath).join(), top = useTop(sig), cur = list.find((s) => spotPath(s) === top.cur) ?? list[0], c = (void moved.value, map.center), near = c && c.zoom > 9 ? townsNear(c, 14)[0]?.t : undefined, name = near ? townShort(near) : c && c.zoom > 9 ? nearStations(c, 1, 14).map((s) => shortName(s.station))[0] : undefined;
+  const still = useRef(kept ? -1 : panned.peek()); // the first time, the map goes to where the best of the list can be seen
+  useEffect(() => { if (still.current !== panned.peek() || !kept?.list.length) return; still.current = -1; const l = kept.list.slice(0, 5); map.fit([...l.map((s): LatLon => [s.lat, s.lon]), ...(me && km(me, l[0]) < 15 ? [[me.lat, me.lon] as LatLon] : [])], 14.5, show.id === "drink" ? 34 : 0); }, [kept]);
+  const list = (kept?.list ?? []).slice(0, n), sig = list.map(spotPath).join(), top = useTop(sig, CHIPS), cur = list.find((s) => spotPath(s) === top.cur) ?? list[0], c = (void moved.value, map.center), near = c && c.zoom > 9 ? townsNear(c, 14)[0]?.t : undefined, name = near ? townShort(near) : c && c.zoom > 9 ? nearStations(c, 1, 14).map((s) => shortName(s.station))[0] : undefined;
   useTitle(<Crest title={name ? `Around ${name}` : "This part of the map"} sub="Or follow a line" />, `${name}`);
   useMarks(list, top.cur, top.jump);
   useEffect(() => { if (cur && show.id !== "drink") map.dots("dsel", [{ lat: cur.lat, lon: cur.lon, kind: "end", color: "--mark", label: cur.name, key: spotPath(cur) }], (k) => go(k)); else map.dots("dsel", null); }, [cur && spotPath(cur)]);
