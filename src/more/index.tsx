@@ -26,7 +26,7 @@ export function WordsView() {
 
 type At = [lat: number, lon: number] | null;
 interface Boat { op: "water" | "swtd"; from: string; to: string; a: At; b: At; times?: string[]; mins?: number; fare?: string; src: string }
-interface Move { seen: string; boats: Boat[]; stands: { town: string; at: At; phones: { n: string; t?: string }[]; src: string }[]; rules: { topic: string; text: string; note?: string; src: string; official: boolean }[] }
+interface Move { seen: string; boats: Boat[]; stands: { town: string; at: At; phones: { n: string; t?: string }[]; src: string }[]; rules: { topic: string; text: string; note?: string; src: string; official: boolean }[]; metro: { first: string; firstSunday: string; last: string; every: string; src: string; stops: [string, number, number][] }; help: { t: string; n: string[]; src: string }[]; /** changes that hold for one day only */ days: { day: string; op: string; text: string; src: string }[] }
 const move = signal<Move | null>(null), moveBad = signal(false);
 const loadMove = () => lazy("move", async () => (move.value = await json<Move>("move.json"))).then(() => (moveBad.value = false), () => (moveBad.value = true));
 const site = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
@@ -57,21 +57,40 @@ function BoatRow({ b, far }: { b: Boat; /** said once above the list */ far: boo
     <div class="acts">{b.a && <button type="button" class="act" onClick={() => walkTo(b.a, `${b.from} jetty`)}>Way to the jetty</button>}{b.times && b.times.length > 1 && <button type="button" class="act" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Fewer times" : `All ${b.times.length} times`}</button>}</div>
     {all && <div class="times">{b.times!.map((x) => <span key={x} class={mins(x) < t ? "gone" : x === next ? "next" : ""}>{x}</span>)}</div>}</div>;
 }
+/** A change that holds today, or tomorrow: it goes away by itself. */
+function DayNote({ m, op }: { m: Move; op: string }) {
+  const at = (n: number) => new Date(now.value + 5.5 * 3600_000 + n * 864e5).toISOString().slice(0, 10), x = m.days.find((d) => d.op === op && (d.day === at(0) || d.day === at(1) || (d.day === at(-1) && clockNow() < 300)));
+  return x ? <p class="warnbox" style="margin-top:12px"><Icon n="warning" /><span><b>{x.day === at(1) ? "Tomorrow" : x.day === at(0) ? "Today" : "Tonight"}: </b>{x.text} <Source src={x.src} official={false} /></span></p> : null;
+}
+/** Kochi Metro, the train: from the operator's own page. */
+function MetroPart({ m }: { m: Move }) {
+  const t = clockNow(), sun = new Date(now.value + 5.5 * 3600_000).getUTCDay() === 0, first = sun ? m.metro.firstSunday : m.metro.first, runs = t >= mins(first) && t <= mins(m.metro.last);
+  const near = [...m.metro.stops].sort((a, b) => dist([a[1], a[2]]) - dist([b[1], b[2]])), d = dist([near[0][1], near[0][2]]);
+  return <><p class="note" style="margin-top:14px">One line, Aluva to Thrippunithura, past both big railway stations: Ernakulam South is beside Ernakulam Junction, Town Hall beside Ernakulam Town.</p>
+    <div class="boat"><h3>Aluva to Thrippunithura, and back</h3><p class="nx">{runs ? `Running now, ${m.metro.every}` : t < mins(first) ? `First train today at ${first}` : "No more today"}</p><p class="note">First train {m.metro.first}, on Sundays {m.metro.firstSunday}. Last one from both ends {m.metro.last}. Fewer trains early and late on public holidays.</p></div>
+    <DayNote m={m} op="metro" />
+    {near.slice(0, d < 30 ? 3 : 0).map((s) => <Row key={s[0]} lead={<Icon n="train" fill />} title={s[0]} sub={`${sayKm(dist([s[1], s[2]]))} away`} end={<Icon n="caret-right" size={18} />} onTap={() => walkTo([s[1], s[2]], `${s[0]} metro station`)} />)}
+    {d >= 30 && d < 9999 && <p class="note" style="margin-top:12px">The metro runs only in Kochi, {sayKm(d)} from {here.value ? "you" : "the middle of the map"}.</p>}
+    <p class="note" style="margin-top:12px">Stations from the south: {[...m.metro.stops].reverse().map((s) => s[0]).join(", ")}. <Source src={m.metro.src} /></p></>;
+}
 export function MovesView() {
-  useEffect(() => void loadMove(), []); const m = move.value, [pick, setPick] = useState<"water" | "swtd" | "stands" | null>(route.value.q.get("show") === "stands" ? "stands" : null);
+  useEffect(() => void loadMove(), []); const m = move.value, [pick, setPick] = useState<"water" | "swtd" | "stands" | "metro" | null>((["stands", "metro"] as const).find((x) => x === route.value.q.get("show")) ?? null);
   const least = (op: string) => Math.min(9999, ...(m?.boats ?? []).filter((b) => b.op === op).map((b) => dist(b.a))), what = pick ?? (least("swtd") < least("water") ? "swtd" : "water"), first = least(what), far = first > 25; // the boats nearest to you come first
-  const boats = m && what !== "stands" ? m.boats.filter((b) => b.op === what).sort((a, b) => dist(a.a) - dist(b.a)) : [];
+  const boats = m && what !== "stands" && what !== "metro" ? m.boats.filter((b) => b.op === what).sort((a, b) => dist(a.a) - dist(b.a)) : [];
   return <>
-    <Head title="Boats and bus stands" home="trip" />
-    <Chips label="Kind" value={what} options={[{ v: "water", t: "Kochi Water Metro" }, { v: "swtd", t: "Backwater boats" }, { v: "stands", t: "Bus stand numbers" }]} onChange={setPick} />
-    {!m ? moveBad.value ? <Empty title="The list did not load" act="Try again" onTap={() => void loadMove()} /> : <Wait text="Opening" /> : what === "stands" ? <div style="margin-top:6px">
-      <p class="note" style="margin-bottom:6px">Ask for the next bus and the last one back. Calls work without data.</p>
+    <Head title="Boats, metro and buses" home="trip" />
+    <Chips label="Kind" value={what} options={[{ v: "water", t: "Kochi Water Metro" }, { v: "swtd", t: "Backwater boats" }, { v: "metro", t: "Kochi Metro" }, { v: "stands", t: "Buses" }]} onChange={setPick} />
+    {!m ? moveBad.value ? <Empty title="The list did not load" act="Try again" onTap={() => void loadMove()} /> : <Wait text="Opening" /> : what === "metro" ? <MetroPart m={m} /> : what === "stands" ? <div style="margin-top:14px">
+      <p style="margin-bottom:6px">No bus times here: no bus company on this coast publishes a current timetable that may be used. Call the stand, ask for the next bus and the last one back. Calls work without data.</p>
       {[...m.stands].sort((a, b) => dist(a.at) - dist(b.at)).map((s) => s.phones.map((p, i) => <Row key={p.n} lead={<Icon n="bus" fill />} title={`${s.town}${p.t ? `, ${p.t}` : ""}`} sub={`${showPhone(p.n)}${!i && dist(s.at) < 9999 ? ` · ${sayKm(dist(s.at))} away` : ""}`} end={<Icon n="phone" size={22} />} onTap={() => call(p.n)} />))}
+      {m.help.map((h) => <Row key={h.t} lead={<Icon n="phone" fill />} title={h.t} sub={h.n.map(showPhone).join(" or ")} end={<Icon n="phone" size={22} />} onTap={() => call(h.n[0])} />)}
+      <Row lead={<Icon n="globe" />} title="Live buses online" sub="Chalo shows Kerala KSRTC buses on the move" onTap={() => (online.value ? openUrl("https://chalo.com/") : toast("That needs a network."))} />
       <Row lead={<Icon n="globe" />} title="Bus routes online" sub="Directions by bus in Google Maps" onTap={() => (online.value ? openUrl("https://www.google.com/maps/dir/?api=1&travelmode=transit") : toast("That needs a network."))} />
       <p class="note" style="margin-top:12px">From the state bus companies’ own lists: <Source src={m.stands[0].src} /> and <Source src="https://ksrtc.karnataka.gov.in" />.</p></div>
     : <>
       <div style="margin-top:14px"><p class="note">{what === "water" ? "Clean, quiet public boats with fixed fares. Times are from the operator’s own timetable, which was last changed in January 2026 or earlier." : "State boats (SWTD) through the villages, the cheapest way to see the backwaters. No current timetable could be found, so no times are shown: call, or ask at the jetty the evening before."}</p>
         <button type="button" class="act" onClick={() => call(what === "water" ? WATER[0] : SWTD)}>Call {what === "water" ? showPhone(WATER[0]) : "0477 2252015"}</button></div>
+      <DayNote m={m} op={what} />
       {far && first < 9999 && <p class="note" style="margin-top:12px">These boats are far from {here.value ? "you" : "the middle of the map"}. The nearest jetty, {boats[0].from}, is {sayKm(first)} away.</p>}
       {boats.map((b) => <BoatRow b={b} far={far} key={`${b.from}>${b.to}`} />)}
       <p class="note" style="margin-top:12px">Boats stop for weather, water level and repairs. Ask at the jetty before you count on the last one. <Source src={boats[0]?.src ?? "https://watermetro.co.in"} /></p></>}

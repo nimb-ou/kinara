@@ -1,5 +1,5 @@
 {
- "seen": "2026-12-29",
+ "seen": "2026-12-30",
  "boats": [
   {
    "operator": "Kochi Water Metro",
@@ -1225,6 +1225,22 @@
     "7760997980"
    ],
    "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  },
+  {
+   "name": "KSRTC bus stand Palakkad",
+   "town": "Palakkad",
+   "phone": [
+    "9188933800"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "KSRTC bus stand Angamaly",
+   "town": "Angamaly",
+   "phone": [
+    "9188933778"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
   }
  ],
  "rail_rules": [
@@ -1273,6 +1289,44 @@
    "text": "Cycles are not part of the free luggage. Book yours at the station luggage or parcel office before the train.",
    "src": "https://www.indianrail.gov.in/luggage_Rule.html",
    "official": true
+  }
+ ],
+ "bushelp": [
+  {
+   "name": "Kerala KSRTC, day and night",
+   "phone": [
+    "18005994011",
+    "9447071021"
+   ],
+   "src": "https://www.keralartc.com/contact/depots-enquiry"
+  },
+  {
+   "name": "Karnataka KSRTC",
+   "phone": [
+    "08026252625"
+   ],
+   "src": "https://ksrtc.karnataka.gov.in/uploads/All%20Mob%20Nos%20Eng-28-7-2026_1785392787.pdf"
+  }
+ ],
+ "metro": {
+  "first": "06:00",
+  "firstSunday": "07:30",
+  "last": "23:00",
+  "every": "every 7 to 9 minutes",
+  "src": "https://corporate.kochimetro.org/train-time-table"
+ },
+ "days": [
+  {
+   "day": "2026-12-31",
+   "op": "water",
+   "text": "Fort Kochi and Mattancherry to High Court stop at 19:00. Mattancherry to High Court runs again from midnight to 05:00, and extra boats go from Vypin to High Court from 22:15 to 05:00.",
+   "src": "https://www.onmanorama.com/travel/travel-news/2026/12/21/kochi-water-metro-christmas-services.html"
+  },
+  {
+   "day": "2026-12-31",
+   "op": "metro",
+   "text": "Trains run on after 23:00, every 20 minutes. Last ones: Thrippunithura 01:30, Aluva 01:45, Edappally 02:00.",
+   "src": "https://inshorts.com/en/news/kochi-metro-runs-till-2am-on-new-year-s-eve-1797958032679"
   }
  ]
 }

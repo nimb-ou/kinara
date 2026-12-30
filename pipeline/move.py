@@ -46,6 +46,18 @@ for s in src['busstands']:
     k = s['town']; e = stands.setdefault(k, {'town': k, 'at': town(k), 'phones': [], 'src': s['src']})
     label = re.sub(r'^KSRTC (\(Kerala\) enquiry|bus stand)\s*|^KSRTC\s+|\s*\((AWATAR.*|traffic.*)\)|traffic controller', '', s['name']).replace('State Bank bus stand Mangaluru', 'State Bank stand').replace(f'{k} ', '').strip()
     e['phones'] += [{'n': p, **({'t': label} if label not in (k, 'bus stand', '') and len(label) < 40 else {})} for p in s['phone']]
-out = {'seen': src['seen'], 'boats': boats, 'stands': list(stands.values()), 'rules': src['rail_rules']}
+# Kochi Metro's stations from the map, in the order of the line; stations still being built are not on this list
+LINE = ['Aluva', 'Pulinchodu', 'Companypady', 'Ambattukavu', 'Muttom', 'Kalamassery Town', 'Cochin University', 'Pathadipalam', 'Edappally', 'Changampuzha Park', 'Palarivattom', 'JLN Stadium', 'Kaloor', 'Town Hall', 'M. G. Road',
+        "Maharaja's College", 'Ernakulam South', 'Kadavanthra', 'Elamkulam', 'Vyttila', 'Thykoodam', 'Pettah', 'Vadakkekotta', 'SN Junction', 'Thrippunithura Terminal']
+spots = {}
+for o in osmium.FileProcessor('raw/osm/stations.osm.pbf', osmium.osm.NODE):
+    n = o.tags.get('name:en') or o.tags.get('name')
+    if n and (o.tags.get('station') == 'subway' or n not in spots) and 9.9 < o.location.lat < 10.2 and 76.2 < o.location.lon < 76.45 and ('subway' in (o.tags.get('station') or '') or o.tags.get('subway') == 'yes' or 'metro' in (o.tags.get('network') or '').lower()):
+        spots[n] = [round(o.location.lat, 5), round(o.location.lon, 5)]
+hit = {n: spots.get(n) or next((v for k, v in spots.items() if k.lower().startswith(n.split()[0].lower()) and n.split()[0] != 'M.'), None) for n in LINE}
+if any(v is None for v in hit.values()): print('metro stations without a position:', [n for n, v in hit.items() if v is None])
+metro = {**src['metro'], 'stops': [[n.replace("'", '’').replace('M. G.', 'MG'), *v] for n, v in hit.items() if v]}
+helps = [{'t': h['name'], 'n': h['phone'], 'src': h['src']} for h in src['bushelp']]
+out = {'seen': src['seen'], 'boats': boats, 'stands': list(stands.values()), 'rules': src['rail_rules'], 'metro': metro, 'help': helps, 'days': src['days']}
 json.dump(out, open('public/d/move.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(boats), 'boats,', sum('times' in b for b in boats), 'with times;', len(stands), 'towns with a bus stand number;', len(out['rules']), 'rules; no position:', sorted(missing))
+print(len(boats), 'boats,', sum('times' in b for b in boats), 'with times;', len(stands), 'towns with a bus stand number;', len(metro['stops']), 'metro stations;', len(out['rules']), 'rules; no position:', sorted(missing))

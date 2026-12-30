@@ -4,12 +4,12 @@ import { El, page } from "./dom";
 // the train pages as they are drawn, on a set day and time
 page();
 const ist = (s: string) => Date.parse(`${s}:00+05:30`);
-let S: typeof import("../src/app/state"), T: typeof import("../src/trains"), G: typeof import("../src/trains/riding"), R: typeof import("../src/app/rail");
-beforeAll(async () => { S = await import("../src/app/state"); R = await import("../src/app/rail"); T = await import("../src/trains"); G = await import("../src/trains/riding"); const g = await import("../src/guide/data"); await Promise.all([R.loadRail(), g.loadGuide()]); }, 30_000);
+let S: typeof import("../src/app/state"), T: typeof import("../src/trains"), G: typeof import("../src/trains/riding"), R: typeof import("../src/app/rail"), M: typeof import("../src/more");
+beforeAll(async () => { S = await import("../src/app/state"); R = await import("../src/app/rail"); T = await import("../src/trains"); G = await import("../src/trains/riding"); M = await import("../src/more"); const g = await import("../src/guide/data"); await Promise.all([R.loadRail(), g.loadGuide()]); }, 30_000);
 /** One page at a moment in India. */
 function see(path: string, when: string, at?: [number, number]) {
   const root = new El("div"); S.now.value = ist(when); S.here.value = at ? { t: ist(when), lat: at[0], lon: at[1], acc: 10, alt: null, speed: null, course: null } : null;
-  S.go(path); const V = { trains: T.TrainsView, train: T.TrainView, riding: T.RidingView }[S.route.value.parts[0]]!;
+  S.go(path); const V = { trains: T.TrainsView, train: T.TrainView, riding: T.RidingView, boats: M.MovesView }[S.route.value.parts[0]]!;
   render(<V />, root as unknown as Element);
   return root;
 }
@@ -125,5 +125,15 @@ describe("a recording without location", () => {
     no({ code: 1 }); await soon(); expect(rec.recording.value).toBeNull();
     const root = new El("div"); render(<RecordView />, root as unknown as Element);
     expect(root.text).toContain("Without it nothing can be recorded"); expect(root.all("recstart")[0].text).toBe("Use GPS");
+  });
+});
+
+describe("boats, metro and buses", () => {
+  it("says when the metro runs, and a change of one day only on that day", async () => {
+    const m = async (p: string, w: string) => { see(p, w); await vi.waitFor(() => { if (/Opening/.test(see(p, w).text)) throw new Error("not yet"); }); return see(p, w).text; };
+    expect(await m("boats?show=metro", "2027-01-05T10:00")).toMatch(/Running now, every 7 to 9 minutes/); expect(await m("boats?show=metro", "2027-01-05T10:00")).not.toMatch(/Tomorrow|Today ?:/);
+    expect(await m("boats?show=metro", "2027-01-03T06:30")).toContain("First train today at 07:30"); // a Sunday
+    expect(await m("boats?show=metro", "2026-12-31T12:00")).toMatch(/Today ?: .*01:45/); expect(await m("boats?show=metro", "2027-01-01T01:00")).toMatch(/Tonight ?: /); expect(await m("boats?show=metro", "2027-01-01T09:00")).not.toMatch(/Tonight/);
+    expect(await m("boats?show=stands", "2027-01-05T10:00")).toMatch(/No bus times here.*1800 ?599 ?4011/);
   });
 });

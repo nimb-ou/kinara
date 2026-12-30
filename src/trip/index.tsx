@@ -54,7 +54,7 @@ export function TripView() {
       {line("money", "wallet", "Money", budget.value ? `${rupees(t)} of ${rupees(budget.value)} today` : t ? `${rupees(t)} today` : spent.value.length ? "Nothing spent today" : "What you spend, by day")}
       {line("notes", "note-pencil", "Notes", n ? `${plural(n, "note")}. Last: ${notes.value[0].text.split("\n")[0]}` : "A diary with time and town")}
       {line("words", "chat-circle-text", "Useful words", "Malayalam, Kannada and Tamil, to say or show")}
-      {line("boats", "boat", "Boats and bus stands", "Public boat times and stand numbers")}
+      {line("boats", "boat", "Boats, metro and buses", "Boat times, metro hours, bus stand numbers")}
       {line("help", "lifebuoy", "Emergency", "112, your position, nearest hospital", "bad")}
       {line("offline", need ? "warning" : "download-simple", "Offline files", offLine(), need ? "bad" : "")}
       {line("copy", "copy", "Your things in one file", say(counts(mine())) ? "Keep a copy, or move them to another phone" : native ? "Bring in what you made in Safari" : "Keep a copy, or bring one in")}
