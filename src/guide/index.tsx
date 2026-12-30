@@ -4,6 +4,8 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { locate, sayKm, sayMins, walkMins } from "../app/location";
 import { call, isMobile, openUrl, showPhone, tick, whatsapp } from "../app/native";
+import { CallNote } from "../places/callnote";
+import { ring } from "../trip/calls";
 import { rail, stationBy } from "../app/rail";
 import { sheet, wide } from "../app/sheet";
 import { go, here, locState, route, toast } from "../app/state";
@@ -51,11 +53,11 @@ export function GuideView() {
     {!q && opts.length > 0 && <div class="g-wants"><Chips label="Only towns with" value={w || null} options={opts.map((o) => ({ v: o.id, t: o.t, icon: o.icon }))} onChange={(v) => (want.value = v === w ? "" : v)} /></div>}
     {q ? <Hits q={q} hits={hits} /> : <>
       {w ? <p class="note g-count" role="status">{list.length === 1 ? "1 town" : `${list.length} towns`}<button type="button" onClick={() => (want.value = "")}>Show all</button></p>
-        : spot ? <Row lead={<Icon n="navigation-arrow" fill />} title={`You are ${spot.km < 2 ? "in" : `${sayKm(spot.km)} from`} ${spot.near.name}`} sub="Open its page" end={<Icon n="caret-right" size={18} />} onTap={() => go(`town/${spot.near.id}`)} />
+        : spot && f ? <Sect title="Nearest to you">{[...all].sort((a, b) => straight(f, a) - straight(f, b)).slice(0, 3).map((t) => <Row key={t.id} title={t.name} sub={t.tagline} end={straight(f, t) < 2 ? "You are here" : kmHere(t)} onTap={() => go(`town/${t.id}`)} />)}</Sect>
         : f ? <p class="note g-count">You are not near these towns now. The nearest is {sayKm(Math.min(...all.map((t) => straight(f, t))))} away.</p>
         : locState.value === "denied" ? <p class="note g-count">Location is off, so your place on the line is not shown.</p>
         : <Row lead={<Icon n="crosshair-simple" />} title={locState.value === "asking" ? "Looking for GPS" : "Show where I am on the line"} onTap={() => void locate()} />}
-      {areas.map((a) => <Strip key={a} name={areas.length > 1 ? a || "Karwar to Kanyakumari" : ""} towns={list.filter((t) => (t.area ?? "") === a)} want={w} />)}
+      {areas.map((a) => <Strip key={a} name={areas.length > 1 ? a || "Karwar to Kanyakumari" : spot && !w ? "All towns, north to south" : ""} towns={list.filter((t) => (t.area ?? "") === a)} want={w} />)}
     </>}
   </>;
 }
@@ -182,7 +184,7 @@ function Listed({ t, known }: { t: Town; known: string[] }) {
   if (!open) return <Row lead={<Icon n="bed" fill />} title="More stays listed near here" sub="From open maps and Kerala Tourism" end={<Icon n="caret-down" size={18} />} onTap={() => setOpen(true)} />;
   return <div class="g-listed"><p class="note">Listed within 6 km. Those marked approved are on Kerala Tourism’s own list; the rest come from open maps and were not checked.</p>
     {bad ? <Empty title="The list of places did not load" act="Try again" onTap={load} /> : !list ? <Wait text="Looking around" /> : !list.length ? <p class="note">None listed.</p> : <>
-      {list.slice(0, n).map(({ spot: s, km }) => <div class="g-entry" key={spotPath(s)}><button type="button" class="g-open" onClick={() => { tick("select"); go(spotPath(s)); }}><span class="g-mid"><b>{s.name}</b><span class="g-facts">{catOf(s.cat).t}, {sayKm(km)} from the middle of town{s.phone ? <><br />{showPhone(s.phone)}</> : ", no number listed"}{s.ok && <><br /><b>Approved by Kerala Tourism</b></>}</span></span></button>{s.phone && <Btn icon="phone" label={`Call ${s.name}`} onTap={() => call(s.phone!)} />}</div>)}
+      {list.slice(0, n).map(({ spot: s, km }) => <div class="g-entry" key={spotPath(s)}><button type="button" class="g-open" onClick={() => { tick("select"); go(spotPath(s)); }}><span class="g-mid"><b>{s.name}</b><span class="g-facts">{catOf(s.cat).t}, {sayKm(km)} from the middle of town{s.phone ? <><br />{showPhone(s.phone)}</> : ", no number listed"}{s.ok && <><br /><b>Approved by Kerala Tourism</b></>}</span></span></button>{s.phone && <Btn icon="phone" label={`Call ${s.name}`} onTap={() => ring(s)} />}</div>)}
       {list.length > n && <Btn wide onTap={() => setN(n + 20)}>Show more</Btn>}</>}
   </div>;
 }
@@ -193,12 +195,13 @@ function Stay({ t, i }: { t: Town; i: Item }) {
     {!!(i.good?.length || i.watch?.length) && <ul class="g-pm">{i.good?.map((g) => <li key={g} class="g"><Icon n="check" size={17} /><span>{said(g)}</span></li>)}{i.watch?.map((g) => <li key={g} class="w"><Icon n="warning" size={17} /><span>{said(g)}</span></li>)}</ul>}
     {i.phone && <p class="note"><Number_ i={i} /></p>}
     <div class="acts">
-      {i.phone && <Btn icon="phone" onTap={() => call(i.phone!)}>Call</Btn>}
+      {i.phone && <Btn icon="phone" onTap={() => ring(s)}>Call</Btn>}
       {i.phone && isMobile(i.phone) && <Btn icon="whatsapp-logo" onTap={() => whatsapp(i.phone!, `Hello, is a room free at ${i.name}? For how much a night?`)}>WhatsApp</Btn>}
       {!i.phone && i.web && <Btn icon="globe" onTap={() => openUrl(/^https?:/.test(i.web!) ? i.web! : `https://${i.web}`)}>Website</Btn>}
       <Btn icon="navigation-arrow" label={`Directions to ${i.name}`} onTap={() => go(toPath(s))} />
       <Btn icon={sv ? "check" : "bookmark-simple"} label={sv ? `Remove ${i.name} from saved` : `Save ${i.name}`} kind={sv ? "main" : "quiet"} onTap={() => { toggleSaved(s); toast(sv ? "Removed from saved places" : "Saved. It is under Trip."); }} />
     </div>
+    <CallNote s={s} />
   </article>;
 }
 const SWIM = { ok: ["check", "People swim here in calm weather", "good"], care: ["warning", "Swim with care", "care"], no: ["x", "Do not swim here", "bad"], "": ["info", "Not known if swimming is safe. Ask a lifeguard or local people.", ""] } as const;

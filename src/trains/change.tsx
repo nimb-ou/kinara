@@ -29,7 +29,7 @@ export function TrainChange({ net, t, day, from }: { net: Network; t: Train; day
   // today's times are right: said quietly, and only when the change is near
   if (day < on) {
     if (on - day > 14 || (!later && !quick)) return null;
-    return <p class="note rly-soon">{later ? <>These times hold until {dayWords(on - 1)}. <button type="button" class="rly-more" onClick={() => go(`train/${t.no}?from=${from}&on=${dayQuery(on)}&new=1`)}>See the new times</button></> : `From ${dayWords(on)} it takes ${quick} minutes less. At which stops is not published yet.`}</p>;
+    return <p class="note rly-soon">{later ? <>These times hold until {dayWords(on - 1)}. <button type="button" class="rly-more in" onClick={() => go(`train/${t.no}?from=${from}&on=${dayQuery(on)}&new=1`)}>See the new times</button></> : `From ${dayWords(on)} it takes ${quick} minutes less. At which stops is not published yet.`}</p>;
   }
   const press = t.told?.includes(2), list = t.told?.includes(1);
   if (t.told?.includes(4)) return <Box>Other times at some stops since it got its new number on {dayWords(on)}. The rest may move too. Check on 139 or at the station.</Box>;

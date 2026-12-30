@@ -4,7 +4,7 @@ import { Fragment } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { failed } from "../app/data";
 import { compass, km, locate, sayKm, sayMins, walkMins } from "../app/location";
-import { call, isMobile, native, openUrl, shareText, showPhone, tick, whatsapp } from "../app/native";
+import { isMobile, native, openUrl, shareText, showPhone, tick, whatsapp } from "../app/native";
 import { nearStations, rail } from "../app/rail";
 import { off } from "../app/offline";
 import { sheet } from "../app/sheet";
@@ -17,9 +17,11 @@ import { towns, townsNear } from "../guide/data";
 import { map, moved } from "../map/map";
 import { NextTrains } from "../trains";
 import { likeNo, noAt } from "../trains/renum";
+import { calledTo, ring } from "../trip/calls";
 import { sayMB } from "../trip/files";
 import { isSaved, toggleSaved } from "../trip/saved";
 import { Btn, Chips, Empty, Field, Head, Icon, Row, Sect, Wait } from "../ui/kit";
+import { CallNote, saidLine } from "./callnote";
 import { catOf, GROUPS } from "./cats";
 import { find, loadPlaces, lookup, near, plain, type Found } from "./data";
 import "./places.css";
@@ -32,7 +34,7 @@ const openSpot = (s: Spot) => { if (s.cat === "town" && s.town) go(`town/${s.tow
 /** One place in a list: tap for its page, or straight to a call. */
 export function SpotRow({ f, showKind = true }: { f: Found; showKind?: boolean }) {
   const s = f.spot, bits = [!origin() ? "" : s.rough ? (f.km < 3 ? "exact spot not known" : `about ${sayKm(f.km)}`) : `${sayKm(f.km)}${f.km < 4 ? `, ${sayMins(walkMins(f.km))} on foot` : ""}`, showKind ? catOf(s.cat).t : "", s.central ? "booking line, not the house" : "", s.price ?? (f.km > 4 || s.cat === "rail" ? s.area : "")].filter(Boolean);
-  return <div class="pair"><Row lead={<Dotc cat={s.cat} />} title={s.name} sub={<>{bits.join(" · ")}{s.good?.length ? <span class="gd">{s.good.slice(0, 2).join(" · ")}</span> : null}{s.ok && <span class="okt"><Icon n="check" size={15} />Approved by Kerala Tourism</span>}</>} onTap={() => openSpot(s)} />{s.phone && <button type="button" class="side" aria-label={`Call ${s.name}`} onClick={() => { tick(); call(s.phone!); }}><Icon n="phone" size={22} /></button>}</div>;
+  return <><div class="pair"><Row lead={<Dotc cat={s.cat} />} title={s.name} sub={<>{bits.join(" · ")}{saidLine(s)}{s.good?.length ? <span class="gd">{s.good.slice(0, 2).join(" · ")}</span> : null}{s.ok && <span class="okt"><Icon n="check" size={15} />Approved by Kerala Tourism</span>}</>} onTap={() => openSpot(s)} />{s.phone && <button type="button" class="side" aria-label={`Call ${s.name}`} onClick={() => { tick(); ring(s); }}><Icon n="phone" size={22} /></button>}</div><CallNote s={s} brief /></>;
 }
 
 /** Without the big files the map stays empty in a dead zone, so the first screen says so until they are here. */
@@ -74,6 +76,7 @@ export function HomeView() {
   </>;
 }
 
+const PARTS = ["Has a room", "Not asked yet", "Without a number: go and ask", "Full when you asked"];
 const kindNow = signal<Record<string, string>>({}), byBest = signal(false), phoneOnly = signal(false), okOnly = signal(false);
 export function FindView() {
   const id = route.value.parts[1] ?? "stay", g = GROUPS.find((x) => x.id === id) ?? GROUPS[0], kind = kindNow.value[g.id] ?? "all";
@@ -86,8 +89,9 @@ export function FindView() {
     (async () => { let x: Found[] = []; for (const k of [3, 10, 30]) { x = await near(centre, { cats, km: k, limit: 160, by: byBest.value ? "best" : "near", ok: g.id === "stay" && okOnly.value }); if (x.length >= 12) break; } return x; })().then((x) => on && set(x), () => on && setErr(true));
     return () => { on = false; };
   }, [centre, g.id, kind, byBest.value, okOnly.value, towns.value.length]);
-  const byPhone = g.id === "stay" || g.id === "do", list = (r ?? []).filter((f) => !phoneOnly.value || f.spot.phone), cut = byPhone ? list.filter((f) => f.spot.phone).length : -1;
-  if (byPhone) list.sort((a, b) => +!a.spot.phone - +!b.spot.phone); // those you can ask first
+  // those that have a room, then those you can ask, those without a number, and the full ones last
+  const part = (f: Found) => { const c = g.id === "stay" ? calledTo(f.spot, now.value)?.said : undefined; return c === "room" ? 0 : c === "full" ? 3 : (g.id === "stay" || g.id === "do") && !f.spot.phone ? 2 : 1; };
+  const list = (r ?? []).filter((f) => !phoneOnly.value || f.spot.phone).sort((a, b) => part(a) - part(b));
   useEffect(() => { map.pins("find", list.length ? list.slice(0, 60).map((f, i) => pinOf(f.spot, i)) : null, (k) => go(k)); return () => map.pins("find", null); }, [r, phoneOnly.value]);
   useEffect(() => { if (r?.length && centre) map.fit([[centre.lat, centre.lon], ...list.slice(0, 12).map((f) => [f.spot.lat, f.spot.lon] as [number, number])], 16); }, [r]);
   const c = (void moved.value, map.center), away = c && centre && km(c, centre) > 1.5 && sheet.y < 700;
@@ -96,7 +100,7 @@ export function FindView() {
     <Chips label="Kind" value={kind} options={[{ v: "all", t: "All" }, ...g.cats.map((x) => ({ v: x, t: catOf(x).many }))]} onChange={(v) => (kindNow.value = { ...kindNow.value, [g.id]: v })} />
     <div class="filters"><button type="button" class="chip" aria-pressed={byBest.value} onClick={() => (byBest.value = !byBest.value)}>{byBest.value ? "Best listed first" : "Nearest first"}</button>{away && <button type="button" class="chip" onClick={() => { setAuto(false); setCentre({ lat: c.lat, lon: c.lon, me: false }); }}>Search here on the map</button>}{centre && !centre.me && here.value && <button type="button" class="chip" onClick={() => setCentre({ lat: here.value!.lat, lon: here.value!.lon, me: true })}>Around me</button>}{["stay", "eat", "drink", "do", "medical"].includes(g.id) && <button type="button" class="chip" aria-pressed={phoneOnly.value} onClick={() => (phoneOnly.value = !phoneOnly.value)}>With a phone</button>}{g.id === "stay" && <button type="button" class="chip" aria-pressed={okOnly.value} onClick={() => (okOnly.value = !okOnly.value)}>Approved by Kerala Tourism</button>}</div>
     {g.id === "move" && <><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="boat" fill size={18} /></span>} title="Public boat times" sub="Kochi Water Metro and backwater boats" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats")} /><Row lead={<span class="dotc" style={{ background: "var(--need)" }}><Icon n="phone" fill size={18} /></span>} title="Bus stand numbers" sub="Ask for the next bus" end={<Icon n="caret-right" size={18} />} onTap={() => go("boats?show=stands")} /></>}
-    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text="Move the map to another area and search there, or change the kind above." /> : <div>{list.slice(0, n).map((f, i) => <Fragment key={spotPath(f.spot) + f.spot.cat}>{i === cut && <h2 class="nonum">{i ? "Without a number: go and ask" : "None of these has a number listed"}</h2>}<SpotRow f={f} /></Fragment>)}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
+    {err || (failed.value.places && !r) ? <Empty title="The list of places did not load" text="It is part of the offline files." act="Try again" onTap={() => centre && setCentre({ ...centre })} /> : !r ? <Wait text="Looking around" /> : !list.length ? <Empty title={`No ${g.t.toLowerCase()} listed within 30 km`} text="Move the map to another area and search there, or change the kind above." /> : <div>{list.slice(0, n).map((f, i) => { const p = part(f), head = i ? p !== part(list[i - 1]) : p !== 1; return <Fragment key={spotPath(f.spot) + f.spot.cat}>{head && <h2 class="nonum">{PARTS[p]}</h2>}<SpotRow f={f} /></Fragment>; })}{list.length > n && <Btn wide onTap={() => setN(n + 40)}>Show more</Btn>}</div>}
     {g.id === "drink" && <p class="note" style="margin-top:14px">In Kerala, bars and liquor shops usually close on the 1st of each month and some holidays. Ask before you walk.</p>}
     <p class="note" style="margin-top:14px">From Overture Maps and OpenStreetMap{g.id === "stay" ? ", and Kerala Tourism’s own list of approved stays" : ""}. Nobody has phoned these places for this app: call before you go.</p>
   </>;
@@ -116,7 +120,8 @@ function Place({ ll, name, lat, lon }: { ll: string; name: string; lat: number; 
   return <>
     <Head title={s.name} end={<Btn icon="bookmark-simple" kind={sv ? "main" : "quiet"} label={sv ? "Remove from saved" : "Save"} onTap={() => { toggleSaved(s); toast(sv ? "Removed from saved places" : "Saved. It is under Trip."); }} />} />
     <p class="pl-kind">{[c.t === s.name ? "" : c.t, s.price ?? (stay && s.text ? "ask the price" : ""), s.area].filter(Boolean).join(" · ")}</p>
-    {s.phone && <div class="acts"><Btn kind="main" icon="phone" onTap={() => call(s.phone!)}>Call {showPhone(s.phone)}</Btn>{isMobile(s.phone) && !s.central && <Btn icon="whatsapp-logo" label="WhatsApp" onTap={() => whatsapp(s.phone!, stay ? "Hello, do you have a room for one person tonight? What is the price?" : "")} />}</div>}
+    {s.phone && <div class="acts"><Btn kind="main" icon="phone" onTap={() => ring(s)}>Call {showPhone(s.phone)}</Btn>{isMobile(s.phone) && !s.central && <Btn icon="whatsapp-logo" label="WhatsApp" onTap={() => whatsapp(s.phone!, stay ? "Hello, do you have a room for one person tonight? What is the price?" : "")} />}</div>}
+    {stay && <CallNote s={s} />}
     {s.central && <p class="note" style="margin-top:8px">This is the booking line of a chain or agency with many houses, not the house itself. Say which one you mean.</p>}
     <div class="ways">{(["walk", "cycle", "drive"] as const).map((m) => { const k = d === null ? null : d * 1.3, t = k === null ? null : (k * 60) / (m === "walk" ? 4.7 : m === "cycle" ? 13 : 26); return <button type="button" key={m} onClick={() => { tick(); go(toPath(s, m)); }}><b>{t === null ? "Way" : t > 600 ? sayKm(k!) : `~${sayMins(t)}`}</b><span><Icon n={m === "walk" ? "person-simple-walk" : m === "cycle" ? "bicycle" : "motorcycle"} size={16} />{m === "walk" ? "on foot" : m === "cycle" ? "cycle" : "by road"}</span></button>; })}</div>
     {s.rough && <div class="warnbox"><Icon n="warning" /><span>Its exact spot is not known: the pin is only the middle of the area. Ask for directions {s.phone ? "on the phone" : "on the way"}.</span></div>}

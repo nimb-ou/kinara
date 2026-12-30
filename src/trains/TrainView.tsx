@@ -45,6 +45,8 @@ function One({ net, all }: { net: Network; all: Train[] }) {
   const dots = useMemo(() => [...t.st].map((s, j) => { const x = net.stations[s], tw = townsAt(x.code).length > 0, end = j === a || j === b; return dotAt(x, end ? "end" : tw ? "stop" : "small", end || tw ? x.name : undefined); }).filter((d): d is Dot => !!d), [t, a, b, townsAt("ALLP")]);
   useDrawn([...(a > 0 ? [{ pts: path(net, t, 0, a), faint: true }] : []), ...(b < last ? [{ pts: path(net, t, b, last), faint: true }] : []), { pts: path(net, t, a, b) }], dots, `t${t.no}${a}${b}`);
 
+  // the big button is for when you are about to board; until then the stops matter more
+  const soon = mine || (dep - wk <= 15 && dep >= wk), aboard = () => (mine ? go("riding") : get(-1));
   const get = (j: number) => { ride(all, from, to); if (j >= 0) void setAlarm(j); go("riding"); };
   const rows: Stop[] = [];
   for (let j = !early && a > 1 && !wake ? a : wake ? a + 1 : 0; j <= last; j++) {
@@ -61,8 +63,8 @@ function One({ net, all }: { net: Network; all: Train[] }) {
       <p>{next === null ? "Running days not known. Ask at the station." : `${ahead === 0 ? "Today" : ahead === 1 ? "Tomorrow" : dateFull(Math.floor(dep / DAY))}${dep - wk < 720 ? `, in ${sayMins(dep - wk)}` : ""}. Runs ${runs === "Daily" ? "daily" : runs}.`}</p>
       <p class={seat === "reserved" ? "rly-old" : ""}>{seatShort(t, seat).replace(/^./, (c) => c.toUpperCase())}.</p>
     </div>
-    <Btn kind="main" icon="train" wide onTap={() => (mine ? go("riding") : get(-1))}>{mine ? "Show where this train is" : "I’m on this train"}</Btn>
-    <div class="acts"><Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}${to > a ? `&to=${q.get("to")}` : ""}&on=${dayQuery(Math.floor(dep / DAY))}${q.get("new") ? "&new=1" : ""}&wake=1`)}>Wake me up</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live status</Btn></div>
+    {soon && <Btn kind="main" icon="train" wide onTap={aboard}>{mine ? "Show where this train is" : "I’m on this train"}</Btn>}
+    <div class="acts rly-acts">{!soon && <Btn icon="train" onTap={aboard}>I’m on it</Btn>}<Btn icon="alarm" onTap={() => go(`train/${t.no}?from=${board.code}${to > a ? `&to=${q.get("to")}` : ""}&on=${dayQuery(Math.floor(dep / DAY))}${q.get("new") ? "&new=1" : ""}&wake=1`)}>Wake me up</Btn><Btn icon="arrow-up-right" onTap={openLive}>Live status</Btn></div>
     <TrainChange net={net} t={t} day={start} from={board.code} />
     <h2 class="rly-lh">Where it stops</h2>
     {!early && a > 1 && <button type="button" class="rly-earlier" onClick={() => setEarly(true)}><Icon n="caret-up" size={16} />{a} stops before {board.name}</button>}

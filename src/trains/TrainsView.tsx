@@ -13,7 +13,7 @@ import { dayQuery, StationChange, toldWord } from "./change";
 import { seatShort } from "./kinds";
 import { clock, dateFull, dayNum, dayShort, dotAt, inShort, Need, path, shortName, townOwn, townsAt, townShort, useDrawn, weekMinute } from "./parts";
 import { PickStation, used } from "./pick";
-import { board, DAY, plan, reach, seatIn, startOf, type Journey, type Leaving, type Reached } from "./plan";
+import { board, DAY, lastDirect, plan, reach, seatIn, startOf, type Journey, type Leaving, type Reached } from "./plan";
 import { noAt } from "./renum";
 import { riding, ridingTrain, status } from "./riding";
 
@@ -172,12 +172,20 @@ function Ways({ a, src, dst }: { a: Asked; src: Station; dst: Station }) {
   useDrawn(show ? show.rides.map((r) => ({ pts: path(net, r.train, r.from, r.to) })) : [], dots, `way${src.code}${dst.code}${show ? sigOf(show) : ""}`);
   return <>
     <StationChange state={src.state} name={src.name} day={a.chosen} today={a.today} />
+    <Lasts a={a} net={net} src={src} dst={dst} />
     {js.length === 0 ? <Empty title={a.all ? "No way there by train" : "No way on unreserved trains"} text={`Nothing from ${src.name} to ${dst.name} within four days, with up to five changes.`} act={a.all ? undefined : "Look at reserved trains too"} onTap={() => a.open({ all: "1" })} />
       : <ol class="rly-ways">{js.map((j) => { const k = sigOf(j), o = on === j; return <Way key={k} net={net} j={j} at={a.at} wk={a.wk} open={o} onTap={() => setSel(o ? "none" : k)} />; })}</ol>}
     {js.length > 0 && Math.floor((js[0].dep + 1) / DAY) < a.today + 7 && <Btn wide onTap={() => { const t = js[0].dep + 1; a.open({ day: String(Math.floor(t / DAY) % 7), at: fmtTime(t) }); }}>Look for later trains</Btn>}
     {towns.length > 0 && <div class="rly-sibs"><p class="note">From {dst.name}</p>{towns.slice(0, 4).map((t) => <Btn key={t.id} onTap={() => go(`town/${t.id}`)}>{townShort(t)}</Btn>)}</div>}
     {js.length > 0 && <p class="note rly-foot">Planned times, in India time. Long-distance trains are often late, so a longer wait at a change is the safer one.</p>}
   </>;
+}
+/** Until when you can stay, and how late you can still come back the same day. */
+function Lasts({ a, net, src, dst }: { a: Asked; net: Network; src: Station; dst: Station }) {
+  const [there, back] = useMemo(() => [lastDirect(net, src.i, dst.i, a.chosen, !a.all), lastDirect(net, dst.i, src.i, a.chosen, !a.all)], [net, src, dst, a.chosen, a.all]);
+  if (!there && !back) return null;
+  const cell = (what: string, there: string, l: typeof back) => l && <button type="button" onClick={() => { tick("select"); go(`train/${l.train.no}?from=${net.stations[l.train.st[l.from]].code}&to=${net.stations[l.train.st[l.to]].code}&on=${dayQuery(Math.floor(l.dep / DAY))}`); }}><span>{what}</span><b class="num">{clock(l.dep, a.chosen * DAY)}</b><small>{l.dep < a.wk ? "has left" : `${there} at ${clock(l.arr, l.dep)}`}</small></button>;
+  return <div class="rly-lasts" role="group" aria-label="The last direct trains of the day">{cell("Last direct train", "there", there)}{cell("Last one back", "back", back)}</div>;
 }
 function Way({ net, j, at, wk, open, onTap }: { net: Network; j: Journey; at: number; wk: number; open: boolean; onTap: () => void }) {
   const c = j.changes.length, tight = j.changes.some((x) => x.tight), left = j.dep - wk;

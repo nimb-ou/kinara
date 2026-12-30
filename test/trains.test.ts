@@ -5,7 +5,7 @@ import { dayMs, dayNo, minuteNo } from "../src/core/days";
 import { applyNext, applyPaths, decodeNetwork, type Network, type Train } from "../src/core/network";
 import { seatOf } from "../src/trains/kinds";
 import { haltAt, kmAt, lateAt, lineOf, midnight, nowOn, onLine, runOf, timeAt, track, type Track } from "../src/trains/onboard";
-import { alsoNo, board, CHANGE, DAY, nextDep, indexOf, plan, reach, runsOn, seatIn, startOf, type Journey } from "../src/trains/plan";
+import { alsoNo, board, CHANGE, DAY, nextDep, indexOf, lastDirect, plan, reach, runsOn, seatIn, startOf, type Journey } from "../src/trains/plan";
 import { byNo, likeNo, noAt } from "../src/trains/renum";
 import { findStations } from "../src/trains/search";
 
@@ -124,6 +124,16 @@ describe("the board", () => {
   });
 });
 
+describe("the last direct train of a day", () => {
+  it("is the last one there is, until two at night, on every day of the week", () => {
+    for (const [a, b] of [["ALLP", "ERS"], ["ERS", "ALLP"], ["ALLP", "VAK"], ["CAN", "CLT"], ["SBC", "MYS"], ["MAQ", "CAN"]]) for (const free of [true, false]) for (let d = 20_820; d < 20_827; d++) {
+      const goals = net.placeOf[s(b)].stations, all = [...board(net, s(a), d * DAY, free), ...board(net, s(a), (d + 1) * DAY, free, 120)].filter((l) => [...l.train.st].some((x, i) => i > l.j && goals.includes(x))), l = lastDirect(net, s(a), s(b), d, free);
+      expect(l?.dep, `${a} ${b} ${d}`).toBe(all.at(-1)?.dep);
+      if (l) { expect(runsOn(l.train, startOf(l.train, l.from, l.dep))).toBe(true); expect(l.arr).toBeGreaterThan(l.dep); expect(goals).toContain(l.train.st[l.to]); }
+    }
+  });
+  it("is nothing where no train goes without a change", () => expect(lastDirect(net, s("SBC"), s("GUV"), 20_820, true)).toBeNull());
+});
 describe("finding a station", () => {
   const towns = [{ id: "marari", name: "Mararikulam (Marari beach)", stations: ["MAKM"] }, { id: "fort-kochi", name: "Fort Kochi and Mattancherry", stations: ["ERS", "ERN"] }];
   const first = (q: string) => findStations(net, towns, q)[0]?.st.code;

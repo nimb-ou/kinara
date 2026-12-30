@@ -2,7 +2,7 @@
 import { signal } from "@preact/signals";
 import { useEffect } from "preact/hooks";
 import { sayKm } from "../app/location";
-import { call, shareText, showPhone, tick } from "../app/native";
+import { shareText, showPhone, tick } from "../app/native";
 import { go, here, toast } from "../app/state";
 import { spotKey, spotPath, toPath, type Spot } from "../app/types";
 import { map, mapReady, type LatLon } from "../map/map";
@@ -10,6 +10,7 @@ import { catOf, GROUPS } from "../places/cats";
 import { Btn, Chips, Empty, Head, Icon } from "../ui/kit";
 import { straight } from "./plan";
 import { addToPlan } from "./plans";
+import { ring } from "./calls";
 import { saved, type Saved } from "./saved";
 import { Area } from "./util";
 
@@ -41,7 +42,7 @@ export function SavedView() {
     {list.map((s) => { const k = spotKey(s), c = catOf(s.cat), on = open.value === k; return <article class="tp-item" key={k}>
       <div class="tp-line"><button type="button" class="tp-main" onClick={() => { tick("select"); openSpot(s); }}><span class="dotc" style={{ background: `var(${c.color})` }}><Icon n={c.icon} fill size={18} /></span><span class="tp-mid"><b>{s.name}</b><span>{[c.t, s.area, f && sayKm(straight(f, s))].filter(Boolean).join(", ")}</span></span></button><button type="button" class="tp-more" aria-expanded={on} aria-label={`More for ${s.name}`} onClick={() => { tick("select"); open.value = on ? "" : k; }}><Icon n={on ? "caret-up" : "dots-three"} size={24} /></button></div>
       {!on && s.note && <p class="tp-note">{s.note}</p>}
-      {on && <div class="tp-open"><Area value={s.note ?? ""} onInput={(v) => patch(k, v)} hint="Your note" label={`Your note on ${s.name}`} /><div class="acts">{s.phone && <Btn icon="phone" onTap={() => call(s.phone!)}>Call</Btn>}<Btn icon="flag" onTap={() => { addToPlan(s); toast(`Added to the plan`, "Open plan", () => go("plan")); }}>Add to plan</Btn><Btn icon="navigation-arrow" label="Directions" onTap={() => go(toPath(s))} /><Btn icon="trash" kind="danger" label={`Remove ${s.name}`} onTap={() => remove(s)} /></div></div>}
+      {on && <div class="tp-open"><Area value={s.note ?? ""} onInput={(v) => patch(k, v)} hint="Your note" label={`Your note on ${s.name}`} /><div class="acts">{s.phone && <Btn icon="phone" onTap={() => ring(s)}>Call</Btn>}<Btn icon="flag" onTap={() => { addToPlan(s); toast(`Added to the plan`, "Open plan", () => go("plan")); }}>Add to plan</Btn><Btn icon="navigation-arrow" label="Directions" onTap={() => go(toPath(s))} /><Btn icon="trash" kind="danger" label={`Remove ${s.name}`} onTap={() => remove(s)} /></div></div>}
     </article>; })}
   </>;
 }

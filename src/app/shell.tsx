@@ -12,12 +12,12 @@ import { AboutView, HelpView, MoneyView, NotesView, OfflineView, PlanView, Saved
 import { Icon } from "../ui/kit";
 import { compass, locate, sayKm } from "./location";
 import { tick } from "./native";
-import { sheet, sheetTop, stops, wide, type At } from "./sheet";
+import { sheet, sheetAt, stops, wide, type At } from "./sheet";
 import { go, here, locState, route, toast, toastMsg } from "./state";
 
 const TABS = [["", "Map", "map-trifold"], ["trains", "Trains", "train"], ["guide", "Guide", "compass"], ["record", "Record", "path"], ["trip", "Trip", "backpack"]] as const;
 const PAGES: Record<string, { tab: string; view: ComponentType; at: At }> = {
-  "": { tab: "", view: HomeView, at: "peek" }, find: { tab: "", view: FindView, at: "half" }, place: { tab: "", view: PlaceView, at: "half" }, to: { tab: "", view: DirectionsView, at: "half" },
+  "": { tab: "", view: HomeView, at: "low" }, find: { tab: "", view: FindView, at: "half" }, place: { tab: "", view: PlaceView, at: "half" }, to: { tab: "", view: DirectionsView, at: "half" },
   trains: { tab: "trains", view: TrainsView, at: "full" }, train: { tab: "trains", view: TrainView, at: "half" }, riding: { tab: "trains", view: RidingView, at: "half" }, tickets: { tab: "trains", view: TicketsView, at: "full" },
   guide: { tab: "guide", view: GuideView, at: "half" }, town: { tab: "guide", view: TownView, at: "half" },
   record: { tab: "record", view: RecordView, at: "half" }, track: { tab: "record", view: TrackView, at: "half" },
@@ -25,7 +25,7 @@ const PAGES: Record<string, { tab: string; view: ComponentType; at: At }> = {
 };
 const place = new Map<string, number>(); // where each page was scrolled to, for going back
 const lastIn: Record<string, string> = {}; // the page each tab was left on
-let was = "";
+let was: string | null = null; // the page before this one
 export function Shell() {
   const mapRef = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null);
   const r = route.value, page = PAGES[r.parts[0] ?? ""] ?? PAGES[""], View = page.view, key = r.path.split("?")[0];
@@ -62,9 +62,9 @@ export function Shell() {
     <div class="maptools" style={wide.value ? { bottom: "24px" } : { top: "calc(var(--top) + 12px)" }}>
       <button type="button" aria-label="Show where I am" aria-pressed={on !== "off"} onClick={locateTap}><Icon n={on === "turn" ? "compass" : on === "follow" ? "navigation-arrow" : "crosshair-simple"} size={22} fill={on !== "off"} /></button>
     </div>
-    <div class="scroller" ref={box}><i class="snap" style="top:0" /><i class="snap" style={`top:${s.half}px`} /><i class="snap" style={`top:${s.full}px`} /><div class="gap" /><main class="sheet"><View key={r.parts[0] ?? ""} /></main></div>
+    <div class="scroller" ref={box}><i class="snap" style="top:0" />{page.at === "low" && <i class="snap" style={`top:${s.low}px`} />}<i class="snap" style={`top:${s.half}px`} /><i class="snap" style={`top:${s.full}px`} /><div class="gap" /><main class="sheet"><View key={r.parts[0] ?? ""} /></main></div>
     {rec && r.parts[0] !== "record" && <button type="button" class="recbar" style={{ bottom: "calc(var(--tabs) + 8px)" }} onClick={() => go("record")}><i class={rec.paused ? "" : "live"} />{rec.paused ? "Paused" : "Recording"} · {sayKm(rec.km)}</button>}
-    <nav class="tabs" aria-label="Main">{TABS.map(([id, t, icon]) => <button type="button" key={id} aria-current={page.tab === id ? "page" : undefined} onClick={() => { tick("select"); go(page.tab === id ? id : (lastIn[id] ?? id)); if (page.tab === id && key === id) sheet.to(sheetTop.value > 260 ? "peek" : "half"); }}><Icon n={icon} size={24} fill={page.tab === id} />{t}</button>)}</nav>
+    <nav class="tabs" aria-label="Main">{TABS.map(([id, t, icon]) => <button type="button" key={id} aria-current={page.tab === id ? "page" : undefined} onClick={() => { tick("select"); go(page.tab === id ? id : (lastIn[id] ?? id)); if (page.tab === id && key === id) sheet.to(sheetAt.peek() === "peek" ? "half" : "peek"); }}><Icon n={icon} size={24} fill={page.tab === id} />{t}</button>)}</nav>
     {toastMsg.value && <div class="toast" role="status" key={toastMsg.value.id}><span>{toastMsg.value.text}</span>{toastMsg.value.act && <button type="button" onClick={() => { toastMsg.value?.run?.(); toastMsg.value = null; }}>{toastMsg.value.act}</button>}</div>}
   </>;
 }

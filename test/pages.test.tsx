@@ -66,6 +66,26 @@ describe("trains from a station", () => {
     const kottayam = (on: string) => line(see(`train/12201?from=KTYM&on=${on}`, "2026-12-30T10:00"), "Kottayam"); expect(kottayam("2027-01-02")).toContain("16:22"); expect(kottayam("2027-01-05")).toContain("16:07");
   });
 });
+describe("what you need now comes first", () => {
+  it("says until when you can go and come back the same day", () => {
+    const l = see("trains/go/ALLP/ERS", "2026-12-30T10:00").all("rly-lasts")[0].text; expect(l).toMatch(/^Last direct train \d\d:\d\d there at \d\d:\d\d Last one back \d\d:\d\d( Thu)? back at \d\d:\d\d$/);
+    expect(see("trains/go/ALLP/ERS", "2026-12-30T23:50").all("rly-lasts")[0].text).toContain("has left");
+  });
+  it("shows the stops before the button for people already aboard, until it is about to leave", () => {
+    const early = see("train/16603?from=ALLP&on=2026-12-31", "2026-12-30T10:00").text, late = see("train/16603?from=ALLP&on=2026-12-31", "2026-12-31T02:50").text;
+    expect(early).toContain("I’m on it"); expect(early).not.toContain("I’m on this train"); expect(late).toContain("I’m on this train"); expect(late).not.toContain("I’m on it");
+  });
+});
+describe("stays you rang", () => {
+  it("are remembered with their answer until ten the next morning, by number and not by name", async () => {
+    const C = await import("../src/trip/calls"), house = { name: "Sea View", cat: "homestay", lat: 9.6, lon: 76.3, phone: "9876543210" }, same = { ...house, name: "Seaview Homestay" };
+    const t = ist("2026-12-30T18:20"); expect([C.until(t), C.until(ist("2026-12-31T02:00")), C.until(ist("2026-12-31T11:00"))]).toEqual([ist("2026-12-31T10:00"), ist("2026-12-31T10:00"), ist("2027-01-01T10:00")]);
+    C.ring(house); const c = C.calledTo(same, Date.now())!; C.note(c, { said: "full" }); expect(C.calledTo(same, Date.now())!.said).toBe("full"); expect(C.calledTo(same, C.until(c.t))).toBeUndefined();
+    C.ring({ ...house, cat: "restaurant", phone: "9876500000" }); expect(C.calls.value.length).toBe(1);
+    C.ring({ ...house, central: true }); expect(C.calledTo({ ...same, central: true }, Date.now())).toBeUndefined();
+    C.ring(house); expect(C.calledTo(house, Date.now())!.said).toBeUndefined();
+  });
+});
 describe("a ride through an update", () => {
   it("keeps its stations when the train has other stops than before", () => {
     const net = R.rail.value!, t = net.trains.find((x) => x.no === "16603")!, j = (c: string) => [...t.st].findIndex((s) => net.stations[s].code === c), k = net.stations.find((s) => s.code === "KYJ")!;

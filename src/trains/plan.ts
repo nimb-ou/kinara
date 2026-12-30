@@ -349,6 +349,22 @@ export function board(net: Network, station: number, at: number, unreserved: boo
   }
   return out;
 }
+export interface Last { train: Train; from: number; to: number; dep: number; arr: number }
+/** The last train of a day, until two at night, from a station to any station of a city without a change. */
+export function lastDirect(net: Network, from: number, to: number, day: number, unreserved: boolean): Last | null {
+  const ix = indexOf(net), goals = net.placeOf[to].stations.includes(from) ? [to] : net.placeOf[to].stations, end = day * DAY + DAY + 120;
+  let best: Last | null = null;
+  for (const ti of new Set(net.trainsAt[from])) {
+    const t = net.trains[ti];
+    if (unreserved && !ix.open[ti]) continue;
+    for (let j = 0; j < t.st.length - 1; j++) {
+      if (t.st[j] !== from || t.dep[j] < 0) continue;
+      const k = t.st.findIndex((s, i) => i > j && goals.includes(s)); if (k < 0) continue;
+      for (let D = day + 1; D >= day; D--) { const dep = D * DAY + (t.dep[j] % DAY); if (dep >= end || !runsOn(t, startOf(t, j, dep))) continue; if (!best || dep > best.dep) best = { train: t, from: j, to: k, dep, arr: dep + t.arr[k] - t.dep[j] }; break; }
+    }
+  }
+  return best;
+}
 /** The next time a train leaves its halt `j`, at or after `at`; null when it does not within nine days. */
 export function nextDep(t: Train, j: number, at: number): number | null {
   const m = t.dep[j] % DAY, off = Math.floor(t.dep[j] / DAY), day = Math.floor(at / DAY);
