@@ -18,6 +18,27 @@ contrast, thumb reach, instant. The one memorable thing: a train shown as a line
   above headings. Lists are plain rows with hairlines. One main button per page. Day and night both matter.
 - Few moving parts: Preact, signals, MapLibre. No other libraries without a strong reason.
 
+## What it does by itself, and when it asks
+- **Location on opening** (`resumeLocation`): starts if it was allowed before. After a "no", every "Use GPS" button leads back to the question, or, when the
+  phone no longer asks, to the exact setting. A recording that gets no location ends at once and says so.
+- **On a train** (`src/trains/onboard.ts`, `riding.ts`): "Did you get off?" comes at once at the stop you named, at the last stop, or more than 9 km from
+  the line; at any other stop after ten minutes without getting further. It only asks, because the wake-up alarm hangs on the ride. "No" keeps it quiet for 15 minutes.
+- **Search** (`src/trains/search.ts` for stations, `src/places/data.ts` for places, `src/core/fuzzy.ts`): old names (Alleppey, Calicut), spelling slips and kinds
+  of places ("atm", "bike rental") all find something.
+- **Last train** (`src/trains/plan.ts`): shown there and back, until two at night, without a change.
+- **After a call to a stay** (`src/trip/calls.ts`, `src/places/callnote.tsx`) it asks what they said and keeps the answer beside the place.
+- **A new version** (`src/app/offline.ts`): fetched in the background; "Use it" switches at once, and one that is already waiting is taken on the next opening.
+- **Train times that change on a date** are in the data twice (`until`, `since`); every page picks by the day of travel, and a night train's weekday turns at midnight.
+
+## An iPhone is not Chrome
+Chrome hides all of these, so any change to the panel, the map, fields, gestures or permissions is tried in the iOS simulator, as a Home Screen app:
+1. A scroller with `pointer-events: none` never scrolls by touch.
+2. Two fingers on the map zoom the whole page, unless `touch-action: pan-x pan-y` is set on the page and `gesturestart` is prevented.
+3. Moving the panel on `pointerdown` makes the tap land on what slides under the finger. A field moves it on `focus` (`src/ui/kit.tsx`).
+4. Safari may fetch a new service worker before the page's code runs, so look at `reg.installing` and `reg.waiting` too, not only `updatefound`.
+5. A Home Screen app forgets the location permission at each cold start and says "prompt". Compass is a second question, asked only on a tap.
+6. After a "Don't Allow" it asks again only on a fresh page; after two it refuses silently within milliseconds. Only Settings > Apps > Safari > Location lifts that.
+
 ## How it fits together
 | Part | Where |
 |---|---|

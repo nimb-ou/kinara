@@ -10,6 +10,8 @@ Needs Node 22.
     npm run dev        # http://localhost:5190
     npm run check      # types and tests
     npm run build      # dist/, with files.json for offline copies and updates
+    node scripts/offline.mjs https://nimb-ou.github.io/kinara/   # opens the published site, downloads it, cuts the network, visits the pages
+    node scripts/update.mjs <old dist> <new dist>                # a phone with the old version gets the new one and works without a network
 
 A push to `main` publishes to https://nimb-ou.github.io/kinara/ (`.github/workflows/pages.yml`).
 
@@ -25,6 +27,6 @@ Python environment in `.venv` (duckdb, osmium, numpy, shapely); raw downloads in
 |---|---|
 | `map/*` | `pmtiles extract` of the Protomaps daily build with `raw/region.geojson`, then `scripts/pack.mjs` |
 | `roads.bin.gz` | `pipeline/graph.py`, then `scripts/pack.mjs` |
-| `places.json.gz` | in this order: `pipeline/places.py`, `pipeline/rough.py` (which positions are only a town's middle), `pipeline/approved.py` (Kerala Tourism's list), `pipeline/sane.py` (leaves out what is wrong, closed or listed twice) |
+| `places.json.gz` | in this order: `pipeline/places.py`, `pipeline/rough.py` (which positions are only a town's middle), `pipeline/approved.py` (Kerala Tourism's list), `pipeline/sane.py` (leaves out what is wrong, closed or listed twice, and names the beaches; it refuses to run on its own result, so start again from `places.py`) |
 | `rail/*` | in this order: `pipeline/trains.py <railgaddi folder>`, `pipeline/route_paths.py raw`, `pipeline/build_network.py`, `scripts/pack.mjs`, `pipeline/newtimes.py` (the times from 1 January 2027), `pipeline/coaches.py` (writes `src/trains/coaches.ts`); lines by `pipeline/rails.py` |
 | `guide.json` | `pipeline/guide.py` from `content/guide/*.json`, after `pipeline/check_guide.py` has opened the websites |
