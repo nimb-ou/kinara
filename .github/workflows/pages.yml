@@ -16,6 +16,8 @@ jobs:
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
-        with: { path: dist }
+        with: { path: dist, name: "site-${{ github.run_attempt }}" }
+      - run: sleep 20 # the upload is listed a moment later than it is finished; without the pause the next step finds nothing
       - id: deploy
         uses: actions/deploy-pages@v4
+        with: { artifact_name: "site-${{ github.run_attempt }}" }
