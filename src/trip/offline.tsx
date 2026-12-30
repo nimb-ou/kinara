@@ -28,7 +28,7 @@ export function OfflineView() {
   return <>
     <Head title="Offline files" home="trip" />
     {inTab && iPhone && <Sect title="First, put Kinara on your Home Screen"><p>There it opens like an app, and iOS does not clear its files. What you download in this Safari tab does not come along, so download after this.</p>
-      <ol class="tp-steps"><li>Tap Share. If you do not see it, tap the ••• button next to the address first.</li><li>Scroll down and tap Add to Home Screen.</li><li>Leave Open as Web App on, then tap Add.</li><li>Open Kinara from the Home Screen, come back to this page and download.</li></ol></Sect>}
+      <ol class="tp-steps"><li>Tap the button at the left end of the address (••• on older iPhones), then Share.</li><li>Tap View More if you see it, then Add to Home Screen.</li><li>Leave Open as Web App on, then tap Add.</li><li>Open Kinara from the Home Screen, come back to this page and download.</li></ol></Sect>}
     <Sect title="On this phone">
       <Row lead={<Mark ok={appKept.value} />} title="App, trains, places and guide" sub={appKept.value ? `Kept${appBytes.value ? `, ${sayMB(appBytes.value)}` : ""}` : online.value ? "Being kept now. Leave this open for a minute." : "Not kept yet. It needs a network once."} />
       <Row lead={<Mark ok={o.step === "done" || o.step === "old"} />} title="Map and roads for directions" sub={o.step === "checking" ? "Checking" : o.step === "done" ? `Kept, ${sayMB(o.total)}` : o.step === "old" ? "Kept, and there are newer files" : o.have > 0 ? `${sayMB(o.have)} of ${sayMB(o.total)}. Without the rest the map has gaps.` : "Not here yet. The map needs a network until it is."} />

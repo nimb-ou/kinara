@@ -1,21 +1,21 @@
-// Every listed place in the area, on the phone: about 150,000 rows from Overture Maps and OpenStreetMap
-// (pipeline/places.py), plus what the guides say about some of them.
+// Every listed place in the area, on the phone: about 136,000 rows from Overture Maps and OpenStreetMap
+// (pipeline/places.py, checked by pipeline/sane.py), plus what the guides say about some of them.
 import { json, lazy } from "../app/data";
 import { km } from "../app/location";
 import { rail } from "../app/rail";
 import type { Spot } from "../app/types";
 import { loadGuide, towns, type Item, type Town } from "../guide/data";
-type Raw = { cats: string[]; areas: string[]; rows: [name: string, cat: number, lat: number, lon: number, phone: string, web: string, area: number, score: number, hours: string][]; /** rows whose position is only the middle of a town */ rough: number[]; ok: Record<string, [string, string, string]>; okSeen: string };
-interface Index { raw: Raw; low: string[]; cell: Map<number, number[]>; rough: Set<number> }
+type Raw = { cats: string[]; areas: string[]; rows: [name: string, cat: number, lat: number, lon: number, phone: string, web: string, area: number, score: number, hours: string][]; /** rows whose position is only the middle of a town */ rough: number[]; ok: Record<string, [string, string, string]>; okSeen: string; /** numbers of booking centres, each shared by many houses */ central: string[] };
+interface Index { raw: Raw; low: string[]; cell: Map<number, number[]>; rough: Set<number>; central: Set<string> }
 const G = 50; // grid cells per degree, about 2 km
 const cellOf = (lat: number, lon: number) => Math.floor(lat * G) * 100_000 + Math.floor(lon * G);
 export const loadPlaces = () => lazy<Index>("places", async () => {
   const raw = await json<Raw>("places.json.gz"), cell = new Map<number, number[]>(), low: string[] = new Array(raw.rows.length);
   raw.rows.forEach((r, i) => { const k = cellOf(r[2] / 1e5, r[3] / 1e5); const c = cell.get(k); if (c) c.push(i); else cell.set(k, [i]); low[i] = plain(r[0]); });
-  return { raw, low, cell, rough: new Set(raw.rough) };
+  return { raw, low, cell, rough: new Set(raw.rough), central: new Set(raw.central) };
 });
 export const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-const spot = (x: Index, i: number): Spot => { const r = x.raw.rows[i]; return { name: r[0], cat: x.raw.cats[r[1]], lat: r[2] / 1e5, lon: r[3] / 1e5, phone: r[4] || undefined, web: r[5] || undefined, area: x.raw.areas[r[6]] || undefined, score: r[7] / 100, hours: r[8] || undefined, rough: x.rough.has(i) || undefined, ok: x.raw.ok[i] }; };
+const spot = (x: Index, i: number): Spot => { const r = x.raw.rows[i]; return { name: r[0], cat: x.raw.cats[r[1]], lat: r[2] / 1e5, lon: r[3] / 1e5, phone: r[4] || undefined, web: r[5] || undefined, area: x.raw.areas[r[6]] || undefined, score: r[7] / 100, hours: r[8] || undefined, rough: x.rough.has(i) || undefined, ok: x.raw.ok[i], central: x.central.has(r[4]) || undefined }; };
 export interface Found { spot: Spot; km: number }
 const itemCat = (k: "stay" | "eat" | "drink" | "do" | "beaches", i: Item) => (k === "stay" ? (i.kind ?? "hotel") : k === "eat" ? "restaurant" : k === "drink" ? (i.kind === "beer" ? "bar" : (i.kind ?? "bar")) : k === "beaches" ? "beach" : ({ see: "sight", craft: "sight", festival: "sight", food: "restaurant" } as Record<string, string>)[i.kind ?? ""] ?? i.kind ?? "sight");
 /** A guide entry as a place. Without a position of its own it stands at the town. */
@@ -26,7 +26,10 @@ export function guideSpots(): Spot[] {
   for (const t of towns.value) for (const k of ["stay", "eat", "drink", "do", "beaches"] as const) for (const i of t[k] ?? []) if (i.lat && i.lon) out.push(fromGuide(t, k, i));
   return out;
 }
-const same = (a: Spot, b: Spot) => { const p = plain(a.name), q = plain(b.name); return km(a, b) < 0.35 && (p === q || p.startsWith(q) || q.startsWith(p)); };
+/** A name without its ending words and vowels: "Hotel Royal Park Alleppey" begins like "Royale Park". */
+const bones = (s: string) => plain(s).replace(/\b(the|hotels?|resorts?|home ?stays?|house|by|and)\b/g, "").replace(/[aeiou ]/g, "").replace(/(.)\1+/g, "$1");
+const alike = (a: string, b: string) => { const p = bones(a), q = bones(b); return Math.min(p.length, q.length) > 4 && (p.startsWith(q) || q.startsWith(p)); };
+const same = (a: Spot, b: Spot) => { const p = plain(a.name), q = plain(b.name); return km(a, b) < 0.35 && (p === q || p.startsWith(q) || q.startsWith(p) || (km(a, b) < 0.15 && alike(p, q)) || (!!a.phone && a.phone === b.phone && !a.central && !b.central)); };
 /** Places of some kinds around a point, nearest first; those without an exact position count as 1.5 km further. Guide entries replace the bare listing of the same place. */
 export async function near(at: { lat: number; lon: number }, o: { cats: string[]; km: number; limit: number; by?: "near" | "best"; /** only those on the official list */ ok?: boolean }): Promise<Found[]> {
   const [x] = await Promise.all([loadPlaces(), loadGuide().catch(() => {})]);

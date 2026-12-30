@@ -49,20 +49,21 @@ const mins = (t: string) => { const [h, m] = t.split(":").map(Number); return h 
 const WATER = ["7511165656", "8129910777"], SWTD = "04772252015";
 const dist = (p: At) => { const at = here.value ?? map.center; return p && at ? km(at, { lat: p[0], lon: p[1] }) : 9999; };
 const walkTo = (p: At, name: string) => p && go(`to/${p[0].toFixed(5)},${p[1].toFixed(5)}/${encodeURIComponent(name)}`);
-function BoatRow({ b }: { b: Boat }) {
+function BoatRow({ b, far }: { b: Boat; /** said once above the list */ far: boolean }) {
   const [all, setAll] = useState(false), t = clockNow(), next = b.times?.find((x) => mins(x) >= t), left = next ? mins(next) - t : 0, d = dist(b.a), what = "Next";
   return <div class="boat"><h3>{b.from} to {b.to}</h3>
     <p class="nx">{!b.times ? "Ask for the times" : next ? `${what} ${next}${left < 180 ? `, in ${sayMins(Math.max(1, left))}` : ""}` : `No more today. First ${b.times[0]}`}</p>
-    <p class="note">{[b.mins ? sayMins(b.mins) : "", b.fare, d < 9999 ? `jetty ${sayKm(d)} away` : ""].filter(Boolean).join(" · ")}</p>
+    <p class="note">{[b.mins ? sayMins(b.mins) : "", b.fare, d < 9999 && !far ? `jetty ${sayKm(d)} away` : ""].filter(Boolean).join(" · ")}</p>
     <div class="acts">{b.a && <button type="button" class="act" onClick={() => walkTo(b.a, `${b.from} jetty`)}>Way to the jetty</button>}{b.times && b.times.length > 1 && <button type="button" class="act" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Fewer times" : `All ${b.times.length} times`}</button>}</div>
     {all && <div class="times">{b.times!.map((x) => <span key={x} class={mins(x) < t ? "gone" : x === next ? "next" : ""}>{x}</span>)}</div>}</div>;
 }
 export function MovesView() {
-  useEffect(() => void loadMove(), []); const m = move.value, [what, setWhat] = useState<"water" | "swtd" | "stands">(route.value.q.get("show") === "stands" ? "stands" : "water");
+  useEffect(() => void loadMove(), []); const m = move.value, [pick, setPick] = useState<"water" | "swtd" | "stands" | null>(route.value.q.get("show") === "stands" ? "stands" : null);
+  const least = (op: string) => Math.min(9999, ...(m?.boats ?? []).filter((b) => b.op === op).map((b) => dist(b.a))), what = pick ?? (least("swtd") < least("water") ? "swtd" : "water"), first = least(what), far = first > 25; // the boats nearest to you come first
   const boats = m && what !== "stands" ? m.boats.filter((b) => b.op === what).sort((a, b) => dist(a.a) - dist(b.a)) : [];
   return <>
     <Head title="Boats and bus stands" home="trip" />
-    <Chips label="Kind" value={what} options={[{ v: "water", t: "Kochi Water Metro" }, { v: "swtd", t: "Backwater boats" }, { v: "stands", t: "Bus stand numbers" }]} onChange={setWhat} />
+    <Chips label="Kind" value={what} options={[{ v: "water", t: "Kochi Water Metro" }, { v: "swtd", t: "Backwater boats" }, { v: "stands", t: "Bus stand numbers" }]} onChange={setPick} />
     {!m ? moveBad.value ? <Empty title="The list did not load" act="Try again" onTap={() => void loadMove()} /> : <Wait text="Opening" /> : what === "stands" ? <div style="margin-top:6px">
       <p class="note" style="margin-bottom:6px">Ask for the next bus and the last one back. Calls work without data.</p>
       {[...m.stands].sort((a, b) => dist(a.at) - dist(b.at)).map((s) => s.phones.map((p, i) => <Row key={p.n} lead={<Icon n="bus" fill />} title={`${s.town}${p.t ? `, ${p.t}` : ""}`} sub={`${showPhone(p.n)}${!i && dist(s.at) < 9999 ? ` · ${sayKm(dist(s.at))} away` : ""}`} end={<Icon n="phone" size={22} />} onTap={() => call(p.n)} />))}
@@ -71,7 +72,8 @@ export function MovesView() {
     : <>
       <div style="margin-top:14px"><p class="note">{what === "water" ? "Clean, quiet public boats with fixed fares. Times are from the operator’s own timetable, which was last changed in January 2026 or earlier." : "State boats (SWTD) through the villages, the cheapest way to see the backwaters. No current timetable could be found, so no times are shown: call, or ask at the jetty the evening before."}</p>
         <button type="button" class="act" onClick={() => call(what === "water" ? WATER[0] : SWTD)}>Call {what === "water" ? showPhone(WATER[0]) : "0477 2252015"}</button></div>
-      {boats.map((b) => <BoatRow b={b} key={`${b.from}>${b.to}`} />)}
+      {far && first < 9999 && <p class="note" style="margin-top:12px">These boats are far from {here.value ? "you" : "the middle of the map"}. The nearest jetty, {boats[0].from}, is {sayKm(first)} away.</p>}
+      {boats.map((b) => <BoatRow b={b} far={far} key={`${b.from}>${b.to}`} />)}
       <p class="note" style="margin-top:12px">Boats stop for weather, water level and repairs. Ask at the jetty before you count on the last one. <Source src={boats[0]?.src ?? "https://watermetro.co.in"} /></p></>}
   </>;
 }

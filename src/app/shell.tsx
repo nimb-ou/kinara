@@ -39,6 +39,13 @@ export function Shell() {
     if (wide.peek()) { sheet.y = y ?? 0; return; }
     if (y !== undefined) sheet.y = y; else sheet.to(page.at, true);
   }, [key]);
+  // a screen reader hears where it is after each step, and the title is that of the page
+  const said = useRef(false);
+  useEffect(() => {
+    const name = () => { const h = box.current?.querySelector("h1"); document.title = r.parts[0] && h?.textContent ? `${h.textContent}, Kinara` : "Kinara"; return h; };
+    const h = name(); if (said.current && h && !document.activeElement?.closest("input, textarea, dialog")) { h.tabIndex = -1; h.focus({ preventScroll: true }); } said.current = true;
+    const t = setTimeout(name, 700); return () => clearTimeout(t); // names that come with the data
+  }, [key]);
   useEffect(() => { const el = box.current!; const f = () => place.set(route.peek().path.split("?")[0], el.scrollTop); el.addEventListener("scrollend", f); return () => el.removeEventListener("scrollend", f); }, []);
   const s = stops(), on = follow.value;
   const locateTap = () => {
